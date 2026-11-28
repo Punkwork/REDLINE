@@ -4134,3 +4134,7 @@ Designer: "there also needs to be a maximum cred capacity for each encounter nod
 - Built in `IceDB.RESERVE` / `Game._roll_reserves`; the four-row slice map keeps its fixed reserves.
 
 *Measured effect (Claude Code, all routes of the 20 maps, 10 seeds each):* the average route's reserves rise from about 220 to about **285 CRED per corporation** (249–342), above UPL-008's 130–220 target; reserves are a ceiling, since only extracted CRED is earned. *Interpretation to confirm:* a stand-in with several layers shares its 53 across them (the 3-layer boss about 18 per layer).
+
+## UPLINK-CAPS-001 — CAPS in the Uplink's painted vials (designer direction 2026-11-28; art PROPOSED)
+
+Designer: "on the left side, there are 3 green … vials on the middle shelf. The 3 caps could easily be superimposed over those 3 vials with the prices under them to look like they were part of the background." Built for review: each painted vial takes its CAP's colour and symbol, prices hang on the shelf lip, a bought CAP drains its vial; the drawn fuse bank is removed. Supersedes, for CAPS, the UPLINK-SPEC-001 visual-placement line "three-slot capacitor/fuse bank … preserve existing CAP art and aspect ratios" (the CAP tubes are too slim for the painted vials, so colour and symbol stand in for the art). Approval pending the designer's look at `docs/visual/fixtures/uplink-caps-001/`.

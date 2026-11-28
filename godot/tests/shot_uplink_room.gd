@@ -3,6 +3,7 @@ extends SceneTree
 ##   uplink_01_room        stocked shelf, CRED 150, one card already bought (SOLD), 2 CORTEX
 ##   uplink_02_card_hover  the card inspector on an offer
 ##   uplink_03_clinic      the Clinic dialog
+##   uplink_04_cap_vials   UPLINK-CAPS-001: a CAP bought (its vial drained, SOLD), another inspected
 var out := ""
 var shots := 0
 
@@ -47,5 +48,14 @@ func run() -> void:
 	cv.release_focus(); room.inspector.clear()
 	room._open_clinic()
 	await shot("uplink_03_clinic")
+	room._close_dialog()
+	room._buy_cap(0)
+	room.flash_t = 0.0; room.register.glow = 0.0
+	room.refresh()
+	var sold_ok: bool = g.uplink.caps[0].sold and room.cap_tags[0].text == "SOLD"
+	if not sold_ok: push_error("FAIL: buying a CAP marks its vial SOLD")
+	room.cap_slots[1].grab_focus()
+	room.inspector.advance(0.5)
+	await shot("uplink_04_cap_vials")
 	print("UPLINK ROOM screenshots: %d written" % shots)
 	quit()

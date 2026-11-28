@@ -4,7 +4,9 @@ extends Control
 ## Visual placement recovery", designer reconfirmed 2026-11-28). The painted room is
 ## BG_NODE_UPLINK_UNDERWORLD.png, unchanged (UI-IDENTITY-001); the inventory sits in it:
 ##   * eight cards, four columns by two rows, on the recessed back wall;
-##   * three CAPS upright side by side in a three-slot capacitor/fuse bank, mid-right under the cards;
+##   * three CAPS in the three painted vials on the left-hand shelf (UPLINK-CAPS-001, designer 2026-11-28; PROPOSED
+##     art, replaces the drawn capacitor/fuse bank): each vial's liquid takes the CAP's colour and symbol, its price
+##     tag hangs from the shelf lip, and a sold CAP leaves its vial drained;
 ##   * three Ghostware medallions (aged green housing, brass rims) lower right under the CAPS, with the
 ##     stocked Ghostware's icon and price (CSA-07 records);
 ##   * the cash register is where a purchase is confirmed (it lights and rings up the price);
@@ -20,7 +22,14 @@ const BG := "res://assets/concept/backgrounds/BG_NODE_UPLINK_UNDERWORLD.png"
 const CARD_SCALE := 0.94
 const CARD_ORIGIN := Vector2(452, 92)                ## top-left card, back wall
 const CARD_GAP := Vector2(14, 44)                    ## room for the price tag under each row
-const FUSE_BANK := Rect2(792, 588, 252, 214)         ## mid-right, under the cards
+## UPLINK-CAPS-001: the three painted vials on the left shelf (whole vial, for hover and click), the liquid inside
+## each (recoloured for the CAP on offer), and the price tags on the shelf lip below. Measured on the artwork.
+const VIALS := [Rect2(110, 298, 40, 112), Rect2(150, 303, 34, 108), Rect2(184, 309, 31, 104)]
+const LIQUID := [Rect2(115, 334, 32, 59), Rect2(153, 339, 29, 58), Rect2(187, 343, 23, 57)]
+const VIAL_TAGS := [Rect2(99, 414, 42, 34), Rect2(144, 414, 42, 34), Rect2(189, 414, 42, 34)]
+## Where each CAP's symbol sits on its 240 × 720 art, and where its liquid colour is sampled.
+const CAP_ICON := Rect2(92, 306, 56, 60)
+const CAP_TINT_AT := [Vector2(100, 310), Vector2(140, 310)]
 const GHOST_ROW := Rect2(792, 818, 252, 92)          ## lower right, under the CAPS
 const REGISTER := Rect2(1092, 440, 222, 176)         ## the painted cash register
 const CLINIC := Rect2(1336, 60, 250, 530)            ## the painted security grille
@@ -40,6 +49,7 @@ var inspector: KeyInspector
 var card_views: Array = []      # CardView, shelf order
 var card_tags: Array = []       # Label
 var cap_slots: Array = []       # CapSlot
+var cap_tags: Array = []        # Label: price tags on the shelf lip (UPLINK-CAPS-001)
 var ghost_slots: Array = []     # GhostSlot
 var register: RegisterSpot
 var cred_label: Label
@@ -112,17 +122,29 @@ func _tag(r: Rect2) -> Label:
 	return l
 
 func _build_fuse_bank() -> void:
-	var bank := FuseBank.new(); bank.name = "CapFuseBank"; bank.position = FUSE_BANK.position; bank.size = FUSE_BANK.size
-	stage.add_child(bank)
-	var w := (FUSE_BANK.size.x - 40.0) / 3.0
+	## UPLINK-CAPS-001: the CAPS live in the painted vials on the left shelf.
 	for k in 3:
 		var s := CapSlot.new(); s.name = "CapOffer%d" % k
-		s.position = FUSE_BANK.position + Vector2(20 + k * w, 18)
-		s.size = Vector2(w, FUSE_BANK.size.y - 30)
+		var v: Rect2 = VIALS[k]
+		s.position = v.position; s.size = v.size
+		s.liquid = Rect2(LIQUID[k].position - v.position, LIQUID[k].size)
 		var idx := k
 		s.pressed.connect(func(): _buy_cap(idx))
 		stage.add_child(s)
 		cap_slots.append(s)
+		var tag := Label.new(); tag.name = "CapPrice%d" % k
+		var r: Rect2 = VIAL_TAGS[k]
+		tag.position = r.position; tag.size = r.size
+		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; tag.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		tag.add_theme_font_override("font", VasTokens.FONT_PLAQUE); tag.add_theme_font_size_override("font_size", 13)
+		tag.add_theme_constant_override("line_spacing", -4)
+		tag.add_theme_color_override("font_color", INK)
+		var sb := StyleBoxFlat.new(); sb.bg_color = TAG; sb.set_corner_radius_all(2); sb.border_color = Color("#7A6A48"); sb.set_border_width_all(1)
+		sb.shadow_color = Color(0, 0, 0, 0.45); sb.shadow_size = 2; sb.shadow_offset = Vector2(1, 2)
+		tag.add_theme_stylebox_override("normal", sb)
+		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		stage.add_child(tag)
+		cap_tags.append(tag)
 
 func _build_ghostware() -> void:
 	var w := GHOST_ROW.size.x / 3.0
@@ -190,7 +212,10 @@ func refresh() -> void:
 		tag.text = "SOLD" if c.sold else ("SALE  %d CRED" % int(c.price) if c.sale else "%d CRED" % int(c.price))
 		tag.add_theme_color_override("font_color", Color("#8A1F12") if c.sale and not c.sold else INK)
 	for k in cap_slots.size():
-		cap_slots[k].set_offer(v.caps[k] if k < v.caps.size() else {}, game.cred)
+		var o: Dictionary = v.caps[k] if k < v.caps.size() else {}
+		cap_slots[k].set_offer(o, game.cred)
+		cap_tags[k].visible = not o.is_empty()
+		cap_tags[k].text = "SOLD" if o.get("sold", false) else "%d\nCRED" % int(o.get("price", 0))
 	for k in ghost_slots.size():
 		ghost_slots[k].set_offer(v.ghostware[k] if k < v.ghostware.size() else {}, game.cred)
 	cred_label.text = "CRED %d" % game.cred
@@ -297,29 +322,43 @@ func _open_clinic() -> void:
 
 # ----- room parts
 
-## The three-slot capacitor / fuse bank (aged green enamel, tarnished metal), drawn behind the vials.
-class FuseBank extends Control:
-	func _draw() -> void:
-		var r := Rect2(Vector2.ZERO, size)
-		var sb := StyleBoxFlat.new(); sb.bg_color = UplinkRoom.ENAMEL; sb.border_color = UplinkRoom.TARNISH; sb.set_border_width_all(4)
-		sb.set_corner_radius_all(10); sb.shadow_color = Color(0, 0, 0, 0.55); sb.shadow_size = 10; sb.shadow_offset = Vector2(3, 5)
-		draw_style_box(sb, r)
-		draw_rect(Rect2(10, 8, size.x - 20, 6), UplinkRoom.TARNISH)                     # top bus bar
-		draw_rect(Rect2(10, size.y - 16, size.x - 20, 6), UplinkRoom.TARNISH)           # bottom bus bar
-		for x in [6.0, size.x - 6.0]:
-			for y in [10.0, size.y - 10.0]: draw_circle(Vector2(x, y), 3.5, UplinkRoom.BRASS)
-
-## One CAP offer: an upright vial in its socket clips, with a price tag.
+## One CAP offer (UPLINK-CAPS-001): a painted vial on the left shelf. The liquid takes the CAP's colour (sampled
+## from its art) with the CAP's symbol on the glass; a sold CAP leaves the vial drained; no stock leaves the
+## painting as it is. Hover/focus explains it; click buys it.
 class CapSlot extends HudWidgets.Explained:
 	signal pressed
 	var offer: Dictionary = {}
 	var affordable := false
 	var tex: Texture2D
+	var icon: Texture2D
+	var tint := Color.WHITE
+	var liquid := Rect2()
+	static var icons := {}   # CAP id → its symbol cut out of the art (cream pixels only)
+	## The CAP's symbol without the tube behind it: keep the pale, unsaturated (cream) pixels of CAP_ICON.
+	static func symbol(id: String, t: Texture2D) -> Texture2D:
+		if icons.has(id): return icons[id]
+		var img := t.get_image().get_region(Rect2i(UplinkRoom.CAP_ICON))
+		img.convert(Image.FORMAT_RGBA8)
+		for y in img.get_height():
+			for x in img.get_width():
+				var c := img.get_pixel(x, y)
+				var keep := clampf((c.v - 0.62) / 0.18, 0.0, 1.0) * clampf((0.42 - c.s) / 0.15, 0.0, 1.0)
+				img.set_pixel(x, y, Color(c.r, c.g, c.b, c.a * keep))
+		icons[id] = ImageTexture.create_from_image(img)
+		return icons[id]
 	func set_offer(o: Dictionary, cred: int) -> void:
 		offer = o
 		affordable = not o.is_empty() and not o.sold and cred >= int(o.price)
 		var id := String(o.get("id", ""))
-		tex = load("res://assets/architecture_v2/caps/%s.png" % id) if id != "" and ResourceLoader.exists("res://assets/architecture_v2/caps/%s.png" % id) else null
+		var path := "res://assets/architecture_v2/caps/%s.png" % id
+		tex = load(path) if id != "" and ResourceLoader.exists(path) else null
+		if tex:
+			var img := tex.get_image()
+			var c := Color(0, 0, 0, 0)
+			for at in UplinkRoom.CAP_TINT_AT: c += img.get_pixelv(at)
+			tint = c / float(UplinkRoom.CAP_TINT_AT.size())
+			tint.a = 1.0
+			icon = symbol(id, tex)
 		if o.is_empty():
 			title = ""
 		else:
@@ -334,25 +373,16 @@ class CapSlot extends HudWidgets.Explained:
 		if (e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and e.pressed) or e.is_action_pressed("ui_accept"):
 			accept_event(); pressed.emit()
 	func _draw() -> void:
-		var tag_h := 26.0
-		var socket := Rect2(size.x * 0.16, 0, size.x * 0.68, size.y - tag_h - 6)
-		draw_rect(socket, UplinkRoom.ENAMEL_DARK)
-		for y in [socket.position.y + 4.0, socket.end.y - 10.0]:   # the socket clips
-			draw_rect(Rect2(socket.position.x - 4, y, socket.size.x + 8, 6), UplinkRoom.TARNISH)
-		if tex:
-			var ts := tex.get_size()
-			var h := socket.size.y - 12.0
-			var w := h * ts.x / ts.y
-			var r := Rect2(socket.position + Vector2((socket.size.x - w) / 2.0, 6), Vector2(w, h))
-			draw_texture_rect(tex, r, false, Color(1, 1, 1, 0.35) if offer.get("sold", false) else Color.WHITE)
-		var tag := Rect2(4, size.y - tag_h, size.x - 8, tag_h)
-		draw_rect(tag, UplinkRoom.TAG)
-		draw_rect(tag, Color("#7A6A48"), false, 1.0)
-		if not offer.is_empty():
-			var t := "SOLD" if offer.sold else "%d CRED" % int(offer.price)
-			var f := VasTokens.FONT_PLAQUE
-			var tw := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
-			draw_string(f, tag.position + Vector2((tag.size.x - tw) / 2.0, 19), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, UplinkRoom.INK)
+		if offer.is_empty(): return
+		if offer.get("sold", false):
+			draw_rect(liquid, Color(0.04, 0.06, 0.05, 0.88))                       # drained
+		else:
+			draw_rect(liquid, Color(tint, 0.86))
+			draw_rect(Rect2(liquid.position, Vector2(liquid.size.x, 2)), tint.lightened(0.55))   # the meniscus
+			draw_rect(Rect2(liquid.position + Vector2(3, 3), Vector2(3, liquid.size.y - 6)), Color(1, 1, 1, 0.16))   # glass glint
+			if icon:
+				var side := minf(liquid.size.x - 4.0, 26.0)
+				draw_texture_rect(icon, Rect2(liquid.get_center() - Vector2(side, side) / 2.0, Vector2(side, side)), false)
 		focus_ring()
 
 ## One Ghostware offer: a recessed circular medallion (aged green housing, brass rim) holding the

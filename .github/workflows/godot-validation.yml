@@ -134,7 +134,7 @@ jobs:
               2>&1 | tee "/tmp/${script}.log"
             if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed' "/tmp/${script}.log"; then exit 1; fi
           done
-          grep -q 'UPLINK ROOM screenshots: 3 written' /tmp/shot_uplink_room.log
+          grep -q 'UPLINK ROOM screenshots: 4 written' /tmp/shot_uplink_room.log
           grep -q 'NODE MAP screenshots: 6 written' /tmp/shot_node_map.log
           grep -q 'SIGNAL BARCODES: 4 written, 4 checks, 0 failures' /tmp/shot_signal_barcodes.log
           # UI-TYPO-002 (M06): the typography fixture on the production EventFlyout, lens and sandbox.
