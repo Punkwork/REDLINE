@@ -253,7 +253,17 @@ func visibility() -> void:
 	g.new_run("ECHO")
 	g.use_generated_map(6)
 	var start := shown(g)
-	check(start.size() == 2 and start.has(String(g.map_rows[0][0].id)) and start.has(String(g.map_rows[15][0].id)), "a new run shows row 1 (and the BOSS) only")
+	var always := {String(g.map_rows[0][0].id): true, String(g.map_rows[15][0].id): true}
+	for n in g.map_rows[8]:
+		if n.get("miniboss", false): always[String(n.id)] = true
+	check(start == always, "a new run shows row 1, the BOSS and the Mini-Boss only (designer 2026-11-28)")
+	var mb := Game.new(4)
+	mb.new_run("ECHO")
+	for k in 20:
+		mb.use_generated_map(k)
+		for i in mb.map_rows[8].size():
+			if mb.map_rows[8][i].get("miniboss", false): check(mb.map_visible(8, i), "map %d: the Mini-Boss is always shown" % k)
+		check(mb.map_visible(15, 0), "map %d: the BOSS is always shown" % k)
 	# Enter the Opening Node and leave its reserve: nothing ahead is revealed.
 	g.enter_node(0)
 	check(not g.enc.is_empty() and int(g.enc.reserve) > 1, "the Opening Node's encounter has a reserve")

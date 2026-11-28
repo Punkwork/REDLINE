@@ -62,7 +62,11 @@ func map_board() -> void:
 	for r in m.pins.size():
 		for p in m.pins[r]:
 			if p.visible: shown.append(r)
-	check(shown == [0, 15], "a new run draws row 1 and the BOSS only (%s)" % [shown])
+	var want := [0]
+	for p in m.pins[8]:
+		if p.node.get("miniboss", false): want.append(8)
+	want.append(15)
+	check(shown == want, "a new run draws row 1, the Mini-Boss and the BOSS only (%s)" % [shown])
 	check(m.board.links.is_empty(), "no links to hidden Nodes")
 	# After the Opening Node: row 2 is drawn; its hover gives the type, not the Node's name or ICE.
 	g.row = 0; g.available = g.map_rows[0][0].next.duplicate(); m.refresh()

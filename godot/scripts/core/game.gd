@@ -2092,11 +2092,12 @@ func _reveal_ahead() -> void:
 	_say("Every CRED extracted: the route is revealed %d Nodes ahead." % REVEAL_AHEAD)
 
 ## MAP-003a: whether the map shows Node i of row r. Rows up to the next one are always shown; later Nodes only
-## once revealed. The BOSS is always shown as the destination (an interpretation to confirm).
+## once revealed. The BOSS and the Mini-Boss are always shown (designer 2026-11-28), the Mini-Boss as its
+## category only (MINIBOSS-003).
 func map_visible(r: int, i: int) -> bool:
 	if r <= row + 1: return true
 	var n: Dictionary = map_rows[r][i]
-	return revealed.has(String(n.id)) or n.get("central", false)
+	return revealed.has(String(n.id)) or n.get("central", false) or n.get("miniboss", false)
 
 # =====================================================================
 # helpers

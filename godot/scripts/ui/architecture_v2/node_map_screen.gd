@@ -6,7 +6,7 @@ extends Control
 ## Nodes you can enter now glow and can be clicked or focused + Enter; the rest are shown but locked.
 ## Hover or focus opens the shared inspector with the Node's type; a visited Node also shows what was in it.
 ## MAP-003a: only the Nodes Game.map_visible() allows are drawn (the next row, plus Nodes revealed by fully
-## extracting a Node, and the BOSS); links show only between drawn Nodes. Presentation only: entering a Node is
+## extracting a Node, the BOSS and the Mini-Boss); links show only between drawn Nodes. Presentation only: entering a Node is
 ## one Game call (enter_node). Positions are fitted to the board for review.
 
 signal node_chosen(index: int)

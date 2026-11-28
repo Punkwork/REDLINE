@@ -4090,3 +4090,7 @@ Asked before building the MAP-TIER-001 / ESCAPE-ICE-001 roster, the designer cho
 - **"PURGE ALL in, TRACER to draw":** FIRMWARE UPDATE's PURGE ALL is built as written; PANIC BUTTON inserts its TRACER into the **draw pile** (the doc said hand).
 - **Layout: "Yes, as proposed":** a Tier 2 Node has 1–2 layers chosen from the map seed (row 9's ordinary ICE Nodes always 2, MAP-TIER-001a); each layer has one Tier 2 main, and layer 2 adds a Tier 1 support on the left (ICE Corp 1 §8.1); CRED reserves 15 / 20 (§8.2); TUMBLER slot counts aren't designed (ROT-001 sync), so their whole pool is active.
 - **Follow-up answers (designer, 2026-11-28, Claude Code session):** "Mini boss and boss stats will be developed shortly. Use stand in encounters for now." "Yes for tier 2 node names" (a Tier 2 Node is named after its layer-1 ICE). "Sounds good re: 1 or 2 layers" (fixed per map, row and Node from the map seed, so a map always plays the same).
+
+## MAP-003a build answers (designer, 2026-11-28, Claude Code session)
+
+On the MAP-003a visibility build: "Boss and mini boss always shown" (the BOSS and the Mini-Boss are always on the map; the Mini-Boss as its category only, MINIBOSS-003). Confirmed "Correct": a multi-layer Node reveals only when every layer's CRED is extracted, so leaving early never reveals; the reveal happens when the last CRED is extracted and lasts for the corporation. Current rule: Core Rules §10.1.
