@@ -234,7 +234,7 @@ func set_model(m: Dictionary) -> void:
 	str_badge.set_badge("str", String(m.type), int(m.str), int(m.str_delta), V2Art.tex(L.str_icon, L.str_badge_size), L.str_badge_size)
 	str_badge.position = Vector2(np.end.x, np.position.y) - Vector2(L.str_badge_size, L.str_badge_size) / 2.0
 	# Virtual expression
-	_set_portrait(String(m.id), String(m.mood))
+	_set_portrait(String(m.get("art", m.id)), String(m.mood))
 	if String(m.mood) != _mood_now:
 		_mood_prev = _mood_now; _mood_now = String(m.mood); _mood_age = 0.0
 	portrait.modulate = Color(0.55, 0.55, 0.55) if m.breached else Color.WHITE
@@ -250,6 +250,7 @@ func set_model(m: Dictionary) -> void:
 	passive_chip.custom_minimum_size = Vector2(L.strip_height * 0.82, L.strip_height * 0.82)
 	notes.visible = false
 	_sync_virus(m.get("virus", []))
+	_sync_signature(m.get("signature", {}))
 	# Tactical controls
 	_build_bank(m)
 
@@ -461,6 +462,62 @@ func _sync_virus(list: Array) -> void:
 		chip.title = "%s %d" % [v.strain, v.n]; chip.lines = [String(v.rule)] if String(v.rule) != "" else []
 		chip.custom_minimum_size = Vector2(h * 1.9, h)
 		row.add_child(chip)
+
+## MEMORY-LANE-001: a signature attack's album lamps in the status strip. One lamp lights per completed Corporation
+## Response; when all but the last are lit, the attack fires as the next response completes. Hover/focus explains it.
+func _sync_signature(sig: Dictionary) -> void:
+	var row: Node = passive_chip.get_parent()
+	var chip: AlbumLamps = row.get_node_or_null("Signature")
+	if sig.is_empty():
+		if chip: row.remove_child(chip); chip.queue_free()
+		return
+	if chip == null:
+		chip = AlbumLamps.new(); chip.name = "Signature"; chip.inspector = inspector
+		row.add_child(chip)
+	var h := layout.strip_height * 0.82
+	chip.custom_minimum_size = Vector2(h * 2.6, h)
+	chip.reduced_motion = reduced_motion
+	chip.set_state(int(sig.lit), int(sig.every), int(sig.until))
+	chip.heading = "SIGNATURE ATTACK"
+	chip.title = String(sig.name)
+	chip.lines = [String(sig.rule), String(sig.when), "Batches so far: %d." % int(sig.batches)]
+
+class AlbumLamps extends HudWidgets.Explained:
+	var lit := 0
+	var every := 2
+	var until := 2
+	var reduced_motion := false
+	var t := 0.0
+	func set_state(l: int, e: int, u: int) -> void:
+		lit = l; every = e; until = u
+		set_process(until == 1 and not reduced_motion)
+		queue_redraw()
+	func _process(d: float) -> void:
+		t += d
+		queue_redraw()
+	func _draw() -> void:
+		var r := Rect2(Vector2.ZERO, size)
+		var sb := StyleBoxFlat.new(); sb.bg_color = Color("#14100C"); sb.border_color = VasTokens.AMBER
+		sb.set_border_width_all(2); sb.set_corner_radius_all(int(size.y / 2.0)); sb.anti_aliasing = true
+		draw_style_box(sb, r)
+		# A small photo-frame glyph, then the lamps: lit = responses counted toward the next batch.
+		var g := size.y * 0.5
+		var frame := Rect2(Vector2(size.y * 0.32, (size.y - g) / 2.0), Vector2(g * 1.1, g))
+		draw_rect(frame, VasTokens.IVORY, false, 1.5)
+		draw_colored_polygon(PackedVector2Array([frame.position + Vector2(2, g - 2), frame.position + Vector2(g * 0.45, g * 0.45), frame.position + Vector2(g * 1.1 - 2, g - 2)]), VasTokens.IVORY)
+		var lamp_r := size.y * 0.2
+		var x0 := frame.end.x + lamp_r + 5.0
+		for k in every:
+			var c := Vector2(x0 + k * (lamp_r * 2.0 + 4.0), size.y / 2.0)
+			var on := k < lit
+			var due := until == 1 and k == every - 1
+			var col := VasTokens.AMBER if on else Color("#3A2E22")
+			if due:
+				var pulse := 1.0 if reduced_motion else 0.6 + 0.4 * sin(t * 5.0)
+				col = Color("#FF7A4A").lerp(Color("#3A2E22"), 1.0 - pulse)
+			draw_circle(c, lamp_r, col)
+			draw_arc(c, lamp_r, 0, TAU, 16, VasTokens.IVORY if on or due else Color("#6A5A48"), 1.2, true)
+		focus_ring()
 
 class VirusChip extends HudWidgets.Explained:
 	var strain := ""

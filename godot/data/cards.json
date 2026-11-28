@@ -2943,6 +2943,25 @@
 				"CARD-004",
 				"STRIP-001"
 			]
+		},
+		"MEMORY": {
+			"name": "MEMORY",
+			"type": "BLOATWARE",
+			"tags": [],
+			"bw": 0,
+			"rarity": "BLOAT",
+			"unplayable": true,
+			"text": "Can't be played. If MEMORY is in your hand at the end of your turn: −2 SHIELD.",
+			"status": {
+				"design": "approved",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"MINIBOSS-002",
+				"MEMORY-LANE-001"
+			],
+			"params_in_code": true,
+			"note": "Spawned only by MEMORY LANE's FOND MEMORIES during that fight (IceDB.FOND_CARDS, MEMORY_SHIELD). Never in starters, rewards, the Uplink or the permanent deck; no BW clear."
 		}
 	},
 	"caps": {

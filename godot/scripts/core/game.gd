@@ -81,6 +81,7 @@ var trace_gained_node := 0
 var low_vitae_warned := false
 var reward_options: Array = []
 var reward_note := ""
+var reward_ghostware := ""    # MEMORY-LANE-001: the Ghostware a mini-boss gave ("" when none)
 
 # --- choices and the response queue ---
 var pending: Dictionary = {}  # {kind, ...}
@@ -108,6 +109,7 @@ func _init(seed_value: int = -1) -> void:
 # =====================================================================
 
 func new_run(who: String = "GENERALIST") -> void:
+	_end_ice_node()   # MEMORY-LANE-001: no temporary card (MEMORY, SPAM, TRACER) survives into a fresh run
 	amp = 0
 	bloat_tax_paid = 0
 	ghostware.clear()
@@ -185,7 +187,14 @@ func use_generated_map(k: int) -> void:
 			match t:
 				"ICE", "MINIBOSS":
 					n.kind = "ICE"
-					if t == "ICE" and ri >= 8:
+					if t == "MINIBOSS" and IceDB.MINIBOSS.has(corporation):
+						# MEMORY-LANE-001: the corporation's mini-boss, one encounter with its one ICE. The map shows only
+						# the category until you enter (MINIBOSS-003); the name is the Node's, read once visited.
+						var mb: String = IceDB.MINIBOSS[corporation]
+						n.name = String(IceDB.def(mb).name)
+						n.layers = [{"ice": [mb], "reserve": 0}]
+						n["tier"] = "MINI-BOSS"
+					elif t == "ICE" and ri >= 8:
 						# MAP-TIER-001 / 001a: row 9's ordinary ICE Nodes and rows 10–15 draw Tier 2 ICE.
 						_tier2_node(n, ri, i)
 					else:
@@ -1154,6 +1163,12 @@ func _end_turn_effects() -> void:
 	for c in hand:
 		if c.id == "TRACER":
 			add_trace(3, false)
+	# MEMORY-LANE-001: each MEMORY in hand (CACHED included) removes 2 SHIELD, floored at 0, before cleanup, the next
+	# draw, the response and any PARTING SHOT. It deals no VITAE damage.
+	var lost := memory_shield_loss()
+	if memory_in_hand() > 0:
+		shield -= lost
+		_say("MEMORY: %d in hand, −%d SHIELD." % [memory_in_hand(), lost])
 	_expire_temporary_cache()
 	enc.erase("borrowed_ice")
 	bw = 0
@@ -1291,6 +1306,7 @@ func response_preview() -> Array:
 func _begin_response() -> void:
 	phase = "RESPONSE"
 	response_queue = []
+	enc["resp_open"] = true   # MEMORY-LANE-001: this response may count toward FOND MEMORIES, once
 	enc["resp_void"] = []
 	# PURGE-001: too many virus counters, so the corporation spends its turn purging them.
 	var total := 0
@@ -1363,6 +1379,13 @@ func response_finish() -> void:
 		if ice_definition(ice).get("passive", "") == "HARDENING" and ice.get("harden", 0) < 3:
 			ice["harden"] = ice.get("harden", 0) + 1
 	_sync_strengths()
+	# MEMORY-LANE-001: a completed Corporation Response counts once (a PURGE or BLACKOUT turn isn't one; the PARTING
+	# SHOT returned above), then FOND MEMORIES may fire, after the response and before the next Rustler turn.
+	if enc.get("resp_open", false):
+		enc.resp_open = false
+		if not enc.skipped:
+			enc["responses_done"] = int(enc.get("responses_done", 0)) + 1
+			_fond_memories()
 	enc.ghost = false
 	enc.smoke = 0
 	enc.vanish = false
@@ -1373,6 +1396,30 @@ func response_finish() -> void:
 	if phase == "DEAD":
 		return
 	_start_turn()
+
+## FOND MEMORIES (MEMORY LANE's signature attack, MINIBOSS-002 / MEMORY-LANE-001): after every 2nd completed
+## Corporation Response (the 2nd, 4th, 6th…), 2 MEMORY cards are shuffled into the draw pile through the ordinary
+## INSERT, so insertion modifiers (SPAM FILTER) apply. Not a subroutine: it can't be broken or disabled.
+func _fond_memories() -> void:
+	if not enc.ice.any(func(x): return String(ice_definition(x).get("signature", "")) == "FOND_MEMORIES"): return
+	if int(enc.get("responses_done", 0)) % IceDB.FOND_EVERY != 0: return
+	enc["fond_batches"] = int(enc.get("fond_batches", 0)) + 1
+	_say("FOND MEMORIES: %d MEMORY cards are shuffled into your draw pile." % IceDB.FOND_CARDS)
+	_apply_effect({"k": "INSERT", "card": "MEMORY", "to": "draw", "v": IceDB.FOND_CARDS})
+	_event("FOND_MEMORIES", {"n": IceDB.FOND_CARDS})
+
+## FOND MEMORIES' cadence for the screen: completed responses, and how many more until the next batch.
+func fond_state() -> Dictionary:
+	var done := int(enc.get("responses_done", 0)) if not enc.is_empty() else 0
+	var every := IceDB.FOND_EVERY
+	return {"done": done, "lit": done % every, "every": every, "until": every - done % every, "batches": int(enc.get("fond_batches", 0)) if not enc.is_empty() else 0}
+
+## MEMORY (MEMORY-LANE-001): copies in hand now, CACHED included, and the SHIELD they will take at END TURN.
+func memory_in_hand() -> int:
+	return hand.filter(func(c): return String(c.id) == "MEMORY").size()
+
+func memory_shield_loss() -> int:
+	return mini(shield, IceDB.MEMORY_SHIELD * memory_in_hand())
 
 func _apply_effect(e: Dictionary) -> void:
 	match e.k:
@@ -1828,8 +1875,12 @@ func _finish_node(full: bool) -> void:
 		_complete_map_step()
 		return
 	reward_note = "Full clear: completion reward (CAP or PATCHWORK) is not in this slice."
-	reward_options = [] if ghostware.has("ONE_TRICK") and footprint() >= footprint_cap() - 4 else _roll_rewards(layers_cleared)
 	reward_cap = ""
+	reward_ghostware = ""
+	if node.get("miniboss", false):
+		_miniboss_rewards()   # MEMORY-LANE-001: the mini-boss package instead of the ordinary roll
+	else:
+		reward_options = [] if ghostware.has("ONE_TRICK") and footprint() >= footprint_cap() - 4 else _roll_rewards(layers_cleared)
 	# CAPS-TEST-001 (designer 2026-11-27): the CAPTCHA Node also gives a random common CAP.
 	if String(node.get("name", "")) == "CAPTCHA":
 		var got := grant_random_cap("COMMON")
@@ -1840,15 +1891,41 @@ func _finish_node(full: bool) -> void:
 	phase = "REWARD"
 	_event("EV-27")
 
-func _roll_rewards(cleared: int) -> Array:
-	## 2 shared + 1 Rustler-specific (RUSTLER-007); each slot rolls rarity by depth (Core Rules §9.1).
+## MEMORY-LANE-001 / MINIBOSS-001: a surviving full clear of a mini-boss gives choose 1 of 3 RARE cards, plus 1 Ghostware,
+## 1 CAP and CRED, once. The Ghostware is a random one for sale that you don't own (P5-008 pool); the CAP a random
+## common CAP (the only CAPS built), skipped if the rack is full (CAPS-TEST-001a). MINIBOSS_CRED: no amount is
+## defined in the design yet (reported gap), so it is 0 until the designer sets it.
+const MINIBOSS_CRED := 0
+
+func _miniboss_rewards() -> void:
+	if node.get("rewarded", false): return
+	node["rewarded"] = true
+	reward_options = [] if ghostware.has("ONE_TRICK") and footprint() >= footprint_cap() - 4 else _roll_rewards(layers_cleared, "RARE")
+	var got := []
+	var gw: Array = CardDB.ghostware_for_sale().filter(func(id): return not ghostware.has(id))
+	if not gw.is_empty():
+		var g: String = gw[rng.randi_range(0, gw.size() - 1)]
+		add_ghostware(g)
+		reward_ghostware = g
+		got.append("Ghostware %s" % CardDB.GHOSTWARE[g].name)
+	var cap := grant_random_cap("COMMON")
+	got.append("CAP %s" % CardDB.CAPS[cap].name if cap != "" else "no CAP (slots full)")
+	if MINIBOSS_CRED > 0:
+		cred += MINIBOSS_CRED
+		got.append("%d CRED" % MINIBOSS_CRED)
+	reward_note = "MINI-BOSS: choose a rare card. Also: %s." % ", ".join(got)
+
+func _roll_rewards(cleared: int, force_rarity := "") -> Array:
+	## 2 shared + 1 Rustler-specific (RUSTLER-007); each slot rolls rarity by depth (Core Rules §9.1), or takes force_rarity.
 	var odds := {1: [60, 30, 10], 2: [45, 40, 15], 3: [30, 45, 25]}
 	var o: Array = reward_odds(cleared)
 	var out := []
 	for pool in ["SHARED", "SHARED", rustler]:
 		var roll := rng.randi_range(1, 100)
 		var rar := "COMMON"
-		if roll > o[0] + o[1]:
+		if force_rarity != "":
+			rar = force_rarity
+		elif roll > o[0] + o[1]:
 			rar = "RARE"
 		elif roll > o[0]:
 			rar = "UNCOMMON"

@@ -62,6 +62,14 @@ const DEFS := {
 		"subs": [[{"k": "PULP", "v": 5}], [{"k": "DEADLOCK"}]]},
 	"PANIC_BUTTON": {"name": "PANIC BUTTON", "type": "TUMBLER", "str": 4, "tier": "T2",
 		"subs": [[{"k": "INSERT", "card": "TRACER", "to": "draw", "v": 1}], [{"k": "DEADLOCK"}]]},
+	# MEMORY-LANE-001 (designer brief 2026-11-28; MINIBOSS-002): HALCYON's row-9 mini-boss, one FORTRESS, printed values as
+	# approved (no tier-wide increase). S2 is one compound key: its SPAM goes in whether or not the TRACE lands. S5 needs
+	# two breaks. FOND MEMORIES is its signature attack (Game._fond_memories): not a subroutine, can't be broken or
+	# disabled. "art": the avatar borrowed from existing HALCYON art for the first playable pass.
+	"MEMORY_LANE": {"name": "MEMORY LANE", "type": "FORTRESS", "str": 8, "tier": "MINIBOSS", "art": "DOORBELL_CAM",
+		"signature": "FOND_MEMORIES",
+		"subs": [[{"k": "PULP", "v": 3}], [{"k": "TRACE", "v": 2}, {"k": "INSERT", "card": "SPAM", "to": "draw", "v": 1}],
+			[{"k": "HARDEN", "v": 1}], [{"k": "PULP", "v": 4}], [{"k": "DEADLOCK", "v": 2}]]},
 	# CONSISTENCY-001a (designer 2026-11-27): experimental. CHAIN_PULP fires off the Rustler's CHAIN bonus, and CHAIN is parked
 	# (CHAIN-PARK-001); not on any map until redesigned. ICE data moves to a canonical record in CSA-07.
 	"PATTERN_ANALYSIS": {"name": "PATTERN ANALYSIS", "status": "experimental", "type": "VOID", "str": 4, "tier": "T2", "ability": "CHAIN_PULP", "subs": [[{"k": "PULP", "v": 3}], [{"k": "DEADLOCK"}]]},
@@ -81,6 +89,14 @@ const MAP := [
 	[{"id": "N4", "kind": "ICE", "name": "TERMS & CONDITIONS",
 		"layers": [{"ice": ["CONSENT_FORM", "TERMS_OF_SERVICE"], "reserve": 15}], "next": []}],
 ]
+
+## MEMORY-LANE-001: each corporation's row-9 mini-boss (one layer, its one ICE). Only HALCYON's is built.
+const MINIBOSS := {"HALCYON": "MEMORY_LANE"}
+## FOND MEMORIES (MINIBOSS-002 working values): every FOND_EVERY-th completed Corporation Response, FOND_CARDS
+## MEMORY cards go into the draw pile. MEMORY in hand at the end of your turn: −MEMORY_SHIELD SHIELD each.
+const FOND_EVERY := 2
+const FOND_CARDS := 2
+const MEMORY_SHIELD := 2
 
 ## MAP-TIER-001: the ICE each tier draws from on the generated map (Core Rules §10.1). Tier 1 Nodes reuse the slice
 ## encounters (`IceDB.MAP` rows 2–4); Tier 2 Nodes are built from TIER2 mains, with a TIER1 support beside the main in layer 2.

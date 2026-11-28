@@ -96,6 +96,8 @@ jobs:
           "$GODOT" --headless --path godot --script res://tests/test_map_tier.gd 2>&1 | tee -a /tmp/rules.log
           # GHOST-BUILD-001: ten general Ghostware effects.
           "$GODOT" --headless --path godot --script res://tests/test_spec_ghostware.gd 2>&1 | tee -a /tmp/rules.log
+          # MEMORY-LANE-001: HALCYON's mini-boss, FOND MEMORIES and MEMORY.
+          "$GODOT" --headless --path godot --script res://tests/test_spec_memory_lane.gd 2>&1 | tee -a /tmp/rules.log
           if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed' /tmp/import.log /tmp/rules.log; then exit 1; fi
       - name: Architecture V2 ICE encounter screenshots (ARCH-V2-003; runs under CORE_LOOP)
         shell: bash
@@ -127,7 +129,7 @@ jobs:
           if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed' /tmp/shot_ui_protocol_001.log; then exit 1; fi
           grep -q 'UI-PROTOCOL-001 screenshots: 6 written (0 active after the encounter)' /tmp/shot_ui_protocol_001.log
           # UPLINK-SPEC-001 / MAP-003f: the Uplink room and the map board. SIGNAL-002: the Signal barcodes.
-          for script in shot_uplink_room shot_node_map shot_signal_barcodes; do
+          for script in shot_uplink_room shot_node_map shot_signal_barcodes shot_memory_lane; do
             xvfb-run -a -s '-screen 0 2600x1500x24' timeout 180 \
               "Godot_v${GODOT_VERSION}-stable_linux.x86_64" --audio-driver Dummy \
               --rendering-driver opengl3 --path godot --script "res://tests/${script}.gd" \
@@ -137,6 +139,7 @@ jobs:
           grep -q 'UPLINK ROOM screenshots: 4 written' /tmp/shot_uplink_room.log
           grep -q 'NODE MAP screenshots: 6 written' /tmp/shot_node_map.log
           grep -q 'SIGNAL BARCODES: 4 written, 4 checks, 0 failures' /tmp/shot_signal_barcodes.log
+          grep -q 'MEMORY LANE screenshots: 4 written, 0 failures' /tmp/shot_memory_lane.log
           # UI-TYPO-002 (M06): the typography fixture on the production EventFlyout, lens and sandbox.
           xvfb-run -a -s '-screen 0 2600x1500x24' timeout 180 \
             "Godot_v${GODOT_VERSION}-stable_linux.x86_64" --audio-driver Dummy \

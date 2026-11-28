@@ -101,6 +101,7 @@ var end_key: HudWidgets.EndTurnKey
 var end_run_key: HudWidgets.EndRunKey
 var responding := false
 var meters := {}
+var memory_forecast: Control   # MEMORY-LANE-001: MemoryForecast
 var turn_counter: HudWidgets.FlipCounter
 var phase_plaque: HudWidgets.PhasePlaque
 var trace_gauge: HudWidgets.TraceGauge
@@ -376,6 +377,41 @@ func _build_meters() -> void:
 		m.position = RACK.position + Vector2(12, 12 + k * (rh + (RACK.size.y - 24 - 5 * rh) / 4.0))
 		stage.add_child(m)
 		meters[defs[k][0]] = m
+	# MEMORY-LANE-001: MEMORY's pending SHIELD loss, beside the SHIELD meter and apart from incoming PULP.
+	var sh: Control = meters.SHIELD
+	memory_forecast = MemoryForecast.new(); memory_forecast.name = "MemoryForecast"; memory_forecast.inspector = inspector
+	memory_forecast.size = Vector2(68, sh.size.y)
+	memory_forecast.position = Vector2(RACK.end.x + 4.0, sh.position.y)
+	memory_forecast.visible = false
+	stage.add_child(memory_forecast)
+
+## MEMORY-LANE-001: MEMORY's pending SHIELD loss: a photo glyph and "−N" in SHIELD blue on a dashed frame, so it
+## reads apart from the incoming-PULP meter. Hover/focus explains it.
+class MemoryForecast extends HudWidgets.Explained:
+	var count := 0
+	var loss := 0
+	func set_forecast(n: int, l: int) -> void:
+		count = n; loss = l
+		queue_redraw()
+	func _draw() -> void:
+		var r := Rect2(Vector2.ZERO, size)
+		var blue := Color("#6C8CFF")
+		draw_rect(r, Color("#10141F"))
+		var dash := 5.0
+		for side in [[r.position, Vector2(r.end.x, r.position.y)], [Vector2(r.position.x, r.end.y), r.end], [r.position, Vector2(r.position.x, r.end.y)], [Vector2(r.end.x, r.position.y), r.end]]:
+			var a: Vector2 = side[0]; var b: Vector2 = side[1]
+			var steps := int(a.distance_to(b) / dash)
+			for k in range(0, steps, 2):
+				draw_line(a.lerp(b, float(k) / steps), a.lerp(b, float(mini(k + 1, steps)) / steps), blue, 2.0)
+		var g := size.y * 0.52
+		var frame := Rect2(Vector2(6, (size.y - g) / 2.0), Vector2(g * 1.15, g))
+		draw_rect(frame, VasTokens.IVORY, false, 1.5)
+		draw_colored_polygon(PackedVector2Array([frame.position + Vector2(2, g - 2), frame.position + Vector2(g * 0.5, g * 0.4), frame.position + Vector2(g * 1.15 - 2, g - 2)]), VasTokens.IVORY)
+		var f := VasTokens.FONT_PLAQUE
+		var px := int(size.y * 0.62)
+		var txt := "−%d" % loss
+		draw_string(f, Vector2(frame.end.x + 5, size.y / 2.0 + px * 0.36), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, px, blue.lightened(0.35))
+		focus_ring()
 
 func _build_enclosure() -> void:
 	var inner := ENCLOSURE.grow(-24)
@@ -551,6 +587,16 @@ func refresh() -> void:
 	meters.BW.set_value(game.bw, Game.BW_PER_TURN, Game.BW_PER_TURN, str(game.bw), "BANDWIDTH %d" % game.bw)
 	meters.RAM.set_value(game.ram_used(), game.ram_total(), game.ram_total(), "%d/%d" % [game.ram_used(), game.ram_total()], "RAM %d / %d" % [game.ram_used(), game.ram_total()])
 	meters.SHIELD.set_value(game.shield, 10, 10, str(game.shield), "SHIELD %d" % game.shield)
+	# MEMORY-LANE-001: the forecast follows the hand and SHIELD on every refresh (draw, discard, burn, SHIELD change).
+	var mem := game.memory_in_hand() if not game.enc.is_empty() else 0
+	memory_forecast.visible = mem > 0 and game.phase in ["PLAYER", "CHOICE"]
+	if memory_forecast.visible:
+		var loss := game.memory_shield_loss()
+		memory_forecast.set_forecast(mem, loss)
+		memory_forecast.title = "MEMORY: −%d SHIELD AT END TURN" % loss
+		memory_forecast.lines = ["%d MEMORY in your hand (CACHED ones too) × 2 SHIELD, but never more than your SHIELD (%d)." % [mem, game.shield],
+			"It comes off before the Corporation Response or PARTING SHOT, so incoming PULP then hits what's left. It deals no VITAE damage itself.",
+			"Discard it (DEFRAG) or burn it (UNINSTALLER) to keep your SHIELD."]
 	var inc := VisibleStateAdapter.incoming(game)
 	var incoming: int = inc.pulp
 	if inc.parting:

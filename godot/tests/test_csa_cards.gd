@@ -45,6 +45,9 @@ const PLAYTEST := ["REACTIVE_ARMOUR", "COUNTERINTELLIGENCE", "OVERCLOCK", "FEEDB
 ## CSA-04f (CSA-02 Q8): approved pool cards never built, recorded as `pending` so the generated doc views
 ## are complete (Card Pools §3–4, CARD-003/004; in the core-loop pool by STRIP-001).
 const PENDING_POOL := ["KEYLOGGER", "STASH", "QUANTUM_CORE", "HOT_SWAP", "JACK_OF_ALL_TRADES"]
+## MEMORY-LANE-001 (designer 2026-11-28): MEMORY LANE's MEMORY Bloatware, added after the snapshot; spawned only by
+## FOND MEMORIES, never in a pool, starter or the Uplink.
+const MINIBOSS_CARDS := ["MEMORY"]
 const EXPERIMENTAL := ["MINIMALIST", "SCALPEL", "ZERO_FOOTPRINT", "SMASH_AND_GRAB", "COVER_FIRE", "KILL_CHAIN", "HANDOFF"]
 
 func check(ok: bool, what: String) -> void:
@@ -58,7 +61,14 @@ func _initialize() -> void:
 	check(not snap.is_empty(), "snapshot readable")
 	check(CardDB.DATA.get("schema", "") == CardDB.SCHEMA, "cards.json schema " + CardDB.SCHEMA)
 	# UI-PROTOCOL-001: the ten playtest cards joined DEFS after the snapshot's cards; the snapshot's order is kept.
-	check(CardDB.DEFS.keys().filter(func(id): return not PLAYTEST.has(id)) == snap.def_keys, "card order unchanged (reward pools iterate it)")
+	check(CardDB.DEFS.keys().filter(func(id): return not PLAYTEST.has(id) and not MINIBOSS_CARDS.has(id)) == snap.def_keys, "card order unchanged (reward pools iterate it)")
+	for id in MINIBOSS_CARDS:
+		check(CardDB.def(id).type == "BLOATWARE" and CardDB.def(id).get("unplayable", false), "%s: unplayable Bloatware" % id)
+		for rar in ["COMMON", "UNCOMMON", "RARE"]:
+			for pool in ["SHARED", "GENERALIST", "ECHO", "RIOT", "VECTOR"]:
+				check(not CardDB.reward_pool(pool, rar).has(id), "%s is in no reward pool (%s %s)" % [id, pool, rar])
+		for who in CardDB.RUSTLERS:
+			check(not (CardDB.RUSTLERS[who].starter as Array).has(id), "%s is in no starter (%s)" % [id, who])
 	check(CardDB.DEFS.keys().filter(func(id): return PLAYTEST.has(id)).size() == PLAYTEST.size(), "the ten playtest cards are dealt and played")
 	check(CardDB.CAPS.keys() == snap.cap_keys, "CAP order unchanged")
 	for id in snap.defs:
@@ -99,7 +109,7 @@ func _initialize() -> void:
 		else:
 			check(same(CardDB.RUSTLERS[r], snap.rustlers[r]), "RUSTLERS[%s] unchanged (starter deck included)" % r)
 	# --- CSA-03 C2 ---
-	check(CardDB.RECORDS.size() == snap.def_keys.size() + PLAYTEST.size() + PENDING_POOL.size(), "records = the 112 cards + 10 playtest cards + 5 pending pool cards")
+	check(CardDB.RECORDS.size() == snap.def_keys.size() + PLAYTEST.size() + PENDING_POOL.size() + MINIBOSS_CARDS.size(), "records = the 112 cards + 10 playtest cards + 5 pending pool cards + MEMORY")
 	for id in PENDING_POOL:
 		check(CardDB.RECORDS.has(id) and not CardDB.DEFS.has(id) and CardDB.design_status(id) == "approved", "%s: recorded, approved, pending, never dealt or played" % id)
 		check(CardDB.DATA.core_pool.has(id) and not CardDB.CORE_POOL.has(id), "%s: in the core pool's data, joins CardDB.CORE_POOL once built" % id)

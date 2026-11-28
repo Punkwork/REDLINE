@@ -186,7 +186,7 @@ func generated_map() -> void:
 	for ri in g.map_rows.size():
 		for n in g.map_rows[ri]:
 			if n.kind != "ICE": continue
-			var want := 3 if n.get("central", false) else (2 if ri == 8 else 1)
+			var want := 3 if n.get("central", false) else (1 if n.get("miniboss", false) else (2 if ri == 8 else 1))   # MEMORY-LANE-001: the Mini-Boss is one encounter
 			if ri >= 9 and ri <= 14: want = clampi(n.layers.size(), 1, 2)
 			if n.layers.size() != want: wrong.append(n.id)
 			if n.layers.size() == 2: two += 1

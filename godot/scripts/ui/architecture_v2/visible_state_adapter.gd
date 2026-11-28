@@ -45,7 +45,21 @@ static func ice_model(game: Game, ctrl: EncounterController, i: int, biggest: in
 		"broken": ice.broken.count(true), "subs": d.subs.size(),
 		"slots": int(d.get("slots", d.subs.size())) if tumbler else d.subs.size(),
 		"virus": virus_model(ice),
+		## MEMORY-LANE-001: portrait borrowed from existing art for the first pass; a signature attack's cadence.
+		"art": String(d.get("art", ice.id)),
+		"signature": signature_model(game, d),
 	}
+
+## MEMORY-LANE-001: a signature attack (not a subroutine, no key) for the ICE panel's album lamps and the inspector.
+const SIGNATURE_TEXT := {"FOND_MEMORIES": "After every 2nd Corporation Response, 2 MEMORY cards are shuffled into your draw pile. MEMORY can't be played; each one in your hand at the end of your turn removes 2 SHIELD. FOND MEMORIES can't be broken or disabled."}
+
+static func signature_model(game: Game, d: Dictionary) -> Dictionary:
+	var sig := String(d.get("signature", ""))
+	if sig == "": return {}
+	var f := game.fond_state()
+	var when := "FOND MEMORIES fires when the next Corporation Response completes." if int(f.until) == 1 else "Next batch after %d more Corporation Responses." % int(f.until)
+	return {"id": sig, "name": sig.replace("_", " "), "rule": String(SIGNATURE_TEXT.get(sig, "")),
+		"lit": int(f.lit), "every": int(f.every), "until": int(f.until), "batches": int(f.batches), "when": when}
 
 ## I10 (Core Rules §5.4 strains): virus counters on an ICE, in a fixed strain order.
 const STRAIN_RULE := {
@@ -317,8 +331,8 @@ static func incoming(game: Game) -> Dictionary:
 		if out.parting and game._has_deadlock(step.effects): continue
 		for source in step.effects:
 			var e := game.effect_value(game.enc.ice[step.ice], source)
-			if e.k == "PULP": out.pulp += int(e.get("v", 0))
-			elif e.k == "RETALIATE": out.pulp += int(e.get("dmg", 0))
+			if e.k == "PULP": out.pulp += game.pulp_taken(int(e.get("v", 0)))   # GHOST-BUILD-001: BURNOUT CHIP +2 per source
+			elif e.k == "RETALIATE": out.pulp += game.pulp_taken(int(e.get("dmg", 0)))
 			elif e.k == "TRACE": out.trace += int(e.get("v", 0))
 	return out
 
