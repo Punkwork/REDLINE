@@ -439,3 +439,7 @@ Brief from the designer (Claude Code session, after `2dbbbef`). The designer ans
 - **UPLINK-SPEC-001** HANDOFF interpretation (2) corrected (`0b32ce0`).
 - **Tests (all exit 0, no SCRIPT ERROR / Parse Error / Assertion failed):** new test_map_tier 242/0 (in CI; a deliberate wrong-row mutation failed 38 checks), test_uplink_map 291/0 (rows 10–15 may have 1–2 layers), test_signal_carbon 693/0, test_arch_v2_batch4 77/0, test_game 453/0 (also with SIM=1), test_adp 17/0, arch_v2_ice 210/0, coverage 511/0, batch3 125/0, app 33/0, parity 4,017/0 (3,937 actions), csa_cards 557/0, CSA-04 47/0, spec probe 32/0, burned 29/0, pivot 54/0, cortex 26/0, card review 16/0, UI-TYPO-002 172/0, inspector 59/0, UI-PROTOCOL-001 135/0, note 56/0, PT13 10/0, map_uplink_ui 17/0. Canonical data checks: validate_cards VALID, gen_card_docs `--check` and export_maps `--check` in step, `tests/python` 88 OK, AGENTS = CLAUDE. Fixtures: shot_signal_barcodes 4 (new, in CI), shot_node_map 5, shot_uplink_room 3, shot_arch_v2_ice 42, shot_ui_protocol_001 6, shot_cred_cost 4/0. shot_signal_carbon (legacy) stays skipped under CORE_LOOP.
 - LOG-001: five 2026-11-27 entries moved to the archive (note above). No release.
+
+## 2026-11-28 — MAP-TIER-001b follow-up answers recorded (Claude Code)
+
+Designer: Mini-Boss and boss stats "will be developed shortly. Use stand in encounters for now"; Tier 2 Node names after the layer-1 ICE, yes; 1 or 2 layers fixed per map, "sounds good". Recorded in Master Design (MAP-TIER-001b) and HANDOFF. Documentation only; no code change.
