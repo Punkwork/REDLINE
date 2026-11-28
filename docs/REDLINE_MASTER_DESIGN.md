@@ -4106,3 +4106,7 @@ Working method proposed by Claude Code (to be confirmed with the build): bars �
 **MAP-003a follow-up (designer 2026-11-28):** confirmed "Those 2 points are correct": the reveal covers every Node reachable from the fully extracted Node within 3 steps (every route, not one); before you enter, a Node's hover shows its type only (no name or ICE), the Opening Node excepted.
 
 **MAP-003a follow-up (designer 2026-11-28):** "Absolutely confirmed that the past nodes are always drawn." Rows already passed stay on the map. **SIGNAL-002a:** on hold until the Colonel Bogey notes are received ("Let's hold off on that till we do receive the notes").
+
+## CARD-COUNT-001 — 33–36 cards offered per run is acceptable (designer, 2026-11-28)
+
+Asked whether the 16-row map's estimate (about 27 card rewards plus 6–9 bought, 33–36 cards offered per run; Core Rules §9.1, §10.5) needs changes to CORE-010's "about 30 added", DSY-006's deck targets or the rewards: "33 to 36 cards is not bad, so that works." No change to targets, rewards or prices; skips and DECOMPILE remain the release valves. Playtests should still record deck size at the end of each corporation.
