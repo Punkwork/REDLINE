@@ -41,6 +41,7 @@ func _initialize() -> void:
 	placement()
 	effects()
 	slice_default()
+	reserves()
 	print("MAP TIER: %d passed, %d failed" % [passed, failed])
 	quit(int(failed > 0))
 
@@ -94,7 +95,7 @@ func placement() -> void:
 		var again := Game.new(99)
 		again.new_run()
 		again.use_generated_map(k)
-		check(JSON.stringify(g.map_rows) == JSON.stringify(again.map_rows), "map %d: the same Nodes every time (from the map, not the run RNG)" % k)
+		check(JSON.stringify(layout(g)) == JSON.stringify(layout(again)), "map %d: the same Nodes and ICE every time (from the map, not the run RNG)" % k)
 		var early_t2 := []
 		var wrong := []
 		for ri in g.map_rows.size():
@@ -119,7 +120,7 @@ func placement() -> void:
 						var L: Dictionary = n.layers[li]
 						var main: String = L.ice[L.ice.size() - 1]
 						if tier_of(main) != "T2": wrong.append("%d %s main %s" % [row, n.id, main])
-						if int(L.reserve) != [15, 20][li]: wrong.append("%d %s reserve" % [row, n.id])
+						if not in_range(int(L.reserve), [23, 30][li]): wrong.append("%d %s reserve %d" % [row, n.id, int(L.reserve)])
 						if L.ice.size() == 2 and tier_of(L.ice[0]) != "T1": wrong.append("%d %s support" % [row, n.id])
 						if L.ice.size() > 2 or (li == 0 and L.ice.size() != 1): wrong.append("%d %s layout" % [row, n.id])
 					if row == 9: row9 += 1
@@ -131,6 +132,22 @@ func placement() -> void:
 		check(wrong.is_empty(), "map %d: tier by row %s" % [k, wrong])
 	check(row9 > 0, "row 9 has ordinary ICE Nodes on the generated maps (%d)" % row9)
 	check(one > 0 and two > 0, "rows 10–15 have both 1- and 2-layer Tier 2 Nodes (%d / %d)" % [one, two])
+
+## The map without CRED reserves (CRED-RESERVE-001 rolls those per run).
+func layout(g: Game) -> Array:
+	var out := []
+	for row in g.map_rows:
+		var r := []
+		for n in row:
+			var c: Dictionary = n.duplicate(true)
+			for L in c.get("layers", []): L.erase("reserve")
+			r.append(c)
+		out.append(r)
+	return out
+
+## CRED-RESERVE-001: round(base × 0.8–1.2).
+func in_range(v: int, base: float) -> bool:
+	return v >= roundi(base * 0.8) and v <= roundi(base * 1.2)
 
 func game_with(ids: Array, tier := "T2") -> Game:
 	var g := Game.new(3)
@@ -196,3 +213,43 @@ func slice_default() -> void:
 		for n in row:
 			for L in n.get("layers", []): ids.append_array(L.ice)
 	check(not ids.any(func(id): return tier_of(id) == "T2"), "the slice map has no Tier 2 ICE")
+
+## CRED-RESERVE-001 (designer 2026-11-28): bases from ICE Corp 1 §8.2 with PACE-008's +50% (Opening 23 fixed;
+## Tier 1 15 / 23; Tier 2 23 / 30; Mini-Boss and boss stand-ins 53 shared across their layers); each layer
+## round(base × 0.8–1.2), rolled once per run when the map is built.
+func reserves() -> void:
+	var wrong := []
+	var differs := false
+	var spread := {}
+	for k in 20:
+		var g := Game.new(5)
+		g.new_run()
+		g.use_generated_map(k)
+		var same := Game.new(5)
+		same.new_run()
+		same.use_generated_map(k)
+		var other := Game.new(6)
+		other.new_run()
+		other.use_generated_map(k)
+		check(JSON.stringify(g.map_rows) == JSON.stringify(same.map_rows), "map %d: the same run seed gives the same reserves" % k)
+		differs = differs or JSON.stringify(g.map_rows) != JSON.stringify(other.map_rows)
+		for ri in g.map_rows.size():
+			for n in g.map_rows[ri]:
+				if n.kind != "ICE": continue
+				var count: int = n.layers.size()
+				for li in count:
+					var v := int(n.layers[li].reserve)
+					spread[v] = true
+					var ok := true
+					if ri == 0: ok = v == 23
+					elif n.get("central", false) or n.get("miniboss", false): ok = in_range(v, 53.0 / count)
+					elif n.get("tier", "") == "T2": ok = in_range(v, [23, 30][li])
+					else: ok = in_range(v, [15, 23][li])
+					if not ok: wrong.append("map %d row %d %s layer %d: %d" % [k, ri + 1, n.id, li + 1, v])
+	check(wrong.is_empty(), "every reserve is within its base ± 20%% %s" % [wrong.slice(0, 5)])
+	check(differs, "runs with different seeds roll different reserves")
+	check(spread.size() > 10, "reserves vary within their ranges (%d distinct values)" % spread.size())
+	var slice := Game.new(1)
+	slice.new_run()
+	check(int(slice.map_rows[0][0].layers[0].reserve) == 23 and int(slice.map_rows[1][0].layers[0].reserve) == 15, "the slice map keeps its fixed reserves")
+

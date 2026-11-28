@@ -87,8 +87,12 @@ const MAP := [
 const TIER1 := ["COOKIE_WALL", "TERMS_OF_SERVICE", "AUTO_RENEW", "CONSENT_FORM", "CAPTCHA", "DOORBELL_CAM"]
 const TIER2 := ["SMART_LOCK", "PANIC_ROOM", "LOYALTY_PROGRAM", "FIRMWARE_UPDATE", "NANNY_CAM", "HOME_ASSISTANT",
 	"REPO_DRONE", "FREE_TRIAL", "ALARM_PANEL", "MOTION_SENSOR", "DEADBOLT", "PANIC_BUTTON"]
-## ICE Corp 1 §8.2 (UPL-008) Tier 2 CRED reserves for layers 1 and 2.
-const TIER2_RESERVE := [15, 20]
+## CRED-RESERVE-001 (designer 2026-11-28): the generated map's CRED reserves. Bases are ICE Corp 1 §8.2 (UPL-008)
+## with PACE-008's +50% per layer; each layer's reserve is round(base × a factor between 1 − SPREAD and 1 + SPREAD),
+## rolled once per run when the map is built. The Opening Node is fixed. A stand-in Mini-Boss or boss shares its
+## base across its layers. The four-row slice map (IceDB.MAP, the test default) keeps its fixed reserves.
+const RESERVE := {"OPENING": 23, "T1": [15, 23], "T2": [23, 30], "MINIBOSS": 53, "BOSS": 53}
+const RESERVE_SPREAD := 0.2
 
 ## PULP-002: PULP curves, on the harder FORTRESSES (COOKIE WALL: B; TERMS OF SERVICE: C). A is defined for later ICE.
 ## A curve subroutine deals the next value of its sequence each Corporation Response

@@ -14,8 +14,9 @@ This build is still the **core-loop test** (STRIP-001: the Generalist only; brea
 **New in 14: ICE tiers by row (MAP-TIER-001).**
 - **Rows 2–8: Tier 1**, the familiar HALCYON encounters (CAPTCHA, CONSENT WALL, DOORBELL, TERMS & CONDITIONS), one layer each.
 - **Row 9:** the **Mini-Boss**, or an ordinary **Tier 2** ICE Node with **2 layers**. The Mini-Boss is a stand-in for now (no unique ability yet).
-- **Rows 10–15: Tier 2**, with 1 or 2 layers. Tier 2 ICE: SMART LOCK, PANIC ROOM, LOYALTY PROGRAM, FIRMWARE UPDATE, NANNY CAM, HOME ASSISTANT, REPO DRONE, FREE TRIAL, ALARM PANEL, MOTION SENSOR, DEADBOLT, PANIC BUTTON. In a 2-layer Node, layer 2 adds a Tier 1 ICE beside the Tier 2 one. CRED reserves are 15 and 20; card rewards use the Tier 2 odds (better rares). New effects: **PURGE ALL** (FIRMWARE UPDATE removes every virus counter) and DEADBOLT's "STR can't be reduced below 3". The plate reads TIER 1 / TIER 2.
+- **Rows 10–15: Tier 2**, with 1 or 2 layers. Tier 2 ICE: SMART LOCK, PANIC ROOM, LOYALTY PROGRAM, FIRMWARE UPDATE, NANNY CAM, HOME ASSISTANT, REPO DRONE, FREE TRIAL, ALARM PANEL, MOTION SENSOR, DEADBOLT, PANIC BUTTON. In a 2-layer Node, layer 2 adds a Tier 1 ICE beside the Tier 2 one. Card rewards use the Tier 2 odds (better rares). New effects: **PURGE ALL** (FIRMWARE UPDATE removes every virus counter) and DEADBOLT's "STR can't be reduced below 3". The plate reads TIER 1 / TIER 2.
 - **Tier 2 values are working values** (the designer's quickest method: the design table plus the core-loop +2 STR and FORM-002). They have fewer subroutines than today's Tier 1, so **Tier 2 may feel easier than Tier 1**: please note how it compares.
+- **CRED reserves vary (CRED-RESERVE-001):** every run rolls each layer's reserve within ±20% of its base: Tier 1 about 12–18, Tier 2 about 18–28 (layer 1) and 24–36 (layer 2); COOKIE BANNER is always 23. Note what you extract per corporation.
 - **The boss (row 16)** is a 3-layer stand-in (CONSENT WALL, DOORBELL, then TERMS & CONDITIONS) until the boss is designed.
 
 **Other changes since Playtest 13**

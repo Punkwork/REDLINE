@@ -4125,3 +4125,12 @@ Asked whether the 16-row map's estimate (about 27 card rewards plus 6–9 bought
 **GHOST-BUILD-001 follow-up (designer 2026-11-28):** confirmed: BLEEDING EDGE caps current VITAE to the new Max VITAE; CHAOS ENGINE counts card plays, not REPRISE repeats; BURNOUT CHIP's +2 applies to RETALIATE hits but not to a hit of 0.
 
 **GHOST-BUILD-001 follow-up (designer 2026-11-28):** "Yes, sell Black Mirror in this build, where its trace drawback never triggers." BLACK MIRROR stays for sale in Playtest 14 (single corporation), as +1 BW every turn with no drawback in practice.
+
+## CRED-RESERVE-001 — CRED reserves rolled per run within a range (designer, 2026-11-28, Claude Code session)
+
+Designer: "there also needs to be a maximum cred capacity for each encounter node, and within each encounter node for each level … a formula … within a range … calculated by the game engine each time the map is drawn." Approved as proposed ("Yes, all as proposed"):
+- **Formula:** each ICE layer's reserve = round(base × a random factor between 0.8 and 1.2), rolled once per run when the map is built (fixed for the rest of the run).
+- **Bases** (ICE Corp 1 §8.2 / UPL-008, with PACE-008's +50% per layer): Opening Node **23, fixed**; Tier 1 layer 1 **15**, layer 2 **23**; Tier 2 layer 1 **23**, layer 2 **30** (corrects the 15 / 20 built under MAP-TIER-001, which had missed PACE-008); Mini-Boss and boss stand-ins **53** (≈ 35 × 1.5).
+- Built in `IceDB.RESERVE` / `Game._roll_reserves`; the four-row slice map keeps its fixed reserves.
+
+*Measured effect (Claude Code, all routes of the 20 maps, 10 seeds each):* the average route's reserves rise from about 220 to about **285 CRED per corporation** (249–342), above UPL-008's 130–220 target; reserves are a ceiling, since only extracted CRED is earned. *Interpretation to confirm:* a stand-in with several layers shares its 53 across them (the 3-layer boss about 18 per layer).

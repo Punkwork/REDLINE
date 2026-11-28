@@ -485,3 +485,7 @@ Designer confirmed the three GHOST-BUILD-001 interpretations (Master Design). Co
 ## 2026-11-28 — BLACK MIRROR stays for sale (Claude Code)
 
 Designer: sell BLACK MIRROR in Playtest 14 even though its TRACE drawback can't trigger with one corporation. Recorded in Master Design and HANDOFF; no code change.
+
+## 2026-11-28 — CRED-RESERVE-001: reserves rolled per run (Claude Code)
+
+Designer approved a reserve formula: round(base × 0.8–1.2) per layer, rolled once per run when the map is built (`IceDB.RESERVE`, `Game._roll_reserves`, seeded by the run seed and map, not the gameplay RNG). Bases from ICE Corp 1 §8.2 with PACE-008: Opening 23 fixed, Tier 1 15 / 23, Tier 2 23 / 30 (corrects the 15 / 20 built earlier today, which missed PACE-008's +50%), Mini-Boss and boss stand-ins 53 shared across their layers. Measured over all routes of the 20 maps (10 seeds each): average route reserves about 285 CRED per corporation (249–342), up from about 220. Tests: test_map_tier 266/0 (reserves in range on every layer of all 20 maps; same seed same reserves; different seeds differ; slice map fixed; a ±50% mutation failed 21 checks). Docs: Master Design, ICE Corp 1 amendment row, ARCHITECTURE, HANDOFF, playtest guide.

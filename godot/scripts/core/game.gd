@@ -208,6 +208,28 @@ func use_generated_map(k: int) -> void:
 		rows.append(row)
 	map_rows = rows
 	revealed.clear()
+	_roll_reserves()
+
+## CRED-RESERVE-001 (designer 2026-11-28): roll every ICE layer's CRED reserve once, when the map is built. Seeded by
+## the run's seed and the map, so a run keeps its numbers (MAP-003a's "every CRED" is a fixed target) while runs differ.
+## Doesn't draw from the gameplay RNG.
+func _roll_reserves() -> void:
+	var r := RandomNumberGenerator.new()
+	r.seed = hash("CRED-RESERVE-001:%d:%d" % [rng.seed, map_seed])
+	for ri in map_rows.size():
+		for n in map_rows[ri]:
+			if n.kind != "ICE": continue
+			var count: int = n.layers.size()
+			for li in count:
+				var base: float
+				if ri == 0: base = -1.0
+				elif n.get("central", false): base = float(IceDB.RESERVE.BOSS) / count
+				elif n.get("miniboss", false): base = float(IceDB.RESERVE.MINIBOSS) / count
+				else:
+					var table: Array = IceDB.RESERVE.T2 if n.get("tier", "T1") == "T2" else IceDB.RESERVE.T1
+					base = float(table[mini(li, table.size() - 1)])
+				var f := r.randf_range(1.0 - IceDB.RESERVE_SPREAD, 1.0 + IceDB.RESERVE_SPREAD)
+				n.layers[li].reserve = IceDB.RESERVE.OPENING if base < 0.0 else maxi(1, roundi(base * f))
 
 func _tier2_node(n: Dictionary, ri: int, i: int) -> void:
 	## MAP-TIER-001 (designer 2026-11-28): a Tier 2 Node has 1–2 layers (PACE-008; row 9 always 2, MAP-TIER-001a), chosen
@@ -219,10 +241,10 @@ func _tier2_node(n: Dictionary, ri: int, i: int) -> void:
 	var mains := IceDB.TIER2.duplicate()
 	var first: String = mains[r.randi_range(0, mains.size() - 1)]
 	mains.erase(first)
-	n.layers = [{"ice": [first], "reserve": IceDB.TIER2_RESERVE[0]}]
+	n.layers = [{"ice": [first], "reserve": 0}]   # CRED-RESERVE-001: reserves are rolled in _roll_reserves
 	if count == 2:
 		var support: String = IceDB.TIER1[r.randi_range(0, IceDB.TIER1.size() - 1)]
-		n.layers.append({"ice": [support, mains[r.randi_range(0, mains.size() - 1)]], "reserve": IceDB.TIER2_RESERVE[1]})
+		n.layers.append({"ice": [support, mains[r.randi_range(0, mains.size() - 1)]], "reserve": 0})
 	n.name = String(IceDB.def(first).name)
 	n["tier"] = "T2"
 
