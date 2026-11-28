@@ -1,9 +1,37 @@
-# PANOPTICON — HALCYON PLAYTEST 13 (0.13.0-playtest.13)
+# PANOPTICON — HALCYON PLAYTEST 14 (next build)
 
-This Windows build is the **core-loop test** (STRIP-001) with the **new encounter screen** (Architecture V2, ARCH-V2-003 to 007). The rules are the same as Playtest 12 (the rules engine is unchanged; one fix: every Rustler now gets a card reward at a full clear). The selection screen shows **HALCYON PLAYTEST 13 · CORE LOOP · 0.13.0-playtest.13**. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`, including its new *Playtest 13* section.
+**Build status:** guide updated 2026-11-28 for the next playtest build; no build is cut yet. When the designer authorizes it (RELEASE-002 step 1), `config/version` becomes `0.14.0-playtest.14` (expected) and the selection screen line is updated to match. Until then this file describes `architecture-v2`, not a released build.
+
+This build is still the **core-loop test** (STRIP-001: the Generalist only; break, defend, build) on the Playtest 13 encounter screen, now with **a full 16-row HALCYON map**. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md` (one row per encounter) and note anything about the map, the Uplink and Tier 2 ICE.
+
+**New in 14: the HALCYON map (MAP-003f).**
+- **16 rows on every route:** the Opening Node (COOKIE BANNER), 14 more Nodes, then the boss. Each run uses one of 20 pre-generated maps. There is no escape: beating the boss ends the run.
+- **What you can see (MAP-003a):** the map shows only the **next row's** Node icons, plus the **boss** and the **Mini-Boss** (category only), which are always shown. **Extract every CRED from an ICE Node** (every layer's reserve) and the map reveals every Node up to **3 Nodes ahead** of it, for the rest of the corporation. Leaving a Node early reveals nothing. Hover a Node for its type; a Node you haven't entered doesn't show its ICE.
+- **Node types:** ICE, **Black Market Uplink**, SAFEHOUSE (heal 10 VITAE), DEAD DROP, Console Lab and SIGNAL UNCLEAR. Every route has 2–3 Uplinks and at least one of each of the others. DEAD DROP, Console Lab and SIGNAL UNCLEAR open their painted room with a LEAVE button only; their services aren't built yet.
+- **Black Market Uplink (UPLINK-SPEC-001):** 8 cards (5 common, 2 uncommon, 1 rare; one at half price), 3 CAPS and up to 3 Ghostware (HEARTBEAT, MINIMAL INSTALL, ONE-TRICK at 100 / 75 CRED; the medallions show initials until their art is painted). Click an offer you can afford to buy it; cards join your deck. The **Clinic** removes CORTEX (30 CRED per counter, 25% off for 2 or more). Stock is set when you arrive and doesn't refresh.
+- **CAPS are in:** buy them at the Uplink (and CAPTCHA's bonus CAP). They sit in the CAPS slots at the top of the encounter screen: click to inject (0 BW, your turn); CRACKER is aimed like PROBE. Buying a CAP with a full rack asks which one to replace (CAPTCHA's bonus gives none when the rack is full).
+
+**New in 14: ICE tiers by row (MAP-TIER-001).**
+- **Rows 2–8: Tier 1**, the familiar HALCYON encounters (CAPTCHA, CONSENT WALL, DOORBELL, TERMS & CONDITIONS), one layer each.
+- **Row 9:** the **Mini-Boss**, or an ordinary **Tier 2** ICE Node with **2 layers**. The Mini-Boss is a stand-in for now (no unique ability yet).
+- **Rows 10–15: Tier 2**, with 1 or 2 layers. Tier 2 ICE: SMART LOCK, PANIC ROOM, LOYALTY PROGRAM, FIRMWARE UPDATE, NANNY CAM, HOME ASSISTANT, REPO DRONE, FREE TRIAL, ALARM PANEL, MOTION SENSOR, DEADBOLT, PANIC BUTTON. In a 2-layer Node, layer 2 adds a Tier 1 ICE beside the Tier 2 one. CRED reserves are 15 and 20; card rewards use the Tier 2 odds (better rares). New effects: **PURGE ALL** (FIRMWARE UPDATE removes every virus counter) and DEADBOLT's "STR can't be reduced below 3". The plate reads TIER 1 / TIER 2.
+- **Tier 2 values are working values** (the designer's quickest method: the design table plus the core-loop +2 STR and FORM-002). They have fewer subroutines than today's Tier 1, so **Tier 2 may feel easier than Tier 1**: please note how it compares.
+- **The boss (row 16)** is a 3-layer stand-in (CONSENT WALL, DOORBELL, then TERMS & CONDITIONS) until the boss is designed.
+
+**Other changes since Playtest 13**
+- **Signal barcodes (SIGNAL-002):** the First Signal punch cards are now barcodes. Beating the boss gives HALCYON's barcode; hover the eye for "Signal barcodes n / 3". The barcode art is a proposal under designer review.
+- **CORTEX (CORTEX-001):** each CORTEX point now also discards a random card from your hand at once (CACHED cards included), as well as −1 DRAW.
+- **Cards:** PROBE is choose-one (−2 STR, or reveal every hidden subroutine on a VOID), each extra PROBE on the same ICE in a turn costing 1 BW more. BURNED cards are out for the rest of the encounter, then return to your discard pile. PIVOT breaks a subroutine whenever its target is at 0 STR. NULL POINTER and GHOST SIGNAL cost 1 BW. VOID ICEPICK reveals the next hidden subroutine after each break; TASER's breaks switch off that ICE's PARTING SHOT for the encounter; STACK SMASH hits every ICE; REPRISE repeats your previous SCRIPT with a fresh target. Ten new playtest cards are in the reward pool, and PROTOCOLS now last the encounter, then go to your discard pile.
+- **Screen:** the shared hover inspector, new event banners and typography, CRED-cost chips on cards that cost CRED, 83 new card illustrations, and the Playtest 13 feedback fixes (ledger box, voice lines no longer overlap, undimmed card art in the inspector).
+
+---
+
+# Playtest 13 notes (still apply)
+
+Playtest 13 was the **core-loop test** (STRIP-001) with the **new encounter screen** (Architecture V2, ARCH-V2-003 to 007). The rules are the same as Playtest 12 (the rules engine is unchanged; one fix: every Rustler now gets a card reward at a full clear). The selection screen shows **HALCYON PLAYTEST 13 · CORE LOOP · 0.13.0-playtest.13**. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`, including its new *Playtest 13* section.
 
 **New in 13: the encounter screen.**
-- **Top bar:** the all-seeing eye (top left) is the hostile-reveal lamp (green to red, red pupil pulsing) with three strike lamps under it; hover it for the Node, layer, strikes, punch cards and the KEY LEGEND. Turn counter, whose turn, TRACE, the Ghostware reel (up/down arrows), CAPS slots (empty: CAPS aren't in this build). Active PROTOCOLS are on the paperclipped note under the program CRT: one icon each, any number, scrolling when they fill it; hover or Tab to an icon for its card (UI-PROTOCOL-001). They last the encounter, then go to your discard pile.
+- **Top bar:** the all-seeing eye (top left) is the hostile-reveal lamp (green to red, red pupil pulsing) with three strike lamps under it; hover it for the Node, layer, strikes, Signal barcodes and the KEY LEGEND. Turn counter, whose turn, TRACE, the Ghostware reel (up/down arrows), CAPS slots (Playtest 14: CAPS are in; see above). Active PROTOCOLS are on the paperclipped note under the program CRT: one icon each, any number, scrolling when they fill it; hover or Tab to an icon for its card (UI-PROTOCOL-001). They last the encounter, then go to your discard pile.
 - **ICE windows:** the corporation's room behind the avatars (the hostile room shows through as TRACE rises; the picture drops toward 16-bit), lit subroutine keys (hover for the full rule), virus counters, momentary speech bubbles.
 - **Rail:** NEXT RESPONSE in firing order; at its left end the layer marks, your CRED and the layer's CRED (red ants run left when you extract). Hover or click the rail for the log.
 - **Cards:** click a card to play it, or drag it above the tray. Targeted cards (PROBE): press and hold, drag the arrow onto an ICE, let go. PROGRAMs: drag onto the CRT (it glows) or click. Cards you can't play now are dimmed (hover says why). CACHED cards show ∞ or turns left. Every choice has SHOW BOARD.
@@ -12,7 +40,7 @@ This Windows build is the **core-loop test** (STRIP-001) with the **new encounte
 - **Banners:** RUSTLER TURN, CORP COUNTERMEASURE, MASK OFF, LOCKDOWN, DEADLOCK BREACHED, LETHAL, PARTING SHOT, RESERVE EXTRACTED.
 - **The old screen**, for comparison: quit the game, open `%APPDATA%\Godot\app_userdata\PANOPTICON\redline_flags.json`, set `"legacy_encounter": true`, start again (set it back to `false` for the new screen).
 
-The map, rewards, SAFEHOUSE and menus keep their Playtest 12 look; they get rebuilt in a later batch.
+In Playtest 13 the map, rewards, SAFEHOUSE and menus kept their Playtest 12 look. Playtest 14 rebuilds the map and adds the Uplink and Node rooms; rewards, SAFEHOUSE and menus still have the old look.
 
 ---
 
@@ -26,7 +54,7 @@ Playtest 7 rebuilds the encounter screen in the painted concept interface (ENC-C
 
 ## Get the Windows build
 
-Open the successful Playtest 7 build on `release` (Actions run and artifact links are in `docs/HANDOFF.md`). Open the latest build on `release`. Download `PANOPTICON-HALCYON-PLAYTEST-13-0.13.0-playtest.13-Windows-x86_64`, extract it, and run `PANOPTICON_HALCYON_slice.exe`. The executable is unsigned and runs without installing Godot.
+Open the latest build on `release` (Actions run and artifact links are in `docs/HANDOFF.md`). Download the `PANOPTICON-HALCYON-PLAYTEST-…-Windows-x86_64` artifact named for this build's version, extract it, and run `PANOPTICON_HALCYON_slice.exe`. The executable is unsigned and runs without installing Godot.
 
 Include the source revision from `BUILD_COMMIT.txt` in reports. `SHA256SUMS.txt` contains the executable's SHA-256. Use the bundled **Playtest QA Checklist v0.5** (`REDLINE_PLAYTEST_CHECKLIST.md`). Mark checks for unavailable routes, features, or later mechanics **N/A**.
 
@@ -64,7 +92,7 @@ Include the source revision from `BUILD_COMMIT.txt` in reports. `SHA256SUMS.txt`
 | COMPILE | At SAFEHOUSE choose COMPILE instead of healing. Select two **different SCRIPT IDs sharing a tag**, first effect then second. They become one permanent card with union tags and both effects; summed BW cost capped at four, plus summed TRACE / CRED costs. Choices resolve in order; targeted halves use the selected ICE. Either half burning burns the combined card. Cannot compile the result again. CLEAN BUILD reduces its BW cost. |
 | Lean-deck cards | MINIMALIST gives the first break action each turn free while GHOST. ZERO FOOTPRINT burns for TRACE relief equal to cards below cap, maximum ten. Find these and the other new cards in reward pools; offers are random. |
 | Reward needs | Labels above relevant cards show **↯ DRILL**, **▣ HULL**, **◇ COVERAGE** (multiple allowed). One-shot defence alone is not a HULL engine; cards outside those roles have no label. |
-| Route and reserves | All current non-opening slice Nodes are Tier 1: one layer each. Their first layer is retained. COOKIE BANNER reserve is 23 (15 ×1.5 rounded up); other retained layers have 15. Extraction pays only actual reserve, without a full-extraction bonus. |
+| Route and reserves | *(Playtest 14: superseded by the 16-row map and Tier 2 rows above.)* All current non-opening slice Nodes are Tier 1: one layer each. Their first layer is retained. COOKIE BANNER reserve is 23 (15 ×1.5 rounded up); other retained layers have 15. Extraction pays only actual reserve, without a full-extraction bonus. |
 
 New shared cards: WARM BOOT, ROLLING RESTART, FORCE REBOOT, SHORT LOOP,
 PORT SCAN, GARBAGE COLLECT, TAIL CALL, PIVOT, COVER FIRE, KILL CHAIN,
@@ -84,9 +112,9 @@ acquisition flow or changed ICE numbers:
   resolution; the chip shows its next value. Broken/skipped effects do not grow.
   No existing ICE was assigned an unspecified ESCALATE effect.
 - **Tier 2 odds:** one layer 45/40/15; two layers 30/45/25. Tier 1 uses 60/30/10.
-  The production slice has no Tier 2 Nodes.
-- **FREE TRIAL:** HALCYON Tier 2 data and REBOOT → INSERT SPAM trigger; its
-  placement is deferred with Tier 2. PATTERN ANALYSIS (IRONWATCH CHAIN → PULP 1)
+  *(Playtest 14: Tier 2 Nodes are on rows 9–15 of the map.)*
+- **FREE TRIAL:** HALCYON Tier 2 data and REBOOT → INSERT SPAM trigger; placed
+  with the other Tier 2 ICE in Playtest 14. PATTERN ANALYSIS (IRONWATCH CHAIN → PULP 1)
   and RECURRING DREAM (LUCIDA REBOOT → FORGET 1) likewise await their routes.
 - **Ghostware effect hooks:** HEARTBEAT (REBOOT −2 TRACE), MINIMAL INSTALL
   (GHOST Node starts with +1 AMP), ONE-TRICK (+1 BW/turn, no reward growth at
