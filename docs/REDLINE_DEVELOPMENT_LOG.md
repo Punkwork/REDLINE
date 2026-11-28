@@ -463,3 +463,7 @@ Designer accepted the recommendations: overlaid hint strip in the eye hover, ful
 ## 2026-11-28 — MAP-003a answers; HALCYON playtest guide updated (Claude Code)
 
 Designer confirmed the reveal reaches every Node within 3 steps and the type-only hover (Master Design, HANDOFF). Designer asked for the guide update ahead of the build: `HALCYON_PLAYTEST_GUIDE.md` now opens with a Playtest 14 section (16-row map, MAP-003a visibility, Node types and rooms, Black Market Uplink and Clinic, CAPS, Tier 2 rows and working values, stand-in Mini-Boss and boss, Signal barcodes, CORTEX-001 and card changes since PT13); the Playtest 13 notes that this build makes wrong (eye hover wording, empty CAPS, old map, download name, slice Tier 1 route, FREE TRIAL placement) are corrected or marked. No build is cut: `config/version` stays `0.13.0-playtest.13` and the selection screen still says PLAYTEST 13 until RELEASE-002 step 1. Documentation only.
+
+## 2026-11-28 — MAP-003a fully confirmed; SIGNAL-002a on hold (Claude Code)
+
+Designer confirmed that past rows stay drawn, so no MAP-003a interpretation remains open. SIGNAL-002a (Colonel Bogey Signal) is on hold until the notes are received. Recorded in Master Design and HANDOFF. Documentation only.
