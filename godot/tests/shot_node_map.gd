@@ -2,6 +2,7 @@ extends SceneTree
 ## MAP-003f: captures of the V2 map board for designer review, to SHOT_DIR:
 ##   map_01_start     a new run: row 1 open
 ##   map_02_midrun    after three Nodes: the walked path, the next choices open, a Node inspected
+##   map_03_revealed  MAP-003a: every CRED extracted from the Opening Node reveals the route 3 Nodes ahead
 ##   room_dead_drop, room_console_lab, room_signal   the three Node rooms (painted room and LEAVE only)
 var out := ""
 var shots := 0
@@ -47,6 +48,17 @@ func run() -> void:
 	p.grab_focus()
 	m.inspector.advance(0.5)
 	await shot("map_02_midrun")
+	# MAP-003a: a fresh run; drain the Opening Node's reserve, leave, and the route shows 3 Nodes ahead.
+	var r := Game.new(5)
+	r.new_run("GENERALIST")
+	r.use_generated_map(0)
+	r.enter_node(0)
+	if r.phase == "READY_RIG": r.skip_ready_rig()
+	r.extract(999)
+	r._end_ice_node(); r._complete_map_step()
+	m.attach(r)
+	m.inspector.close()
+	await shot("map_03_revealed")
 	m.queue_free()
 	var room := NodeRoomScreen.new()
 	root.add_child(room)

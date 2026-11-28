@@ -28,6 +28,7 @@ func _initialize() -> void:
 	clinic()
 	entry_and_exit()
 	generated_map()
+	visibility()
 	print("UPLINK + MAP: %d passed, %d failed" % [passed, failed])
 	quit(int(failed > 0))
 
@@ -224,3 +225,65 @@ func generated_map() -> void:
 				g._complete_map_step()
 	check(g.phase == "SLICE_DONE", "a full route reaches the end of the map (%s)" % g.phase)
 	check(kinds.has("ICE"), "the route met ICE Nodes")
+
+## MAP-003a (Core Rules §10.1): "the map always shows the next row's icons. Extracting every CRED from a Node
+## reveals fuller paths 3 Nodes ahead." Expectations are computed here from the map's links.
+func ahead(g: Game, r: int, i: int, steps: int) -> Dictionary:
+	var out := {}
+	var front := [i]
+	for s in steps:
+		if r + s + 1 >= g.map_rows.size(): break
+		var nxt := []
+		for k in front:
+			for j in g.map_rows[r + s][k].next:
+				if not nxt.has(j): nxt.append(j)
+				out[String(g.map_rows[r + s + 1][j].id)] = true
+		front = nxt
+	return out
+
+func shown(g: Game) -> Dictionary:
+	var out := {}
+	for r in g.map_rows.size():
+		for i in g.map_rows[r].size():
+			if g.map_visible(r, i): out[String(g.map_rows[r][i].id)] = true
+	return out
+
+func visibility() -> void:
+	var g := Game.new(4)
+	g.new_run("ECHO")
+	g.use_generated_map(6)
+	var start := shown(g)
+	check(start.size() == 2 and start.has(String(g.map_rows[0][0].id)) and start.has(String(g.map_rows[15][0].id)), "a new run shows row 1 (and the BOSS) only")
+	# Enter the Opening Node and leave its reserve: nothing ahead is revealed.
+	g.enter_node(0)
+	check(not g.enc.is_empty() and int(g.enc.reserve) > 1, "the Opening Node's encounter has a reserve")
+	g.extract(1)
+	check(g.revealed.is_empty(), "part of the reserve reveals nothing")
+	g.extract(999)
+	var want := ahead(g, 0, 0, 3)
+	check(g.revealed == want and not want.is_empty(), "every CRED extracted: every Node within 3 steps is revealed (%d)" % want.size())
+	var far := false
+	for r in range(4, 15):
+		for n in g.map_rows[r]: far = far or g.revealed.has(String(n.id))
+	check(not far, "nothing more than 3 Nodes ahead is revealed")
+	# A 2-layer Node: draining one layer is not every CRED.
+	var h := Game.new(4)
+	h.new_run("ECHO")
+	h.use_generated_map(6)
+	var at := -1
+	for i in h.map_rows[8].size():
+		if h.map_rows[8][i].kind == "ICE" and h.map_rows[8][i].layers.size() == 2 and not h.map_rows[8][i].get("miniboss", false): at = i
+	if at >= 0:
+		h.row = 7; h.available = [at]; h.enter_node(at)
+		check(not h.enc.is_empty(), "in the row-9 encounter")
+		h.extract(999)
+		check(h.revealed.is_empty(), "a 2-layer Node: one drained layer reveals nothing")
+		h.enc.reserve = 20; h.extract(999)
+		check(h.revealed == ahead(h, 8, at, 3), "both layers drained: the route is revealed 3 Nodes ahead")
+	else:
+		check(false, "map 6 has a 2-layer ICE Node on row 9")
+	# Revealed Nodes stay revealed on the map; a new run clears them.
+	check(want.keys().all(func(id): return shown(g).has(id)), "revealed Nodes are shown on the map")
+	g.new_run("ECHO")
+	check(g.revealed.is_empty(), "a new run clears revealed Nodes")
+

@@ -4,8 +4,10 @@ extends Control
 ## Game.map_rows (the validated V5 generator's output, tools/map/export_maps.py), drawn left to right:
 ## one column per row, its Nodes stacked, links drawn as inked paths. Visited Nodes are filled, the
 ## Nodes you can enter now glow and can be clicked or focused + Enter; the rest are shown but locked.
-## Hover or focus opens the shared inspector with the Node's type and what lies in it. Presentation
-## only: entering a Node is one Game call (enter_node). Positions are fitted to the board for review.
+## Hover or focus opens the shared inspector with the Node's type; a visited Node also shows what was in it.
+## MAP-003a: only the Nodes Game.map_visible() allows are drawn (the next row, plus Nodes revealed by fully
+## extracting a Node, and the BOSS); links show only between drawn Nodes. Presentation only: entering a Node is
+## one Game call (enter_node). Positions are fitted to the board for review.
 
 signal node_chosen(index: int)
 
@@ -99,12 +101,15 @@ func refresh() -> void:
 			for j in game.map_rows[r][i].next:
 				var a: String = String(game.map_rows[r][i].id)
 				var b: String = String(game.map_rows[r + 1][j].id)
+				if not (game.map_visible(r, i) and game.map_visible(r + 1, j)): continue
 				links.append({"from": pin_pos(r, i), "to": pin_pos(r + 1, j), "walked": game.path.has(a) and game.path.has(b)})
 	board.links = links
 	board.queue_redraw()
 	for r in pins.size():
 		for p in pins[r]:
 			p.visited = game.path.has(String(p.node.id))
+			p.visible = game.map_visible(r, p.index)
+			p.focus_mode = Control.FOCUS_ALL if p.visible else Control.FOCUS_NONE
 			p.open = game.phase == "MAP" and r == game.row + 1 and game.available.has(p.index)
 			p.refresh_title()
 
@@ -133,10 +138,14 @@ class Pin extends HudWidgets.Explained:
 	var t := 0.0
 	func refresh_title() -> void:
 		var kind := String(node.get("kind", ""))
-		title = String(node.get("name", kind))
+		# MAP-003a / MINIBOSS-003: before you enter, a Node shows its type only (the Mini-Boss its category);
+		# its name and ICE show once visited. The Opening Node (row 1) is the same every run (§10.1a), so it's known.
+		var known := visited or row == 0
+		var category := "BOSS" if node.get("central", false) else ("MINI-BOSS" if node.get("miniboss", false) else kind)
+		title = String(node.get("name", kind)) if known else category
 		heading = "BOSS · CENTRAL NODE" if node.get("central", false) else ("MINI-BOSS" if node.get("miniboss", false) else kind)
 		lines = [String(NodeMapScreen.KIND_TEXT.get(kind, ""))]
-		if kind == "ICE":
+		if kind == "ICE" and known:
 			for L in node.get("layers", []):
 				lines.append("ICE: " + " + ".join((L.ice as Array).map(func(x): return IceDB.def(x).name)))
 		lines.append("Visited." if visited else ("Open: click or press Enter to go here." if open else "Not reachable from where you are."))

@@ -29,3 +29,4 @@ PR activity: none.
 To-dos: [#27](https://github.com/Punkwork/REDLINE/issues/27) (SIGNAL-002 barcode art, designer review).
 Blockers / unverified results: none for the build; the art awaits #27. No release.
 Recommended priorities: designer review of #27; playtest Tier 2 values; decide on landing the branch on architecture-v2.
+Later in the session: MAP-003a map visibility built after a designer reminder (the map had shown every Node); see the development log.

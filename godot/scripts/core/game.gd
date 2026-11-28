@@ -38,6 +38,8 @@ var next_uid := 1
 var row := -1                 # last completed map row (-1 = before COOKIE BANNER)
 var available: Array = [0]    # node indices selectable in row+1
 var path: Array = []          # visited node ids
+var revealed: Dictionary = {}  # MAP-003a: Node ids revealed ahead by fully extracting a Node (id → true)
+var drained_layers := 0       # MAP-003a: layers of the current Node whose CRED reserve reached 0
 var seen_ice := {}            # EV-05: first sight per ICE (per save, here per run)
 var entered_corp := false
 var corporation := "HALCYON"
@@ -134,6 +136,7 @@ func new_run(who: String = "GENERALIST") -> void:
 	row = -1
 	available = [0]
 	path.clear()
+	revealed.clear()
 	phase = "MAP"
 	bloat_tax_paid = 0
 	_event("EV-01")
@@ -204,6 +207,7 @@ func use_generated_map(k: int) -> void:
 			row.append(n)
 		rows.append(row)
 	map_rows = rows
+	revealed.clear()
 
 func _tier2_node(n: Dictionary, ri: int, i: int) -> void:
 	## MAP-TIER-001 (designer 2026-11-28): a Tier 2 Node has 1–2 layers (PACE-008; row 9 always 2, MAP-TIER-001a), chosen
@@ -285,6 +289,7 @@ func _start_ice_node() -> void:
 	pending_reboots = 0
 	layer = 0
 	layers_cleared = 0
+	drained_layers = 0
 	lockdown = false
 	pending_black = false
 	trace_gained_node = 0
@@ -2060,6 +2065,38 @@ func extract(n: int) -> void:
 	if amt > 0 and enc.reserve == 0:
 		_say("Reserve fully extracted.")
 		_event("EV-09")
+		drained_layers += 1
+		if drained_layers == node.get("layers", []).size():
+			_reveal_ahead()
+
+## MAP-003a (Core Rules §10.1): the map always shows the next row's icons; extracting every CRED from a Node
+## (every layer's reserve) reveals the route up to 3 Nodes ahead of it: every Node reachable within 3 steps.
+const REVEAL_AHEAD := 3
+
+func _reveal_ahead() -> void:
+	var r := row + 1
+	var at := -1
+	if r < map_rows.size():
+		for i in map_rows[r].size():
+			if String(map_rows[r][i].id) == String(node.get("id", "")): at = i
+	if at < 0: return
+	var front := [at]
+	for step in REVEAL_AHEAD:
+		if r + step + 1 >= map_rows.size(): break
+		var nxt := []
+		for i in front:
+			for j in map_rows[r + step][i].next:
+				if not nxt.has(j): nxt.append(j)
+				revealed[String(map_rows[r + step + 1][j].id)] = true
+		front = nxt
+	_say("Every CRED extracted: the route is revealed %d Nodes ahead." % REVEAL_AHEAD)
+
+## MAP-003a: whether the map shows Node i of row r. Rows up to the next one are always shown; later Nodes only
+## once revealed. The BOSS is always shown as the destination (an interpretation to confirm).
+func map_visible(r: int, i: int) -> bool:
+	if r <= row + 1: return true
+	var n: Dictionary = map_rows[r][i]
+	return revealed.has(String(n.id)) or n.get("central", false)
 
 # =====================================================================
 # helpers

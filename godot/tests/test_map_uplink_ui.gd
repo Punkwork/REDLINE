@@ -56,7 +56,23 @@ func map_board() -> void:
 	m.inspector.advance(0.5)
 	await frames()
 	var words := m.inspector.find_children("*", "Label", true, false).map(func(l): return String(l.text))
-	check(words.has("COOKIE BANNER"), "hover/focus names the Node")
+	check(words.has("COOKIE BANNER"), "hover/focus names the Opening Node (the same every run)")
+	# MAP-003a: a new run shows row 1 and the BOSS only; nothing between is drawn or linked.
+	var shown := []
+	for r in m.pins.size():
+		for p in m.pins[r]:
+			if p.visible: shown.append(r)
+	check(shown == [0, 15], "a new run draws row 1 and the BOSS only (%s)" % [shown])
+	check(m.board.links.is_empty(), "no links to hidden Nodes")
+	# After the Opening Node: row 2 is drawn; its hover gives the type, not the Node's name or ICE.
+	g.row = 0; g.available = g.map_rows[0][0].next.duplicate(); m.refresh()
+	check(m.pins[1].all(func(p): return p.visible) and m.pins[2].all(func(p): return not p.visible), "the next row is drawn, the one after is not")
+	var hidden_ice := false
+	for p in m.pins[1]:
+		var n: Dictionary = p.node
+		if n.kind == "ICE":
+			hidden_ice = hidden_ice or p.title == "ICE" and not " ".join(p.lines).contains("ICE: ")
+	check(hidden_ice, "an unvisited ICE Node shows its type, not its name or ICE")
 	m.queue_free()
 
 func uplink_room() -> void:

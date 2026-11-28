@@ -133,7 +133,7 @@ jobs:
             if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed' "/tmp/${script}.log"; then exit 1; fi
           done
           grep -q 'UPLINK ROOM screenshots: 3 written' /tmp/shot_uplink_room.log
-          grep -q 'NODE MAP screenshots: 5 written' /tmp/shot_node_map.log
+          grep -q 'NODE MAP screenshots: 6 written' /tmp/shot_node_map.log
           grep -q 'SIGNAL BARCODES: 4 written, 4 checks, 0 failures' /tmp/shot_signal_barcodes.log
           # UI-TYPO-002 (M06): the typography fixture on the production EventFlyout, lens and sandbox.
           xvfb-run -a -s '-screen 0 2600x1500x24' timeout 180 \
