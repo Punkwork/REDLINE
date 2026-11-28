@@ -4150,3 +4150,6 @@ Designer brief (Claude Code session, 2026-11-28): replace HALCYON's row-9 mini-b
 - **Rewards (MINIBOSS-001):** a surviving full clear: choose 1 of 3 rare cards + 1 Ghostware + 1 CAP + CRED, once.
 - **Presentation:** two album lamps show FOND MEMORIES' cadence; MEMORY's pending SHIELD loss is forecast beside, and distinct from, incoming PULP; the shared inspector explains the attack and the card; existing HALCYON assets for the first pass.
 - **Follow-up held out of this build:** if SPAM obscures FOND MEMORIES, test a variant without S2's SPAM.
+
+**UPLINK-CAPS-001 approved (designer 2026-11-28):** "Vials look great." The CAPS-in-the-painted-vials look (`docs/visual/fixtures/uplink-caps-001/`) is approved as built; the fuse-bank wording in the UI Bible's Uplink placement is superseded for CAPS.
+
