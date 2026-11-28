@@ -33,7 +33,7 @@ Later in the session: MAP-003a map visibility built after a designer reminder (t
 
 ## Session ~23:30 — HEARTH-001: THE HEARTH, HALCYON's Central Node (branch `claude/hearth-central-node-boss-equfkp`, from architecture-v2 `12c0e75`)
 Branch drift: architecture-v2 `12c0e75`; main `21922ad` = prototype-baseline (yes); release `a6f4476`. The harness required a `claude/` working branch; the commits wait there to land on architecture-v2 (designer's call).
-Work completed: THE HEARTH built to the designer's brief (engine, GUARD, BREACH heal, reserve, victory payout, payload choice, V2 presentation), `test_hearth.gd` 120/0 and `shot_hearth.gd` (6 captures, 17 checks) added to CI; records in Master Design HEARTH-001, ICE Corp 1 §7, Core Rules §10.2, HANDOFF and the development log entry of the same name.
+Work completed (`b34e15f`): THE HEARTH built to the designer's brief (engine, GUARD, BREACH heal, reserve, victory payout, payload choice, V2 presentation), `test_hearth.gd` 120/0 and `shot_hearth.gd` (6 captures, 17 checks) added to CI; records in Master Design HEARTH-001, ICE Corp 1 §7, Core Rules §10.2, HANDOFF and the development log entry of the same name.
 Surprises: (1) a repeated `Game.response_finish()` after the encounter completed started a new Rustler turn (now a no-op); (2) the Central Node had no payload Ghostware choice at all, and HALCYON's three payload Ghostware are approved but not built; (3) NUL/REM line NR-051 still describes THE HEARTH's removed STR growth (EV-30, not emitted); (4) the development log was over LOG-001's 60 KB before this session (12 entries archived).
 Missing tools: none observed (Godot 4.3 downloaded into the session).
 PR activity: none.
