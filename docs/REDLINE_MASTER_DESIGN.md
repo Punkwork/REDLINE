@@ -4123,3 +4123,5 @@ Asked whether the 16-row map's estimate (about 27 card rewards plus 6–9 bought
 - **BURNOUT CHIP:** "+2 PULP per source … shields can block the extra 2, but lethal does not double it. It's like a +2 modifier after all other calculations."
 
 **GHOST-BUILD-001 follow-up (designer 2026-11-28):** confirmed: BLEEDING EDGE caps current VITAE to the new Max VITAE; CHAOS ENGINE counts card plays, not REPRISE repeats; BURNOUT CHIP's +2 applies to RETALIATE hits but not to a hit of 0.
+
+**GHOST-BUILD-001 follow-up (designer 2026-11-28):** "Yes, sell Black Mirror in this build, where its trace drawback never triggers." BLACK MIRROR stays for sale in Playtest 14 (single corporation), as +1 BW every turn with no drawback in practice.
