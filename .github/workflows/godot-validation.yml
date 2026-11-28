@@ -96,6 +96,8 @@ jobs:
           "$GODOT" --headless --path godot --script res://tests/test_map_tier.gd 2>&1 | tee -a /tmp/rules.log
           # GHOST-BUILD-001: ten general Ghostware effects.
           "$GODOT" --headless --path godot --script res://tests/test_spec_ghostware.gd 2>&1 | tee -a /tmp/rules.log
+          # HEARTH-001 / GUARD-001: THE HEARTH, HALCYON's Central Node (layout, GUARD, BREACH heal, CRED, rewards).
+          "$GODOT" --headless --path godot --script res://tests/test_hearth.gd 2>&1 | tee -a /tmp/rules.log
           if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed' /tmp/import.log /tmp/rules.log; then exit 1; fi
       - name: Architecture V2 ICE encounter screenshots (ARCH-V2-003; runs under CORE_LOOP)
         shell: bash
@@ -137,6 +139,13 @@ jobs:
           grep -q 'UPLINK ROOM screenshots: 4 written' /tmp/shot_uplink_room.log
           grep -q 'NODE MAP screenshots: 6 written' /tmp/shot_node_map.log
           grep -q 'SIGNAL BARCODES: 4 written, 4 checks, 0 failures' /tmp/shot_signal_barcodes.log
+          # HEARTH-001: THE HEARTH in the app (opening board, GUARD link, BREACH heal, payout).
+          xvfb-run -a -s '-screen 0 2600x1500x24' timeout 180 \
+            "Godot_v${GODOT_VERSION}-stable_linux.x86_64" --audio-driver Dummy \
+            --rendering-driver opengl3 --path godot --script res://tests/shot_hearth.gd \
+            2>&1 | tee /tmp/shot_hearth.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed' /tmp/shot_hearth.log; then exit 1; fi
+          grep -q 'HEARTH screenshots: 6 written to .* · 17 passed, 0 failed' /tmp/shot_hearth.log
           # UI-TYPO-002 (M06): the typography fixture on the production EventFlyout, lens and sandbox.
           xvfb-run -a -s '-screen 0 2600x1500x24' timeout 180 \
             "Godot_v${GODOT_VERSION}-stable_linux.x86_64" --audio-driver Dummy \

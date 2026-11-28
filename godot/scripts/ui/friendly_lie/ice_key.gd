@@ -279,8 +279,17 @@ func _icon(k: String, c: Vector2, s: float, col: Color) -> void:
 			draw_line(c + Vector2(-s * 0.5, s * 0.5), c + Vector2(s * 0.5, -s * 0.5), col, s * 0.16, true)
 		"DEADLOCK":
 			_padlock(c, s, col, false)
+		"GUARD":
+			# GUARD-001: a shield crest (no painted icon yet).
+			_shield(c, s, col)
 		_:
 			_glyph_text(k.substr(0, 2), c, s * 1.2, col)
+
+func _shield(c: Vector2, s: float, col: Color) -> void:
+	var pts := PackedVector2Array([c + Vector2(-s * 0.8, -s * 0.85), c + Vector2(s * 0.8, -s * 0.85), c + Vector2(s * 0.8, -s * 0.1),
+		c + Vector2(0, s * 0.95), c + Vector2(-s * 0.8, -s * 0.1), c + Vector2(-s * 0.8, -s * 0.85)])
+	draw_polyline(pts, col, maxf(1.6, s * 0.18), true)
+	draw_line(c + Vector2(0, -s * 0.55), c + Vector2(0, s * 0.45), col, maxf(1.4, s * 0.14), true)
 
 func _badge(p: Vector2) -> void:
 	draw_circle(p, 9.0, Color("#2E2016"))
@@ -294,3 +303,4 @@ func _badge(p: Vector2) -> void:
 			draw_rect(Rect2(p + Vector2(0, -6), Vector2(7, 4)), Color("#FFB85A"))
 		"up":
 			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -5), p + Vector2(5, 3), p + Vector2(-5, 3)]), Color("#FFB85A"))
+		"guard": _shield(p, 5.0, Color("#FFB85A"))   # GUARD-001: this key is guarded

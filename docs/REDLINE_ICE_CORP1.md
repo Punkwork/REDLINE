@@ -152,18 +152,21 @@ Joins on the left at the **2nd TRACE strike** (Core Rules §7).
 
 ## 7. Central Node: THE HEARTH
 
-HALCYON's home-assistant AI, the voice in every house. A three-ICE boss encounter, left to right:
+HALCYON's home-assistant AI, the voice in every house: SMART SPEAKER listens, THERMOSTAT controls the room, THE HEARTH is the house's voice. **HEARTH-001 (designer brief, 2026-11-28; first-playtest profile):** one encounter, three ICE, resolved left to right and each ICE's eligible keys top to bottom. Printed values are used as given (no tier-wide STR or FORM increase on top); existing runtime modifiers still apply.
 
-| Position | ICE | Type | STR | Subroutines | Reactive ability |
+| Position | ICE | Type | STR | Keys in order | Reactive ability |
 |---|---|---|---|---|---|
-| Left (support) | **SMART SPEAKER** | TUMBLER | 2 | [S1] INSERT 1 SPAM into your draw pile · [S2] TRACE 2 | — |
-| Middle (support) | **THERMOSTAT** | TUMBLER | 3 | [S1] PULP 2 · [S2] THE HEARTH +1 STR | — |
-| Right (main) | **THE HEARTH** | VOID | 6 | [S1] PULP 4 · [S2] TRACE 3 · [S3] DEADLOCK · [S4] DEADLOCK | At the end of each Corporation Response: +1 STR. |
+| Left (support) | **SMART SPEAKER** | TUMBLER, 2 slots | 3 | [S1] INSERT 1 SPAM into your draw pile · [S2] TRACE 2 | — |
+| Middle (support) | **THERMOSTAT** | TUMBLER, 2 slots | 3 | [S1] PULP 2 · [S2] **GUARD 3**, linked to THE HEARTH [S4] | — |
+| Right (main) | **THE HEARTH** | VOID | 6 | [S1] TRACE 3 ▸ DISCARD 1 · [S2] PULP 3 · [S3] DEADLOCK · [S4] DEADLOCK | — |
 
-- **Threat per Corporation Response:** about 14 if nothing is broken, and THE HEARTH grows each round (from its ability and THERMOSTAT).
-- **The fight's question:** break the supports first to slow THE HEARTH's growth, or rush THE HEARTH's two DEADLOCKs before it gets too strong?
-- **CRED reserve:** 35 *(was 40; lowered by UPL-008)*.
-- **Reward:** choose 1 of 3 Ghostware (Core Rules §10.2).
+- **Supports:** both keys visible and active from the start; normal TUMBLER behaviour as keys break. Neither has a DEADLOCK.
+- **THE HEARTH:** all four keys concealed at the start; standard VOID reveal in printed order, and the existing player reveal effects (PROBE, VOID ICEPICK). S1's DISCARD 1 is queued only if some TRACE from S1 itself lands (RIDER-001). S3 and S4 are separate DEADLOCKs, one break each, both required for BREACH, breakable in either order once revealed.
+- **GUARD 3 (GUARD-001):** linked to THE HEARTH's fourth printed key by ICE instance (Black ICE joining on the left doesn't move it). A **successful break of S4** while THERMOSTAT S2 is active and unbroken deals **PULP 3 at once** (SHIELD first). Breaking THERMOSTAT S2 first avoids it; breaking THERMOSTAT S1 leaves it active. GUARD never blocks a break and never fires on its own in a Corporation Response or PARTING SHOT; revealing S4, breaking S3, or a failed or cancelled break doesn't trigger it. Card and WORM breaks trigger it the same way; in a multi-break action it is checked as S4's break resolves, in the action's left-to-right order.
+- **BREACH:** on the final DEADLOCK break, GUARD resolves first; if that kills the Rustler the run ends. Otherwise the encounter is BREACHED and **VITAE is set to the current Max VITAE** (once, THE HEARTH only; SHIELD and TRACE unchanged). The Rustler may keep acting; END TURN fires the normal PARTING SHOT, which can still hurt and never heals again.
+- **CRED reserve:** base **80** (one layer), rolled once per run at map build: round(80 × 0.8–1.2) = **64–96** (CRED-RESERVE-001). Only extracted CRED is paid.
+- **Victory:** after the Rustler survives the PARTING SHOT, **+100 CRED** exactly once, in addition to extracted CRED and the normal Central Node rewards: the card reward, the payload (choose 1 of 3 Ghostware: 1 HALCYON + 2 general, active at once; Core Rules §10.2) and HALCYON's Signal barcode. Example: 25 CRED extracted + 100 = 125 CRED from those two sources. A fatal GUARD hit or PARTING SHOT grants none of it.
+- *Superseded (ICE-007, 2026-11-12; history):* SMART SPEAKER STR 2; THERMOSTAT [S2] THE HEARTH +1 STR; THE HEARTH [S1] PULP 4 · [S2] TRACE 3 and "+1 STR at the end of each Corporation Response"; reserve 35; the build's 3-layer stand-in (CONSENT WALL, DOORBELL, TERMS & CONDITIONS; 53 shared).
 
 ---
 
@@ -259,3 +262,4 @@ The designer approved `REDLINE_DECK_SYNERGY.md` (DSY-001 to DSY-014) and `REDLIN
 | TUMBLE-001 | **TUMBLE** (Core Rules §5.4): on every TUMBLER, a broken subroutine drops out and the unbroken ones slide into its place, the next one tumbling into the last slot. Applies to the slice TUMBLERS (ACCEPT ALL, REJECT ALL, CONSENT FORM, CAPTCHA) and FREE TRIAL. REJECT ALL keeps BOOTING; its slot reveal now speeds up with each break. — **APPROVED 2026-11-16** |
 | MAP-TIER-001b | **Tier 2 build values** (designer 2026-11-28): the §5 Tier 2 table plus STR-001 (+2 STR) and FORM-002 (TRACE +2, PULP +1); reactive abilities held except DEADBOLT's STR floor; Tier 2 Nodes 1–2 layers, layer 2 = Tier 1 support + Tier 2 main (reserves: CRED-RESERVE-001). Built values: `godot/scripts/core/ice.gd`; record: Master Design MAP-TIER-001b. |
 | CRED-RESERVE-001 | **Reserves rolled per run** (designer 2026-11-28): each layer round(base × 0.8–1.2); bases from §8.2 with PACE-008's +50% (Opening 23 fixed; Tier 1 15 / 23; Tier 2 23 / 30; Mini-Boss and boss stand-ins 53). Built: `IceDB.RESERVE`; record: Master Design CRED-RESERVE-001. |
+| HEARTH-001 | **THE HEARTH built** (designer brief 2026-11-28): §7 rewritten to the first-playtest profile (GUARD 3 on THERMOSTAT, BREACH heal, reserve base 80, +100 CRED victory payout); the boss stand-in's 53 no longer applies. Built: `IceDB.DEFS` / `IceDB.CENTRAL`, `Game` GUARD and completion; record: Master Design HEARTH-001. |

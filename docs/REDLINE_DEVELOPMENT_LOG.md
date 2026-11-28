@@ -57,161 +57,7 @@ LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-27 — 
 
 LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-27 — CSA-03 C1: card data moved to `godot/data/cards.json` (Claude Code), 2026-11-27 — CSA-03 C2: status, decisions and approved card changes in `cards.json` (Claude Code).
 
-## 2026-11-27 — CSA-03 C3: approved card wording shown; CSA-03 built (Claude Code)
-
-Text updated where the engine already does what the approved wording says: TAIL CALL, HOST TAKEOVER, FORCE REBOOT and BORROWED CREDENTIALS ("boosts": HUSH's break against a borrowed ICE uses the normal boost calculation, `game.gd` `break_info`). BORROWED CREDENTIALS keeps "Costs 8 CRED." in its shown text, because the V2 card view (`card_view.gd`) draws only the BW cost; its approved text is stored as divergent. GARBAGE COLLECT is now divergent under BURNED-001, since its BURN uses the same `burned` pile. That makes 15 divergent records.
-
-Tests:
-- `test_csa_cards.gd` 501/0. Each wording change is named, and compiled cards are checked with their parts' new text.
-- All suites at their C2 counts (test_game 430, adp 17, signal_carbon 672, ice 202, coverage 548, batch3 110, batch4 76, app 29, parity 3,938 / 4,018).
-- Python 20/0.
-- Drift scan: 36 → 33 text conflicts.
-
-CSA-03 is BUILT and awaiting acceptance. Carried open:
-- 15 divergences (CSA-04);
-- decision IDs on 43 of 122 records;
-- tags for the 10 playtest cards.
-
-## 2026-11-27 — Playtest-card tags and CRED-COST-001 approved (Claude Code)
-
-Designer:
-- confirmed GARBAGE COLLECT under BURNED-001;
-- approved the tags for the ten SYNERGY-PLAYTEST-002 cards (FOLLOW THROUGH and ESCALATION EXPLOIT, AFTERBURN CLOAK, the rest none), now in `cards.json` and no longer unresolved;
-- approved a CRED cost chip on the V2 card face (CRED-COST-001), to build in CSA-04.
-
-`test_csa_cards.gd` 501/0; validator valid; Python 20/0.
-
-## 2026-11-27 — CSA-04 alignment decisions recorded (Claude Code)
-
-Designer restated PROBE-004a, matching the record. Approved:
-- BURNED cards go to the discard pile at encounter end (BURNED-001a);
-- cleared SPAM disappears for good and is not BURNED (BURNED-001b);
-- PIVOT's free break is chosen by the Rustler among normally breakable subroutines.
-
-Plan for CSA-04: CRED chip, then PROBE, then BURNED-001 (engine and Core Rules §3), then PIVOT. Each starts with spec tests written from the approved text. No code change in this entry.
-
-## 2026-11-27 — CSA-03 accepted; CSA-04a: CRED cost chip, BORROWED CREDENTIALS aligned (Claude Code)
-
-Designer: "CSA-03 is approved. begin."
-
-CSA-04a, CRED-COST-001:
-- The V2 card face (`card_view.gd`) draws a gold CRED chip with the number inside beside the BW medallion, only for cards with a CRED cost. The adapter already passed `cred`, and the hover inspector already listed it.
-- BORROWED CREDENTIALS now shows its approved text without "Costs 8 CRED." and is `implemented`. 14 divergent records remain.
-- Evidence: `shot_cred_cost.gd` 4/0, added to CI, writes `docs/visual/fixtures/cred-cost-001/cred_cost_cards.png` for visual review.
-- `test_csa_cards` 501/0; all suites at their CSA-03 counts.
-
-Next: CSA-04b, PROBE-004a.
-
-## 2026-11-27 — CSA-04b: PROBE matches PROBE-004a (Claude Code)
-
-PROBE is now choose-one: −2 STR on the target ICE, or reveal every hidden subroutine on a target VOID. Both modes share one cost count (+1 BW for each PROBE already played on that ICE this turn), counted per ICE instance (Q6) and reset at the start of the Rustler turn.
-
-Engine (`game.gd`):
-- `play_card(uid, target, mode)`, where mode "" means the first mode;
-- `play_modes(id, target)`, which gives legality; labels come from the new `modes` field in `cards.json`;
-- `hidden_subs()`, `_probe_reveal_all()`, and a per-instance `enc.probes`.
-
-An illegal mode is refused before any cost is paid.
-
-UI:
-- V2 asks through the choice overlay (new `options` buttons); every targeted play now goes through `play_targeted()`.
-- Build 12 asks through an app dialog.
-- Both offer Cancel, which calls nothing on Game.
-- Capture: `docs/visual/fixtures/probe-004a/probe_modes_choice.png`.
-
-Card: approved text shown; the record is `implemented` (13 divergent remain).
-
-Tests:
-- `test_spec_probe.gd` 32/0 (new, in CI), B1–B9 + A1, with literal expectations from the approved text. It cannot run on the old engine, which has no mode argument; CSA-01's probe showed 5/7 behavioural failures there.
-- `test_core_loop.gd`: the two checks that pinned the superseded top-only reveal now assert PROBE-004a.
-- Comparison bot presses the V2 mode button and mirrors it on the twin.
-- Results: batch3 115/0 (+5 V2 prompt checks); app 33/0 (+4 Build 12 prompt checks); parity 3,949 actions / 4,029 checks (PROBE no longer reveals by default); test_game 430/0 (SIM=1 430/0); csa_cards 502/0; Python 20/0; `shot_arch_v2_ice` 42.
-
-## 2026-11-27 — CSA-04c: BURNED lasts the encounter (Claude Code)
-
-BURNED-001, 001a and 001b are now in the engine. A BURNED card is out for the rest of the encounter; when the Rustler goes deeper, `_return_burned()` puts each one in the discard pile, as expired Protocols do. Bloatware never returns. Clearing SPAM (pay 1 BW) removes the card for good instead of burning it.
-
-Cards: the 11 BURNED records are `implemented`, with BURNED-001/001a in their decisions. GARBAGE COLLECT reads "BURN 1 other card in your hand. Draw 1."; SPAM reads "Can't be played normally. Pay 1 BW to clear it: it disappears for good." PIVOT is the only divergent record left.
-
-Other changes: the GARBAGE COLLECT prompt in both UIs and the pile viewer say "for this encounter"; Core Rules §3 BURNED definition updated.
-
-Tests:
-- `test_spec_burned.gd` 29/0 (new, in CI), with literal expectations from the approved text over a two-encounter node.
-- `test_csa_cards` 504/0 (the two approved texts added to `APPROVED_TEXT`); Python 20/0; validator VALID.
-- test_game 430/0 (SIM=1 430/0); adp 17/0; signal_carbon 672/0; arch_v2_ice 202/0; coverage 548/0; batch3 115/0; batch4 76/0; app 33/0; spec_probe 32/0; parity 3,949 actions / 4,029 checks.
-
-Interpretations to confirm: UNINSTALLER-burned Bloatware does not return; SPAM's "disappears for good" wording.
-
-Next: CSA-04d, PIVOT.
-
-## 2026-11-27 — CSA-04d: PIVOT plays its approved text (Claude Code)
-
-PIVOT now does what CHAIN-PARK-001 and its follow-up say: 1 BW, target ICE −1 STR this encounter. If that brings the ICE to 0, one of its subroutines breaks for no cost. The Rustler picks through the existing card-break prompt, which both UIs already show. Eligible subroutines are those they could normally break: visible, unbroken, usual order. When only one qualifies, it breaks without a prompt. The CHAIN CLOAK bonus and the record's `chain` field are gone; the record gains `zeroed_reduction: 1`, as FLATLINE and KNOCKOUT have.
-
-No card record is divergent now.
-
-Docs:
-- Deck Synergy §9.1 row updated.
-- The CHAIN Mechanics §4 audit is labelled historical.
-- `HALCYON_PLAYTEST_GUIDE.md` is left as it is, because it describes builds already shipped.
-
-Tests:
-- `test_spec_pivot.gd` 50/0, new and in CI. Its expectations are literals from the approved text. Before the engine change, 19 of its checks failed.
-- `synergy_cases.gd`: the PIVOT CHAIN check now asserts −1 with no bonus.
-- `test_csa_cards` 506/0: approved text, the new field and the removed field are listed.
-- Python 21/0: the divergence negative tests build their own divergent fixture now that no live card is divergent.
-- Validator: VALID.
-- Other suites: test_game 430/0 (SIM=1 430/0); adp 17; signal_carbon 672; arch_v2_ice 202; coverage 548; batch3 115; batch4 76; app 33; spec_probe 32; spec_burned 29; parity 3,949 actions / 4,029 checks; `shot_arch_v2_ice` 42 captures.
-
-Interpretation to confirm: PIVOT on an ICE already at 0 breaks nothing.
-
-Next: the rest of CSA-04 (Inspector model, Uplink contract, generated doc blocks, decision-ID backfill).
-
-## 2026-11-27 — NODE-AUTHORITY-001: canonical Node authority (Claude)
-
-Designer approved Core Rules §8.3 as the single Node authority and answered the eight conflicts reported in the pre-gate assessment (resolutions in Master Design). Docs only; no `godot/` file changed, so the Godot suites weren't rerun (no Godot binary in this session).
-- `8d80c62` AGENTS = CLAUDE §7: §8.3 wins for Node purposes and services; map authority unchanged.
-- `71f4a0f` Core Rules §8.3 rewritten as the canonical table (anchors, functional sovereignty, boundaries; DEAD DROP row added); §6 Clinic; §9.3 free PATCHWORK removed; Master Design decision record and historical labels; CSA source inventory.
-- `d076e8d` NODE-PURPOSE-001 and UPLINK-SPEC-001 copies retired to references (Master Design and this log keep them); Uplink Wipe and CARD-002 retired; Clinic at every Uplink; FIELD MEDIC SAFEHOUSE only; THE GRID's FORTIFY → ENTRENCH.
-- `debc114` `tools/csa/scan_node_authority.py` and `tests/python/test_node_authority.py` (13 tests: live check plus 9 negative on a temp copy); fixes the scan found.
-
-Validation: scanner 0 documentation findings over 83 active docs, 2 runtime consumers pending; `python3 -m unittest discover -s tests/python` 52/0; `validate_cards.py` valid; `scan_card_drift.py` output identical to `aae7f34`. Runtime compliance is not claimed: see HANDOFF (NODE-AUTHORITY-001).
-
-## 2026-11-27 — UI-TYPO-002: M06 event typography and motion treatments (Claude Code)
-
-Designer approved eight event treatments for the next playable Architecture V2 build. The specification is the [UI Bible §2b](PANOPTICON_UI_DESIGN_BIBLE.md#2b-event-typography-and-motion-treatments-ui-typo-002-m06-approved-2026-11-27); Master Design has the decision record. Built in `37710c1`, extending `EventFlyout`, `VasTokens` and the existing event bindings. No rules or data changed.
-- Seven flyout treatments, each with its own timing, type, colour and easing tokens: Kinetic Sweep, Institutional Transmission (B2), Kinetic Breakthrough, Surveillance Convergence (L3), Masked Revelation (corporation HOSTILE art through `clip_children` letterforms, verified under GL Compatibility), Corner Slingshot (65 px = 85% of 76) and Atomic Ascension (gold completes with the CRED count through `RailLedger.sync_reward`).
-- LETHAL: new `LethalLens` on the affected ICE panel, from the ICE model's `lethal` flag. Its flyout, its red wash and the response hold for it are removed.
-- Reduced motion is a plain fade with the same information. CORP's acquisition flicker stays within 3 flashes a second.
-- Tests: `test_ui_typo_002.gd` 172/0 (new, in CI; expectations taken from the approved table). `ui_typo_event_fixture` now drives the production sandbox, flyout and lens: 32 captures, PASS, input passes through a held flyout (in CI). The old ≤ 1.5 s checks became per-event targets within UI-TYPO-001a.
-- Other suites unchanged from `222e1e4`: test_game 430/0 (SIM=1 430/0); adp 17; signal_carbon 672; arch_v2_ice 206/0 (was 202: three LETHAL contrast checks and one global 1.5 s check replaced by seven per-event checks); coverage 548; batch3 115; batch4 76; app 33; parity 3,949 actions / 4,029 checks; csa_cards 506; spec probe 32, burned 29, pivot 50; `shot_arch_v2_ice` 42 captures; `shot_cred_cost` 4/0; Python 52/0; `validate_cards.py` VALID.
-- Coverage I12 and R06 notes updated in the JSON; `ENCOUNTER_COVERAGE.md` regenerated with `tools/arch_v2_coverage_md.py`.
-
-Interpretations to confirm: UI Bible §2b, "Implementation choices pending designer confirmation" (six items).
-Note: HANDOFF still lists CSA-04 as IN PROGRESS (Inspector model, Uplink contract, generated doc blocks). This work touches none of those.
-
-## 2026-11-27 — UI-TYPO-002a: implementation choices approved (Claude Code)
-
-Designer, 23:36: "all these are approved as is." The six UI-TYPO-002 implementation choices (UI Bible §2b) are approved as built in `37710c1`. Recorded in the UI Bible, Master Design and HANDOFF; [evidence posted to #24](https://github.com/Punkwork/REDLINE/issues/24#issuecomment-7234127269). Docs only; no `godot/` change. Hands-on playtest of the timings remains open.
-
-## 2026-11-28 — UI-INSPECTOR-001: shared inspector; PROBE mode choice conforms (Claude Code)
-
-Designer direction 2026-11-27 23:41–23:47 (Master Design UI-INSPECTOR-001 implementation direction). Built in `9e37bf5`:
-- The shared V2 inspector (`key_inspector.gd`) now follows the approved specification. Every V2 hover source uses it. See the UI Bible for the list.
-- The PROBE-004a mode choice uses icon-and-number keys. Its words appear only in the inspector and come from `cards.json` and the engine.
-- Jost 3.7 was added from `indestructible-type/Jost@35f141c` with its OFL licence. T1–T5 are tokens.
-- Tests:
-  - `test_ui_inspector_001.gd`: 55/0. It is new, runs in CI, and takes its values from the approved specification.
-  - batch3: 125/0, with PROBE key and inspector checks.
-  - Unchanged: test_game 430/0 (SIM=1 430/0); adp 17; signal_carbon 672; arch_v2_ice 206; coverage 548; batch4 76; app 33; parity 3,949 actions / 4,029 checks; csa_cards 506; spec probe 32, burned 29, pivot 50; ui_typo_002 172; `shot_arch_v2_ice` 42 captures; `shot_cred_cost` 4/0; typography fixture PASS; Python 52/0; cards VALID.
-- Review images refreshed: `probe-004a` (choice and both inspectors) and `cred-cost-001` (its PROBE text was out of date).
-- Fixed while building: sandbox and inspector code compared a freed source with `null`. A freed object equals `null` in Godot 4, so a removed source never cleared the inspector. Both checks now test the type.
-
-Interpretations to confirm: the seven implementation choices in the UI Bible (UI-INSPECTOR-001, "Implementation").
-
-## 2026-11-28 — UI-INSPECTOR-001a: implementation choices approved (Claude Code)
-
-Designer, 05:25: all seven UI-INSPECTOR-001 implementation choices (UI Bible, UI-INSPECTOR-001 "Implementation") are approved as built in `9e37bf5`. Recorded in the UI Bible, Master Design and HANDOFF. Docs only; no `godot/` change. The PROBE mode prompt's visual review (`docs/visual/fixtures/probe-004a/`) and a hands-on playtest of the inspector remain open.
+LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-27 — CSA-03 C3: approved card wording shown; CSA-03 built (Claude Code); 2026-11-27 — Playtest-card tags and CRED-COST-001 approved (Claude Code); 2026-11-27 — CSA-04 alignment decisions recorded (Claude Code); 2026-11-27 — CSA-03 accepted; CSA-04a: CRED cost chip, BORROWED CREDENTIALS aligned (Claude Code); 2026-11-27 — CSA-04b: PROBE matches PROBE-004a (Claude Code); 2026-11-27 — CSA-04c: BURNED lasts the encounter (Claude Code); 2026-11-27 — CSA-04d: PIVOT plays its approved text (Claude Code); 2026-11-27 — NODE-AUTHORITY-001: canonical Node authority (Claude); 2026-11-27 — UI-TYPO-002: M06 event typography and motion treatments (Claude Code); 2026-11-27 — UI-TYPO-002a: implementation choices approved (Claude Code); 2026-11-28 — UI-INSPECTOR-001: shared inspector; PROBE mode choice conforms (Claude Code); 2026-11-28 — UI-INSPECTOR-001a: implementation choices approved (Claude Code).
 
 ## 2026-11-28 — NULL-POINTER-001: NULL POINTER costs 1 BW (Claude Code)
 
@@ -493,3 +339,12 @@ Designer approved a reserve formula: round(base × 0.8–1.2) per layer, rolled 
 ## 2026-11-28 — UPLINK-CAPS-001: CAPS in the painted vials (Claude Code)
 
 Designer direction: put the three CAPS over the Uplink's three painted vials. `UplinkRoom` (`uplink_room.gd`): the drawn fuse bank is removed; each CAP offer is a hotspot over a painted vial whose liquid is recoloured from the CAP art (colour sampled from the art, its cream symbol cut out of it), with a two-line price tag on the shelf lip; sold CAPS drain their vial and the tag reads SOLD; purchase, replacement dialog and hover are unchanged. Fixture `shot_uplink_room` gains `uplink_04_cap_vials` (bought and hovered; CI count 3 → 4). Captures for review in `docs/visual/fixtures/uplink-caps-001/`. Master Design, UI Bible note and HANDOFF record the change as PROPOSED pending the designer's review. Tests: test_map_uplink_ui 21/0; every suite 0 failed; shot_node_map 6, shot_arch_v2_ice 42.
+
+## 2026-11-28 — HEARTH-001: THE HEARTH, HALCYON's Central Node (Claude Code)
+
+Designer brief: replace the row-16 boss stand-in with one encounter of three ICE (ICE-007 identity, GUARD-001 protection). Built at the brief's first-playtest profile; current definition `REDLINE_ICE_CORP1.md` §7, record Master Design HEARTH-001, HANDOFF Built row.
+- **Engine** (`ice.gd`, `game.gd`): SMART SPEAKER, THERMOSTAT, THE HEARTH definitions and `IceDB.CENTRAL`; the generated map's BOSS is one layer; reserve base 80 (rolled 64–96 at map build). GUARD keys linked by ICE instance at encounter start; a successful break of the protected key while GUARD is active and unbroken deals its PULP at once, before the BREACH check (Icepick, card, WORM breaks alike); GUARD never queued in a response or PARTING SHOT. BREACH heal to Max VITAE once (`breach_heal`). Completion after the PARTING SHOT: +100 CRED, Signal barcode (moved from BREACH), payload phase `PAYLOAD` (1 HALCYON + 2 built general Ghostware), then the card reward. Guards so repeated completion calls do nothing; a stray `response_finish()` after completion no longer starts a turn.
+- **UI:** GUARD key model and inspector text (anonymous while S4 is concealed, linked both ways once revealed), guard badge, drawn shield glyph, PULP-forecast note, GUARD hit sound/shake, app payload overlay.
+- **Tests:** new `test_hearth.gd` **120 passed, 0 failed**: layout literals from the brief on all 20 maps, reserve range, GUARD (SHIELD first, avoided by breaking S2, S1 leaves it, Black ICE insertion, S4 before S3, never in a response or PARTING SHOT, non-triggers, card/WORM break, fatal), TRACE rider with zero and positive TRACE, heal at raised Max VITAE, fatal GUARD and fatal PARTING SHOT with no rewards, zero and 25-CRED extraction, repeated completion calls, presentation models. New fixture `shot_hearth.gd` 6 captures, 17 checks, 0 failed. Updated `test_map_tier` (266/0) and `test_uplink_map` (341/0) for the 1-layer boss and its 80 base; `shot_signal_carbon` (legacy, skipped under CORE_LOOP) for the barcode at completion. Every CI suite 0 failed; `SIM=1 test_game` 453/0; canonical data, map and Python checks pass; Node-authority scan unchanged.
+- **Scripted playtests** (seed 4242, map 3, Generalist starter + 10 rewards, arriving VITAE 22/30, TRACE 12, reserve 91): **RUSH** (live GUARD) 3 turns, GUARD −3, BREACH heal 9→30, PARTING SHOT −2, extracted 9, CRED +109; **SAFE** (GUARD first) 4 turns, no GUARD hit, heal 16→30, PARTING SHOT −8, extracted 12, CRED +112; **TRACE control** 5 turns, TRACE 12→27 (SAFE 12→35), heal 14→30, PARTING SHOT −5, extracted 15, CRED +115. Per-turn BW/VITAE/SHIELD/TRACE/CRED tables print from `test_hearth.gd`.
+- **Not built:** HALCYON payload Ghostware effects, Node-completion CAP reward, First Signal fragment, boss ICE avatars, route-fragment replay (no approved copy). Interpretations to confirm in HANDOFF.

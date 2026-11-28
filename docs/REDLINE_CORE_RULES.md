@@ -349,7 +349,7 @@ Details: `REDLINE_ICE_CORP1.md` §8.4, `REDLINE_ICE_CORP2.md` §6a, `REDLINE_ICE
 - Every route passes **2–3 Uplinks** (MAP-003f). Every Uplink has a Clinic (§8.3).
 
 ### 10.2 The boss (Central Node) and the payload [CHANGED by MAP-003]
-The row-16 boss is a boss-style ICE encounter (3 layers in the current build). Defeating it gives you the corporation's **payload**, an **encrypted data core**: choose **1 of 3 Ghostware**, **active immediately** (P5-009). Beating the boss also gives you the corporation's **Signal barcode**, an extra item (MAP-003, SIGNAL-001, SIGNAL-002): one fixed barcode per corporation, kept in the three-slot holder. The three barcodes, overlaid, form the First Signal; the full run's final act reads them (the M0'B\*L∞P and SCRAMBLE SYNC; end sequence still to be designed). With no escape, you leave with the payload and the barcode as soon as the boss falls. See `REDLINE_UPGRADES_EVENTS_ESCAPE.md` §2.5.
+The row-16 boss is a boss-style ICE encounter (HALCYON: **THE HEARTH**, one encounter of three ICE; layout, GUARD, BREACH heal, reserve and victory payout in `REDLINE_ICE_CORP1.md` §7, HEARTH-001). Its rewards are granted only when the Rustler survives the boss's PARTING SHOT; a fatal hit before then grants none. Defeating it gives you the corporation's **payload**, an **encrypted data core**: choose **1 of 3 Ghostware**, **active immediately** (P5-009). Beating the boss also gives you the corporation's **Signal barcode**, an extra item (MAP-003, SIGNAL-001, SIGNAL-002): one fixed barcode per corporation, kept in the three-slot holder. The three barcodes, overlaid, form the First Signal; the full run's final act reads them (the M0'B\*L∞P and SCRAMBLE SYNC; end sequence still to be designed). With no escape, you leave with the payload and the barcode as soon as the boss falls. See `REDLINE_UPGRADES_EVENTS_ESCAPE.md` §2.5.
 
 ### 10.3 Escape [RETIRED by MAP-003, 2026-11-21]
 There is no escape. UPL-007's 4-Node escape (countermeasure ICE, doubled TRACE, one SAFEHOUSE) is history; see the Later amendments table and Master Design MAP-003. Each corporation's former escape ICE are now regular Tier 2 ICE (ESCAPE-ICE-001).
@@ -358,7 +358,7 @@ There is no escape. UPL-007's 4-Node escape (countermeasure ICE, doubled TRACE, 
 Keep your deck, PATCHWORK and Ghostware (including the payload). Restore VITAE to max. Remove all CORTEX counters. Reset TRACE and strikes to 0.
 
 ### 10.5 Run length target [CHANGED by UPL-007]
-**75–100 minutes** for a full run (previously 45–75). **Breakdown for the 16-row map (estimate, Claude 2026-11-28):** measured over every route of the 20 generated maps, an average route has the Opening Node (1 encounter), about 3.2 Tier 1 ICE Nodes (1 layer each), row 9 (an ordinary Tier 2 ICE Node with 2 layers on about 71% of routes, the Mini-Boss on 29%), about 2.8 Tier 2 ICE Nodes after it (1–2 layers each, PACE-008) and the 3-layer boss: **about 13 encounters per corporation, about 39 per run** (the old 10-row estimate was 16 and 48, including 3 escape encounters). At the PACE-001 turn targets that is broadly inside the target; the Training Node playtest should measure real minutes per encounter before these numbers are fixed. *Assumed:* the Mini-Boss is one encounter; Tier 2 Nodes average 1.5 layers.
+**75–100 minutes** for a full run (previously 45–75). **Breakdown for the 16-row map (estimate, Claude 2026-11-28):** measured over every route of the 20 generated maps, an average route has the Opening Node (1 encounter), about 3.2 Tier 1 ICE Nodes (1 layer each), row 9 (an ordinary Tier 2 ICE Node with 2 layers on about 71% of routes, the Mini-Boss on 29%), about 2.8 Tier 2 ICE Nodes after it (1–2 layers each, PACE-008) and the 3-layer boss (*HEARTH-001 made HALCYON's boss one encounter: about 11 per corporation for HALCYON*): **about 13 encounters per corporation, about 39 per run** (the old 10-row estimate was 16 and 48, including 3 escape encounters). At the PACE-001 turn targets that is broadly inside the target; the Training Node playtest should measure real minutes per encounter before these numbers are fixed. *Assumed:* the Mini-Boss is one encounter; Tier 2 Nodes average 1.5 layers.
 
 ---
 
@@ -623,3 +623,9 @@ REPRISE is the first approved application; its card-specific eligibility and tar
 | MAP-TIER-001 | **ICE tier by row:** Tier 1 ICE before the Mini-Boss (rows 2–8), Tier 2 after it (rows 10–15) (§10.1). Replaces MAP-002's rows 2–5 / 6–9 split. **MAP-TIER-001a:** row 9's ordinary ICE Nodes (2 layers) are Tier 2. |
 | ESCAPE-ICE-001 | Each corporation's former escape ICE are regular **Tier 2** ICE (§10.3); the Black ICE that joined escape encounter 3 stay Black ICE. |
 | SIGNAL-002 | The First Signal item is a **Signal barcode** (was a punch card, SIGNAL-001): an extra item from each boss; the three barcodes overlaid form the Signal (§10.2). |
+
+### Later amendment — HEARTH-001 (designer brief, 2026-11-28)
+
+| ID | Rule |
+|---|---|
+| HEARTH-001 | HALCYON's Central Node is **THE HEARTH**: one encounter, SMART SPEAKER + THERMOSTAT + THE HEARTH (§10.2; values in `REDLINE_ICE_CORP1.md` §7). The boss's completion rewards (victory payout, card reward, payload, Signal barcode) are granted once, after the Rustler survives the PARTING SHOT. Replaces the 3-layer stand-in. |

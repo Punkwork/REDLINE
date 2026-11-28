@@ -18,8 +18,10 @@ func run() -> void:
   var subs: Array = g.ice_definition(ice).subs
   for j in subs.size():
    if Game._has_deadlock(subs[j]): g._do_break(i, j)
+ check(g.enc.breached and g.punch_cards.is_empty(), "Central Node BREACH alone awards no barcode (HEARTH-001)")
+ g._central_victory()   # HEARTH-001: the barcode is a completion reward, after the PARTING SHOT
  main.refresh()
- check(g.enc.breached and g.punch_cards == ["HALCYON"], "Central Node BREACH awards the card")
+ check(g.punch_cards == ["HALCYON"], "Central Node completion awards the card")
  check(view.punch_count.text == "1/3" and main.nr_mode.text.contains("EV-33"), "arrival updates holder and NUL/REM")
  await capture("signal-halcyon-arrival")
  view.arrival_until = 0.0

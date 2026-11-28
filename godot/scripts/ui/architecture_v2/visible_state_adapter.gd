@@ -83,6 +83,7 @@ static func key_model(game: Game, ctrl: EncounterController, i: int, s: int, ord
 	var kind := "DEADLOCK" if main.is_empty() else String(main.k)
 	var value := ""
 	if not main.is_empty() and main.has("v"): value = ("−%d" if kind == "BW_DRAIN" else "%d") % int(main.v)
+	if kind == "GUARD": value = str(game.guard_value(ice, s))   # GUARD-001: the PULP it deals, modifiers applied
 	if kind == "DEADLOCK" and Game.deadlock_steps(d.subs[s]) > 1:
 		value = "%d/%d" % [ice.break_progress[s], Game.deadlock_steps(d.subs[s])]
 	var state := "ready"
@@ -113,7 +114,34 @@ static func key_model(game: Game, ctrl: EncounterController, i: int, s: int, ord
 		rules.append({"kind": String(e.k), "text": effect_rule(e)})
 	m.title = " + ".join(words)
 	m.rules = rules
+	_guard_lines(game, i, s, m)
 	return m
+
+## GUARD-001 / HEARTH-001: the link, on both keys. While the protected key is concealed the GUARD says only that it
+## protects a concealed key; once revealed both keys name each other. Read from Game's link (ICE instance + key).
+static func _guard_lines(game: Game, i: int, s: int, m: Dictionary) -> void:
+	var ice: Dictionary = game.enc.ice[i]
+	var d := game.ice_definition(ice)
+	var link := game.guard_target(ice, s)
+	if m.kind == "GUARD":
+		var where := "an ICE that isn't here"
+		if not link.is_empty():
+			var t: Dictionary = link[0]
+			var ts := int(link[1])
+			if t.seen[ts] or t.broken[ts]:
+				where = "%s S%d (%s)" % [String(game.ice_definition(t).name), ts + 1, "DEADLOCK" if Game._has_deadlock(game.ice_definition(t).subs[ts]) else "key"]
+				if t.broken[ts]: where += ", already broken"
+			else:
+				where = "a concealed key"
+		m.title = "GUARD %s" % m.value
+		m.rules = [{"kind": "GUARD", "text": "GUARD %s: protects %s. Breaking that key while this one is unbroken deals PULP %s at once (SHIELD blocks). Break this key first to avoid it. Never fires in a response or PARTING SHOT, and never stops a break." % [m.value, where, m.value]}]
+		m["guards"] = where
+		return
+	if ice.broken[s] or not ice.seen[s]: return
+	for g in game.guards_on(ice, s):
+		m.badge = "guard"
+		m.rules.append({"kind": "GUARD", "text": "GUARDED by %s S%d: breaking this while that GUARD is unbroken deals PULP %d at once." % [String(game.ice_definition(g.ice).name), int(g.sub) + 1, int(g.v)]})
+		m["guarded_by"] = "%s S%d" % [String(game.ice_definition(g.ice).name), int(g.sub) + 1]
 
 static func place_label(game: Game, i: int, s: int) -> String:
 	var d := game.ice_definition(game.enc.ice[i])
@@ -134,7 +162,7 @@ static func response_model(game: Game, ctrl: EncounterController) -> Array:
 	else:
 		var breached: bool = game.enc.get("breached", false)
 		for st in game.response_preview():
-			if st.skipped: continue
+			if st.skipped or Game._never_fires(st.effects): continue   # GUARD-001: GUARD is not a response step
 			# After a BREACH the rail previews the parting shot: no DEADLOCKs, no hidden steps (BREACH-001).
 			if breached and (st.hidden or game._has_deadlock(st.effects)): continue
 			steps.append({"ref": game.enc.ice[st.ice], "sub": st.sub, "done": false})
@@ -195,6 +223,7 @@ static func effect_word(e: Dictionary) -> String:
 			for rider in e.get("then", []): w += " ▸ " + effect_word(rider)
 			return w
 		"HARDEN": return "HARDEN +%d STR" % e.v
+		"GUARD": return "GUARD %d" % e.v
 		"RETALIATE": return "RETALIATE %d · PULP %d" % [e.v, int(e.get("dmg", 0))]
 		_: return "%s %d" % [e.k, e.get("v", 0)]
 
@@ -223,6 +252,7 @@ static func effect_rule(e: Dictionary) -> String:
 		"SHIELD_BREAK": t = "SHIELD BREAK: your SHIELD drops to 0 when this fires, so PULP after it hits in full."
 		"RETALIATE": t = "RETALIATE: PULP %d for each subroutine already broken on this ICE (now PULP %d)." % [v, int(e.get("dmg", 0))]
 		"AMEND": t = "AMEND: this response, the ICE to its right deals +%d on each of its PULP subroutines." % v
+		"GUARD": t = "GUARD %d: breaking the key it protects while this is unbroken deals PULP %d at once." % [v, v]
 		_: t = effect_word(e)
 	if e.k == "TRACE" and not e.get("then", []).is_empty():
 		var riders := []
@@ -320,6 +350,22 @@ static func incoming(game: Game) -> Dictionary:
 			if e.k == "PULP": out.pulp += int(e.get("v", 0))
 			elif e.k == "RETALIATE": out.pulp += int(e.get("dmg", 0))
 			elif e.k == "TRACE": out.trace += int(e.get("v", 0))
+	return out
+
+## GUARD-001: the GUARD hits that are live now (each is an immediate hit on a break, never part of a response or
+## PARTING SHOT forecast): [{name, value, target}] with the target "a concealed key" while it is concealed.
+static func live_guards(game: Game) -> Array:
+	var out := []
+	if game.enc.is_empty(): return out
+	for i in game.enc.ice.size():
+		var ice: Dictionary = game.enc.ice[i]
+		for gs in ice.get("guards", {}):
+			if ice.broken[gs] or not ice.seen[gs] or not game.is_active(i, int(gs)): continue
+			var t: Array = game.guard_target(ice, int(gs))
+			if t.is_empty() or t[0].broken[int(t[1])]: continue
+			var named: bool = t[0].seen[int(t[1])]
+			out.append({"name": String(game.ice_definition(ice).name), "value": game.guard_value(ice, int(gs)),
+				"target": ("%s S%d" % [String(game.ice_definition(t[0]).name), int(t[1]) + 1]) if named else "a concealed key"})
 	return out
 
 ## ARCH-V2-006d: the ledger's values.

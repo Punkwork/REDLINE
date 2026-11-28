@@ -1551,6 +1551,7 @@ func _build_overlay() -> void:
 				"field_kit": _overlay_options("FIELD KIT", "Choose a PROGRAM from your draw pile.", g.pending.options, g.draw_pile, func(u): g.choose(u); refresh())
 				"cache": _overlay_options(g.pending.get("title", "DEAD AIR"), g.pending.get("description", "Choose a card to CACHE: it stays in your hand at the end of your turn."), g.pending.options, g.hand, func(u): g.choose(u); refresh())
 		"DEEPER": _overlay_deeper()
+		"PAYLOAD": _overlay_payload()
 		"REWARD": _overlay_reward()
 		"SAFEHOUSE", "DEAD_DROP": _overlay_safehouse()
 		"SLICE_DONE": _overlay_end("SLICE COMPLETE", "You made it through HALCYON's first rows.\nVITAE %d · CRED %d · TRACE %d · strikes %d · deck %d cards" % [g.vitae, g.cred, g.trace, g.strikes, g.run_deck.size()])
@@ -1749,6 +1750,45 @@ func _overlay_reward() -> void:
 	b.text = "Skip (a thin deck is a happy deck)"
 	b.pressed.connect(func(): g.choose_reward(""); refresh())
 	v.add_child(b)
+
+## HEARTH-001 (Core Rules §10.2): the Central Node payload, choose 1 of 3 Ghostware, active at once. The normal card
+## reward follows. The victory CRED is already in the CRED readout (its count-up runs behind this overlay).
+func _overlay_payload() -> void:
+	var bonus := int(IceDB.CENTRAL.get(g.corporation, {}).get("victory_cred", 0))
+	var sub := "An encrypted data core. Choose 1 Ghostware: it is active at once."
+	if bonus > 0: sub += "\nVictory payout: +%d CRED (CRED %d)." % [bonus, g.cred]
+	var v := _dim_box("PAYLOAD · %s" % String(g.node.get("name", "CENTRAL NODE")), sub, 900)
+	var row := HBoxContainer.new()
+	row.name = "PayloadOptions"
+	row.add_theme_constant_override("separation", 14)
+	v.add_child(row)
+	for id in g.payload_options:
+		var gd: Dictionary = CardDB.GHOSTWARE[id]
+		var offer := VBoxContainer.new()
+		offer.custom_minimum_size = Vector2(270, 0)
+		row.add_child(offer)
+		var art_path := "res://assets/concept/ghostware/GW_%s.png" % id
+		if ResourceLoader.exists(art_path):
+			var art := TextureRect.new()
+			art.texture = load(art_path)
+			art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			art.custom_minimum_size = Vector2(0, 150)
+			offer.add_child(art)
+		offer.add_child(_lbl(String(gd.name), 18, Color("#ffd27a")))
+		offer.add_child(_lbl(("%s GHOSTWARE" % String(gd.set)) if String(gd.set) != "GENERAL" else "GENERAL GHOSTWARE", 12, DIM))
+		var t := _lbl(String(gd.text), 13, TEXT)
+		t.autowrap_mode = TextServer.AUTOWRAP_WORD
+		offer.add_child(t)
+		if String(gd.status.implementation) != "implemented":
+			offer.add_child(_lbl("Effect not in this build yet.", 12, DIM))   # HEARTH-001: said plainly, not implied
+		var b := Button.new()
+		b.name = "Payload_" + String(id)
+		b.text = "Take %s" % String(gd.name)
+		b.custom_minimum_size = Vector2(0, 48)
+		var gid: String = id
+		b.pressed.connect(func(): g.choose_payload(gid); refresh())
+		offer.add_child(b)
 
 func _overlay_safehouse() -> void:
 	var v := _dim_box("DEAD DROP" if g.phase == "DEAD_DROP" else "SAFEHOUSE", "Choose one. VITAE %d / %d." % [g.vitae, g.max_vitae], 700)

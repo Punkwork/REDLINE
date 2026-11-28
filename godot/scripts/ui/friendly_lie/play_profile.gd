@@ -25,7 +25,7 @@ func reset(game: Game) -> void:
 
 func observe(game: Game, enabled: bool) -> void:
  var finished := game.phase in ["DEAD", "SLICE_DONE"] and not run_finished
- var changed := not encounter.is_empty() and (not is_same(encounter, game.enc) or game.phase in ["DEEPER", "REWARD", "DEAD"])
+ var changed := not encounter.is_empty() and (not is_same(encounter, game.enc) or game.phase in ["DEEPER", "PAYLOAD", "REWARD", "DEAD"])
  if enabled and (changed or finished):
   var data := LocalRecord.read(PATH)
   for grouping in [["plays", game.played, card_plays], ["breaks", game.broken_ice, broken_ice], ["strikes", game.strikes_by_corp, traces]]:
@@ -43,7 +43,7 @@ func observe(game: Game, enabled: bool) -> void:
   traces = game.strikes_by_corp.duplicate()
   longest_hover = 0.0
  if finished: run_finished = true
- encounter = {} if game.phase in ["DEEPER", "REWARD", "DEAD"] else game.enc
+ encounter = {} if game.phase in ["DEEPER", "PAYLOAD", "REWARD", "DEAD"] else game.enc
 
 static func most(counts: Dictionary) -> String:
  var best := ""

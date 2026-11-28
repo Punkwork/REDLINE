@@ -62,6 +62,18 @@ const DEFS := {
 		"subs": [[{"k": "PULP", "v": 5}], [{"k": "DEADLOCK"}]]},
 	"PANIC_BUTTON": {"name": "PANIC BUTTON", "type": "TUMBLER", "str": 4, "tier": "T2",
 		"subs": [[{"k": "INSERT", "card": "TRACER", "to": "draw", "v": 1}], [{"k": "DEADLOCK"}]]},
+	# HEARTH-001 (designer brief 2026-11-28; ICE-007 identity, GUARD-001 protection): THE HEARTH, HALCYON's Central Node,
+	# one layer of three ICE. First-playtest profile, printed values used as given (no tier-wide STR/FORM increase on top;
+	# runtime modifiers still apply). Replaces ICE Corp 1 §7's THERMOSTAT +1 STR and THE HEARTH's +1 STR per response.
+	# GUARD: no effect of its own in any response or PARTING SHOT; a successful break of the linked key ("link": the
+	# encounter's first ICE with that id, key by printed index) while this key is active and unbroken deals PULP v at once.
+	# "breach_heal": on this ICE's encounter BREACH (if the Rustler survives), VITAE is set to max once.
+	"SMART_SPEAKER": {"name": "SMART SPEAKER", "type": "TUMBLER", "str": 3, "tier": "BOSS", "slots": 2,
+		"subs": [[{"k": "INSERT", "card": "SPAM", "to": "draw", "v": 1}], [{"k": "TRACE", "v": 2}]]},
+	"THERMOSTAT": {"name": "THERMOSTAT", "type": "TUMBLER", "str": 3, "tier": "BOSS", "slots": 2,
+		"subs": [[{"k": "PULP", "v": 2}], [{"k": "GUARD", "v": 3, "link": {"ice": "THE_HEARTH", "sub": 3}}]]},
+	"THE_HEARTH": {"name": "THE HEARTH", "type": "VOID", "str": 6, "tier": "BOSS", "breach_heal": true,
+		"subs": [[{"k": "TRACE", "v": 3, "then": [{"k": "DISCARD", "v": 1}]}], [{"k": "PULP", "v": 3}], [{"k": "DEADLOCK"}], [{"k": "DEADLOCK"}]]},
 	# CONSISTENCY-001a (designer 2026-11-27): experimental. CHAIN_PULP fires off the Rustler's CHAIN bonus, and CHAIN is parked
 	# (CHAIN-PARK-001); not on any map until redesigned. ICE data moves to a canonical record in CSA-07.
 	"PATTERN_ANALYSIS": {"name": "PATTERN ANALYSIS", "status": "experimental", "type": "VOID", "str": 4, "tier": "T2", "ability": "CHAIN_PULP", "subs": [[{"k": "PULP", "v": 3}], [{"k": "DEADLOCK"}]]},
@@ -91,7 +103,11 @@ const TIER2 := ["SMART_LOCK", "PANIC_ROOM", "LOYALTY_PROGRAM", "FIRMWARE_UPDATE"
 ## with PACE-008's +50% per layer; each layer's reserve is round(base × a factor between 1 − SPREAD and 1 + SPREAD),
 ## rolled once per run when the map is built. The Opening Node is fixed. A stand-in Mini-Boss or boss shares its
 ## base across its layers. The four-row slice map (IceDB.MAP, the test default) keeps its fixed reserves.
-const RESERVE := {"OPENING": 23, "T1": [15, 23], "T2": [23, 30], "MINIBOSS": 53, "BOSS": 53}
+## HEARTH-001: the boss is one layer (THE HEARTH) with an 80 CRED base, so its reserve rolls 64–96.
+const RESERVE := {"OPENING": 23, "T1": [15, 23], "T2": [23, 30], "MINIBOSS": 53, "BOSS": 80}
+## HEARTH-001: each corporation's Central Node layer (ICE left → right) and its victory payout, paid once after the
+## Rustler survives the PARTING SHOT, on top of extracted CRED and the normal Central Node rewards.
+const CENTRAL := {"HALCYON": {"name": "THE HEARTH", "ice": ["SMART_SPEAKER", "THERMOSTAT", "THE_HEARTH"], "victory_cred": 100}}
 const RESERVE_SPREAD := 0.2
 
 ## PULP-002: PULP curves, on the harder FORTRESSES (COOKIE WALL: B; TERMS OF SERVICE: C). A is defined for later ICE.

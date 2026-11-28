@@ -562,6 +562,9 @@ func refresh() -> void:
 		meters.PULP.set_value(incoming, maxi(1, game.vitae), 10, str(incoming), "PULP INCOMING %d" % incoming)
 		meters.PULP.lines = []
 		end_key.lines = []
+	## GUARD-001 / HEARTH-001: a live GUARD is an immediate hit on a break, kept apart from the forecast above.
+	for gl in VisibleStateAdapter.live_guards(game):
+		meters.PULP.lines = meters.PULP.lines + ["GUARD %d (%s): an immediate hit if you break %s while it stands. Not part of this forecast." % [int(gl.value), String(gl.name), String(gl.target)]]
 	var lg := VisibleStateAdapter.ledger(game)
 	ledger.reduced_motion = reduced_motion
 	ledger.set_values(lg.layers, lg.current, lg.cred, lg.reserve)
@@ -599,6 +602,9 @@ func _handle_events() -> void:
 		if FLASH_EVENTS.has(t) and not reduced_motion: _flash(FLASH_EVENTS[t])
 		if t in ["EV-14", "EV-15", "EV-16"]: music.play_strike()
 		if t == "PUNCH_CARD": _punch_arrives(String(e.get("corp", game.corporation)))
+		# HEARTH-001: the GUARD hit is immediate PULP (the PULP hit sound and shake), not a response step. The BREACH
+		# heal and the victory payout show on the VITAE meter and the CRED readout (its count-up), from Game state.
+		if t == "GUARD_HIT": _effect_feedback([{"k": "PULP"}])
 	_on_events(last_events)
 
 ## ARCH-V2-006f: NUL/REM picks one line per batch of events (Build 12's priority order), speaks it
