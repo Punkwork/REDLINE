@@ -263,6 +263,28 @@ func leave_uplink() -> void:
 	uplink = null
 	_complete_map_step()
 
+## GHOST-BUILD-001: gain a Ghostware (Uplink purchase). One-time effects apply now: NEURAL BUFFER +6 Max VITAE
+## and heal 6; BLEEDING EDGE −8 Max VITAE (VITAE capped to the new max, never below 1).
+func add_ghostware(id: String) -> void:
+	if ghostware.has(id): return
+	ghostware.append(id)
+	match id:
+		"NEURAL_BUFFER":
+			max_vitae += 6
+			heal(6)
+		"BLEEDING_EDGE":
+			max_vitae = maxi(1, max_vitae - 8)
+			vitae = clampi(vitae, 1, max_vitae)
+
+## Core Rules §10.4: moving to the next corporation. GHOST-BUILD-001: BLACK MIRROR starts it at 10 TRACE, so a copy
+## bought mid-run waits for the next corporation. Only HALCYON is playable, so nothing calls this in play yet.
+func begin_corporation() -> void:
+	trace = 0
+	strikes = 0
+	if ghostware.has("BLACK_MIRROR"):
+		trace = 10
+		_say("BLACK MIRROR: this corporation starts at 10 TRACE.")
+
 func safehouse_heal() -> void:
 	if phase != "SAFEHOUSE":
 		return
@@ -344,6 +366,9 @@ func _start_encounter() -> void:
 		"purge_limit": IceDB.CORPS.HALCYON.purge_limit, "purges": 0, "purged_now": false, "skipped": false}
 	for id in L.ice:
 		enc.ice.append(_new_ice(id))
+	# GHOST-BUILD-001: FIRST CONTACT, the first ICE you meet in each Node (layer 1's leftmost) gets −2 STR.
+	if layer == 0 and not enc.ice.is_empty() and ghostware.has("FIRST_CONTACT"):
+		enc.ice[0].str_mod -= 2
 	if pending_black:
 		pending_black = false
 		_add_black_ice()
@@ -516,6 +541,8 @@ func _start_turn() -> void:
 	enc["probes"] = []   # PROBE-003/004a: [{ice, n}], PROBEs played on each ICE (by instance, Q6) this turn
 	# DET-001: a DETAINER's −1 BW from the last Corporation Response lands on this turn.
 	bw = maxi(0, BW_PER_TURN - enc.bw_drain) + (1 if ghostware.has("ONE_TRICK") else 0)
+	# GHOST-BUILD-001: BLACK MIRROR +1 BW every turn; OVERCLOCKED BUS +1 BW on each encounter's (layer's) first turn.
+	bw += (1 if ghostware.has("BLACK_MIRROR") else 0) + (1 if ghostware.has("OVERCLOCKED_BUS") and enc.turn == 1 else 0)
 	enc.bw_drained = enc.bw_drain
 	if enc.bw_drain > 0:
 		_say("DETAINER: −%d BW this turn." % enc.bw_drain)
@@ -562,7 +589,7 @@ func _start_turn() -> void:
 			_say("DISCARD %d: choose from your new hand." % k)
 
 func draw_size() -> int:
-	return max(1, BASE_DRAW - cortex)
+	return max(1, BASE_DRAW + (1 if ghostware.has("BLEEDING_EDGE") else 0) - cortex)   # GHOST-BUILD-001: BLEEDING EDGE +1 DRAW
 
 func draw_cards(n: int) -> void:
 	drawing_depth += 1
@@ -635,7 +662,7 @@ func _finish_scan() -> void:
 	draw_cards(1)
 
 func ram_total() -> int:
-	var t := BASE_RAM
+	var t := BASE_RAM + (1 if ghostware.has("EXPANDED_MEMORY") else 0) + (2 if ghostware.has("LONG_MEMORY") else 0)   # GHOST-BUILD-001
 	for p in installed:
 		t += CardDB.def(p.inst.id).get("ram_bonus", 0)
 	return t
@@ -1113,7 +1140,7 @@ func _end_turn_effects() -> void:
 		enc.shatter_ice = null
 		for p in installed:
 			if p.inst.id == "SLEDGE":
-				p.boost = -CardDB.def("SLEDGE").pick.str
+				p.boost = -pick_base_str("SLEDGE")
 		_say("SHATTER: SLEDGE drops to STR 0.")
 	_sync_strengths()
 	if enc.turn >= 6 and enc.breaks_turn == 0 and not enc.breached:
@@ -1514,7 +1541,11 @@ func passive(i: int) -> String:
 	return ice_definition(enc.ice[i]).get("passive", "")
 
 func pick_str(p: Dictionary) -> int:
-	return CardDB.def(p.inst.id).pick.str + p.boost
+	return pick_base_str(String(p.inst.id)) + p.boost
+
+## An Icepick's STR before boosts: printed STR, +2 with BURNOUT CHIP (GHOST-BUILD-001).
+func pick_base_str(id: String) -> int:
+	return int(CardDB.def(id).pick.str) + (2 if ghostware.has("BURNOUT_CHIP") else 0)
 
 func break_info(i: int, s: int, pick_uid: int = -1) -> Dictionary:
 	## Cheapest way to break subroutine s on ICE i from the current state, boosts included (screen rule §5.3).
@@ -1885,7 +1916,13 @@ func abandon() -> void:
 	_say("Run ended. The Rustler failed.")
 	_event("EV-35")
 
+## GHOST-BUILD-001: BURNOUT CHIP adds 2 to each PULP source after every other calculation (LETHAL, AMEND,
+## RETALIATE included, and not doubled); SHIELD can block it.
+func pulp_taken(n: int) -> int:
+	return n + 2 if n > 0 and ghostware.has("BURNOUT_CHIP") else n
+
 func take_pulp(n: int) -> void:
+	n = pulp_taken(n)
 	var absorbed: int = min(shield, n)
 	pulp_stats.incoming += n
 	pulp_stats.absorbed += absorbed
@@ -2224,6 +2261,9 @@ func play_def(id: String) -> Dictionary:
 ## a Protocol never fires for its own deployment (it joins the RACK during the play, so it is skipped).
 func _after_card_played(uid: int) -> void:
 	if enc.is_empty() or phase == "DEAD": return
+	# GHOST-BUILD-001: CHAOS ENGINE, draw 1 when you play your 4th card in a turn (PROGRAM installs count).
+	if ghostware.has("CHAOS_ENGINE") and int(enc.get("cards_turn", 0)) == 4:
+		draw_cards(1)
 	var lp: Dictionary = enc.get("last_played", {})
 	if String(lp.get("type", "")) == "BLOATWARE": return   # clearing SPAM pays BW but isn't a card play here
 	if not enc.has("overclock_used"): enc["overclock_used"] = {}
@@ -2289,6 +2329,12 @@ func card_cost(id: String, uid: int = -1, target: int = -1) -> int:
 	# BERSERK: EXPLOIT SCRIPTS cost 1 less BW while TRACE is 20 or more.
 	if d.type == "SCRIPT" and d.tags.has("EXPLOIT") and trace >= 20 and _rack_has("BERSERK"):
 		c = maxi(0, c - 1)
+	# GHOST-BUILD-001: COLD STORAGE, a CACHED card costs 1 less BW (never below 0); LONG MEMORY, the first card
+	# each turn costs 1 more BW (a 0-BW card included). Clearing Bloatware isn't a card play.
+	if ghostware.has("COLD_STORAGE") and uid >= 0 and bool(_find(hand, uid).get("cached", false)):
+		c = maxi(0, c - 1)
+	if ghostware.has("LONG_MEMORY") and not enc.is_empty() and d.type != "BLOATWARE" and int(enc.get("cards_turn", 0)) == 0:
+		c += 1
 	return c
 
 func sub_breakable(i: int, s: int) -> bool:

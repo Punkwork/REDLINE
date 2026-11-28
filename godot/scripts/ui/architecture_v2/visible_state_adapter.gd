@@ -161,7 +161,7 @@ static func incoming_pulp(game: Game) -> int:
 		if step.skipped or step.hidden: continue
 		for source in step.effects:
 			var e := game.effect_value(game.enc.ice[step.ice], source)
-			if e.k == "PULP": total += int(e.get("v", 0))
+			if e.k == "PULP": total += game.pulp_taken(int(e.get("v", 0)))   # GHOST-BUILD-001: BURNOUT CHIP +2 per source
 	return total
 
 static func biggest_hit(game: Game) -> int:

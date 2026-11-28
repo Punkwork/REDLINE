@@ -4110,3 +4110,14 @@ Working method proposed by Claude Code (to be confirmed with the build): bars �
 ## CARD-COUNT-001 — 33–36 cards offered per run is acceptable (designer, 2026-11-28)
 
 Asked whether the 16-row map's estimate (about 27 card rewards plus 6–9 bought, 33–36 cards offered per run; Core Rules §9.1, §10.5) needs changes to CORE-010's "about 30 added", DSY-006's deck targets or the rewards: "33 to 36 cards is not bad, so that works." No change to targets, rewards or prices; skips and DECOMPILE remain the release valves. Playtests should still record deck size at the end of each corporation.
+
+## GHOST-BUILD-001 — Ten general Ghostware effects built; hold lifted (designer, 2026-11-28, Claude Code session)
+
+**Designer:** "I am lifting the hold on building ghostware effects." The ten general-pool Ghostware chosen as the simplest to build: EXPANDED MEMORY, OVERCLOCKED BUS, BLEEDING EDGE, NEURAL BUFFER, COLD STORAGE, LONG MEMORY, FIRST CONTACT, CHAOS ENGINE, BLACK MIRROR, BURNOUT CHIP (approved texts in `cards.json`, unchanged). Rulings:
+- **OVERCLOCKED BUS:** "each layer counts as an encounter" (+1 BW on the first turn of every layer).
+- **LONG MEMORY:** a 0-BW first card costs 1.
+- **COLD STORAGE:** never below 0 BW.
+- **FIRST CONTACT:** the first ICE is the leftmost ICE of layer 1.
+- **CHAOS ENGINE:** PROGRAM installs count as card plays.
+- **BLACK MIRROR:** bought mid-run, its 10 TRACE waits for the next corporation.
+- **BURNOUT CHIP:** "+2 PULP per source … shields can block the extra 2, but lethal does not double it. It's like a +2 modifier after all other calculations."

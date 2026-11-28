@@ -3199,12 +3199,13 @@
 			"price": 100,
 			"status": {
 				"design": "approved",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
 				"P5-003",
 				"P5-004",
-				"P5-008"
+				"P5-008",
+				"GHOST-BUILD-001"
 			]
 		},
 		"EXPANDED_MEMORY": {
@@ -3214,12 +3215,13 @@
 			"price": 100,
 			"status": {
 				"design": "approved",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
 				"P5-003",
 				"P5-004",
-				"P5-008"
+				"P5-008",
+				"GHOST-BUILD-001"
 			]
 		},
 		"OVERCLOCKED_BUS": {
@@ -3229,12 +3231,13 @@
 			"price": 100,
 			"status": {
 				"design": "approved",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
 				"P5-003",
 				"P5-004",
-				"P5-008"
+				"P5-008",
+				"GHOST-BUILD-001"
 			]
 		},
 		"SPARE_SOCKET": {
@@ -3306,12 +3309,13 @@
 			"price": 75,
 			"status": {
 				"design": "approved",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
 				"P5-003",
 				"P5-004",
-				"P5-008"
+				"P5-008",
+				"GHOST-BUILD-001"
 			]
 		},
 		"BLEEDING_EDGE": {
@@ -3322,12 +3326,13 @@
 			"price": 75,
 			"status": {
 				"design": "approved",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
 				"P5-003",
 				"P5-004",
-				"P5-008"
+				"P5-008",
+				"GHOST-BUILD-001"
 			]
 		},
 		"BURNOUT_CHIP": {
@@ -3338,12 +3343,13 @@
 			"price": 75,
 			"status": {
 				"design": "approved",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
 				"P5-003",
 				"P5-004",
-				"P5-008"
+				"P5-008",
+				"GHOST-BUILD-001"
 			],
 			"note": "GHOST-011: was 1 more."
 		},
@@ -3371,12 +3377,13 @@
 			"price": 100,
 			"status": {
 				"design": "approved",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
 				"P5-003",
 				"P5-004",
-				"P5-008"
+				"P5-008",
+				"GHOST-BUILD-001"
 			]
 		},
 		"RECYCLER": {
@@ -3401,12 +3408,13 @@
 			"price": 100,
 			"status": {
 				"design": "approved",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
 				"P5-003",
 				"P5-004",
-				"P5-008"
+				"P5-008",
+				"GHOST-BUILD-001"
 			]
 		},
 		"LUCKY_STRIKE": {
@@ -3431,12 +3439,13 @@
 			"price": 100,
 			"status": {
 				"design": "approved",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
 				"P5-003",
 				"P5-004",
-				"P5-008"
+				"P5-008",
+				"GHOST-BUILD-001"
 			]
 		},
 		"SLEEPER_AGENT": {
@@ -3462,12 +3471,13 @@
 			"price": 75,
 			"status": {
 				"design": "approved",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
 				"P5-003",
 				"P5-004",
-				"P5-008"
+				"P5-008",
+				"GHOST-BUILD-001"
 			]
 		},
 		"DEAD_MANS_POCKET": {

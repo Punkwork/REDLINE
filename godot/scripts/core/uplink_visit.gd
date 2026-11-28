@@ -134,7 +134,7 @@ func buy_ghostware(i: int) -> bool:
 	if not can_buy_ghostware(i): return false
 	var c: Dictionary = ghostware[i]
 	game.cred -= int(c.price)
-	game.ghostware.append(String(c.id))
+	game.add_ghostware(String(c.id))   # GHOST-BUILD-001: one-time effects apply on purchase
 	c.sold = true
 	sold_log.append({"kind": "GHOSTWARE", "id": c.id, "price": c.price})
 	game._say("Bought %s for %d CRED." % [CardDB.GHOSTWARE[c.id].name, c.price])
