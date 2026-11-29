@@ -93,13 +93,9 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — CA
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — BW-001, BOOST-001, BREACH-001 general; CORTEX-001 CACHE ruling (Claude Code).
 
-## 2026-11-28 — CSA-04 closed; no build (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — CSA-04 closed; no build (Claude Code).
 
-Designer, 09:27: CSA-04 accepted and closed; do not cut the next Windows playtest build. Recorded in Master Design, HANDOFF and the CSA document. Next: CSA-05.
-
-## 2026-11-28 — REPRISE ruling (Claude Code)
-
-Designer, 09:33: REPRISE follows CARD-REVIEW-001: fresh target and mode, no BURNED source, penalties repeat, and a repeated PROBE counts as another PROBE. Recorded in Master Design and HANDOFF; the engine change is pending (REPRISE stays divergent).
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — REPRISE ruling (Claude Code).
 
 ## 2026-11-28 — UI-PROTOCOL-001 answers (Claude Code)
 
@@ -348,4 +344,8 @@ Designer: retire TRACE strikes ("the mechanics are already in the tracer card an
 ## 2026-11-29 — LOYALTY-AVATAR-001 (Claude Code)
 
 Designer: "add loyalty program ICE images to the build". Three WebP attachments (1254 / 1024 px, square) downscaled to 576 px (Lanczos) as `avatars/LOYALTY_PROGRAM_{cheery,wary,lethal}.png`; manifest rows with source and output hashes. A LOYALTY PROGRAM encounter shows the matching file at CHEERY, WARY and LETHAL. The headless suite and the V2 fixtures that show ICE avatars were run before the commit.
+
+## 2026-11-29 — CAPS-003: the 20% CAP drop after BREACH (Claude Code)
+
+Designer: "add the 20% drop, use the CAP RACK FULL window, include HEARTH." `Game` rolls `BREACH_CAP_DROP` (0.2) at every BREACH and gives a random weighted CAP (`grant_random_cap`); a full rack makes it an offer, and further offers queue (`cap_offer_queue`); END TURN leaves an unresolved offer behind. The V2 encounter shows the Uplink's CAP RACK FULL window when an offer is waiting, and a gold "CAP: name" notice at the rack (`CAP_DROP` event). Spec: `test_spec_trace_caps` 73/0 (rate about 20% over 1000 BREACHes, full-rack offer, THE HEARTH's drop then its completion CAP, the queue). Docs: Core Rules §9.3, Uplink and CAPS §1, Master Design, HANDOFF.
 

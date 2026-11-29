@@ -32,6 +32,7 @@ func _initialize() -> void:
 	weighted()
 	completion_cap()
 	full_rack()
+	breach_drop()
 	print("SPEC TRACE + CAPS: %d passed, %d failed" % [passed, failed])
 	quit(int(failed > 0))
 
@@ -240,3 +241,58 @@ func full_rack() -> void:
 	var id2 := g.grant_random_cap()
 	var before := g.caps.duplicate(true)
 	check(g.take_cap_offer(-1) and g.caps == before and g.cap_offer == "", "leave it: the rack is unchanged (%s)" % id2)
+
+## CAPS-003 (designer 2026-11-29: "add the 20% drop, use the CAP RACK FULL window, include HEARTH").
+func breach_drop() -> void:
+	# The rate: about one BREACH in five gives a CAP.
+	var drops := 0
+	var trials := 1000
+	for k in trials:
+		var g := fight(5000 + k)
+		g.caps.clear()
+		g._do_break(0, 2)   # COOKIE WALL's DEADLOCK: BREACH
+		if not g.caps.is_empty(): drops += 1
+	check(drops > 160 and drops < 240, "a BREACH drops a CAP about 20%% of the time (%d of %d)" % [drops, trials])
+	# A drop with the rack full waits in the window; END TURN leaves it behind.
+	var full := -1
+	for k in 300:
+		var g := fight(7000 + k)
+		g.caps.clear()
+		for id in ["BULWARK", "FLUSH", "BW_SPIKE"]: cap(g, id)
+		g._do_break(0, 2)
+		if g.cap_offer == "": continue
+		full = k
+		check(g.caps.size() == 3 and g.events.any(func(e): return e.t == "CAP_DROP" and e.offer), "full rack: the dropped CAP waits for the CAP RACK FULL window")
+		var before := g.caps.duplicate(true)
+		g.end_turn()
+		check(g.cap_offer == "" and g.caps == before, "END TURN with the offer unresolved leaves it behind")
+		break
+	check(full >= 0, "a full-rack drop happened in 300 tries")
+	# THE HEARTH's BREACH can drop one too; with the rack full its completion CAP waits behind it (one window at a time).
+	var seen := false
+	for k in 300:
+		var h := Game.new(9000 + k); h.new_run("RIOT"); h.use_generated_map(0)
+		h.row = 14; h.available = [0]; h.phase = "MAP"; h.enter_node(0)
+		h.vitae = 99; h.max_vitae = 99
+		for id in ["BULWARK", "FLUSH", "BW_SPIKE"]: cap(h, id)
+		h._probe_reveal_all(2)
+		h._do_break(1, 1); h._do_break(2, 2); h._do_break(2, 3)
+		if h.cap_offer == "": continue
+		seen = true
+		var first := h.cap_offer
+		h.take_cap_offer(int(h.caps[0].uid))
+		check(h.caps.any(func(c): return c.id == first) and h.cap_offer == "", "THE HEARTH's BREACH drop: replaced into the rack")
+		h.end_turn()
+		check(h.phase == "PAYLOAD" and h.cap_offer != "", "then its completion CAP asks again (rack still full)")
+		break
+	check(seen, "THE HEARTH's BREACH dropped a CAP in 300 tries")
+	# Two offers at once: the second waits for the first.
+	var q := fight()
+	q.caps.clear()
+	for id in ["BULWARK", "FLUSH", "BW_SPIKE"]: cap(q, id)
+	var a := q.grant_random_cap()
+	var b := q.grant_random_cap()
+	check(q.cap_offer == a and q.cap_offer_queue == [b], "a second offer waits behind the first")
+	q.take_cap_offer(-1)
+	check(q.cap_offer == b and q.cap_offer_queue.is_empty(), "then it is offered")
+

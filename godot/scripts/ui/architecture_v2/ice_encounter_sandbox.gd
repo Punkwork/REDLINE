@@ -670,6 +670,7 @@ func refresh() -> void:
 	if game == null or game.enc.is_empty() and embedded: return
 	ctrl.rebind_if_new_encounter()
 	_check_reveal()
+	_sync_cap_window()
 	flyout.reduced_motion = reduced_motion
 	inspector.reduced_motion = reduced_motion
 	## UI-TYPO-002 MASK OFF: the corporation's actual artwork shows through the letterforms.
@@ -795,6 +796,8 @@ func _handle_events() -> void:
 			_rise("GUARD  −%d" % int(e.get("vitae_lost", 0)) if int(e.get("vitae_lost", 0)) > 0 else "GUARD  SHIELD −%d" % int(e.get("shield_lost", 0)),
 				_key_center(ref, int(e.sub)), Color("#FF6A4A"), "GuardFeedback")
 			if not reduced_motion: _flash(0.30)
+		if t == "CAP_DROP":   # CAPS-003: a CAP after a BREACH (the window asks when the rack is full)
+			_rise("CAP: %s" % String(CardDB.CAPS[String(e.cap)].name), stage.global_position + (CAPS.get_center() + Vector2(0, CAPS.size.y)) * stage.scale, Color("#FFD27A"), "CapDropFeedback")
 		if t == "BREACH_HEAL" and int(e.get("amount", 0)) > 0:
 			_rise("+%d VITAE" % int(e.amount), (meters.VITAE as Control).get_global_rect().get_center(), Color("#7FE08A"), "HealFeedback")
 	_on_events(last_events)
@@ -854,6 +857,29 @@ func _flash(peak: float) -> void:
 func _break_feedback(ice_ref: Dictionary, sub: int, spent: int) -> void:
 	if spent <= 0: return
 	_rise("−%d BW" % spent, _key_center(ice_ref, sub), VasTokens.AMBER, "BreakFeedback")
+
+## CAPS-003: a CAP offered mid-encounter with the rack full: the Uplink's CAP RACK FULL window over the console (modal), one
+## offer at a time. Replace a CAP or LEAVE IT; either is one Game call.
+var cap_window: Control
+var _cap_shade: ColorRect
+func _sync_cap_window() -> void:
+	var want: bool = game.cap_offer != "" and game.phase in ["PLAYER", "CHOICE"] and not game.enc.is_empty()
+	var shown: String = String(cap_window.get_meta("offer", "")) if is_instance_valid(cap_window) else ""
+	if want and shown == game.cap_offer: return
+	if is_instance_valid(cap_window): cap_window.queue_free()
+	if is_instance_valid(_cap_shade): _cap_shade.queue_free()
+	cap_window = null
+	if not want: return
+	inspector.clear()
+	_cap_shade = ColorRect.new(); _cap_shade.name = "CapRackShade"; _cap_shade.color = Color(0, 0, 0, 0.55); _cap_shade.size = REF
+	_cap_shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	stage.add_child(_cap_shade)
+	cap_window = UplinkRoom.cap_rack_full_window(game.cap_offer, game.caps, func(uid: int): game.take_cap_offer(uid); refresh(),
+		func(): game.take_cap_offer(-1); refresh(), "LEAVE IT")
+	cap_window.set_meta("offer", game.cap_offer)
+	stage.add_child(cap_window)
+	cap_window.reset_size()
+	cap_window.position = (REF - cap_window.get_combined_minimum_size()) / 2.0
 
 ## Where a key sits on screen (the screen's centre if it isn't drawn).
 func _key_center(ice_ref: Dictionary, sub: int) -> Vector2:

@@ -19,7 +19,7 @@
 | **Using** | **0 BW**, at any time **during your turn**. Not during the Corporation Response (no reactive plays, SOFT-011). |
 | **After use** | The CAP is gone. |
 | **LOCKDOWN** | *Retired by TRACE-002 (2026-11-29): there is no LOCKDOWN.* |
-| **Getting CAPS** | Buy them at Uplinks; a full ICE Node clear gives one **random** CAP (Core Rules §9.3; CAPS-002: no choice, rarity weighted 60/30/10, any rarity; with the rack full you choose one to replace or leave it); and after each BREACH there's a **20% chance** of a random CAP drop, if you have a free slot *(not built yet)*. |
+| **Getting CAPS** | Buy them at Uplinks; a full ICE Node clear gives one **random** CAP (Core Rules §9.3; CAPS-002: no choice, rarity weighted 60/30/10, any rarity; with the rack full you choose one to replace or leave it); and after each BREACH (THE HEARTH's included) there's a **20% chance** of a random CAP (rarity weighted); with the rack full, the CAP RACK FULL window asks which to replace, or LEAVE IT *(CAPS-003, designer 2026-11-29; was "if you have a free slot")*. |
 
 **On screen:** CAPS sit in a small rack beside your hand. Using one plays the flip–inject–discard animation.
 

@@ -74,6 +74,8 @@ var caps: Array = []          # CAPS-TEST-001: [{uid, id}], at most CAP_SLOTS
 var uplink: UplinkVisit = null   # UPLINK-SPEC-001: the open Black Market Uplink visit (phase "UPLINK")
 var reward_cap := ""          # the CAP added with the last Node reward ("" when none)
 var cap_offer := ""           # CAPS-002: a rewarded CAP waiting for a free slot (the rack was full): replace one or decline
+var cap_offer_queue: Array = []   # CAPS-003: further CAPS offered while one is already waiting (shown one at a time)
+const BREACH_CAP_DROP := 0.2   # CAPS-003 (UPL-001): the chance of a random CAP after each BREACH
 var ram_bonus_node := 0       # CAPS-002: MEMORY SPIKE's +2 RAM until the end of the Node
 ## CAPS-002 (designer 2026-11-29): a CAP given as a reward is random, rarity always weighted (the Uplink shelf's 60/30/10).
 const CAP_WEIGHTS := {"COMMON": 60, "UNCOMMON": 30, "RARE": 10}
@@ -118,6 +120,7 @@ func new_run(who: String = "GENERALIST") -> void:
 	caps.clear()
 	reward_cap = ""
 	cap_offer = ""   # CAPS-002
+	cap_offer_queue.clear()   # CAPS-003
 	payload_options = []   # HEARTH-001
 	easter_egg_gift = ""   # EASTER-EGG-001
 	compiled_queue.clear()
@@ -1253,6 +1256,8 @@ func _expire_temporary_cache() -> void:
 
 func end_turn() -> void:
 	if phase != "PLAYER": return
+	# CAPS-003: a CAP still waiting for a slot when the turn ends is left behind (the screen asks before END TURN).
+	while cap_offer != "": take_cap_offer(-1)
 	core_stats.turns += 1
 	core_stats.unspent_bw += bw
 	for c in hand:
@@ -1923,6 +1928,11 @@ func _do_break(i: int, s: int) -> bool:
 			vitae = max_vitae
 			_say("THE HEARTH falls silent: VITAE restored to %d." % max_vitae)
 			_event("BREACH_HEAL", {"amount": healed, "vitae": vitae})
+		# CAPS-003 (UPL-001; designer 2026-11-29: "add the 20% drop, use the CAP RACK FULL window, include HEARTH"): every
+		# BREACH has a 20% chance of a random CAP (rarity weighted). With the rack full it waits in the CAP RACK FULL window.
+		if rng.randf() < BREACH_CAP_DROP:
+			var drop := grant_random_cap()
+			if drop != "": _event("CAP_DROP", {"cap": drop, "offer": cap_offer == drop or cap_offer_queue.has(drop)})
 		_say("BREACH. Press END TURN: unbroken subroutines fire a parting shot." if CORE_LOOP else "BREACH. Press END TURN: the Corporation Response is skipped.")
 	if d.get("passive", "") == "TRIPWIRE":
 		add_trace(1, false)
@@ -2304,7 +2314,10 @@ func grant_random_cap() -> String:
 	if id == "": return ""
 	reward_cap = id
 	if caps.size() >= CAP_SLOTS:
-		cap_offer = id
+		if cap_offer != "":
+			cap_offer_queue.append(id)   # CAPS-003: one window at a time
+		else:
+			cap_offer = id
 		_say("CAP rack full: choose a CAP to replace with %s, or leave it." % CardDB.CAPS[id].name)
 		return id
 	caps.append({"uid": next_uid, "id": id})
@@ -2328,6 +2341,13 @@ func take_cap_offer(replace_uid: int) -> bool:
 		_say("%s left behind: your CAP rack is unchanged." % CardDB.CAPS[cap_offer].name)
 		reward_cap = ""
 	cap_offer = ""
+	if not cap_offer_queue.is_empty():   # CAPS-003: the next waiting offer
+		var nxt: String = cap_offer_queue.pop_front()
+		if caps.size() < CAP_SLOTS:
+			caps.append({"uid": next_uid, "id": nxt}); next_uid += 1
+			_say("CAP added: %s." % CardDB.CAPS[nxt].name)
+		else:
+			cap_offer = nxt
 	return true
 
 func cap_needs_target(uid: int) -> bool:

@@ -4269,3 +4269,7 @@ Asked about details, the designer chose: recharge periods **fixed per ICE** (sam
 
 **Designer confirmation (2026-11-29, same session):** "decision 1-8 are approved": the TRACE-002 and CAPS-002 interpretations are **APPROVED**: (1) the TRACER INSERTED banner, styled like CORP COUNTERMEASURE; (2) TRACE 40 outside an encounter waits and overloads as the next encounter starts; (3) the facade's Mask off look follows a Black ICE in the encounter; (4) MEMORY reads DEAD CODE; (5) SYSTEM RESTORE removes TRACERs too; (6) the completion CAP replaces CAPTCHA's test-only common CAP; (7) the Sentry's package CAP is its completion CAP, and THE HEARTH gives a completion CAP; (8) ZERO-DAY skips the key choice when only one key can be broken.
 
+## CAPS-003 — The 20% CAP drop after BREACH (designer, 2026-11-29)
+
+**Designer:** "add the 20% drop, use the CAP RACK FULL window, include HEARTH." **APPROVED:** every BREACH has a 20% chance of a random CAP, rarity weighted (CAPS-002), THE HEARTH's included; with the rack full the CAP RACK FULL window opens mid-encounter (replace one, or LEAVE IT), amending UPL-001's "if you have a free slot". Current definition: Core Rules §9.3; `REDLINE_UPLINK_AND_CAPS.md` §1. *Interpretations to confirm (HANDOFF):* two offers at once (THE HEARTH's drop, then its completion CAP) are shown one after the other; an offer still open at END TURN is left behind (the window is modal, so this only happens without the screen); a short gold "CAP: name" notice rises at the CAP rack when a drop lands.
+
