@@ -187,7 +187,7 @@ Fragments carry over between corporations. The fragment counter is shown beside 
 | **DEMOLITION** | Break 8 FORTRESS subroutines. |
 | **CODEBREAKER** | Break 8 TUMBLER subroutines. |
 | **NO LOOSE ENDS** | Clear every layer of 2 ICE Nodes. |
-| **CLEAN HANDS** | Reach the Central Node without a TRACE strike. |
+| **CLEAN HANDS** | Reach the Central Node without a TRACER being added (TRACE-002; was "without a TRACE strike"). |
 | **SHOPPING LIST** | Apply 2 PATCHWORK (including FUSE). |
 
 **3. Purchase and events.**

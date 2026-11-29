@@ -167,6 +167,10 @@ func test_tokens_and_copy() -> void:
 	for f in dir.get_files():
 		if not f.ends_with(".gd"): continue
 		var text := FileAccess.get_file_as_string("res://scripts/ui/architecture_v2/" + f).to_lower()
+		# MAP-UI-002 (designer 2026-11-29): "SENTRY" is the player's name for the Mini-Boss Node. NAME-001 still bans it
+		# as an ICE type: only the exact label literal and lines that cite MAP-UI-002 are exempt.
+		var lines := Array(text.split("\n")).filter(func(l): return not l.contains("map-ui-002"))
+		text = "\n".join(lines).replace("\"sentry\"", "")
 		check(not text.contains("archipelago") and not text.contains("gulag") and not text.contains("’pelago") and not text.contains("sentry"), "copy guards in " + f)
 
 func test_adapter_hidden() -> void:

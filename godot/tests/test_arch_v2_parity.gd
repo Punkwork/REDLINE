@@ -30,7 +30,7 @@ func snap(g: Game) -> String:
 	for x in g.enc.get("ice", []):
 		ice.append([x.id, x.broken, x.break_progress, x.get("rot", 0), x.seen, x.get("responses", 0), x.get("virus", {}), x.get("str_mod", 0)])
 	return JSON.stringify({"phase": g.phase, "bw": g.bw, "vitae": g.vitae, "trace": g.trace, "shield": g.shield, "cred": g.cred,
-		"strikes": g.strikes, "cortex": g.cortex, "hand": g.hand.map(func(c): return c.uid), "discard": g.discard.map(func(c): return c.uid),
+		"tracers": g.tracers_by_corp.duplicate(), "cortex": g.cortex, "hand": g.hand.map(func(c): return c.uid), "discard": g.discard.map(func(c): return c.uid),
 		"burned": g.burned.map(func(c): return c.uid), "draw": g.draw_pile.map(func(c): return c.uid), "rack": g.rack.map(func(c): return c.uid),
 		"installed": g.installed.map(func(p): return [p.inst.uid, p.boost, p.get("free_used", false)]),
 		"ice": ice, "log": g.log, "turn": g.enc.get("turn", 0), "pending": g.pending.get("kind", "")})

@@ -46,7 +46,7 @@ func run() -> void:
 	m.inspector.advance(0.5)
 	await frames()
 	var words := labels(m.inspector)
-	check(words.contains("MINI-BOSS") and not words.contains("MEMORY LANE") and not words.contains("FOND"), "before entry: the category only (%s)" % words)
+	check(words.contains("SENTRY") and not words.contains("MEMORY LANE") and not words.contains("FOND"), "before entry: the category only (%s)" % words)
 	await shot("ml_01_map_before_entry")
 	m.queue_free()
 	Fixture.enter(g)

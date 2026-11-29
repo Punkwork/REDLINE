@@ -67,7 +67,8 @@ func stock_rules() -> void:
 		check(v.caps.size() == 3 and v.caps.map(func(c): return c.id).filter(func(x): return true).size() == 3, "seed %d: 3 CAPS" % sd)
 		var cu := {}
 		for c in v.caps: cu[c.id] = true
-		check(cu.size() == 3 and v.caps.all(func(c): return int(c.price) == 20), "seed %d: 3 unique CAPS at 20 CRED" % sd)
+		# CAPS-002: the shelf rolls rarity 60/30/10; prices by rarity (UPL-002: 20 / 35 / 55).
+		check(cu.size() == 3 and v.caps.all(func(c): return int(c.price) == {"COMMON": 20, "UNCOMMON": 35, "RARE": 55}[String(CardDB.CAPS[c.id].rarity)]), "seed %d: 3 unique CAPS at their rarity's price" % sd)
 		var gw := v.ghostware.map(func(x): return String(x.id))
 		check(gw.size() == mini(3, CardDB.ghostware_for_sale().size()) and gw.all(func(id): return CardDB.ghostware_for_sale().has(id)), "seed %d: up to 3 Ghostware for sale (CSA-07, P5-008)" % sd)
 		check(v.ghostware.all(func(x): return int(x.price) == (75 if CardDB.GHOSTWARE[x.id].has("drawback") else 100)), "seed %d: Ghostware 100 CRED, 75 with a drawback (P5-008)" % sd)
@@ -107,7 +108,7 @@ func caps_and_replacement() -> void:
 	var old := int(g.caps[1].uid)
 	check(v.buy_cap(0, old), "buy with a replacement")
 	check(g.caps.size() == 3 and not g.caps.any(func(c): return int(c.uid) == old) and String(g.caps[-1].id) == String(v.caps[0].id), "the chosen CAP is replaced by the new one")
-	check(g.cred == 480 and v.caps[0].sold, "20 CRED paid; the CAP slot is sold")
+	check(g.cred == 500 - int(v.caps[0].price) and v.caps[0].sold, "the CAP's price paid (%d); the CAP slot is sold" % int(v.caps[0].price))   # CAPS-002: price by rarity
 	var w := visit(6)
 	w.game.cred = 100
 	check(w.buy_cap(1) and w.game.caps.size() == 1, "with a free slot the CAP goes straight to the rack")
@@ -179,18 +180,18 @@ func generated_map() -> void:
 			if n.next.is_empty(): bad.append(n.id + " (dead end)")
 	check(bad.is_empty(), "every Node links forward (%s)" % [bad])
 	check(g.map_rows.all(func(row): return row.all(func(n): return n.kind != "ICE" or not n.layers.is_empty())), "every ICE Node has an encounter")
-	# Layers (designer 2026-11-28): row 9's ICE Nodes have 2 layers, the BOSS 3, rows 1–8 one;
+	# Layers (designer 2026-11-28): row 9's ICE Nodes have 2 layers, the BOSS 1 (HEARTH-001), rows 1–8 one;
 	# rows 10–15 are Tier 2 Nodes with 1–2 layers (PACE-008, MAP-TIER-001).
 	var two := 0
 	var wrong := []
 	for ri in g.map_rows.size():
 		for n in g.map_rows[ri]:
 			if n.kind != "ICE": continue
-			var want := 3 if n.get("central", false) else (1 if n.get("miniboss", false) else (2 if ri == 8 else 1))   # MEMORY-LANE-001: the Mini-Boss is one encounter
+			var want := 1 if n.get("central", false) else (1 if n.get("miniboss", false) else (2 if ri == 8 else 1))   # MEMORY-LANE-001: the Mini-Boss is one encounter
 			if ri >= 9 and ri <= 14: want = clampi(n.layers.size(), 1, 2)
 			if n.layers.size() != want: wrong.append(n.id)
 			if n.layers.size() == 2: two += 1
-	check(wrong.is_empty() and two >= 1 and g.map_rows[15][0].layers.size() == 3, "at least one 2-layer Node and the 3-layer BOSS (%s)" % [wrong])
+	check(wrong.is_empty() and two >= 1 and g.map_rows[15][0].layers.size() == 1, "at least one 2-layer Node and the one-layer BOSS, THE HEARTH (HEARTH-001) (%s)" % [wrong])
 	# DEAD DROP, CONSOLE LAB, SIGNAL: their room, then back to the map.
 	var room_at := []
 	for ri in g.map_rows.size():
@@ -256,7 +257,8 @@ func visibility() -> void:
 	var always := {String(g.map_rows[0][0].id): true, String(g.map_rows[15][0].id): true}
 	for n in g.map_rows[8]:
 		if n.get("miniboss", false): always[String(n.id)] = true
-	check(start == always, "a new run shows row 1, the BOSS and the Mini-Boss only (designer 2026-11-28)")
+	always[String(g.map_rows[9][0].id)] = true   # EASTER-EGG-001: the row-10 EASTER EGG every route passes through
+	check(start == always, "a new run shows row 1, the BOSS, the Mini-Boss and the EASTER EGG only (designer 2026-11-28, 2026-11-29)")
 	var mb := Game.new(4)
 	mb.new_run("ECHO")
 	for k in 20:

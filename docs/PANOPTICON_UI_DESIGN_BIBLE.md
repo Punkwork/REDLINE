@@ -115,8 +115,8 @@ UI-INSPECTOR-001 and ICE inspectors use T1–T5 as applicable; node classificati
 | **RUSTLER TURN** (Rustler turn starts) | **Kinetic Sweep:** condensed, forward-leaning type in warm ivory and cyan. Sweeps left to right with subtle directional momentum. | 1,300 ms |
 | **CORP COUNTERMEASURE** (Corporation Response starts) | **Institutional Transmission (B2):** a smaller, widely spaced vermilion CORP above a dominant, heavy, upright ivory COUNTERMEASURE, between horizontal rules. Irregular signal acquisition, a stable readable hold and an electronic fizzle exit. | 1,300 ms |
 | **DEADLOCK BREACHED** (EV-07) | **Kinetic Breakthrough:** DEADLOCK enters from the right and BREACHED from the left. Four principal cyan lines accelerate outward towards the screen edges, and contrasting amber and vermilion lines travel inward. | 1,500 ms |
-| **LOCKDOWN** (EV-16, third strike) | **Surveillance Convergence (L3):** concentric rectangular red frames contract inward around a deep crimson panel holding heavy, upright ivory type. A stable assertion, then electronic extinguishment. | 1,700 ms |
-| **MASK OFF** (EV-15, second strike) | **Masked Revelation:** oversized negative-space type reveals the Corporation's actual artwork through the letterforms. The mask then withdraws to show the complete image briefly before the encounter returns. | 1,700 ms |
+| **LOCKDOWN** (EV-16, third strike; *not triggered since TRACE-002 retired the strikes, 2026-11-29; the treatment is kept*) | **Surveillance Convergence (L3):** concentric rectangular red frames contract inward around a deep crimson panel holding heavy, upright ivory type. A stable assertion, then electronic extinguishment. | 1,700 ms |
+| **MASK OFF** (EV-15, second strike; *not triggered since TRACE-002, 2026-11-29; the treatment is kept*) | **Masked Revelation:** oversized negative-space type reveals the Corporation's actual artwork through the letterforms. The mask then withdraws to show the complete image briefly before the encounter returns. | 1,700 ms |
 | **LETHAL** (an ICE turns LETHAL) | **Cold Recognition:** on the affected ICE only. A red optical lens inspired by HAL 9000, restrained thin uppercase type and unnerving stillness. It stays while the ICE is LETHAL. **No global announcement.** | Persists |
 | **PARTING SHOT** (parting shot with at least one subroutine firing) | **Corner Slingshot:** staggered, ascending diagonal type at 85% of the original proposed scale. A curved entry from the screen corner, a readable hold at the apex, then a rapid, accelerating retraction with a simultaneous fade. | 1,150 ms |
 | **RESERVE EXTRACTED** (EV-09) | **Atomic Ascension:** turquoise Atomic Age orbital trails swirl around the type and progressively light EXTRACTED in luminous gold, in step with the CRED reward feedback. | 1,700 ms |
@@ -143,6 +143,13 @@ UI-INSPECTOR-001 and ICE inspectors use T1–T5 as applicable; node classificati
 - **CORTEX readout (CORTEX-UI-001):** a violet-framed readout just right of the meter rack, level with VITAE: brain glyph and the CORTEX counter count, always shown; hover explains the −DRAW. When the next response can deal CORTEX, a dashed-frame "+N" beside incoming PULP (like MEMORY's SHIELD forecast beside SHIELD).
 - **RECHARGING (RECHARGE-001):** while an ICE recharges during a Corporation Response, a "RECHARGING" plate shows over its portrait, above the status strip, clear of keys and plates. No countdown and no warning beforehand.
 - **Icepick type (ICEPICK-TYPE-001):** an Icepick's type line names the ICE type it breaks: "PROGRAM · ICEPICK (TUMBLER)", "(ANY)" for any-type picks, on the card face, the reward card and the inspector.
+- **RAM (RAM-UI-001):** a card that takes RAM shows it on the card face as a teal chip (the HUD RAM meter's colour) with the number inside, beside the BW medallion (after any CRED chip), and in the inspector's cost line ("1 BW · 1 RAM"). No chip at 0 RAM.
+- **Uplink room (UPLINK-UI-001):** the ledger on the floor edge holds CRED, a DECK key (opens every card in the run deck, sorted by name; hover a card to read it) and VITAE, TRACE and CORTEX chips (icon and number; hover explains). The Clinic shows CORTEX as violet icons: the counters about to be removed are outlined in red; after REMOVE, a result panel shows the removed ones faded and struck out beside the ones left.
+- **Map wording (MAP-UI-002):** no row counter (the title is "HALCYON NETWORK"); the Uplink is always BLACK MARKET UPLINK; the Mini-Boss reads SENTRY and the boss CENTRAL INTELLIGENCE on the map, its hover and the encounter's place line. Nodes sit in their generated grid column (MAP-004).
+- **EASTER EGG room (EASTER-EGG-001):** the corporation's friendly background (HALCYON: `BG_HALCYON_CENTRAL.png`), the EASTER EGG plate, and one Ghostware medallion tagged TAKE with a note naming it. No LEAVE: taking it returns you to the map. Map pin: gold, an egg with a zigzag band.
+- **GUARD and THE HEARTH (HEARTH-001):** a GUARD key shows a drawn shield glyph and its value. Its inspector says what it protects: before the protected key is revealed, only "a concealed key on THE HEARTH"; once revealed, the key (S4), and both keys carry a chain-link badge while GUARD is live; the protected key's inspector says whether breaking it now costs the hit. GUARD never appears in the NEXT RESPONSE rail or the incoming-PULP forecast, so the immediate hit reads apart from the PARTING SHOT. The hit rises from the GUARD key in red ("GUARD −N") with a short red wash (none under reduced motion); the BREACH heal rises from the VITAE meter in green ("+N VITAE"); the victory CRED uses the ledger's CRED gain. After the PARTING SHOT, the payload screen offers three Ghostware (art box, name, set, text, TAKE) with the victory line.
+- **TRACER and Black ICE (TRACE-002):** when TRACE reaches 40 and a TRACER goes into the draw pile, the TRACER INSERTED flyout plays (the corporation's Institutional Transmission treatment, amber edge; wording and treatment to confirm) with a short red wash, and the TRACER card appears mid-screen and flies into the DECK counter (under reduced motion it shows beside the counter and fades). Black ICE joining gets the red wash only. The eye's three strike lamps and its LOCKDOWN mark are gone; the hostile reveal goes to full red while a Black ICE is in the encounter. The TRACE pixelation no longer steps up on a strike. The MASK OFF and LOCKDOWN flyout treatments are kept but no longer triggered. NUL/REM lines NR-206 and NR-208 (they mention strikes) are retired; the five LOCKDOWN lines no longer have an event.
+- **CAPS (CAPS-002):** a full CAP rack offered a CAP (a Node reward) shows the Uplink's CAP RACK FULL window over the reward screen: one button per CAP to replace, and LEAVE IT. The reward screen says "CAP OFFERED (rack full)" until it's resolved.
 - **DEADLOCK (DEADLOCK-CALLS-HOME-001):** the key's rule line says it calls home and shows the next call's TRACE; the incoming TRACE forecast includes it.
 
 ## 2c. HALCYON encounter reveals (HALCYON-REVEAL-001, designer brief 2026-11-29; BUILT, review pending)
@@ -354,7 +361,7 @@ At 1600 × 1000, padding 32 / 40:
 
 ### 2.5 The friendly face breaks (task 3)
 
-The corporation's look follows TRACE and strikes (Core Rules §7):
+The corporation's look follows TRACE and strikes (Core Rules §7). *TRACE-002 (2026-11-29): there are no strikes; "Strike 1" below is now the moment a TRACER goes in, and "Mask off" is a Black ICE in the encounter.*
 
 | State | When | What changes | Reference |
 |---|---|---|---|
@@ -846,7 +853,7 @@ This also explains ZINE-001's look. Every corporate machine fingerprints what it
 | Friendly (TRACE 0–19, no strikes) | 0 |
 | Cracking (TRACE 20–39, or strike 1 and below 20; VISUAL-APPROVALS-002) | 0.2 at TRACE 20, rising linearly to 0.6 at TRACE 39; never below 0.2 once strike 1 has happened |
 | Strike modal on screen | 0.8 |
-| Mask off (strike 2+) | 1.0 |
+| Mask off (strike 2+; TRACE-002: a Black ICE in the encounter) | 1.0 |
 
 The 0.2 at the start of Cracking is the approved 20% hostile reveal. **The reveal grows with bleed, from 20% at TRACE 20 to 60% at TRACE 39 (APPROVED 2026-11-17).** Designer: "the hostile reveal should grow as trace rises, from 20% to 60%". Bleed changes smoothly over about 400 ms (instantly with reduced motion).
 

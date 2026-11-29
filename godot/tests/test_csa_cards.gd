@@ -27,15 +27,18 @@ const APPROVED_TEXT := {
 	"SPAM": "Can't be played normally. Pay 1 BW to clear it: it disappears for good.",   # CSA-04c, BURNED-001b
 	"PIVOT": "Target ICE −1 STR this encounter. If target ICE STR is 0, break one of the target ICE subroutines for no cost.",   # CSA-04d, CHAIN-PARK-001; PIVOT-001 wording
 	"BORROWED_CREDENTIALS": "Choose a FORTRESS or VOID. This turn, HUSH can break its subroutines using normal Strength requirements, boosts and break costs.",   # CRED-COST-001: the 8 CRED is on the card face
+	"TRACER": "DEAD CODE. PERSISTENT. If TRACER is in your hand at the end of your turn: +3 TRACE, and Black ICE joins the encounter if there is none.",   # TRACE-002 (designer 2026-11-29)
 }
 ## Approved value changes on single cards since the snapshot: id -> {field: new value}. A compiled
 ## card's BW is the sum of its parts' BW, so it follows its parts.
 const APPROVED_VALUES := {"NULL_POINTER": {"bw": 1},   # NULL-POINTER-001 (designer 2026-11-24): 2 BW -> 1 BW
 	"GHOST_SIGNAL": {"bw": 1}}   # CARD-REVIEW-001 Generalist review (designer 2026-11-28): 2 BW -> 1 BW
+## CAPS-002 (designer 2026-11-29): CAPS added after the snapshot, in record order.
+const CAPS_ADDED := ["JACK_OUT", "REFRESH", "MEMORY_SPIKE", "STABILIZER", "ZERO_DAY", "SYSTEM_RESTORE", "NEW_IDENTITY"]
 ## Fields CSA-03 C2 adds to records. Every other field must equal the snapshot.
 const METADATA := ["status", "decisions", "divergence", "approved_text", "unresolved", "params", "params_in_code", "text_template", "strategy", "flavor"]   # CARD-REVIEW-001: flavour and strategy metadata are content, not rules   # CSA-04i: params carry the numbers the text and engine used
 ## Approved new fields on single cards since the snapshot: id -> [fields].
-const APPROVED_FIELDS := {"PROBE": ["modes"], "PIVOT": ["zeroed_reduction"]}   # CSA-04b PROBE-004a; CSA-04d PIVOT
+const APPROVED_FIELDS := {"PROBE": ["modes"], "PIVOT": ["zeroed_reduction"], "TRACER": ["persistent"]}   # TRACE-002: PERSISTENT   # CSA-04b PROBE-004a; CSA-04d PIVOT
 ## Approved field removals since the snapshot: id -> [fields].
 const APPROVED_REMOVED := {"PIVOT": ["chain"], "STACK_SMASH": ["target"]}   # CARD-REVIEW-001: STACK SMASH hits every ICE   # CSA-04d, CHAIN-PARK-001: CHAIN removed from all current cards
 ## RIOT-006, then SKELETON-KEY-001 (designer 2026-11-29, revised): SKELETON KEY added (16 cards).
@@ -78,7 +81,8 @@ func _initialize() -> void:
 		for who in CardDB.RUSTLERS:
 			check(not (CardDB.RUSTLERS[who].starter as Array).has(id), "%s is in no starter (%s)" % [id, who])
 	check(CardDB.DEFS.keys().filter(func(id): return PLAYTEST.has(id)).size() == PLAYTEST.size(), "the ten playtest cards are dealt and played")
-	check(CardDB.CAPS.keys() == snap.cap_keys, "CAP order unchanged")
+	# CAPS-002 (designer 2026-11-29): the seven remaining UPL-002 CAPS follow the original five, in this order.
+	check(CardDB.CAPS.keys() == Array(snap.cap_keys) + CAPS_ADDED, "CAP order: the original five, then CAPS-002's seven")
 	for id in snap.defs:
 		if REPLACED.has(id):
 			check(CardDB.DEFS.has(id) and CardDB.def(id).has("skeleton") and (CardDB.def(id).decisions as Array).has(REPLACED[id]), "%s replaced by %s" % [id, REPLACED[id]])
@@ -112,7 +116,8 @@ func _initialize() -> void:
 		var added: Array = live.filter(func(id): return PLAYTEST.has(id))
 		check(same(added, PLAYTEST_REWARDS.get(key, [])), "reward_pool(%s) adds the approved playtest cards %s (SYNERGY-PLAYTEST-002)" % [key, added])
 	for r in snap.caps_of:
-		check(same(CardDB.caps_of(r), snap.caps_of[r]), "caps_of(%s) unchanged" % r)
+		var want: Array = Array(snap.caps_of[r]) + CAPS_ADDED.filter(func(id): return String(CardDB.CAPS[id].rarity) == r)
+		check(same(CardDB.caps_of(r), want), "caps_of(%s): the snapshot plus CAPS-002's additions" % r)
 	for r in snap.rustlers:
 		if r == "RIOT":
 			var expected: Dictionary = snap.rustlers[r].duplicate(true)

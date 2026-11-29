@@ -13,7 +13,7 @@
 |---|---|---|---|---|---|
 | **THE GENERALIST** | Balanced; an answer for everything | One of each type | Nothing in particular; nothing outstanding | **READY RIG** | ★☆☆ |
 | **ECHO** | Quiet. Low TRACE, long encounters, more CRED | **HUSH** (TUMBLER) | FORTRESS, VOID | **LOW PROFILE** | ★★☆ |
-| **RIOT** | Loud. Gets stronger at high TRACE, flirts with strikes | **SLEDGE** (FORTRESS) | TUMBLER, VOID | **REDLINER** | ★★★ |
+| **RIOT** | Loud. Gets stronger at high TRACE, flirts with TRACERs | **SLEDGE** (FORTRESS) | TUMBLER, VOID | **REDLINER** | ★★★ |
 | **VECTOR** | Viruses. Weakens every ICE over time | **STINGER** (VOID) | FORTRESS, TUMBLER (until infected) | **PATIENT ZERO** | ★★☆ |
 
 **Shared starting stats:** 30 VITAE (Max 30), 4 BW, DRAW 6 (DRAW-001), 4 RAM, TRACE 0 of 40. Rustlers differ through their decks and ORIGIN Ghostware, not their base stats, so the core numbers stay easy to learn.
@@ -146,7 +146,7 @@ It doesn't come from your hand, so your first hand stays full.
 
 > *"Subtle is for people with time."*
 
-**Playstyle:** loud. Most of RIOT's cards are cheap but add TRACE. Above 20 TRACE, RIOT gets an extra BW every turn, and the game becomes managing how close to a strike you dare to get. Fast encounters, low CRED, high risk.
+**Playstyle:** loud. Most of RIOT's cards are cheap but add TRACE. Above 20 TRACE, RIOT gets an extra BW every turn, and the game becomes managing how close to 40 TRACE you dare to get. Fast encounters, low CRED, high risk.
 
 ### Starter deck (16 — RIOT-002/004; SKELETON-KEY-001 added SKELETON KEY)
 
@@ -182,9 +182,9 @@ It doesn't come from your hand, so your first hand stays full.
 <!-- /GENERATED -->
 
 
-**Why:** RIOT's sweet spot is TRACE 20–39: 5 BW a turn, cheap loud cards, no strike yet. Every decision becomes "how much louder can I afford to be?" The Ghostware is named after the game, and it's the Rustler who lives closest to the red line.
+**Why:** RIOT's sweet spot is TRACE 20–39: 5 BW a turn, cheap loud cards, no TRACER yet (TRACE-002). Every decision becomes "how much louder can I afford to be?" The Ghostware is named after the game, and it's the Rustler who lives closest to the red line.
 
-**Balance watch:** a RIOT turn can add 4–8 TRACE. Without LAY LOW, GHOST SIGNAL-style cards or DEAD DROP visits, RIOT will hit its first strike within 2–3 encounters. That's intended, but the Training Node playtest should confirm the pace isn't punishing.
+**Balance watch:** a RIOT turn can add 4–8 TRACE. Without LAY LOW, GHOST SIGNAL-style cards or DEAD DROP visits, RIOT will reach 40 TRACE (its first TRACER) within 2–3 encounters. That's intended, but the Training Node playtest should confirm the pace isn't punishing.
 
 ---
 

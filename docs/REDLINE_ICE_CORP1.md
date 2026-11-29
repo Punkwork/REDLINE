@@ -16,7 +16,7 @@
 **Why it fits PANOPTICON:** the first corporation shows the most ordinary form of surveillance, the kind people invite into their homes. Its ICE are named after everyday devices and agreements.
 
 **How it plays:**
-- **Lots of TRACE and Bloatware**, light PULP. It teaches the TRACE meter and strikes before damage becomes deadly.
+- **Lots of TRACE and Bloatware**, light PULP. It teaches the TRACE meter and TRACERs before damage becomes deadly.
 - **SPAM** is HALCYON's signature Bloatware: junk that clogs your hand until you pay to clear it.
 - **First CORTEX appears late** (HOME ASSISTANT), as a warning of what's to come.
 
@@ -82,11 +82,11 @@ To keep ICE comparable, each effect has a **threat value**. The total threat of 
 | Card | Type | Effect | Source |
 |---|---|---|---|
 | **SPAM** | BLOATWARE | Can't be played normally. **Pay 1 BW to clear it:** it's BURNED for the rest of the Node. | HALCYON ICE |
-| **TRACER** | BLOATWARE | Can't be played. **If TRACER is in your hand at the end of your turn: +3 TRACE.** | 1st TRACE strike (Core Rules §7) |
+| **TRACER** | BLOATWARE | **DEAD CODE. PERSISTENT.** If TRACER is in your hand at the end of your turn: **+3 TRACE, and Black ICE joins the encounter if there is none.** | TRACE reaching 40 (Core Rules §7, TRACE-002) |
 
 **Why SPAM works:** clearing it costs BW, and ignoring it shrinks your effective hand. It's a small, constant tax that grows if you let it pile up, like junk mail.
 
-**Why TRACER works:** it pushes you toward the 2nd strike unless you get rid of it fast, which you can't, so you have to play around it.
+**Why TRACER works:** it can't be played or BURNED, only discarded, so you have to play around it: hold it at the end of your turn and the corporation sends its Black ICE (TRACE-002).
 
 Both are removed at the end of the Node, as with all Bloatware.
 
@@ -138,7 +138,7 @@ These supersede the Tier 1 table below and the Opening Node ICE (§8.4) **for th
 
 ## 6. Black ICE: HOUSE CALL
 
-Joins on the left at the **2nd TRACE strike** (Core Rules §7).
+Joins on the left when a TRACER is in your hand at the end of your turn and there's no Black ICE yet (not after BREACH); on the next Corporation turn it sets up, revealing its first subroutine (Core Rules §7, TRACE-002).
 
 | ICE | Type | STR | Subroutines | Threat |
 |---|---|---|---|---|
@@ -156,14 +156,16 @@ HALCYON's home-assistant AI, the voice in every house. A three-ICE boss encounte
 
 | Position | ICE | Type | STR | Subroutines | Reactive ability |
 |---|---|---|---|---|---|
-| Left (support) | **SMART SPEAKER** | TUMBLER | 2 | [S1] INSERT 1 SPAM into your draw pile · [S2] TRACE 2 | — |
-| Middle (support) | **THERMOSTAT** | TUMBLER | 3 | [S1] PULP 2 · [S2] THE HEARTH +1 STR | — |
-| Right (main) | **THE HEARTH** | VOID | 6 | [S1] PULP 4 · [S2] TRACE 3 · [S3] DEADLOCK · [S4] DEADLOCK | At the end of each Corporation Response: +1 STR. |
+| Left (support) | **SMART SPEAKER** | TUMBLER, 2 slots | 3 | [S1] INSERT 1 SPAM into your draw pile · [S2] TRACE 2 | — |
+| Middle (support) | **THERMOSTAT** | TUMBLER, 2 slots | 3 | [S1] PULP 2 · [S2] **GUARD 3**, linked to THE HEARTH [S4] (Core Rules §5.2) | — |
+| Right (main) | **THE HEARTH** | VOID | 6 | [S1] TRACE 3 ▸ DISCARD 1 · [S2] PULP 3 · [S3] DEADLOCK · [S4] DEADLOCK | Surviving its BREACH sets VITAE to max, once (Core Rules §10.2). |
 
-- **Threat per Corporation Response:** about 14 if nothing is broken, and THE HEARTH grows each round (from its ability and THERMOSTAT).
-- **The fight's question:** break the supports first to slow THE HEARTH's growth, or rush THE HEARTH's two DEADLOCKs before it gets too strong?
-- **CRED reserve:** 35 *(was 40; lowered by UPL-008)*.
-- **Reward:** choose 1 of 3 Ghostware (Core Rules §10.2).
+*HEARTH-001 (designer 2026-11-29): the table above is the first-playtest profile, printed values with no tier-wide increase. It replaces ICE-007's THERMOSTAT "THE HEARTH +1 STR" and THE HEARTH's automatic growth. Both supports start with both keys visible; THE HEARTH starts concealed (VOID reveal). S3 and S4 need one break each, in either order. Recharge periods (RECHARGE-001, an interpretation): SMART SPEAKER 4, THERMOSTAT 5, THE HEARTH 4. ICE-007's original table: git history.*
+
+- **Threat per Corporation Response:** at most PULP 5, TRACE 5 and 1 SPAM once THE HEARTH's first two keys are revealed (DEADLOCKs call home on top, DEADLOCK-CALLS-HOME-001).
+- **The fight's question:** rush THE HEARTH's DEADLOCKs through THERMOSTAT's GUARD (PULP 3), or break GUARD first; and how much TRACE to let SMART SPEAKER and THE HEARTH's S1 through.
+- **CRED reserve:** baseline 80, rolled 64–96 *(HEARTH-001; was 35)*.
+- **Reward:** +100 CRED after the PARTING SHOT, the Signal barcode, choose 1 of 3 Ghostware (one HALCYON, two general) and the card reward (Core Rules §10.2).
 
 ---
 

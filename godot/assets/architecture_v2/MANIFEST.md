@@ -58,6 +58,16 @@ Conversation 1 (§6b) complete. Conversation 2 (§6c) complete (13 parts). Conve
 
 `ice/V2_SPEECH_BUBBLE.png`: the source's "Blank cream comic speech bubble" (tail lower left), trimmed and downscaled to 640 px.
 
+## LOYALTY PROGRAM avatars (LOYALTY-AVATAR-001, designer 2026-11-29)
+
+The designer's three mood avatars for LOYALTY PROGRAM (HALCYON Tier 2 TUMBLER): "add loyalty program ICE images to the build". Three transparent WebP attachments (1254 × 1254, 1024 × 1024), already square, downscaled to 576 px with Lanczos. Mood assignment by expression (interpretation to confirm). Found by ICE id; no rules change.
+
+| File | Size | ICE | Source | SHA-256 (12) | Status |
+|---|---|---|---|---|---|
+| `avatars/LOYALTY_PROGRAM_cheery.png` | 576 × 576 | LOYALTY PROGRAM | designer art, chat attachment (grinning, holding a star coin), source SHA-256 c146e412985b, square, Lanczos | 122ee928bca6 | PROVIDED BY THE DESIGNER |
+| `avatars/LOYALTY_PROGRAM_wary.png` | 576 × 576 | LOYALTY PROGRAM | designer art, chat attachment (frowning, pointing, a tear), source SHA-256 ce936ab8723c, square, Lanczos | ed03621dc25e | PROVIDED BY THE DESIGNER |
+| `avatars/LOYALTY_PROGRAM_lethal.png` | 576 × 576 | LOYALTY PROGRAM | designer art, chat attachment (red-screen TV head, holding the coin out), source SHA-256 1f0c9b975136, square, Lanczos | faeeef5103d4 | PROVIDED BY THE DESIGNER |
+
 ## Boss avatars (BOSS-AVATAR-001, designer 2026-11-29)
 
 The designer's avatars for HALCYON's mini-boss and Central Node ICE, replacing the placeholders. "As these are bosses, they are all in LETHAL mode", so `cheery`, `wary` and `lethal` are the same image (byte-identical copies). Sources: four transparent WebP attachments in the Claude Code session of 2026-11-29 (1312 × 1199, THE HEARTH 1254 × 1254), padded to a square at the bottom-left like the other avatars and downscaled to 576 px with Lanczos. SMART SPEAKER, THERMOSTAT and THE HEARTH (ICE Corp 1 §7) are not in the engine yet; their avatars are found by ICE id once they are.

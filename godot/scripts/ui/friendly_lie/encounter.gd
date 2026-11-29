@@ -79,7 +79,7 @@ var bleed_label: Label
 var music: FriendlyMusic
 var worn_panels: Array[FriendlyRigWear] = []
 var previous_trace := 0
-var previous_strikes := 0
+var previous_tracers := 0   # TRACE-002: TRACERs added by TRACE overload (was previous_strikes)
 var warned := false
 var strike_until := 0.0
 var toast_until := 0.0
@@ -353,8 +353,8 @@ func _process(_dt: float) -> void:
  music.update_mix(bleed, reduced_motion, _dt)
  for wear in worn_panels: wear.update_wear(bleed, reduced_motion, Time.get_ticks_msec() / 1000.0)
  var context := ""
- if corporation_state=="mask_off": context="the mask is off. one more strike and we can't leave. "
- elif corporation_state=="cracking": context="%d TRACE to a strike. " % maxi(0,Game.MAX_TRACE-game.trace)
+ if corporation_state=="mask_off": context="the mask is off. "
+ elif corporation_state=="cracking": context="%d TRACE to a TRACER. " % maxi(0,Game.MAX_TRACE-game.trace)
  update_voice(_dt)
  note_text.text="NUL/REM: " + context + ui.nr_text.text
  if not leak.is_empty(): note_text.text += "\n" + leak
@@ -793,7 +793,7 @@ func mood_for(i: int) -> String:
  var ice: Dictionary = game.enc.ice[i]
  if Game.CORE_LOOP:  # FORM-001: the form follows STR and breaks (rules state), not TRACE
   return game.ice_form(i).to_lower()
- if game.strikes>=2 or game.ice_definition(ice).get("black",false): return "lethal"
+ if alarm()>=2 or game.ice_definition(ice).get("black",false): return "lethal"
  for step in game.response_preview():
   if step.ice != i or step.skipped or step.hidden: continue
   for source in step.effects:
@@ -1298,7 +1298,7 @@ func mascot_focus(index: int) -> Vector2:
  return Vector2.INF
 
 func reset_session() -> void:
- feedback_until=0; feedback_message=""; end_drag(); mascot_history.clear(); card_positions.clear(); last_encounter={}; last_turn=-1; previous_trace=0; previous_strikes=0; warned=false; strike_until=0; toast_until=0; new_subroutines.clear(); hand_signature=""
+ feedback_until=0; feedback_message=""; end_drag(); mascot_history.clear(); card_positions.clear(); last_encounter={}; last_turn=-1; previous_trace=0; previous_tracers=0; warned=false; strike_until=0; toast_until=0; new_subroutines.clear(); hand_signature=""
  music.set_active(false)
  bleed = 0.0; bleed_from = 0.0; bleed_target = 0.0; bleed_elapsed = 0.0
  pixel_target = {}  # a new encounter snaps to its step without a transition
@@ -1311,16 +1311,17 @@ func reset_session() -> void:
 func update_corporation() -> void:
  var now := Time.get_ticks_msec()/1000.0
  state_before_refresh=corporation_state
- corporation_state="mask_off" if game.strikes>=2 else ("cracking" if game.trace>=20 or game.strikes==1 else "friendly")
+ corporation_state="mask_off" if alarm()>=2 else ("cracking" if game.trace>=20 else "friendly")
  if not warned and previous_trace<20 and game.trace>=20:
   warned=true
   show_voice_toast(skin.cracking_copy, now)
- if game.strikes>previous_strikes: music.play_strike()
- if game.strikes==1 and previous_strikes==0:
+ # TRACE-002: each TRACER the corporation adds (TRACE maxed out) shows the TRACER notice.
+ var tracers := int(game.tracers_by_corp.get(game.corporation, 0))
+ if tracers>previous_tracers:
+  music.play_strike()
   strike_until=now+2.5; build_strike(); strike_overlay.show()
   if not reduced_motion: strike_flash()
- if game.strikes>=2: strike_overlay.hide()
- previous_trace=game.trace; previous_strikes=game.strikes
+ previous_trace=game.trace; previous_tracers=tracers
  update_bleed_target()
  apply_background()
 func pixel_overlay(pos: Vector2, area: Vector2, full: bool) -> Control:
@@ -1338,7 +1339,7 @@ func pixel_overlay(pos: Vector2, area: Vector2, full: bool) -> Control:
  return holder
 func update_pixel() -> void:
  if pixel_material == null or game == null: return
- var step := AtomicDecoPunk.pixel_step(game.trace, game.strikes, is_instance_valid(strike_overlay) and strike_overlay.visible)
+ var step := AtomicDecoPunk.pixel_step(game.trace, alarm(), is_instance_valid(strike_overlay) and strike_overlay.visible)
  if step == pixel_target:
   apply_pixel(pixel_shown)  # new layers (a rebuilt ICE row) pick up the current look
   return
@@ -1370,7 +1371,7 @@ func apply_pixel(look: Dictionary) -> void:
   if is_instance_valid(layer): layer.visible = cell > 1.0
 func update_bleed_target() -> void:
  update_pixel()
- var target := AtomicDecoPunk.target(game.trace, game.strikes, strike_overlay.visible)
+ var target := AtomicDecoPunk.target(game.trace, alarm(), strike_overlay.visible)
  if target != bleed_target:
   bleed_from = bleed
   bleed_target = target
@@ -1436,16 +1437,20 @@ func build_strike() -> void:
   var tag := graffiti_label(reply)
   at(strike_overlay, tag, Vector2(310, 178))
  var chrome_modal:=ChromeFrame.new(); chrome_modal.name="StrikeChrome"; chrome_modal.hostile=true; chrome_modal.radius=skin.radius; chrome_modal.size=modal.size; modal.add_child(chrome_modal)
- at(modal,FriendlyLook.label("TRACE STRIKE 1 OF 3",16,FriendlyLook.RED,FriendlyLook.BOLD),Vector2(32,30))
+ at(modal,FriendlyLook.label("TRACER INSERTED",16,FriendlyLook.RED,FriendlyLook.BOLD),Vector2(32,30))
  at(modal,FriendlyLook.label(skin.strike_title,int(AtomicDecoPunk.settings.display.strike_headline_px),Color("#F6E7E7"),skin.display_font),Vector2(32,64))
  var line := FriendlyLook.label(skin.strike_copy,20,Color("#E4B5B7"),skin.font); line.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; at(modal,line,Vector2(32,166),Vector2(660,70))
  if skin.corporation=="HALCYON":
   at(modal,FriendlyLook.label("+1 TRACER shuffled into your draw pile",15,FriendlyLook.HIGHLIGHT),Vector2(32,260))
  at(modal,FriendlyLook.label("TRACE drops to 20",15,FriendlyLook.HIGHLIGHT),Vector2(32,290))
- at(modal,FriendlyLook.label("next strike: BLACK ICE joins this encounter",13,FriendlyLook.PAPER),Vector2(32,322))
+ at(modal,FriendlyLook.label("TRACER in hand at end of turn: +3 TRACE, and BLACK ICE joins",13,FriendlyLook.PAPER),Vector2(32,322))
  if skin.corporation=="HALCYON":
   var tracer := FriendlyCard.new(); tracer.setup(self,"TRACER",-1); tracer.position=Vector2(790,65); tracer.scale=Vector2(1.2,1.2); tracer.rotation_degrees=3; modal.add_child(tracer)
  at(modal,FriendlyLook.button("CONTINUE",dismiss_strike,FriendlyLook.RED,FriendlyLook.TONER,skin.radius,skin.bold_font),Vector2(32,353),Vector2(160,32))
+
+## TRACE-002: the facade alarm (was the strike count): 2 with a Black ICE in the encounter, 0 otherwise.
+func alarm() -> int:
+ return 2 if not game.enc.is_empty() and game._black_ice_present() else 0
 
 func previous_mascot(i: int) -> Dictionary:
  for item in mascot_history:
@@ -1668,7 +1673,7 @@ func build_node_plate() -> void:
  if painted("UI_BRAND_PLATE"):
   # Concept 2's brand plate: the brass starburst is painted; the game writes the name and tier.
   at(node_tag, FriendlyLook.label("PANOPTICON", 26, Analog.CREAM, console_font(5)), Vector2(66, 12))
-  var tier_text := "OPENING" if game.is_opening() else String(game.node.get("tier", "T1")).replace("T", "TIER ")
+  var tier_text := "OPENING" if game.is_opening() else String(game.node.get("tier", "T1")).replace("T", "TIER ").replace("MINI-BOSS", "SENTRY")   # MAP-UI-002
   var sub := FriendlyLook.label("RUSTLER INTERFACE · %s · LAYER %d/%d" % [tier_text, game.layer + 1, game.node.layers.size()], 12, Analog.CREAM_DIM, console_font(1))
   var sub_px := 12
   while sub_px > 9 and console_font(1).get_string_size(sub.text, HORIZONTAL_ALIGNMENT_LEFT, -1, sub_px).x > 218: sub_px -= 1
@@ -1677,7 +1682,7 @@ func build_node_plate() -> void:
  # PANOPTICON wordmark with its eye, then the network/node plate.
  var eye := Analog.icon("EYE", 26, Analog.GLOW); at(node_tag, eye, Vector2(14, 10))
  at(node_tag, FriendlyLook.label("PANOPTICON", 22, Analog.CREAM, console_font(5)), Vector2(48, 6))
- var tier := "OPENING" if game.is_opening() else String(game.node.get("tier", "T1")).replace("T", "TIER ")
+ var tier := "OPENING" if game.is_opening() else String(game.node.get("tier", "T1")).replace("T", "TIER ").replace("MINI-BOSS", "SENTRY")   # MAP-UI-002
  at(node_tag, FriendlyLook.label("%s · LAYER %d/%d" % [tier, game.layer + 1, game.node.layers.size()], 13, Analog.CREAM_DIM, console_font(2)), Vector2(232, 12))
  var plate := console_plate("%s NETWORK  //  NODE: %s" % [skin.corporation, String(game.node.name).to_upper()], CONSOLE_CREAM, CONSOLE_INK, 16, console_font(1))
  at(node_tag, plate, Vector2(14, 46))
@@ -1726,10 +1731,6 @@ func build_trace_plate() -> void:
  bleed_label = FriendlyLook.label("", 10, Analog.CREAM_DIM)
  at(t, bleed_label, Vector2(730, 54))
  # Second row.
- at(t, amber_label("STRIKES", 11), Vector2(4, 76))
- for k in 3:
-  var lamp_art := "UI_STRIKE_LAMP_ON" if k < game.strikes else "UI_STRIKE_LAMP_OFF"
-  if art_rect(lamp_art, Vector2(66 + k * 22, 72), Vector2(20, 20), t) == null: at(t, Analog.lamp(Analog.RED, k < game.strikes, 16), Vector2(68 + k * 22, 74))
  if corporation_state == "cracking":
   at(t, FriendlyLook.label("PAST 50% · THEY'RE LOOKING", 11, Color("#FF9A8A"), console_font(1)), Vector2(212, 76))
  else:

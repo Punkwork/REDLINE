@@ -47,14 +47,14 @@ func fight(ice: Array, _recharge := false, seed := 3) -> Game:
 	g.vitae = 999; g.max_vitae = 999
 	return g
 
-## Run one Corporation Response; returns the TRACE it added (a strike's reset counted back in).
+## Run one Corporation Response; returns the TRACE it added (an overload's drop to 20 counted back in, TRACE-002).
 func respond(g: Game) -> int:
 	var t0 := g.trace
-	var s0 := g.strikes
+	var k0: int = int(g.tracers_by_corp.get(g.corporation, 0))
 	g.bw = 0
 	g.end_turn()
 	if g.phase == "CHOICE": g.choose(g.pending.get("options", [g.hand[0].uid if not g.hand.is_empty() else -1])[0])
-	return g.trace - t0 + 40 * (g.strikes - s0)
+	return g.trace - t0 + (Game.MAX_TRACE - Game.OVERLOAD_TRACE) * (int(g.tracers_by_corp.get(g.corporation, 0)) - k0)
 
 ## Break every subroutine except the DEADLOCKs on every ICE (the stall).
 func stall(g: Game) -> void:

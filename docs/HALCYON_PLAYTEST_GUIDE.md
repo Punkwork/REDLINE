@@ -1,4 +1,32 @@
-# PANOPTICON — HALCYON PLAYTEST 15
+# PANOPTICON — HALCYON PLAYTEST 16
+
+**Build:** HALCYON PLAYTEST 16, `0.16.0-playtest.16`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 16 · CORE LOOP · 0.16.0-playtest.16**.
+
+Still the **core-loop test** on the 16-row HALCYON map, now with three Rustlers and the real boss. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`, including its new *Playtest 16* section. The Playtest 15 and earlier notes follow; where 16 changed something, 16 wins.
+
+**New in 16: Rustlers.** Choose **the Generalist, ECHO or RIOT** (each with its portrait; hover for its deck style and ORIGIN). ECHO: quiet, low TRACE (**LOW PROFILE**: every TRACE gain is 1 less). RIOT: loud, strong above 20 TRACE (**REDLINER**: +1 BW a turn while TRACE is 20 or more). Their own reward cards aren't in this build yet, so their Rustler reward slot offers a shared card.
+
+**New in 16: TRACE (TRACE-002). There are no strikes and no LOCKDOWN.**
+- When TRACE reaches **40**, a **TRACER** goes into your draw pile (the **TRACER INSERTED** banner, and the card flies into your DECK) and TRACE drops to **20**. Every time.
+- **TRACER** is **DEAD CODE** (can't be played) and **PERSISTENT** (can't be BURNED; you can discard it). If it's in your hand at the end of your turn: **+3 TRACE**, and **Black ICE joins** the encounter if there isn't one (never after a BREACH). On the next Corporation turn the Black ICE **sets up**: it shows its first subroutine and fires nothing; it fires from the turn after.
+- You can always leave a Node early now.
+
+**New in 16: CAPS (CAPS-002, CAPS-003).** All **twelve** CAPS are in: JACK OUT, REFRESH, MEMORY SPIKE, STABILIZER, ZERO-DAY, SYSTEM RESTORE and NEW IDENTITY (TRACE to 0 and every TRACER removed) join the five commons. You now get CAPS: **a random CAP for every full Node clear**, and a **20% chance after every BREACH**; random, 60% common / 30% uncommon / 10% rare (the Uplink shelf too). With your 3 slots full, the **CAP RACK FULL** window asks which to replace, or LEAVE IT.
+
+**New in 16: THE HEARTH (the boss, row 16).** One encounter, three ICE: **SMART SPEAKER** (SPAM, TRACE 2), **THERMOSTAT** (PULP 2 and **GUARD 3**), **THE HEARTH** (concealed: TRACE 3 ▸ DISCARD, PULP 3, two DEADLOCKs). **GUARD**: breaking THE HEARTH's 4th key while THERMOSTAT's GUARD is still up costs **PULP 3 at once**; break the GUARD first to avoid it. Breaching it **restores your VITAE to full**; survive the parting shot and you get **+100 CRED**, HALCYON's Signal barcode, a **payload** (choose 1 of 3 Ghostware: one HALCYON, two general; HALCYON's three don't do anything yet), a CAP and the card reward.
+
+**New in 16: the map.** Paths no longer cross: each path runs left, straight or right, so your route choice locks you in (like Slay the Spire). Only ICE can follow its own type. At most 2 Uplinks before the **SENTRY** (the Mini-Boss, MEMORY LANE). Row 10 is an **EASTER EGG**: a free random Ghostware you must take (in HALCYON's friendly room). The boss is the **CENTRAL INTELLIGENCE**. No row counter; one Uplink name, BLACK MARKET UPLINK.
+
+**New in 16: the Uplink.** Click **DECK** to see every card in your deck; VITAE, TRACE and CORTEX show in the bottom bar; the Clinic shows your CORTEX as icons before and after you remove some.
+
+**Also:** PROGRAM cards show their **RAM** (a teal chip) and the hover says "1 BW · 1 RAM"; LOYALTY PROGRAM has its own avatars.
+
+Please note: did losing strikes make TRACE feel clearer or too soft? Did the TRACER in hand make you discard it or race to BREACH? Was the GUARD choice at THE HEARTH interesting (rush or disarm)? How often did CAPS turn up, and did you use them? Did the non-crossing map make route choice matter? ECHO vs RIOT vs Generalist: which felt best?
+
+---
+
+# Playtest 15 notes (still apply, except where 16 changed them)
+
 
 **Build:** HALCYON PLAYTEST 15, `0.15.0-playtest.15`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 15 · CORE LOOP · 0.15.0-playtest.15**.
 
@@ -40,11 +68,11 @@ This build is still the **core-loop test** (STRIP-001: the Generalist only; brea
 - **Rows 10–15: Tier 2**, with 1 or 2 layers. Tier 2 ICE: SMART LOCK, PANIC ROOM, LOYALTY PROGRAM, FIRMWARE UPDATE, NANNY CAM, HOME ASSISTANT, REPO DRONE, FREE TRIAL, ALARM PANEL, MOTION SENSOR, DEADBOLT, PANIC BUTTON. In a 2-layer Node, layer 2 adds a Tier 1 ICE beside the Tier 2 one. Card rewards use the Tier 2 odds (better rares). New effects: **PURGE ALL** (FIRMWARE UPDATE removes every virus counter) and DEADBOLT's "STR can't be reduced below 3". The plate reads TIER 1 / TIER 2.
 - **Tier 2 values are working values** (the designer's quickest method: the design table plus the core-loop +2 STR and FORM-002). They have fewer subroutines than today's Tier 1, so **Tier 2 may feel easier than Tier 1**: please note how it compares.
 - **CRED reserves vary (CRED-RESERVE-001):** every run rolls each layer's reserve within ±20% of its base: Tier 1 about 12–18, Tier 2 about 18–28 (layer 1) and 24–36 (layer 2); COOKIE BANNER is always 23. Note what you extract per corporation.
-- **The boss (row 16)** is a 3-layer stand-in (CONSENT WALL, DOORBELL, then TERMS & CONDITIONS) until the boss is designed.
+- **The boss (row 16)** was a 3-layer stand-in. *(Playtest 16: it is THE HEARTH; see above.)*
 
 **New in 14: encounter reveals (HALCYON-REVEAL-001) and boss avatars (BOSS-AVATAR-001).**
 - **Entering MEMORY LANE** plays a full-screen reveal (about 3 s): **WARNING**, then black, then **HALCYON SENTINEL ACTIVATED**, then black, then **MEMORY LANE**, which settles into the encounter's header plate. **Entering the boss** plays the longer one (about 4 s): **WARNING**, **HALCYON CORE INTELLIGENCE ACTIVATED**, then **THE HEARTH**, and the ICE windows open left to right. Input waits until the reveal ends; with Reduced motion on, both are shorter plain fades.
-- The boss is still the stand-in above, so THE HEARTH's reveal opens the stand-in's ICE (COOKIE WALL first), not SMART SPEAKER, THERMOSTAT and THE HEARTH, which aren't built yet. The sounds are placeholders.
+- *(Playtest 16: THE HEARTH is built; its reveal now opens SMART SPEAKER, THERMOSTAT and THE HEARTH.)* Before 16, the boss was the stand-in above, so THE HEARTH's reveal opened the stand-in's ICE (COOKIE WALL first), not SMART SPEAKER, THERMOSTAT and THE HEARTH, which aren't built yet. The sounds are placeholders.
 - **MEMORY LANE has its own avatar** (the photo-album lady), always in its LETHAL look.
 - Please note: was each word readable, did the order (one screen at a time, black between) feel right, and did it feel too long on a second visit?
 
@@ -61,13 +89,13 @@ This build is still the **core-loop test** (STRIP-001: the Generalist only; brea
 Playtest 13 was the **core-loop test** (STRIP-001) with the **new encounter screen** (Architecture V2, ARCH-V2-003 to 007). The rules are the same as Playtest 12 (the rules engine is unchanged; one fix: every Rustler now gets a card reward at a full clear). The selection screen shows **HALCYON PLAYTEST 13 · CORE LOOP · 0.13.0-playtest.13**. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`, including its new *Playtest 13* section.
 
 **New in 13: the encounter screen.**
-- **Top bar:** the all-seeing eye (top left) is the hostile-reveal lamp (green to red, red pupil pulsing) with three strike lamps under it; hover it for the Node, layer, strikes, Signal barcodes and the KEY LEGEND. Turn counter, whose turn, TRACE, the Ghostware reel (up/down arrows), CAPS slots (Playtest 14: CAPS are in; see above). Active PROTOCOLS are on the paperclipped note under the program CRT: one icon each, any number, scrolling when they fill it; hover or Tab to an icon for its card (UI-PROTOCOL-001). They last the encounter, then go to your discard pile.
+- **Top bar:** the all-seeing eye (top left) is the hostile-reveal lamp (green to red, red pupil pulsing) with three strike lamps under it *(gone in 16: no strikes)*; hover it for the Node, layer, strikes, Signal barcodes and the KEY LEGEND. Turn counter, whose turn, TRACE, the Ghostware reel (up/down arrows), CAPS slots (Playtest 14: CAPS are in; see above). Active PROTOCOLS are on the paperclipped note under the program CRT: one icon each, any number, scrolling when they fill it; hover or Tab to an icon for its card (UI-PROTOCOL-001). They last the encounter, then go to your discard pile.
 - **ICE windows:** the corporation's room behind the avatars (the hostile room shows through as TRACE rises; the picture drops toward 16-bit), lit subroutine keys (hover for the full rule), virus counters, momentary speech bubbles.
 - **Rail:** NEXT RESPONSE in firing order; at its left end the layer marks, your CRED and the layer's CRED (red ants run left when you extract). Hover or click the rail for the log.
 - **Cards:** click a card to play it, or drag it above the tray. Targeted cards (PROBE): press and hold, drag the arrow onto an ICE, let go. PROGRAMs: drag onto the CRT (it glows) or click. Cards you can't play now are dimmed (hover says why). CACHED cards show ∞ or turns left. Every choice has SHOW BOARD.
 - **Bottom right:** VITAE, BW, RAM, SHIELD, incoming PULP (PARTING SHOT after a BREACH), then deck / discard / burned (click to view; NEXT DRAW on the deck's hover) and the round END TURN button.
 - **NUL/REM:** speaks; hover a speaker grille (either end of the rail) for the words; click it or press M to mute.
-- **Banners:** RUSTLER TURN, CORP COUNTERMEASURE, MASK OFF, LOCKDOWN, DEADLOCK BREACHED, LETHAL, PARTING SHOT, RESERVE EXTRACTED.
+- **Banners:** RUSTLER TURN, CORP COUNTERMEASURE, MASK OFF, LOCKDOWN *(16: MASK OFF and LOCKDOWN are gone; TRACER INSERTED is new)*, DEADLOCK BREACHED, LETHAL, PARTING SHOT, RESERVE EXTRACTED.
 - **The old screen**, for comparison: quit the game, open `%APPDATA%\Godot\app_userdata\PANOPTICON\redline_flags.json`, set `"legacy_encounter": true`, start again (set it back to `false` for the new screen).
 
 In Playtest 13 the map, rewards, SAFEHOUSE and menus kept their Playtest 12 look. Playtest 14 rebuilds the map and adds the Uplink and Node rooms; rewards, SAFEHOUSE and menus still have the old look.

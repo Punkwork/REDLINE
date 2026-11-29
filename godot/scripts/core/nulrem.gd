@@ -30,8 +30,8 @@ func pick(trigger: String, ctx: Dictionary = {}) -> Dictionary:
 		return {}
 	var pool := []
 	for l in lines:
-		if l.trigger != trigger or not ArchCopy.valid_line(l):
-			continue
+		if l.trigger != trigger or not ArchCopy.valid_line(l) or l.get("retired", "") != "":
+			continue   # TRACE-002: lines whose wording no longer fits the rules carry "retired" and never play
 		if l.get("tag") == "reveal" and not ArchCopy.may_show(l, ctx.get("punch_cards", [])):
 			continue
 		var t: Dictionary = l.tags

@@ -82,7 +82,7 @@ LUCIDA follows the approved ICE design rules (`REDLINE_ICE_CORP1.md` §2): the t
 
 ## 6. Black ICE: EGO DEATH
 
-Joins on the left at the **2nd TRACE strike** (Core Rules §7).
+Joins on the left when a TRACER is in your hand at the end of your turn and there's no Black ICE yet (Core Rules §7, TRACE-002).
 
 | ICE | Type | STR | Subroutines | Threat |
 |---|---|---|---|---|

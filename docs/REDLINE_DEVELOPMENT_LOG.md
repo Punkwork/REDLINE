@@ -87,56 +87,17 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — ST
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — UI-PROTOCOL-001: Protocol lifecycle, ten playtest cards, Active Protocol note (Claude Code).
 
-## 2026-11-28 — EFFECT-REPEAT-001: ECHO approved (ChatGPT)
+LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — EFFECT-REPEAT-001: ECHO approved (ChatGPT); 2026-11-28 — CARD-REVIEW-001: eleven-card consolidated review (ChatGPT); 2026-11-28 — TURN-001: turn sequence traced, Core Rules §4 reconciled (Claude Code).
 
-Designer approved the universal effect-repetition distinction and explicit Protocol trigger boundary, requesting immediate Core Rules commit. Canonical definition in Core Rules; approval recorded in Master Design and implementation validation in HANDOFF. Existing Rustler name ECHO retained; mechanic distinguished in context. Documentation only; no runtime, CardDB, release or test changes. Runtime parity not verified.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — CARD-REVIEW-001 tests aligned; CORTEX-001 built (Claude Code).
 
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — BW-001, BOOST-001, BREACH-001 general; CORTEX-001 CACHE ruling (Claude Code).
 
-## 2026-11-28 — CARD-REVIEW-001: eleven-card consolidated review (ChatGPT)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — CSA-04 closed; no build (Claude Code).
 
-Designer authorized CardDB update for eleven existing cards. Added flavor and strategy metadata, REACTIVE_ARMOUR rarity, OVERCLOCK threshold and FEEDBACK_LOOP wording; recorded approved divergent revisions for REPRISE and STACK_SMASH. No pool changes, new IDs, runtime changes or release. JSON record replacement verified in memory; Godot and CSA tests not run. See Master Design and HANDOFF for implementation reconciliation and approval caveats.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — REPRISE ruling (Claude Code).
 
-## 2026-11-28 — TURN-001: turn sequence traced, Core Rules §4 reconciled (Claude Code)
-
-The designer's brief (09:08): Core Rules §4 doesn't match the build, and the Rustler draws before the Corporation Response.
-
-**Execution order** at the Playtest 13 release commit `a6f4476` (RELEASE-002, Claude, 2026-11-26; `release` head) and on `architecture-v2`; the `end_turn` → `_begin_parting_shot` code is identical in both. `CORE_LOOP` is true. Line numbers are for `game.gd` on `architecture-v2`.
-1. `end_turn` (970) records stats, then `_end_turn_effects` (981): Extractors pay out, TRACER +3, temporary CACHE counts down (999), BW to 0 (1001), SHATTER's SLEDGE drop.
-2. If BREACHED (1012): PARTING SHOT (`_begin_parting_shot`, BREACH-001), then `response_finish` → `_cleanup` → `_after_breach` (Protocols expire, then go deeper / LOCKDOWN / leave / reward).
-3. Otherwise (1020, TURN-001): `_cleanup` discards non-CACHED cards, then `draw_cards(draw_size())`, where DRAW = 6 − CORTEX, minimum 1 (461), then `_begin_response` (1120): PURGE check, then subroutines in order. CORTEX adds counters (1220, `add_cortex`); DISCARD is deferred to `enc.pending_discard` (1240, FIX-001).
-4. `response_finish` (1172): no cleanup in the core loop (1200), then `_start_turn` (395): rotate, BW 3 − drain, start-of-turn effects, SHIELD reset (427), no draw after turn 1 (447), then the deferred DISCARD choice from the hand (452).
-
-**Provenance.** TURN-001 was approved by the designer on 2026-11-21 (quote in Master Design's STRIP-001 record) for the core-loop build and implemented in `dd46f07` (STRIP-001, Claude). It was recorded in `REDLINE_CORE_LOOP.md` and HANDOFF but never in Core Rules §4, which kept HAND-CLEANUP-001's order (2026-11-17). That is a documentation gap, not an undocumented engine change. The only sequence test is `test_core_loop.gd` `test_turn_001_draw`, which checks the 6-card hand and that there is no draw at turn start.
-
-**PT13 vs `architecture-v2`.** The turn sequence is unchanged. Encounter-end differences: BURNED cards return to the discard pile (`e4bfb6e`, CSA-04c, BURNED-001/001a/001b) and Protocols expire (`0b80808`, UI-PROTOCOL-001). The playtest-13 tag isn't on the remote yet (designer step, RELEASE-002 §5).
-
-**Docs.** Core Rules §4 is rewritten to the build, with a TURN-001 amendment row and HAND-CLEANUP-001's timing marked superseded. Deck Synergy §6.2 now points to Core Rules instead of restating the timing. Master Design and HANDOFF have records.
-
-**Escalated:** whether BW-001, BOOST-001 and BREACH-001 (core-loop build values, marked as such in §4) replace the full-design values. Documentation only; no engine change.
-
-## 2026-11-28 — CARD-REVIEW-001 tests aligned; CORTEX-001 built (Claude Code)
-
-Commits: `a3627dc` (TURN-001 docs), `939f676` (CARD-REVIEW-001 tests), `3c06ed0` (CORTEX-001).
-
-- **CI was red at `eb3dfc5`** (CARD-REVIEW-001, Punkwork/ChatGPT): the CSA job failed because `cards.json` changed without its tests. `939f676` aligns the tests only, with no engine or data change: OVERCLOCK fires on the fourth card (the engine already reads `nth`), REACTIVE ARMOUR is UNCOMMON, flavour and strategy are content fields, and STACK SMASH and REPRISE are the declared divergent records. **Open (Claude Code, not in this brief):** the CARD-REVIEW-001 engine changes for STACK SMASH (every ICE, no target) and REPRISE (EFFECT-REPEAT-001 ECHO: fresh legal target and mode, BURNED sources ineligible, repeat penalties).
-- **CORTEX-001** (designer-approved 2026-11-28): `add_cortex` discards one random card from the hand per unprevented point and adds one counter. CORTEX BUFFER and FAILSAFE prevention stop both. With too few cards in hand, it discards what's there; there's no overflow. Core Rules §6, the amendment row, the §5.2 table and the "What this replaces" note are updated; Master Design keeps the superseded "counters only" rule as history. The ICE key and legend wording is updated.
-- **Tests:** new `test_spec_cortex` 26/0 (in CI) covers: DRAW before the response; CORTEX hitting the new hand; three points → three discards; randomness; CORTEX BUFFER partial, complete and once per encounter; FAILSAFE; DRAW minimum 1; empty and short hands; no overflow; CACHE; DISCARD after CORTEX; SHIELD/VITAE unaffected; PARTING SHOT and the next encounter's draw. Unchanged: test_game 453/0 (also `SIM=1`), adp 17/0, signal_carbon 682/0, ICE 207/0, coverage 511/0, batch3 125/0, batch4 76/0, app 33/0, csa_cards 548/0, spec PROBE 32/0, BURNED 29/0, PIVOT 54/0, typo 172/0, inspector 59/0, PT13 10/0, CSA-04 47/0, UI-PROTOCOL-001 130/0 and 56/0, Python 84 passed. Parity 3,997/0 over 80 encounters; the action count fell from 3,949 to 3,917 because CORTEX discards now shrink some hands; both paths still agree. Fixtures: `shot_arch_v2_ice` 42, CRED 4/0, `shot_ui_protocol_001` 6, typography 32 PASS.
-
-## 2026-11-28 — BW-001, BOOST-001, BREACH-001 general; CORTEX-001 CACHE ruling (Claude Code)
-
-Designer, 09:26: 3 BW a turn, boosts lasting one turn and the parting shot replace the full-design rules, and the CORTEX discard can hit CACHED cards. Core Rules §4 drops its "core-loop build" qualifiers, and the amendment row, Master Design, HANDOFF and §6 note are updated. Docs only; the engine already behaves this way.
-
-## 2026-11-28 — CSA-04 closed; no build (Claude Code)
-
-Designer, 09:27: CSA-04 accepted and closed; do not cut the next Windows playtest build. Recorded in Master Design, HANDOFF and the CSA document. Next: CSA-05.
-
-## 2026-11-28 — REPRISE ruling (Claude Code)
-
-Designer, 09:33: REPRISE follows CARD-REVIEW-001: fresh target and mode, no BURNED source, penalties repeat, and a repeated PROBE counts as another PROBE. Recorded in Master Design and HANDOFF; the engine change is pending (REPRISE stays divergent).
-
-## 2026-11-28 — UI-PROTOCOL-001 answers (Claude Code)
-
-Designer, 09:36: SALVAGE triggers per copy and its pick is mandatory (as built); add at least one 2-layer and one 3-layer ICE Node to the HALCYON map (to build); on a fatal parting shot the Protocols stay and the run ends (as built).
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — UI-PROTOCOL-001 answers (Claude Code).
 
 ## 2026-11-28 — UI-PROTOCOL-001 answers complete (Claude Code)
 
@@ -339,3 +300,54 @@ Designer: "cut a build". Step 1: `config/version` 0.15.0-playtest.15; the select
 ## 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 15 cut (Claude Code)
 
 CI passed on the prep commit `76bc545` ([run 766](https://github.com/Punkwork/REDLINE/actions/runs/46227710705)); `release` fast-forwarded 18692e2 → 76bc545; the release run passed ([run 767](https://github.com/Punkwork/REDLINE/actions/runs/46228564316)) and uploaded `PANOPTICON-HALCYON-PLAYTEST-15-0.15.0-playtest.15-Windows-x86_64` ([artifact](https://github.com/Punkwork/REDLINE/actions/runs/46228564316/artifacts/15297167848), expires 2026-12-13). Tag `playtest-15` is the designer's (optional).
+
+## 2026-11-29 — RAM-UI-001: PROGRAM RAM on the card and in the inspector (Claude Code)
+
+Designer (Playtest 15): "The ram should be visible on both the card and the hover menu." Confirmed: the V2 card face (`card_view.gd`) drew only BW and CRED, and the inspector (`key_inspector.gd`) cost line only BW, CRED and TRACE; the Inspector contract (`CardDB.inspector_model`) didn't carry RAM. Built: `costs.ram` in the contract, `ram` in the V2 card model, a teal RAM chip on the card face and "· N RAM" in the inspector. `test_csa04_consumers` gains checks that every PROGRAM's record RAM reaches the card model, that the inspector names FORTRESS ICEPICK's 1 RAM and that a SCRIPT's names none. All 30 headless test scripts in the CI list pass (0 failed, no script errors; e.g. `test_game` 449/0, parity 4531/0); Python checks pass. Visually checked with a local render (FORTRESS ICEPICK, BASIC EXTRACTOR, RAM UPGRADE, PROBE and the inspector). Also confirmed for the designer, no change: the opening COOKIE BANNER has one DEADLOCK (REJECT ALL's; ACCEPT ALL has none, REJECT-001), and BREACH needs it broken. Interpretations to confirm: HANDOFF.
+
+## 2026-11-29 — UPLINK-UI-001, MAP-004, MAP-UI-002, EASTER-EGG-001 coded, untested (Claude Code)
+
+Designer's 11 Playtest 15 requests for the Uplink and the map (quoted in Master Design). Per the designer, no tests were run and nothing is committed until the go-ahead. Coded: `uplink_room.gd` (DECK key and deck viewer via `ChoiceOverlay`, `StatChip`, `CortexPips` and the Clinic result panel), `visible_state_adapter.gd` (`pile_models(…, "run")`, SENTRY / CENTRAL INTELLIGENCE in the place line), `choice_overlay.gd` (up to 10 cards a row for a whole deck), `map003_generator.py` (`gen6`, `v6_check`, `v6_json`), `export_maps.py` (exports V6), `game.gd` (Node grid column, EASTER EGG Node and `claim_easter_egg`, EASTER EGG always visible, SENTRY reward note), `node_map_screen.gd` (grid-column layout, wording, EASTER EGG pin), `node_room_screen.gd` and `main.gd` (EASTER EGG room), `encounter.gd` (legacy tier line). Core Rules §8.3 and §10.1, UI Bible, HANDOFF updated. The map file is not regenerated yet (that runs the generator). Interpretations to confirm: Master Design.
+
+## 2026-11-29 — HEARTH-001 built; Playtest 15 Uplink and map work tested (Claude Code)
+
+Designer brief: THE HEARTH replaces the row-16 stand-in (Master Design HEARTH-001). Built: `ice.gd` (SMART SPEAKER, THERMOSTAT, THE HEARTH; `IceDB.BOSS`, `BOSS_VICTORY_CRED`; boss reserve 80), `game.gd` (one-layer boss Node; GUARD: `_link_guards`, `guard_for`, `guard_live`, `_guard_check`, `_inert`; every break path stops on a fatal GUARD hit; BREACH heal; `_central_rewards`, `_payload_offer`, `choose_payload`, PAYLOAD phase; barcode moved from BREACH to survived completion; completion runs once), presentation (`visible_state_adapter.gd` GUARD rules and link badges, `ice_key.gd` shield glyph and link badge, `ice_encounter_sandbox.gd` GUARD hit / heal rising feedback, `main.gd` payload screen). Found and fixed while testing: a repeated completion call re-rolled the card reward and could pay the clean-Node bonus twice.
+
+The designer's brief asked for the required checks, so the UPLINK-UI-001 / MAP-004 / MAP-UI-002 / EASTER-EGG-001 work (coded untested earlier today) was tested with it: maps regenerated with `gen6` (50 of 50 generated maps pass `v6_check`; 20 exported). Tests updated for the new boss and map: `test_map_tier`, `test_uplink_map`, `test_map_uplink_ui` (EASTER EGG visible from the start), `memory_lane_fixture.gd` (map 0's Sentry is now r9n3), `test_arch_v2_ice` (copy guard exempts the MAP-UI-002 "SENTRY" label only; conflict with NAME-001 flagged in Master Design).
+
+Results: all 31 headless test scripts in the CI list pass with no script errors (e.g. `test_game` 449/0, parity 4531/0, `test_spec_hearth` 125/0, `test_spec_memory_lane` 247/0, `test_map_tier` 247/0, `test_uplink_map` 341/0); Python: card validation, generated docs, map export check, 88 unit tests OK; `shot_hearth` 4 written, 0 failures. Playtest (`playtest_hearth.gd`, fixture `hearth_fixture.gd`, seeds 9201–9206): RUSH clears in 4 turns taking one GUARD hit (−3 VITAE); SAFE in 5–6 with none; TRACE in 6–8, lowest VITAE before the heal (8–14); all 18 runs clear, +100 victory CRED each. Gaps and interpretations: HANDOFF (HEARTH-001).
+
+## 2026-11-29 — HEARTH-001 committed; RIOT-SELECT-001 (Claude Code)
+
+HEARTH-001 with the Playtest 15 Uplink and map work: `74f9add` (on the session branch `claude/dazzling-einstein-yrlx6h`). Screenshot fixtures in CI's list, run as CI runs them: all pass (`shot_hearth` 4 written, 0 failures; `shot_node_map` 6; `shot_uplink_room` 4; `shot_memory_lane` 4; `shot_halcyon_reveal` 33; `shot_arch_v2_ice` 42; UI-TYPO-002 fixture PASS). The legacy Build 12 fixtures are skipped by CI in the core-loop build (STRIP-001); run anyway, they fail the same way on the previous commit.
+
+RIOT-SELECT-001: designer: "i want to include riot in this next build. This is Riot's select image." RIOT is offered beside the Generalist (`main.gd`); portrait imported as `RUSTLER_RIOT.png` (561 × 701). Every RIOT starter card has art. Open: RIOT's reward cards aren't in `core_pool` (Master Design).
+
+## 2026-11-29 — Designer confirmations: RIOT rewards, SENTRY label, interpretations (Claude Code)
+
+Designer: (1) RIOT's own reward cards stay out of the core-loop reward list "not yet"; (2) "SENTRY" on screen only as the Node's label (copy guard as narrowed); (3) the UPLINK-UI-001 / MAP-004 / MAP-UI-002 / EASTER-EGG-001 and HEARTH-001 interpretations are correct. Recorded in Master Design and HANDOFF. No code change.
+
+## 2026-11-29 — ECHO-SELECT-001 coded, untested (Claude Code)
+
+Designer: "Add ECHO deck as well to the Roster of selectable Rustlers. Origin Ghostware is Low Profile." `main.gd` select roster Generalist, ECHO, RIOT (dialog 1500 wide, cards 280 with three); portrait `RUSTLER_ECHO.png` (561 × 701); `test_arch_v2_app` expects three portraits and checks ECHO's and RIOT's hover text. LOW PROFILE was already built (`Game.add_trace`). Per the designer, no tests run and nothing committed yet.
+
+## 2026-11-29 — ECHO-SELECT-001 tested and committed (Claude Code)
+
+Designer: "Go ahead with ECHO-SELECT-001 testing and commit." Import clean; all 31 headless scripts in the CI list pass with no script errors (`test_arch_v2_app` 35/0); `SIM=1` 449/0 and `SIM=1 SIM_ONLY=ECHO` 449/0; Python checks (card validation, generated docs, map export check, Node-authority scan, 88 unit tests) pass; V2 screenshot fixtures in the CI list pass. Select screen captured with three portraits, with ECHO hovered and with the ad: the dialog spans 50–1550 px in a 1600 px window, each card 280 × 400, and every hover text ends inside its card.
+
+## 2026-11-29 — TRACE-002 and CAPS-002 built (Claude Code)
+
+Designer: retire TRACE strikes ("the mechanics are already in the tracer card and trace mechanic"), DEAD CODE and PERSISTENT approved, LOCKDOWN deprecated; build the remaining CAPS; reward CAPS random and rarity weighted; a full rack uses the Uplink's window (quotes in Master Design). Engine: `Game._trace_overload` (TRACE 40 in an encounter → TRACER into the draw pile, TRACE 20), TRACER end of turn (+3 TRACE each, Black ICE joins if none, not after BREACH), Black ICE setup on its first Corporation turn (reveals S1, fires from the next), `strikes` / `lockdown` / `pending_black` / `strikes_by_corp` removed (`tracers_by_corp` added), PERSISTENT blocks GARBAGE COLLECT and UNINSTALLER; seven CAP effects and `cap_blocked` (JACK OUT limits), `random_cap_id` (60/30/10), `grant_random_cap` (completion CAP on every full clear; full rack → `cap_offer` / `take_cap_offer`), Uplink shelf weighted. Data: TRACER (DEAD CODE, PERSISTENT, new text), MEMORY (DEAD CODE), seven CAP records. Presentation: TRACER INSERTED flyout and the card flying to DECK; strike lamps, MASK OFF / LOCKDOWN triggers and the strike pixel step removed; NUL/REM NR-206 / NR-208 retired; CAP RACK FULL window shared by the Uplink and the reward screen. Rules owners and references reconciled (HANDOFF lists them). Tests: new `test_spec_trace_caps` 64/0 (in CI); updated `test_game`, `test_csa_cards`, `test_uplink_map`, `test_arch_v2_batch3`/`batch4`, `test_arch_v2_parity`, `test_halcyon_reveal`, `test_spec_ghostware`, `test_spec_rules_20261129`, `test_ui_protocol_001`, `test_ui_typo_002`, `synergy_cases`, `tests/python/test_csa_cards.py`. All 32 headless scripts in the CI list pass with no script errors; `SIM=1` and `SIM=1 SIM_ONLY=RIOT` pass; Python checks (card validation, generated docs, map export, Node scan, 88 unit tests) pass. LOYALTY PROGRAM avatars (designer, same session): the images didn't reach the container; waiting for them.
+
+## 2026-11-29 — LOYALTY-AVATAR-001 (Claude Code)
+
+Designer: "add loyalty program ICE images to the build". Three WebP attachments (1254 / 1024 px, square) downscaled to 576 px (Lanczos) as `avatars/LOYALTY_PROGRAM_{cheery,wary,lethal}.png`; manifest rows with source and output hashes. A LOYALTY PROGRAM encounter shows the matching file at CHEERY, WARY and LETHAL. The headless suite and the V2 fixtures that show ICE avatars were run before the commit.
+
+## 2026-11-29 — CAPS-003: the 20% CAP drop after BREACH (Claude Code)
+
+Designer: "add the 20% drop, use the CAP RACK FULL window, include HEARTH." `Game` rolls `BREACH_CAP_DROP` (0.2) at every BREACH and gives a random weighted CAP (`grant_random_cap`); a full rack makes it an offer, and further offers queue (`cap_offer_queue`); END TURN leaves an unresolved offer behind. The V2 encounter shows the Uplink's CAP RACK FULL window when an offer is waiting, and a gold "CAP: name" notice at the rack (`CAP_DROP` event). Spec: `test_spec_trace_caps` 73/0 (rate about 20% over 1000 BREACHes, full-rack offer, THE HEARTH's drop then its completion CAP, the queue). Docs: Core Rules §9.3, Uplink and CAPS §1, Master Design, HANDOFF.
+
+## 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 16 prepared (Claude Code)
+
+Designer: "loyalty moods are correct, prepare the next build". Step 1 of RELEASE-002: `config/version` 0.16.0-playtest.16; the selection screen reads HALCYON PLAYTEST 16; the bundled guide gains a Playtest 16 section (Rustlers ECHO and RIOT, TRACE-002, the twelve CAPS and CAP rewards and drops, THE HEARTH, the V6 map and EASTER EGG, the Uplink, RAM on cards, LOYALTY PROGRAM avatars) and its older strike / LOCKDOWN / stand-in lines are marked as changed; the core-loop checklist gains a Playtest 16 section; the full playtest checklist's strike rows read TRACERs. LOYALTY-AVATAR-001 moods confirmed by the designer. Checks: `test_arch_v2_app` 35/0, `test_pt14_feedback` 47/0, `test_game` 409/0, `test_halcyon_reveal` 419/0; card data VALID, generated docs in step, Node scan 0 findings. The full suite passed on the previous commit (`c88e3d1`). The prep commit is on the session branch `claude/dazzling-einstein-yrlx6h` (PR Punkwork/REDLINE#29); the cut follows once it is merged into `architecture-v2` and CI passes there.
+

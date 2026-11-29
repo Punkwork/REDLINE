@@ -86,7 +86,7 @@ VOID passives make a deadly ICE deadlier when you're careless: noticed, slow, or
 ### WATCHER: notices you, and gets worse the more it does
 | Ability | Rule | Power | Watch out for |
 |---|---|---|---|
-| **ALARM** | At TRACE 30 or more, this ICE's PULP subroutines deal +2. | 3 | Threshold 30, not 20: strike 1 resets TRACE to 20. Max 1 per encounter. |
+| **ALARM** | At TRACE 30 or more, this ICE's PULP subroutines deal +2. | 3 | Threshold 30, not 20: TRACE drops to 20 when it reaches 40 (TRACE-002). Max 1 per encounter. |
 | **WATCHER** *(in slice: DOORBELL CAM)* | Whenever you play a CLOAK card: TRACE 1. | 2 | 4 of the Generalist's 12 starter cards are CLOAK, so it taxes their only defence. One per encounter. |
 
 ### SIPHON: drains the loot while you're still inside

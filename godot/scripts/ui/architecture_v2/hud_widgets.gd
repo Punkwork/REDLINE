@@ -775,13 +775,11 @@ static func draw_group_glyph(ci: CanvasItem, kind: String, c: Vector2, s: float,
 			ci.draw_circle(Vector2(rr.position.x + rr.size.x - s * 0.10, rr.position.y + rr.size.y / 2.0), s * 0.045, col)
 
 ## ARCH-V2-006a/c/g/h: the all-seeing eye in the top-left corner. Its lens is the HOSTILE REVEAL
-## alarm lamp: cool green with no reveal to near-neon red at full reveal, subtle. Three strike lamps
-## sit under it; at LOCKDOWN all three burn red with a lock mark. Hover/focus: tier, Node, reveal,
-## strikes, and the KEY LEGEND. Uses chassis/V2_EYE.png (white iris, tinted here) when it lands.
+## alarm lamp: cool green with no reveal to near-neon red at full reveal, subtle. Hover/focus: tier, Node,
+## reveal and the KEY LEGEND. Uses chassis/V2_EYE.png (white iris, tinted here) when it lands.
+## TRACE-002 (designer 2026-11-29): the strike lamps and the LOCKDOWN mark are gone with the strikes.
 class EyeLamp extends Explained:
 	var reveal := 0.0          # 0..1 hostile reveal (VisibleStateAdapter.hostile_reveal)
-	var strikes := 0
-	var lockdown := false
 	var reduced_motion := false
 	var t := 0.0
 	var art: Texture2D
@@ -795,8 +793,8 @@ class EyeLamp extends Explained:
 		t += d; queue_redraw()
 	func lens_colour() -> Color:
 		return COOL.lerp(HOT, clampf(reveal, 0.0, 1.0))
-	func set_state(r: float, st: int, lock: bool) -> void:
-		reveal = r; strikes = st; lockdown = lock
+	func set_state(r: float) -> void:
+		reveal = r
 		set_process(not reduced_motion)   # the red pupil always pulses (designer 2026-11-26 21:17)
 		queue_redraw()
 	func _draw() -> void:
@@ -827,18 +825,6 @@ class EyeLamp extends Explained:
 		draw_circle(c, r * 0.13, Color(1.0, 0.1, 0.1, 0.22 * beat))
 		draw_circle(c, r * 0.075, Color(1.0, 0.12, 0.12, 0.55 + 0.45 * beat))
 		draw_circle(c + Vector2(-r * 0.02, -r * 0.025), r * 0.025, Color(1, 0.8, 0.8, 0.8 * beat))
-		# Strike lamps.
-		var lr := 5.5
-		for k in 3:
-			var p := Vector2(size.x / 2.0 + (k - 1) * 18.0, size.y - 11.0)
-			var lit := lockdown or k < strikes
-			draw_circle(p, lr + 1.5, Color("#1A1210"))
-			draw_circle(p, lr, (Color("#FF3030") if lockdown else Color("#FFB32E")) if lit else Color("#3A2A22"))
-			if lit: draw_circle(p, lr * 2.0, Color(Color("#FF3030") if lockdown else Color("#FFB32E"), 0.18))
-		if lockdown:
-			var lp := Vector2(size.x / 2.0 + 32.0, size.y - 12.0)
-			draw_rect(Rect2(lp + Vector2(-4, -1), Vector2(8, 7)), Color("#FF3030"))
-			draw_arc(lp + Vector2(0, -1), 3.0, PI, TAU, 10, Color("#FF3030"), 1.6, true)
 		if has_focus(): draw_arc(c, r + 3.0, 0, TAU, 40, VasTokens.FOCUS, 2.5, true)
 
 ## ARCH-V2-006b: the Ghostware reel. One Ghostware shows in the window; the up/down arrows beside it

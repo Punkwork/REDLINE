@@ -39,7 +39,7 @@ func _initialize() -> void:
 	synergy_scripts()
 	reprise()
 	lifecycle_two_layers()
-	lifecycle_three_layers_lockdown()
+	lifecycle_three_layers()
 	early_exit()
 	fatal_parting_shot()
 	rewards_and_fixture()
@@ -388,21 +388,22 @@ func lifecycle_two_layers() -> void:
 	g.end_turn()
 	check(g.phase == "REWARD" and g.rack.is_empty() and where(g, p4) == "discard", "last layer: Protocols expire to discard before the reward")
 
-func lifecycle_three_layers_lockdown() -> void:
+func lifecycle_three_layers() -> void:
 	var g := node_game(3)
 	var prog := give(g, "FORTRESS_ICEPICK")
 	g.play_card(prog.uid)
 	var p1 := deploy(g, "OVERCLOCK")
-	g.lockdown = true   # forced progression
 	breach(g)
 	g.end_turn()
-	check(g.layer == 1 and g.phase != "DEEPER", "LOCKDOWN: straight into layer 2")
-	check(g.rack.is_empty() and count_uid(g, p1.uid) == 1 and where(g, p1) != "rack", "LOCKDOWN progression expires the Protocol once")
-	check(where(g, prog) == "installed", "the PROGRAM persists through LOCKDOWN")
+	g.go_deeper()   # TRACE-002: no LOCKDOWN; the Rustler goes deeper
+	check(g.layer == 1 and g.phase != "DEEPER", "going deeper: layer 2")
+	check(g.rack.is_empty() and count_uid(g, p1.uid) == 1 and where(g, p1) != "rack", "going deeper expires the Protocol once")
+	check(where(g, prog) == "installed", "the PROGRAM persists into layer 2")
 	prepare(g)
 	var p2 := deploy(g, "ADAPTIVE_DEFENCE")
 	breach(g)
 	g.end_turn()
+	g.go_deeper()
 	check(g.layer == 2 and g.rack.is_empty() and count_uid(g, p2.uid) == 1, "layer 3 of 3: the RACK resets again")
 	check(where(g, prog) == "installed", "the PROGRAM persists into layer 3")
 

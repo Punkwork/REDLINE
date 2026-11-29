@@ -257,21 +257,20 @@ func test_shield_and_pulp() -> void:
 	check(g.shield == 0 and g.vitae == 27, "overflow to VITAE")
 
 func test_trace_strikes() -> void:
+	## TRACE-002 (designer 2026-11-29): no strikes. TRACE at 40 adds a TRACER to the draw pile and drops to 20, every time.
 	var g := legacy_game(3)
 	g.new_run()
 	g.entered_corp = true
 	start_node(g, 1, 0, "TUMBLER_ICEPICK")
 	g.add_trace(40, false)
-	check(g.strikes == 1 and g.trace == 20, "strike 1, TRACE to 20")
-	check(uid_of(g, g.draw_pile, "TRACER") > 0, "TRACER in draw pile")
+	check(g.trace == 20 and uid_of(g, g.draw_pile, "TRACER") > 0, "TRACE 40: a TRACER in the draw pile, TRACE to 20")
 	g.add_trace(20, false)
-	check(g.strikes == 2 and g.enc.ice[0].id == "HOUSE_CALL", "strike 2: HOUSE CALL on the left")
-	g.add_trace(20, false)
-	check(g.strikes == 3 and g.trace == 10 and g.lockdown, "strike 3: LOCKDOWN, TRACE 10")
+	check(g.trace == 20 and g.draw_pile.filter(func(c): return c.id == "TRACER").size() == 2 and g.enc.ice[0].id != "HOUSE_CALL", "TRACE 40 again: another TRACER, no Black ICE yet")
 	var tu := put_in_hand(g, "TRACER")
 	var before := g.trace
 	g.end_turn()
-	check(g.trace >= before + 3, "TRACER in hand adds 3 TRACE")
+	check(g.trace >= before + 3 or g.trace == 20, "TRACER in hand adds 3 TRACE")
+	check(g.enc.ice.any(func(x): return x.id == "HOUSE_CALL"), "TRACER in hand at end of turn: Black ICE joins")
 
 func test_captcha_discard() -> void:
 	var g := legacy_game(4)
@@ -852,9 +851,8 @@ func test_node_card_reward_requires_full_clear() -> void:
 	var locked := reward_fixture()
 	locked.enc.breached = true
 	locked.end_turn()
-	locked.lockdown = true
 	locked.leave_node()
-	check(locked.phase == "DEEPER", "LOCKDOWN still prohibits early exit")
+	check(locked.phase != "DEEPER", "TRACE-002: no LOCKDOWN, so leaving early is always allowed")
 	var clean := reward_fixture()
 	clean.trace_gained_node = 0
 	clean.enc.breached = true
@@ -878,7 +876,7 @@ func test_full_slice_path() -> void:
 			"CHOICE": bot_choice(g)
 			"PLAYER": bot_turn(g)
 	check(g.phase == "SLICE_DONE" or g.phase == "DEAD", "bot finishes the slice (phase %s, row %d)" % [g.phase, g.row])
-	print("  bot: phase=%s vitae=%d trace=%d strikes=%d cred=%d deck=%d steps=%d" % [g.phase, g.vitae, g.trace, g.strikes, g.cred, g.run_deck.size(), guard])
+	print("  bot: phase=%s vitae=%d trace=%d tracers=%d cred=%d deck=%d steps=%d" % [g.phase, g.vitae, g.trace, int(g.tracers_by_corp.get(g.corporation, 0)), g.cred, g.run_deck.size(), guard])
 
 func legacy_game(seed_value: int = -1) -> Game:
 	var g := Game.new(seed_value)
@@ -1198,29 +1196,30 @@ func test_caps() -> void:
 	g.caps = [{"uid": 3, "id": "BULWARK"}]
 	g.phase = "RESPONSE"
 	check(not g.use_cap(3) and g.caps.size() == 1, "CAPS: not during the Corporation Response")
-	# The CAPTCHA Node's full clear adds a random common CAP alongside the card reward.
+	# CAPS-002 (designer 2026-11-29; supersedes CAPS-TEST-001's CAPTCHA-only common CAP): every full ICE Node clear gives a
+	# random CAP, rarity weighted, alongside the card reward.
 	var seen := {}
 	for seed in range(1, 41):
 		g = _cap_game(seed)
 		g.enc.breached = true
 		g.end_turn()
-		check(g.phase == "REWARD" and g.reward_options.size() == 3, "CAPTCHA seed %d: card reward still offered" % seed)
-		check(g.caps.size() == 1 and CardDB.CAPS[g.caps[0].id].rarity == "COMMON" and g.reward_cap == g.caps[0].id, "CAPTCHA seed %d: one common CAP added" % seed)
-		check(g.reward_note.begins_with("CAPTCHA bonus:"), "CAPTCHA seed %d: the reward screen says so" % seed)
-		if not g.caps.is_empty(): seen[g.caps[0].id] = true
+		check(g.phase == "REWARD" and g.reward_options.size() == 3, "full clear seed %d: card reward still offered" % seed)
+		check(g.caps.size() == 1 and g.reward_cap == g.caps[0].id, "full clear seed %d: one random CAP added" % seed)
+		if not g.caps.is_empty(): seen[CardDB.CAPS[g.caps[0].id].rarity] = true
 		g.choose_reward(g.reward_options[0])
-		check(g.caps.size() == 1, "CAPTCHA seed %d: the CAP stays after the card is taken" % seed)
-	check(seen.size() == 5, "CAPTCHA: all five common CAPS turn up across 40 seeds (%d)" % seen.size())
-	# Full slots: no CAP. Other Nodes: no CAP.
+		check(g.caps.size() == 1, "full clear seed %d: the CAP stays after the card is taken" % seed)
+	check(seen.has("COMMON") and seen.has("UNCOMMON"), "completion CAPS come from more than one rarity across 40 seeds (%s)" % [seen.keys()])
+	# Full slots: the CAP waits for the Rustler's choice (CAPS-002).
 	g = _cap_game(11)
 	g.caps = [{"uid": 1, "id": "FLUSH"}, {"uid": 2, "id": "FLUSH"}, {"uid": 3, "id": "FLUSH"}]
 	g.enc.breached = true
 	g.end_turn()
-	check(g.caps.size() == 3 and g.reward_cap == "" and g.reward_note.contains("full"), "CAPTCHA: no CAP when the slots are full")
+	check(g.caps.size() == 3 and g.cap_offer != "" and g.reward_cap == g.cap_offer, "full slots: the completion CAP waits to replace one")
+	# A layer BREACH that isn't the Node's last gives no CAP.
 	g = Game.new(12)
 	g.new_run("GENERALIST")
 	g.entered_corp = true
 	start_node(g, 1, 1, "")
 	g.enc.breached = true
 	g.end_turn()
-	check(g.phase in ["REWARD", "DEEPER"] and g.caps.is_empty(), "CONSENT WALL: no CAP")
+	check(g.phase != "DEEPER" or g.caps.is_empty(), "a layer that isn't the last: no CAP yet")

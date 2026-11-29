@@ -63,7 +63,7 @@ func snapshot(g: Game) -> Dictionary:
 	return {"rng": g.rng.state, "hand": g.hand.map(func(c): return int(c.uid)), "draw": g.draw_pile.map(func(c): return int(c.uid)),
 		"discard": g.discard.size(), "vitae": g.vitae, "max": g.max_vitae, "trace": g.trace, "shield": g.shield, "bw": g.bw,
 		"cred": g.cred, "turn": int(g.enc.get("turn", -1)), "phase": g.phase, "reserve": int(g.enc.get("reserve", -1)),
-		"ice": g.enc.ice.map(func(i): return [String(i.id), int(i.get("str_mod", 0))]), "strikes": g.strikes, "log": g.log.size(),
+		"ice": g.enc.ice.map(func(i): return [String(i.id), int(i.get("str_mod", 0))]), "tracers": g.tracers_by_corp.duplicate(), "log": g.log.size(),
 		"rewards": str(g.get("reward_cards") if "reward_cards" in g else "")}
 
 func run() -> void:

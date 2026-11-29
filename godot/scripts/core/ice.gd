@@ -76,6 +76,19 @@ const DEFS := {
 		"signature": "FOND_MEMORIES",
 		"subs": [[{"k": "PULP", "v": 3}], [{"k": "TRACE", "v": 2}, {"k": "INSERT", "card": "SPAM", "to": "draw", "v": 1}],
 			[{"k": "HARDEN", "v": 1}], [{"k": "PULP", "v": 4}], [{"k": "DEADLOCK", "v": 2}]]},
+	# HEARTH-001 (designer brief 2026-11-29; ICE-007 identity, GUARD-001): HALCYON's Central Node, one layer, three ICE left
+	# to right. First-playtest printed values, no tier-wide increase. SMART SPEAKER's SPAM and TRACE are separate keys.
+	# THERMOSTAT S2 is GUARD 3, linked to THE HEARTH's 4th key (pool index 3): breaking that key while GUARD is active and
+	# unbroken costs one immediate PULP 3 (Game._guard_check); GUARD never fires on its own. THE HEARTH: standard VOID
+	# reveal; S1's DISCARD needs some of S1's own TRACE to land (RIDER-001); S3 and S4 are separate one-break DEADLOCKs.
+	# "breach_heal": surviving the BREACH sets VITAE to max once. Recharge periods are an interpretation (RECHARGE-001's
+	# 4–5 for the hardest ICE, neighbours different); ICE-007's THERMOSTAT boost and HEARTH growth are replaced.
+	"SMART_SPEAKER": {"name": "SMART SPEAKER", "type": "TUMBLER", "str": 3, "tier": "BOSS", "recharge": 4, "slots": 2,
+		"subs": [[{"k": "INSERT", "card": "SPAM", "to": "draw", "v": 1}], [{"k": "TRACE", "v": 2}]]},
+	"THERMOSTAT": {"name": "THERMOSTAT", "type": "TUMBLER", "str": 3, "tier": "BOSS", "recharge": 5, "slots": 2,
+		"subs": [[{"k": "PULP", "v": 2}], [{"k": "GUARD", "v": 3, "link": "THE_HEARTH", "link_sub": 3}]]},
+	"THE_HEARTH": {"name": "THE HEARTH", "type": "VOID", "str": 6, "tier": "BOSS", "recharge": 4, "breach_heal": true,
+		"subs": [[{"k": "TRACE", "v": 3, "then": [{"k": "DISCARD", "v": 1}]}], [{"k": "PULP", "v": 3}], [{"k": "DEADLOCK"}], [{"k": "DEADLOCK"}]]},
 	# CONSISTENCY-001a (designer 2026-11-27): experimental. CHAIN_PULP fires off the Rustler's CHAIN bonus, and CHAIN is parked
 	# (CHAIN-PARK-001); not on any map until redesigned. ICE data moves to a canonical record in CSA-07.
 	"PATTERN_ANALYSIS": {"name": "PATTERN ANALYSIS", "status": "experimental", "type": "VOID", "str": 4, "tier": "T2", "recharge": 5, "ability": "CHAIN_PULP", "subs": [[{"k": "PULP", "v": 3}], [{"k": "DEADLOCK"}]]},
@@ -98,6 +111,10 @@ const MAP := [
 
 ## MEMORY-LANE-001: each corporation's row-9 mini-boss (one layer, its one ICE). Only HALCYON's is built.
 const MINIBOSS := {"HALCYON": "MEMORY_LANE"}
+## HEARTH-001: each corporation's Central Node (row 16): one layer, its ICE left to right. Only HALCYON's is built.
+const BOSS := {"HALCYON": {"name": "THE HEARTH", "ice": ["SMART_SPEAKER", "THERMOSTAT", "THE_HEARTH"]}}
+## HEARTH-001: CRED for surviving the boss's PARTING SHOT, once, on top of extraction and the normal rewards.
+const BOSS_VICTORY_CRED := {"HALCYON": 100}
 ## FOND MEMORIES (MINIBOSS-002 working values): every FOND_EVERY-th completed Corporation Response, FOND_CARDS
 ## MEMORY cards go into the draw pile. MEMORY in hand at the end of your turn: −MEMORY_SHIELD SHIELD each.
 const FOND_EVERY := 2
@@ -113,7 +130,8 @@ const TIER2 := ["SMART_LOCK", "PANIC_ROOM", "LOYALTY_PROGRAM", "FIRMWARE_UPDATE"
 ## with PACE-008's +50% per layer; each layer's reserve is round(base × a factor between 1 − SPREAD and 1 + SPREAD),
 ## rolled once per run when the map is built. The Opening Node is fixed. A stand-in Mini-Boss or boss shares its
 ## base across its layers. The four-row slice map (IceDB.MAP, the test default) keeps its fixed reserves.
-const RESERVE := {"OPENING": 23, "T1": [15, 23], "T2": [23, 30], "MINIBOSS": 53, "BOSS": 53}
+## HEARTH-001: THE HEARTH's single-layer baseline is 80 (64–96 after the roll).
+const RESERVE := {"OPENING": 23, "T1": [15, 23], "T2": [23, 30], "MINIBOSS": 53, "BOSS": 80}
 const RESERVE_SPREAD := 0.2
 
 ## PULP-002: PULP curves, on the harder FORTRESSES (COOKIE WALL: B; TERMS OF SERVICE: C). A is defined for later ICE.

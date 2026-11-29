@@ -14,7 +14,7 @@ const STRAIN_TIP := {"ROT": "Each ROT: −1 STR.", "SCRAMBLE": "Each SCRAMBLE: t
 	"WORM": "WORM: on your turn, remove 2 WORM from this ICE to break 1 of its subroutines (your choice)."}
 const TYPE_COL := {"PROGRAM": Color("#4fd2ff"), "SCRIPT": Color("#e6ebf2"), "PROTOCOL": Color("#7ee081"), "BLOATWARE": Color("#b08a5a")}
 const RARITY_COL := {"COMMON": Color("#c9d3df"), "UNCOMMON": Color("#5aa8ff"), "RARE": Color("#ffb020"), "STARTER": Color("#6c7787"), "BLOAT": Color("#b08a5a")}
-const PRIORITY := ["EV-35", "EV-16", "EV-15", "EV-14", "EV-02", "EV-01", "EV-03", "EV-04", "EV-18", "EV-07", "EV-13",
+const PRIORITY := ["EV-35", "EV-15", "EV-14", "EV-02", "EV-01", "EV-03", "EV-04", "EV-18", "EV-07", "EV-13",
 	"EV-08", "EV-27", "EV-28", "EV-11", "EV-12", "EV-09", "EV-10", "EV-17", "EV-05", "EV-21", "EV-26", "EV-06", "EV-37", "EV-39"]
 const KONAMI := [KEY_UP, KEY_UP, KEY_DOWN, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_LEFT, KEY_RIGHT, KEY_B, KEY_A]
 
@@ -545,9 +545,9 @@ func refresh() -> void:
 		_show_inspect("")
 
 	var map_active := use_v2 and g.phase == "MAP" and g.map_seed >= 0
-	var uplink_active := g.phase == "UPLINK" or g.phase == "NODE_ROOM"
+	var uplink_active := g.phase in ["UPLINK", "NODE_ROOM", "EASTER_EGG"]   # EASTER-EGG-001: the room screen
 	_show_screens(map_active, uplink_active)
-	var friendly_active := not g.enc.is_empty() and g.phase not in ["SELECT", "MAP", "SAFEHOUSE", "DEAD", "SLICE_DONE", "UPLINK", "NODE_ROOM"]
+	var friendly_active := not g.enc.is_empty() and g.phase not in ["SELECT", "MAP", "SAFEHOUSE", "DEAD", "SLICE_DONE", "UPLINK", "NODE_ROOM", "EASTER_EGG"]
 	var v2_active := friendly_active and v2 != null
 	if not v2_active:
 		_detect_tumbles()
@@ -601,11 +601,15 @@ func _show_screens(map_active: bool, uplink_active: bool) -> void:
 	if map_active and node_map == null:
 		node_map = NodeMapScreen.new(); node_map.name = "NodeMap"; add_child(node_map); move_child(node_map, overlay.get_index())
 		node_map.node_chosen.connect(func(idx): g.enter_node(idx); refresh())
-	var room_active := uplink_active and g.phase == "NODE_ROOM"
+	var room_active := uplink_active and g.phase in ["NODE_ROOM", "EASTER_EGG"]
 	uplink_active = uplink_active and g.phase == "UPLINK"
 	if room_active and node_room == null:
 		node_room = NodeRoomScreen.new(); node_room.name = "NodeRoom"; add_child(node_room); move_child(node_room, overlay.get_index())
-		node_room.leave_requested.connect(func(): g.leave_room(); refresh())
+		node_room.leave_requested.connect(func():
+			if g.phase == "EASTER_EGG": g.claim_easter_egg()   # nothing left to give: CONTINUE
+			else: g.leave_room()
+			refresh())
+		node_room.claim_requested.connect(func(): g.claim_easter_egg(); refresh())
 	if node_room:
 		node_room.visible = room_active
 		if room_active: node_room.attach(g)
@@ -661,7 +665,7 @@ func _handle_events() -> void:
 func _speak_event(e: Dictionary) -> void:
 	var ctx := {"punch_cards": g.punch_cards, "corp": e.get("corp", g.corporation), "bloat": e.get("card", last_bloat), "rest": "SAFEHOUSE"}
 	if e.t == "EV-35":
-		ctx["cause"] = "TRACE" if g.lockdown else ""
+		ctx["cause"] = ""   # TRACE-002: no LOCKDOWN any more
 	var line := nr.pick(e.t, ctx)
 	if line.is_empty():
 		return
@@ -722,11 +726,6 @@ func _build_hud() -> void:
 	bar.custom_minimum_size = Vector2(240, 22)
 	tb.add_child(bar)
 	tb.add_child(_lbl(" TRACE %d / 40" % g.trace, 15, RIcon.COL.TRACE))
-	var sp := HBoxContainer.new()
-	for i in 3:
-		sp.add_child(_lbl("●" if i < g.strikes else "○", 15, RIcon.COL.PULP if i < g.strikes else DIM))
-	tb.add_child(_lbl("  STRIKES ", 12, DIM))
-	tb.add_child(sp)
 	hud.add_child(tb)
 	hud.add_child(_stat("CRED", str(g.cred)))
 	if not g.installed.is_empty():
@@ -784,8 +783,6 @@ func _build_info() -> void:
 	info.add_child(rh)
 	if g.enc.breached:
 		info.add_child(_lbl("BREACHED", 18, Color("#58f29a")))
-	if g.lockdown:
-		info.add_child(_lbl("LOCKDOWN", 18, RIcon.COL.PULP))
 
 func _build_rig() -> void:
 	_clear(rig)
@@ -1551,9 +1548,10 @@ func _build_overlay() -> void:
 				"field_kit": _overlay_options("FIELD KIT", "Choose a PROGRAM from your draw pile.", g.pending.options, g.draw_pile, func(u): g.choose(u); refresh())
 				"cache": _overlay_options(g.pending.get("title", "DEAD AIR"), g.pending.get("description", "Choose a card to CACHE: it stays in your hand at the end of your turn."), g.pending.options, g.hand, func(u): g.choose(u); refresh())
 		"DEEPER": _overlay_deeper()
+		"PAYLOAD": _overlay_payload()
 		"REWARD": _overlay_reward()
 		"SAFEHOUSE", "DEAD_DROP": _overlay_safehouse()
-		"SLICE_DONE": _overlay_end("SLICE COMPLETE", "You made it through HALCYON's first rows.\nVITAE %d · CRED %d · TRACE %d · strikes %d · deck %d cards" % [g.vitae, g.cred, g.trace, g.strikes, g.run_deck.size()])
+		"SLICE_DONE": _overlay_end("SLICE COMPLETE", "You made it through HALCYON's first rows.\nVITAE %d · CRED %d · TRACE %d · deck %d cards" % [g.vitae, g.cred, g.trace, g.run_deck.size()])
 
 func _confirm_end_run() -> void:
 	if responding or spinning:
@@ -1693,6 +1691,31 @@ func _overlay_deeper() -> void:
 	v.add_child(h)
 	v.add_child(_lbl("VITAE %d · TRACE %d / 40 · CRED %d" % [g.vitae, g.trace, g.cred], 14, DIM))
 
+## HEARTH-001 (Core Rules §10.2): the Central Node's payload, an encrypted data core: choose 1 of 3 Ghostware, active at once.
+func _overlay_payload() -> void:
+	var v := _dim_box("PAYLOAD · ENCRYPTED DATA CORE", "Choose 1 Ghostware. It is active at once, for the rest of the run.\n" + g.reward_note, 1100)
+	var row := HBoxContainer.new(); row.name = "PayloadRow"
+	row.add_theme_constant_override("separation", 18)
+	v.add_child(row)
+	for id in g.payload_options:
+		var d: Dictionary = CardDB.GHOSTWARE[id]
+		var col := VBoxContainer.new(); col.custom_minimum_size = Vector2(320, 0)
+		row.add_child(col)
+		var art := "res://assets/concept/ghostware/GW_%s.png" % id
+		var t := TextureRect.new(); t.custom_minimum_size = Vector2(120, 120)   # the same box with or without art, so columns align
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		if ResourceLoader.exists(art): t.texture = load(art)
+		col.add_child(t)
+		col.add_child(_lbl(String(d.name), 20, Color("#ffd27a")))
+		col.add_child(_lbl(("%s GHOSTWARE" % String(d.get("set", ""))) if String(d.get("set", "")) != "GENERAL" else "GENERAL GHOSTWARE", 12, DIM))
+		var txt := _lbl(String(d.get("text", "")), 13, TEXT); txt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; txt.custom_minimum_size = Vector2(300, 0)
+		col.add_child(txt)
+		var b := Button.new(); b.name = "Payload_" + String(id); b.text = "TAKE"; b.custom_minimum_size = Vector2(200, 48)
+		var gid: String = id
+		b.pressed.connect(func(): g.choose_payload(gid); refresh())
+		col.add_child(b)
+	v.add_child(_lbl("VITAE %d / %d · TRACE %d · CRED %d" % [g.vitae, g.max_vitae, g.trace, g.cred], 14, DIM))
+
 func _overlay_reward() -> void:
 	var odds := g.reward_odds(g.layers_cleared)
 	var sub := "Choose 1 card to add to your deck, or skip. Odds after %d layer%s (common / uncommon / rare): %s." % [g.layers_cleared, "" if g.layers_cleared == 1 else "s", "%d / %d / %d" % odds]
@@ -1700,7 +1723,7 @@ func _overlay_reward() -> void:
 		sub += "\n" + g.reward_note
 	var v := _dim_box("CARD REWARD", sub, 900)
 	if g.reward_cap != "":
-		# CAPS-TEST-001: the CAPTCHA bonus CAP, already in the rack: the vial and its effect.
+		# CAPS-002: the completion CAP (random, rarity weighted): the vial and its effect.
 		var cap_row := HBoxContainer.new()
 		cap_row.name = "RewardCap"
 		cap_row.add_theme_constant_override("separation", 12)
@@ -1714,13 +1737,23 @@ func _overlay_reward() -> void:
 			cap_row.add_child(vial)
 		var cap_text := VBoxContainer.new()
 		cap_text.alignment = BoxContainer.ALIGNMENT_CENTER
-		cap_text.add_child(_lbl("CAP ADDED: " + String(CardDB.CAPS[g.reward_cap].name), 18, Color("#ffd27a")))
+		cap_text.add_child(_lbl(("CAP OFFERED (rack full): " if g.cap_offer != "" else "CAP ADDED: ") + String(CardDB.CAPS[g.reward_cap].name), 18, Color("#ffd27a")))
 		cap_text.add_child(_lbl(String(CardDB.CAPS[g.reward_cap].text) + "  Single use, 0 BW, any time in your turn.", 13, TEXT))
 		cap_row.add_child(cap_text)
 		v.add_child(cap_row)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
 	v.add_child(row)
+	# CAPS-002: a rewarded CAP with the rack full waits here: the Uplink's CAP RACK FULL window, over the reward.
+	if g.cap_offer != "":
+		var shade := ColorRect.new(); shade.name = "CapRackShade"; shade.color = Color(0, 0, 0, 0.55)
+		shade.set_anchors_preset(Control.PRESET_FULL_RECT); shade.mouse_filter = Control.MOUSE_FILTER_STOP
+		overlay.add_child(shade)
+		var win := UplinkRoom.cap_rack_full_window(g.cap_offer, g.caps, func(uid: int): g.take_cap_offer(uid); refresh(),
+			func(): g.take_cap_offer(-1); refresh(), "LEAVE IT")
+		overlay.add_child(win)
+		win.reset_size()
+		win.position = (overlay.size - win.get_combined_minimum_size()) / 2.0
 	for id in g.reward_options:
 		var offer := VBoxContainer.new()
 		row.add_child(offer)
@@ -1772,8 +1805,12 @@ func _overlay_safehouse() -> void:
 	v.add_child(_carbon_button())
 
 func _overlay_select() -> void:
-	var v := _dim_box("CHOOSE YOUR RUSTLER", "Same stats for all: 30 VITAE, 4 BW, DRAW 6, 4 RAM. They differ by deck and ORIGIN Ghostware.", 1360)
-	v.add_child(_lbl("HALCYON PLAYTEST 15 · CORE LOOP · " + str(ProjectSettings.get_setting("application/config/version", "")), 12, DIM))
+	# STRIP-001 offered the Generalist only; RIOT-SELECT-001 and ECHO-SELECT-001 (designer 2026-11-29) add RIOT and ECHO.
+	var roster: Array = ["GENERALIST", "ECHO", "RIOT"] if Game.CORE_LOOP else ["GENERALIST", "ECHO", "RIOT", "VECTOR"]
+	# ECHO-SELECT-001: three or more portraits beside the settings column need a wider dialog and narrower cards.
+	var card_w := 320 if roster.size() <= 2 else 280
+	var v := _dim_box("CHOOSE YOUR RUSTLER", "Same stats for all: 30 VITAE, 4 BW, DRAW 6, 4 RAM. They differ by deck and ORIGIN Ghostware.", 1360 if roster.size() <= 2 else 1500)
+	v.add_child(_lbl("HALCYON PLAYTEST 16 · CORE LOOP · " + str(ProjectSettings.get_setting("application/config/version", "")), 12, DIM))
 	# PT14-FB-001 (2): settings (and the ad that knows you) in a column beside the Rustler portraits, not stacked
 	# above and below them: with an ad the stacked screen ran past the bottom of the window.
 	var body := HBoxContainer.new(); body.name = "SelectBody"
@@ -1839,10 +1876,10 @@ func _overlay_select() -> void:
 	row.add_theme_constant_override("separation", 14)
 	row.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	body.add_child(row)
-	for who in (["GENERALIST"] if Game.CORE_LOOP else ["GENERALIST", "ECHO", "RIOT", "VECTOR"]):   # STRIP-001: Generalist only
+	for who in roster:
 		var r: Dictionary = CardDB.RUSTLERS[who]
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(320, 300)
+		b.custom_minimum_size = Vector2(card_w, 300)
 		b.clip_text = false
 		var col := VBoxContainer.new()
 		col.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -1856,12 +1893,12 @@ func _overlay_select() -> void:
 		for txt in ["\"%s\"" % r.quote, r.style]:
 			var l := _lbl(txt, 13, TEXT if txt == r.style else DIM)
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD
-			l.custom_minimum_size = Vector2(286, 0)
+			l.custom_minimum_size = Vector2(card_w - 34, 0)
 			col.add_child(l)
 		col.add_child(_lbl("ORIGIN · " + r.origin, 13, RIcon.COL.NULREM))
 		var ot := _lbl(r.origin_text, 12, Color("#a8d8b9"))
 		ot.autowrap_mode = TextServer.AUTOWRAP_WORD
-		ot.custom_minimum_size = Vector2(286, 0)
+		ot.custom_minimum_size = Vector2(card_w - 34, 0)
 		col.add_child(ot)
 		for c in col.get_children():
 			c.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1869,7 +1906,7 @@ func _overlay_select() -> void:
 		# quote, style and ORIGIN appear on an opaque panel while the card is hovered or focused.
 		var portrait_path := "res://assets/concept/rustlers/RUSTLER_%s.png" % who
 		if ResourceLoader.exists(portrait_path):
-			b.custom_minimum_size = Vector2(320, 400)
+			b.custom_minimum_size = Vector2(card_w, 400)
 			var portrait := TextureRect.new()
 			portrait.name = "Portrait"
 			portrait.texture = load(portrait_path)

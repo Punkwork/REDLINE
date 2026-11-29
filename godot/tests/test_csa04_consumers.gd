@@ -62,7 +62,7 @@ func test_inspector_consumers() -> void:
 		var m := VisibleStateAdapter.card_model(g, inst, "pick")
 		var im := CardDB.inspector_model(id)
 		if m.name != im.name or m.classification != im.classification or m.bw != im.costs.bw or m.cred != im.costs.cred \
-				or m.trace != im.costs.trace or m.flavor != im.flavour or m.art != im.art:
+				or m.trace != im.costs.trace or m.ram != im.costs.ram or m.flavor != im.flavour or m.art != im.art:
 			off.append(id)
 	check(off.is_empty(), "V2 card model equals the contract for every card (%d cards; off: %s)" % [CardDB.DEFS.size(), off])
 	# The shared inspector shows the contract's classification and rules for a hovered card.
@@ -74,6 +74,18 @@ func test_inspector_consumers() -> void:
 	k.show_card(cv)
 	var words := k.find_children("*", "Label", true, false).map(func(l): return String(l.text))
 	check(words.has("SCRIPT · EXPLOIT") and words.has(PROBE_004A), "the inspector shows the contract's classification and rules")
+	check(not words.any(func(w): return w.contains("RAM")), "RAM-UI-001: a SCRIPT's cost line names no RAM")
+	# RAM-UI-001: every PROGRAM's RAM (0 for RAM-granting HARDWARE) reaches the contract and the card model; the inspector names it.
+	var no_ram := []
+	for id in CardDB.DEFS:
+		if String(CardDB.DEFS[id].get("type", "")) != "PROGRAM": continue
+		var pm := VisibleStateAdapter.card_model(g, {"uid": 3, "id": id}, "pick")
+		if pm.ram != int(CardDB.DEFS[id].get("ram", 0)): no_ram.append(id)
+	check(no_ram.is_empty(), "RAM-UI-001: every PROGRAM carries its record's RAM to the card model (off: %s)" % [no_ram])
+	cv.set_model(VisibleStateAdapter.card_model(g, {"uid": 4, "id": "FORTRESS_ICEPICK"}, "pick"))
+	k.clear(); k.show_card(cv)
+	words = k.find_children("*", "Label", true, false).map(func(l): return String(l.text))
+	check(words.any(func(w): return w.ends_with("·  1 RAM")), "RAM-UI-001: the inspector's cost line shows FORTRESS ICEPICK's 1 RAM (%s)" % [words])
 	k.queue_free(); cv.queue_free()
 	for i in 2: await process_frame
 

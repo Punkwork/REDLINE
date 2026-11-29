@@ -110,12 +110,12 @@ func test_look() -> void:
 	p0._mood_prev = "wary"; p0._mood_now = "lethal"; p0._mood_age = 5.0
 	p0.reduced_motion = true; p0._process(0.0)
 	check(not p0.mood_pixel_on(), "reduced motion: no flicker")
-	# Music: present, follows the bleed, strike chime on a strike.
+	# Music: present, follows the bleed, the chime when a TRACER goes in.
 	check(sb.music != null and sb.music.stems.playing, "corporation music playing")
 	sb.reduced_motion = true
 	g.add_trace(40 - g.trace, false); sb.refresh(); sb._process(0.1)
-	check(sb.bleed >= float(AtomicDecoPunk.settings.bleed.cracking_start), "music bleed follows TRACE and strikes")
-	check(sb.music.chime.playing, "strike chime triggered")
+	check(sb.bleed >= float(AtomicDecoPunk.settings.bleed.cracking_start), "music bleed follows TRACE")
+	check(sb.music.chime.playing, "chime triggered when the TRACER goes in")
 	sb.queue_free(); await frames()
 
 
@@ -125,9 +125,9 @@ func test_rest() -> void:
 	sb.reduced_motion = true
 	g.trace = 25; sb.refresh()
 	var a := sb.graffiti_count()
-	g.strikes = 2; sb.refresh()
+	g._add_black_ice(); sb.refresh()   # TRACE-002: Mask off is a Black ICE in the encounter
 	check(a == 0 and sb.graffiti_count() == 0, "no graffiti on screen (removed for now)")
-	g.strikes = 0; g.trace = 0; sb.refresh()
+	g.enc.ice.pop_front(); g.trace = 0; sb.refresh()
 	# Signal barcodes (SIGNAL-002, were punch cards): in the eye's hover; an arrival drops onto the eye.
 	check(String(sb.eye.lines[1]).begins_with("Signal barcodes 0 / 3"), "eye hover counts Signal barcodes")
 	check(not String(sb.eye.lines[1]).to_lower().contains("punch"), "eye hover no longer says punch cards")

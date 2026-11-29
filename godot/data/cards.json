@@ -2053,13 +2053,15 @@
 			"bw": 0,
 			"rarity": "BLOAT",
 			"unplayable": true,
-			"text": "Can't be played. If TRACER is in your hand at the end of your turn: +3 TRACE.",
+			"persistent": true,
+			"text": "DEAD CODE. PERSISTENT. If TRACER is in your hand at the end of your turn: +3 TRACE, and Black ICE joins the encounter if there is none.",
 			"status": {
 				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
-				"ICE-004"
+				"ICE-004",
+				"TRACE-002"
 			],
 			"params_in_code": true
 		},
@@ -2951,7 +2953,7 @@
 			"bw": 0,
 			"rarity": "BLOAT",
 			"unplayable": true,
-			"text": "Can't be played. If MEMORY is in your hand at the end of your turn: −2 SHIELD.",
+			"text": "DEAD CODE. If MEMORY is in your hand at the end of your turn: −2 SHIELD.",
 			"status": {
 				"design": "approved",
 				"implementation": "implemented"
@@ -3029,6 +3031,108 @@
 			},
 			"decisions": [
 				"CAPS-TEST-001"
+			]
+		},
+		"JACK_OUT": {
+			"name": "JACK OUT",
+			"rarity": "UNCOMMON",
+			"price": 35,
+			"text": "Leave the encounter now and move forward. You keep banked CRED but get no card reward or Node completion reward. −5 TRACE. Not at the Central Node, after a BREACH, or while a Black ICE has an unbroken subroutine.",
+			"status": {
+				"design": "approved",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"UPL-002",
+				"UPL-003",
+				"CAPS-002",
+				"TRACE-002"
+			]
+		},
+		"REFRESH": {
+			"name": "REFRESH",
+			"rarity": "UNCOMMON",
+			"price": 35,
+			"text": "Discard your hand, then draw 5.",
+			"status": {
+				"design": "approved",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"UPL-002",
+				"CAPS-002"
+			]
+		},
+		"MEMORY_SPIKE": {
+			"name": "MEMORY SPIKE",
+			"rarity": "UNCOMMON",
+			"price": 35,
+			"text": "+2 RAM until the end of the Node.",
+			"status": {
+				"design": "approved",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"UPL-002",
+				"CAPS-002"
+			]
+		},
+		"STABILIZER": {
+			"name": "STABILIZER",
+			"rarity": "UNCOMMON",
+			"price": 35,
+			"text": "Prevent all CORTEX you would gain this encounter.",
+			"status": {
+				"design": "approved",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"UPL-002",
+				"CAPS-002"
+			]
+		},
+		"ZERO_DAY": {
+			"name": "ZERO-DAY",
+			"rarity": "RARE",
+			"price": 55,
+			"text": "Break 1 subroutine on any ICE, ignoring type and STR.",
+			"target": true,
+			"status": {
+				"design": "approved",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"UPL-002",
+				"CAPS-002"
+			]
+		},
+		"SYSTEM_RESTORE": {
+			"name": "SYSTEM RESTORE",
+			"rarity": "RARE",
+			"price": 55,
+			"text": "Remove all Bloatware from your hand, draw pile and discard pile.",
+			"status": {
+				"design": "approved",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"UPL-002",
+				"CAPS-002"
+			]
+		},
+		"NEW_IDENTITY": {
+			"name": "NEW IDENTITY",
+			"rarity": "RARE",
+			"price": 55,
+			"text": "Set TRACE to 0 and remove every TRACER from your hand, draw pile and discard pile.",
+			"status": {
+				"design": "approved",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"UPL-002",
+				"CAPS-002",
+				"TRACE-002"
 			]
 		}
 	},
