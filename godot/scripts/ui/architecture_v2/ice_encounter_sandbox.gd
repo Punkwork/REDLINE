@@ -140,7 +140,8 @@ var punch_arrival: Control
 var ad_copy: Label
 ## Announcements the response waits for (Build 12 waited for its strike overlay).
 ## UI-TYPO-002: LETHAL is no longer a flyout (its lens sits on the ICE), so nothing waits for it.
-const HOLD_FOR := ["corp_countermeasure", "mask_off", "lockdown"]
+## TRACE-002: MASK OFF and LOCKDOWN are no longer triggered (no strikes); TRACER INSERTED is waited for.
+const HOLD_FOR := ["corp_countermeasure", "tracer_inserted"]
 var nr_voice: VoiceQueue   # Playtest 13: queued; the app shell passes its own so both share one channel
 var voice_on := true
 ## Tests point this at a scratch file so they never touch the player's settings.
@@ -152,9 +153,11 @@ var last_events: Array = []
 ## eye's lamps with the red wash and NUL/REM.
 ## UI-TYPO-002 (M06, designer 2026-11-27): LETHAL has no global announcement (no flyout, no wash);
 ## its Cold Recognition lens shows on the affected ICE from the ICE model.
-const EVENT_FLYOUT := {"EV-15": "mask_off", "EV-16": "lockdown", "EV-07": "breached",
+## TRACE-002 (designer 2026-11-29): EV-14 is TRACE maxing out (a TRACER goes into the draw pile): TRACER INSERTED
+## and the card flying to DECK. EV-15 is Black ICE joining (a red wash). The strike flyouts are no longer triggered.
+const EVENT_FLYOUT := {"EV-14": "tracer_inserted", "EV-07": "breached",
 	"PARTING_SHOT": "parting_shot", "EV-09": "full_extraction"}
-const FLASH_EVENTS := {"EV-14": 0.30, "EV-15": 0.38, "EV-16": 0.45}
+const FLASH_EVENTS := {"EV-14": 0.30, "EV-15": 0.38}
 var ghost_reel: HudWidgets.GhostReel
 var cap_rack: HudWidgets.SlotRack
 var counters: HudWidgets.CounterStack
@@ -692,10 +695,10 @@ func refresh() -> void:
 	trace_gauge.set_value(game.trace)
 	var rev := VisibleStateAdapter.hostile_reveal(game)
 	eye.reduced_motion = reduced_motion
-	eye.set_state(rev, game.strikes, game.lockdown)
+	eye.set_state(rev)
 	eye.heading = VisibleStateAdapter.place_line(game)
-	eye.title = "LOCKDOWN" if game.lockdown else "THE EYE"
-	eye.lines = ["Hostile reveal %d%%. Strikes %d / 3%s." % [roundi(rev * 100.0), mini(game.strikes, 3), " · you can't leave this Node early" if game.lockdown else ""],
+	eye.title = "THE EYE"
+	eye.lines = ["Hostile reveal %d%%." % roundi(rev * 100.0),
 		"Signal barcodes %d / 3%s" % [game.punch_cards.size(), (": " + ", ".join(game.punch_cards)) if not game.punch_cards.is_empty() else ""], "KEY LEGEND"]
 	eye.picture = _punch_picture if not game.punch_cards.is_empty() else Callable()
 	## ARCH-V2-007c / F09: low VITAE (a quarter or less) makes the VITAE meter pulse red.
@@ -780,7 +783,8 @@ func _handle_events() -> void:
 		if t == "PARTING_SHOT" and int(e.get("fired", 0)) == 0: continue
 		if EVENT_FLYOUT.has(t): flyout.announce(EVENT_FLYOUT[t])
 		if FLASH_EVENTS.has(t) and not reduced_motion: _flash(FLASH_EVENTS[t])
-		if t in ["EV-14", "EV-15", "EV-16"]: music.play_strike()
+		if t in ["EV-14", "EV-15"]: music.play_strike()
+		if t == "EV-14": _tracer_arrives()
 		if t == "PUNCH_CARD": _punch_arrives(String(e.get("corp", game.corporation)))
 		# HEARTH-001: the GUARD hit rises from the GUARD key in PULP red (distinct from the PARTING SHOT forecast, which
 		# never includes it), with a short red wash; the BREACH heal rises from the VITAE meter in VITAE green.
@@ -805,7 +809,7 @@ func _on_events(list: Array) -> void:
 		if rank >= 0 and rank < best_rank: best_rank = rank; best = e
 	if best.is_empty() or game.phase == "DEAD": return
 	var ctx := {"punch_cards": game.punch_cards, "corp": best.get("corp", game.corporation), "bloat": best.get("card", ""), "rest": "SAFEHOUSE"}
-	if best.t == "EV-35": ctx["cause"] = "TRACE" if game.lockdown else ""
+	if best.t == "EV-35": ctx["cause"] = ""
 	say(nr.pick(String(best.t), ctx))
 
 func say(line: Dictionary) -> void:
@@ -879,7 +883,7 @@ func _rise(text: String, at: Vector2, col: Color, node_name: String) -> void:
 ## ARCH-V2-007b: PIXEL-TRACE-001 step from TRACE and strikes, with Build 12's transition (a short
 ## spike to coarser cells, then settle); instant under reduced motion.
 func _update_pixel() -> void:
-	var step := AtomicDecoPunk.pixel_step(game.trace, game.strikes, false)
+	var step := AtomicDecoPunk.pixel_step(game.trace, 0, false)
 	if step == pixel_target: return
 	var first := pixel_target.is_empty()
 	pixel_target = step
@@ -903,7 +907,7 @@ func _update_graffiti() -> void:
 	if not SHOW_GRAFFITI:
 		for c in graffiti.get_children(): graffiti.remove_child(c); c.queue_free()
 		return
-	var band := AdpCopy.band(AtomicDecoPunk.target(game.trace, game.strikes, false))
+	var band := AdpCopy.band(AtomicDecoPunk.target(game.trace, VisibleStateAdapter.alarm(game), false))
 	## Build 12 shows 1 / 2 / 4; the header gap holds two readable stickers, so it shows at most two
 	## (the newest two at band C). Interpretation to confirm (ARCH-V2-007c).
 	var full := int({"A": 1, "B": 2, "C": 4}.get(band, 0))
@@ -957,6 +961,31 @@ func _punch_picture() -> Control:
 		overlay.name = "SignalOverlay"
 		overlay.custom_minimum_size = Vector2(92, 30); row.add_child(overlay)
 	return row
+
+## TRACE-002: a TRACER appears mid-screen and flies into the DECK counter (it went into the draw pile). Reduced motion:
+## it shows beside the counter and fades.
+func _tracer_arrives() -> void:
+	var cv := CardView.new(); cv.name = "TracerArrival"
+	cv.set_model(VisibleStateAdapter.card_model(game, {"uid": -900, "id": "TRACER"}, "pick"))
+	cv.draggable = false; cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sz := CardView.BASE * 1.1
+	cv.size = sz; cv.custom_minimum_size = sz
+	var deck_rect: Rect2 = Rect2(COUNTERS.position, Vector2(COUNTERS.size.x / 3.0, COUNTERS.size.y))   # DECK: first of three
+	var dest := deck_rect.get_center() - sz * 0.25
+	stage.add_child(cv)
+	if reduced_motion or not is_inside_tree():
+		cv.position = dest - Vector2(sz.x * 0.6, 0); cv.scale = Vector2(0.5, 0.5)
+		if is_inside_tree(): get_tree().create_timer(1.6).timeout.connect(func(): if is_instance_valid(cv): cv.queue_free())
+		return
+	cv.position = REF / 2.0 - sz / 2.0
+	cv.pivot_offset = sz / 2.0
+	var tw := create_tween()
+	tw.tween_interval(0.7)
+	tw.set_parallel(true)
+	tw.tween_property(cv, "position", dest, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tw.tween_property(cv, "scale", Vector2(0.5, 0.5), 0.55)
+	tw.chain().tween_property(cv, "modulate:a", 0.0, 0.2)
+	tw.chain().tween_callback(cv.queue_free)
 
 func _punch_arrives(corp: String) -> void:
 	if is_instance_valid(punch_arrival): punch_arrival.queue_free()
@@ -1315,7 +1344,7 @@ func open_pile(pile: String) -> void:
 func _process(delta: float) -> void:
 	if game != null and music != null:
 		## The music follows the ADP bleed (eased like Build 12): friendly stems give way to the drone.
-		var target := AtomicDecoPunk.target(game.trace, game.strikes, false)
+		var target := AtomicDecoPunk.target(game.trace, VisibleStateAdapter.alarm(game), false)
 		bleed = target if reduced_motion else move_toward(bleed, target, delta / maxf(0.05, float(AtomicDecoPunk.settings.bleed.ease_seconds)))
 		music.update_mix(bleed, reduced_motion, delta)
 	if _dragging_program >= 0: crt_glow.set_state(2 if over_crt(get_global_mouse_position()) else 1)

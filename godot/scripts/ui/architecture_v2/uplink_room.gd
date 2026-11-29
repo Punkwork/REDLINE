@@ -317,17 +317,45 @@ func _button(parent: Control, text: String, cb: Callable, enabled := true) -> Bu
 
 ## UPLINK-SPEC-001: a full CAP rack offers a confirmed replacement; cancelling changes nothing.
 func _open_replace(k: int) -> void:
-	var v := _dialog("CAP RACK FULL")
-	var info := Label.new(); info.text = "Replace which CAP with %s? The replaced CAP is lost." % CardDB.CAPS[game.uplink.caps[k].id].name
+	_close_dialog()
+	_shade = ColorRect.new(); _shade.name = "Shade"; _shade.color = Color(0, 0, 0, 0.45); _shade.size = REF
+	_shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	_shade.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed: _close_dialog())
+	stage.add_child(_shade)
+	var price := int(game.uplink.caps[k].price)
+	dialog = cap_rack_full_window(String(game.uplink.caps[k].id), game.caps,
+		func(uid: int):
+			if game.uplink.buy_cap(k, uid): _rung(price)
+			_close_dialog(),
+		_close_dialog)
+	stage.add_child(dialog)
+	dialog.position = Vector2(520, 340)
+
+## UPLINK-SPEC-001 / CAPS-002: the CAP RACK FULL window, shared by the Uplink and the reward screen (designer 2026-11-29:
+## "Use the same window/prompt as in the black market uplink"). One button per CAP in the rack replaces it with `new_id`
+## (the replaced CAP is lost); the last button leaves the rack as it is.
+static func cap_rack_full_window(new_id: String, rack: Array, on_replace: Callable, on_cancel: Callable, cancel_text := "CANCEL") -> PanelContainer:
+	var panel := PanelContainer.new(); panel.name = "UplinkDialog"
+	var sb := StyleBoxFlat.new(); sb.bg_color = Color("#1B140E", 0.96); sb.border_color = BRASS; sb.set_border_width_all(2); sb.set_corner_radius_all(8)
+	sb.content_margin_left = 22; sb.content_margin_right = 22; sb.content_margin_top = 16; sb.content_margin_bottom = 16
+	panel.add_theme_stylebox_override("panel", sb)
+	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 12); panel.add_child(v)
+	var t := Label.new(); t.text = "CAP RACK FULL"; t.add_theme_font_override("font", VasTokens.FONT_PLAQUE); t.add_theme_font_size_override("font_size", 28)
+	t.add_theme_color_override("font_color", VasTokens.AMBER); v.add_child(t)
+	var d: Dictionary = CardDB.CAPS[new_id]
+	var info := Label.new(); info.text = "Replace which CAP with %s (%s)? The replaced CAP is lost." % [d.name, d.text]
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; info.custom_minimum_size = Vector2(520, 0)
 	info.add_theme_color_override("font_color", VasTokens.IVORY); v.add_child(info)
 	var row := HBoxContainer.new(); row.add_theme_constant_override("separation", 10); v.add_child(row)
-	for c in game.caps:
+	for c in rack:
 		var uid := int(c.uid)
-		var price := int(game.uplink.caps[k].price)
-		_button(row, CardDB.CAPS[c.id].name, func():
-			if game.uplink.buy_cap(k, uid): _rung(price)
-			_close_dialog())
-	_button(v, "CANCEL", _close_dialog)
+		var b := _styled(Button.new()); b.name = "Replace_%s" % String(c.id); b.text = String(CardDB.CAPS[c.id].name)
+		b.pressed.connect(func(): on_replace.call(uid))
+		row.add_child(b)
+	var cancel := _styled(Button.new()); cancel.name = "CapRackCancel"; cancel.text = cancel_text
+	cancel.pressed.connect(on_cancel)
+	v.add_child(cancel)
+	return panel
 
 ## The Clinic (Core Rules §8.3): CORTEX only, quantity chosen, price shown, confirmed.
 ## UPLINK-UI-001 (3): CORTEX shows as icons: before, the counters you have with the ones you're about to remove marked;

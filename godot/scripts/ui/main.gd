@@ -14,7 +14,7 @@ const STRAIN_TIP := {"ROT": "Each ROT: −1 STR.", "SCRAMBLE": "Each SCRAMBLE: t
 	"WORM": "WORM: on your turn, remove 2 WORM from this ICE to break 1 of its subroutines (your choice)."}
 const TYPE_COL := {"PROGRAM": Color("#4fd2ff"), "SCRIPT": Color("#e6ebf2"), "PROTOCOL": Color("#7ee081"), "BLOATWARE": Color("#b08a5a")}
 const RARITY_COL := {"COMMON": Color("#c9d3df"), "UNCOMMON": Color("#5aa8ff"), "RARE": Color("#ffb020"), "STARTER": Color("#6c7787"), "BLOAT": Color("#b08a5a")}
-const PRIORITY := ["EV-35", "EV-16", "EV-15", "EV-14", "EV-02", "EV-01", "EV-03", "EV-04", "EV-18", "EV-07", "EV-13",
+const PRIORITY := ["EV-35", "EV-15", "EV-14", "EV-02", "EV-01", "EV-03", "EV-04", "EV-18", "EV-07", "EV-13",
 	"EV-08", "EV-27", "EV-28", "EV-11", "EV-12", "EV-09", "EV-10", "EV-17", "EV-05", "EV-21", "EV-26", "EV-06", "EV-37", "EV-39"]
 const KONAMI := [KEY_UP, KEY_UP, KEY_DOWN, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_LEFT, KEY_RIGHT, KEY_B, KEY_A]
 
@@ -665,7 +665,7 @@ func _handle_events() -> void:
 func _speak_event(e: Dictionary) -> void:
 	var ctx := {"punch_cards": g.punch_cards, "corp": e.get("corp", g.corporation), "bloat": e.get("card", last_bloat), "rest": "SAFEHOUSE"}
 	if e.t == "EV-35":
-		ctx["cause"] = "TRACE" if g.lockdown else ""
+		ctx["cause"] = ""   # TRACE-002: no LOCKDOWN any more
 	var line := nr.pick(e.t, ctx)
 	if line.is_empty():
 		return
@@ -726,11 +726,6 @@ func _build_hud() -> void:
 	bar.custom_minimum_size = Vector2(240, 22)
 	tb.add_child(bar)
 	tb.add_child(_lbl(" TRACE %d / 40" % g.trace, 15, RIcon.COL.TRACE))
-	var sp := HBoxContainer.new()
-	for i in 3:
-		sp.add_child(_lbl("●" if i < g.strikes else "○", 15, RIcon.COL.PULP if i < g.strikes else DIM))
-	tb.add_child(_lbl("  STRIKES ", 12, DIM))
-	tb.add_child(sp)
 	hud.add_child(tb)
 	hud.add_child(_stat("CRED", str(g.cred)))
 	if not g.installed.is_empty():
@@ -788,8 +783,6 @@ func _build_info() -> void:
 	info.add_child(rh)
 	if g.enc.breached:
 		info.add_child(_lbl("BREACHED", 18, Color("#58f29a")))
-	if g.lockdown:
-		info.add_child(_lbl("LOCKDOWN", 18, RIcon.COL.PULP))
 
 func _build_rig() -> void:
 	_clear(rig)
@@ -1558,7 +1551,7 @@ func _build_overlay() -> void:
 		"PAYLOAD": _overlay_payload()
 		"REWARD": _overlay_reward()
 		"SAFEHOUSE", "DEAD_DROP": _overlay_safehouse()
-		"SLICE_DONE": _overlay_end("SLICE COMPLETE", "You made it through HALCYON's first rows.\nVITAE %d · CRED %d · TRACE %d · strikes %d · deck %d cards" % [g.vitae, g.cred, g.trace, g.strikes, g.run_deck.size()])
+		"SLICE_DONE": _overlay_end("SLICE COMPLETE", "You made it through HALCYON's first rows.\nVITAE %d · CRED %d · TRACE %d · deck %d cards" % [g.vitae, g.cred, g.trace, g.run_deck.size()])
 
 func _confirm_end_run() -> void:
 	if responding or spinning:
@@ -1730,7 +1723,7 @@ func _overlay_reward() -> void:
 		sub += "\n" + g.reward_note
 	var v := _dim_box("CARD REWARD", sub, 900)
 	if g.reward_cap != "":
-		# CAPS-TEST-001: the CAPTCHA bonus CAP, already in the rack: the vial and its effect.
+		# CAPS-002: the completion CAP (random, rarity weighted): the vial and its effect.
 		var cap_row := HBoxContainer.new()
 		cap_row.name = "RewardCap"
 		cap_row.add_theme_constant_override("separation", 12)
@@ -1744,13 +1737,23 @@ func _overlay_reward() -> void:
 			cap_row.add_child(vial)
 		var cap_text := VBoxContainer.new()
 		cap_text.alignment = BoxContainer.ALIGNMENT_CENTER
-		cap_text.add_child(_lbl("CAP ADDED: " + String(CardDB.CAPS[g.reward_cap].name), 18, Color("#ffd27a")))
+		cap_text.add_child(_lbl(("CAP OFFERED (rack full): " if g.cap_offer != "" else "CAP ADDED: ") + String(CardDB.CAPS[g.reward_cap].name), 18, Color("#ffd27a")))
 		cap_text.add_child(_lbl(String(CardDB.CAPS[g.reward_cap].text) + "  Single use, 0 BW, any time in your turn.", 13, TEXT))
 		cap_row.add_child(cap_text)
 		v.add_child(cap_row)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
 	v.add_child(row)
+	# CAPS-002: a rewarded CAP with the rack full waits here: the Uplink's CAP RACK FULL window, over the reward.
+	if g.cap_offer != "":
+		var shade := ColorRect.new(); shade.name = "CapRackShade"; shade.color = Color(0, 0, 0, 0.55)
+		shade.set_anchors_preset(Control.PRESET_FULL_RECT); shade.mouse_filter = Control.MOUSE_FILTER_STOP
+		overlay.add_child(shade)
+		var win := UplinkRoom.cap_rack_full_window(g.cap_offer, g.caps, func(uid: int): g.take_cap_offer(uid); refresh(),
+			func(): g.take_cap_offer(-1); refresh(), "LEAVE IT")
+		overlay.add_child(win)
+		win.reset_size()
+		win.position = (overlay.size - win.get_combined_minimum_size()) / 2.0
 	for id in g.reward_options:
 		var offer := VBoxContainer.new()
 		row.add_child(offer)

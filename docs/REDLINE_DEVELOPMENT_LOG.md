@@ -91,9 +91,7 @@ LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — 
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — CARD-REVIEW-001 tests aligned; CORTEX-001 built (Claude Code).
 
-## 2026-11-28 — BW-001, BOOST-001, BREACH-001 general; CORTEX-001 CACHE ruling (Claude Code)
-
-Designer, 09:26: 3 BW a turn, boosts lasting one turn and the parting shot replace the full-design rules, and the CORTEX discard can hit CACHED cards. Core Rules §4 drops its "core-loop build" qualifiers, and the amendment row, Master Design, HANDOFF and §6 note are updated. Docs only; the engine already behaves this way.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — BW-001, BOOST-001, BREACH-001 general; CORTEX-001 CACHE ruling (Claude Code).
 
 ## 2026-11-28 — CSA-04 closed; no build (Claude Code)
 
@@ -342,4 +340,8 @@ Designer: "Add ECHO deck as well to the Roster of selectable Rustlers. Origin Gh
 ## 2026-11-29 — ECHO-SELECT-001 tested and committed (Claude Code)
 
 Designer: "Go ahead with ECHO-SELECT-001 testing and commit." Import clean; all 31 headless scripts in the CI list pass with no script errors (`test_arch_v2_app` 35/0); `SIM=1` 449/0 and `SIM=1 SIM_ONLY=ECHO` 449/0; Python checks (card validation, generated docs, map export check, Node-authority scan, 88 unit tests) pass; V2 screenshot fixtures in the CI list pass. Select screen captured with three portraits, with ECHO hovered and with the ad: the dialog spans 50–1550 px in a 1600 px window, each card 280 × 400, and every hover text ends inside its card.
+
+## 2026-11-29 — TRACE-002 and CAPS-002 built (Claude Code)
+
+Designer: retire TRACE strikes ("the mechanics are already in the tracer card and trace mechanic"), DEAD CODE and PERSISTENT approved, LOCKDOWN deprecated; build the remaining CAPS; reward CAPS random and rarity weighted; a full rack uses the Uplink's window (quotes in Master Design). Engine: `Game._trace_overload` (TRACE 40 in an encounter → TRACER into the draw pile, TRACE 20), TRACER end of turn (+3 TRACE each, Black ICE joins if none, not after BREACH), Black ICE setup on its first Corporation turn (reveals S1, fires from the next), `strikes` / `lockdown` / `pending_black` / `strikes_by_corp` removed (`tracers_by_corp` added), PERSISTENT blocks GARBAGE COLLECT and UNINSTALLER; seven CAP effects and `cap_blocked` (JACK OUT limits), `random_cap_id` (60/30/10), `grant_random_cap` (completion CAP on every full clear; full rack → `cap_offer` / `take_cap_offer`), Uplink shelf weighted. Data: TRACER (DEAD CODE, PERSISTENT, new text), MEMORY (DEAD CODE), seven CAP records. Presentation: TRACER INSERTED flyout and the card flying to DECK; strike lamps, MASK OFF / LOCKDOWN triggers and the strike pixel step removed; NUL/REM NR-206 / NR-208 retired; CAP RACK FULL window shared by the Uplink and the reward screen. Rules owners and references reconciled (HANDOFF lists them). Tests: new `test_spec_trace_caps` 64/0 (in CI); updated `test_game`, `test_csa_cards`, `test_uplink_map`, `test_arch_v2_batch3`/`batch4`, `test_arch_v2_parity`, `test_halcyon_reveal`, `test_spec_ghostware`, `test_spec_rules_20261129`, `test_ui_protocol_001`, `test_ui_typo_002`, `synergy_cases`, `tests/python/test_csa_cards.py`. All 32 headless scripts in the CI list pass with no script errors; `SIM=1` and `SIM=1 SIM_ONLY=RIOT` pass; Python checks (card validation, generated docs, map export, Node scan, 88 unit tests) pass. LOYALTY PROGRAM avatars (designer, same session): the images didn't reach the container; waiting for them.
 

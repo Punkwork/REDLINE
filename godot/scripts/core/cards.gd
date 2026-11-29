@@ -220,6 +220,10 @@ static func art_path(id: String) -> String:
 
 ## CAPS-TEST-001 (designer 2026-11-27): the five common CAPS; data in res://data/cards.json ("caps").
 
+## TRACE-002: PERSISTENT: the card can't be BURNED (it can still be discarded). DEAD CODE (can't be played) is "unplayable".
+static func persistent(id: String) -> bool:
+	return bool(def(id).get("persistent", false)) if DEFS.has(id) else false
+
 static func caps_of(rarity: String) -> Array:
 	var out := []
 	for id in CAPS:

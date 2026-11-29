@@ -164,7 +164,7 @@ func black_mirror() -> void:
 	g.add_ghostware("BLACK_MIRROR")
 	check(g.trace == 5, "BLACK MIRROR bought mid-run: TRACE unchanged now")
 	g.begin_corporation()
-	check(g.trace == 10 and g.strikes == 0, "BLACK MIRROR: the next corporation starts at 10 TRACE")
+	check(g.trace == 10, "BLACK MIRROR: the next corporation starts at 10 TRACE")
 	var h := game_with(["CAPTCHA"])
 	h.trace = 15
 	h.begin_corporation()

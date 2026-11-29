@@ -20,7 +20,7 @@ Player input → main.gd or FriendlyEncounter → Game action
 
 | Script | Responsibility |
 |---|---|
-| `scripts/core/game.gd` (`Game`) | RefCounted rules model with an optional seed. Holds the route, Rustler, VITAE, CRED, TRACE, strikes, Signal barcodes (`punch_cards`, SIGNAL-002) and run deck. Also holds the current Node and layer, `enc`, encounter piles, installed PROGRAMs, protocol rack, BW and shield. `phase`, `pending.kind` and `response_queue` drive prompts and continuations. |
+| `scripts/core/game.gd` (`Game`) | RefCounted rules model with an optional seed. Holds the route, Rustler, VITAE, CRED, TRACE (TRACE-002: no strikes; `tracers_by_corp` counts TRACERs added), Signal barcodes (`punch_cards`, SIGNAL-002) and run deck. Also holds the current Node and layer, `enc`, encounter piles, installed PROGRAMs, protocol rack, BW and shield. `phase`, `pending.kind` and `response_queue` drive prompts and continuations. |
 | `scripts/core/cards.gd` (`CardDB`) | Definitions keyed by base card ID, starter decks, Rustler definitions, reward pools and role lookups. `CardDB.def()` builds the combined definition for a `COMPILED::a::b` ID when asked. An instance has its own `uid`; two copies of the same ID can have different runtime or presentation state. |
 | `scripts/core/ice.gd` (`IceDB`) | ICE definitions (Tier 1, the Tier 2 roster `TIER2`, Black ICE), subroutine effect dictionaries, the four-row HALCYON slice map (`IceDB.MAP`, the test default; the app uses the generated map, see Slice boundaries), PULP curves and corporation tuning. Game instantiates mutable ICE state and can use a definition supplied by a fixture. |
 | `scripts/core/nulrem.gd` (`NulRem`) | Picks dialogue by event and context, with its own RNG, chance and repeat suppression. Main displays the line and plays matching audio when available. |
@@ -58,7 +58,7 @@ Runtime JSON lives in `godot/data/` and is included by the export preset. **Card
 | File | Writer and contents |
 |---|---|
 | `redline_flags.json` | Main writes first-run acknowledgement and settings for voice, reduced motion, music volume/mute and personalized ads. |
-| `redline_stats.json` | `friendly_lie/play_profile.gd` records local totals for card plays, broken ICE, strikes, runs and longest hover. The enabled ad path updates at observed encounter/run boundaries and reads those stats for ad text. Settings can clear the file. |
+| `redline_stats.json` | `friendly_lie/play_profile.gd` records local totals for card plays, broken ICE, TRACERs added (stored under "strikes"), runs and longest hover. The enabled ad path updates at observed encounter/run boundaries and reads those stats for ad text. Settings can clear the file. |
 | `carbon.json` | `CarbonRecord` records defeats, including END RUN, with run ID, Rustler, issue, corporation, Node, date, island and relocation ID. Main retries a failed write on refresh and uses the run ID to avoid duplicate entries. View the ledger in the run menu's DEAD DROP or at the slice SAFEHOUSE. Settings can clear the file. |
 
 LocalRecord writes via a sibling `.tmp` and renames it into place. These records stay local. Full run progress lives in memory.

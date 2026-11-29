@@ -72,11 +72,11 @@ Without changes, the current design pushes decks **toward about 40 cards or more
 | **HEAVY** | Above the cap | **Bloat tax:** at the start of each ICE Node, gain **TRACE equal to FOOTPRINT − the cap.** |
 
 - **Why a cap per corporation:** decks are meant to grow across the run, so a single cap would be either meaningless early or crushing late. A cap per corporation keeps the same pressure at every stage.
-- **Why TRACE:** it fits the theme (your footprint is how the corporation finds you), it already escalates (strikes), and it resets each corporation, so a bloated deck can recover by pruning. The escape doubles TRACE, so the tax hits hardest when you're carrying the payload.
-- **Scale:** 5 cards over the cap means +5 TRACE per ICE Node, about 30–35 per corporation, close to a strike on its own. 2 over means +2 per Node, which you'll notice but can live with.
+- **Why TRACE:** it fits the theme (your footprint is how the corporation finds you), it already escalates (TRACERs at 40; TRACE-002), and it resets each corporation, so a bloated deck can recover by pruning. The escape doubles TRACE, so the tax hits hardest when you're carrying the payload.
+- **Scale:** 5 cards over the cap means +5 TRACE per ICE Node, about 30–35 per corporation, close to a TRACER on its own. 2 over means +2 per Node, which you'll notice but can live with.
 - **Moving to the next corporation:** the new cap applies from the new corporation's first Node, so a deck at 24 leaving HALCYON is comfortably inside IRONWATCH's cap of 29.
 - **RIOT starts at 15 cards** (RIOT-004), so it has 3 fewer cards of room under HALCYON's cap than the other Rustlers and starts outside the GHOST band. That fits RIOT's heavier, louder style; check in playtest that it isn't squeezed.
-- **RIOT watch (open):** RIOT likes high TRACE (REDLINER), and RIOT-004's profiling showed its runs end at TRACE strikes. The bloat tax adds more TRACE; watch in playtest whether a heavy RIOT deck is a legitimate "loud and heavy" build or a trap.
+- **RIOT watch (open):** RIOT likes high TRACE (REDLINER), and RIOT-004's profiling showed its runs end at TRACE strikes (history: strikes were retired by TRACE-002). The bloat tax adds more TRACE; watch in playtest whether a heavy RIOT deck is a legitimate "loud and heavy" build or a trap.
 
 ### 2.2 Screen rules (DSY-002) [NEW]
 - **FOOTPRINT and cap:** the deck icon shows *"21 / 22"* in the band colour.

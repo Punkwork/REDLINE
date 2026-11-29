@@ -108,6 +108,8 @@ jobs:
           "$GODOT" --headless --path godot --script res://tests/test_spec_rules_20261129.gd 2>&1 | tee -a /tmp/rules.log
           # HEARTH-001: THE HEARTH, HALCYON's Central Node (GUARD, BREACH heal, victory CRED, payload).
           "$GODOT" --headless --path godot --script res://tests/test_spec_hearth.gd 2>&1 | tee -a /tmp/rules.log
+          # TRACE-002 / CAPS-002: TRACER overload (no strikes), DEAD CODE / PERSISTENT, the twelve CAPS, weighted CAP rewards.
+          "$GODOT" --headless --path godot --script res://tests/test_spec_trace_caps.gd 2>&1 | tee -a /tmp/rules.log
           if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed' /tmp/import.log /tmp/rules.log; then exit 1; fi
       - name: Architecture V2 ICE encounter screenshots (ARCH-V2-003; runs under CORE_LOOP)
         shell: bash

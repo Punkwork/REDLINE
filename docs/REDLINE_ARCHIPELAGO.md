@@ -97,7 +97,7 @@ Designer: **"merging man with the machine one at a time, in order to build the s
 
 Designer: "2 y".
 
-The rules stay exactly as they are (Core Rules §4: the run ends when VITAE reaches 0; the TRACE strike ladder in §7). What changes is how the game *frames* those moments.
+The rules stay exactly as they are (Core Rules §4: the run ends when VITAE reaches 0; TRACE and TRACERs in §7, TRACE-002). What changes is how the game *frames* those moments.
 
 | Moment (existing rule) | Framing (APPROVED 2026-11-18) |
 |---|---|

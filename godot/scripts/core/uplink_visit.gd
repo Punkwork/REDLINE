@@ -50,11 +50,12 @@ func _stock() -> void:
 		if k == sale_index:
 			price = int(round(base * (100 - int(shelf.get("sale_percent_off", 0))) / 100.0))
 		cards.append({"id": String(ids[k]), "base": base, "price": price, "sale": k == sale_index, "sold": false})
-	var cap_ids: Array = []
-	for r in ["COMMON", "UNCOMMON", "RARE"]: cap_ids += UplinkContract.cap_pool(r)
+	# CAPS-002 (designer 2026-11-29: "rarity is always weighted"): each shelf slot rolls its rarity 60/30/10 (UPL-002 shelf
+	# rule), no CAP twice.
 	var n: int = int(CardDB.DATA.get("uplink", {}).get("cap_shelf", {}).get("size", 3))
-	for k in mini(n, cap_ids.size()):
-		var id: String = cap_ids.pop_at(game.rng.randi_range(0, cap_ids.size() - 1))
+	for k in n:
+		var id := game.random_cap_id(caps.map(func(c): return c.id))
+		if id == "": break
 		caps.append({"id": id, "price": UplinkContract.cap_base_price(id), "sold": false})
 	var gw: Array = CardDB.ghostware_for_sale().filter(func(id): return not game.ghostware.has(id))
 	for k in mini(3, gw.size()):

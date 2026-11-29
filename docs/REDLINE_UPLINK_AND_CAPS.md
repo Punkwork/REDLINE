@@ -18,8 +18,8 @@
 | **Carrying** | You have **3 CAP slots**. Some Ghostware or Hardware may add more. If your slots are full, you can't take a new CAP without discarding one. |
 | **Using** | **0 BW**, at any time **during your turn**. Not during the Corporation Response (no reactive plays, SOFT-011). |
 | **After use** | The CAP is gone. |
-| **LOCKDOWN** | Only **JACK OUT** stops working under LOCKDOWN (existing canon). Other CAPS work normally. |
-| **Getting CAPS** | Buy them at Uplinks; choose one as a Node completion reward (Core Rules §9.3; since CORE-010 the completion choice is a CAP or a PATCHWORK upgrade); and after each BREACH there's a **20% chance** of a random CAP drop, if you have a free slot. |
+| **LOCKDOWN** | *Retired by TRACE-002 (2026-11-29): there is no LOCKDOWN.* |
+| **Getting CAPS** | Buy them at Uplinks; a full ICE Node clear gives one **random** CAP (Core Rules §9.3; CAPS-002: no choice, rarity weighted 60/30/10, any rarity; with the rack full you choose one to replace or leave it); and after each BREACH there's a **20% chance** of a random CAP drop, if you have a free slot *(not built yet)*. |
 
 **On screen:** CAPS sit in a small rack beside your hand. Using one plays the flip–inject–discard animation.
 
@@ -40,23 +40,23 @@
 | **STABILIZER** | Uncommon | 35 | Prevent all CORTEX you would gain this encounter. |
 | **ZERO-DAY** | Rare | 55 | Break 1 subroutine on **any** ICE, ignoring type and STR. |
 | **SYSTEM RESTORE** | Rare | 55 | Remove all Bloatware from your hand, draw pile and discard pile. |
-| **NEW IDENTITY** | Rare | 55 | Remove 1 TRACE strike, and set TRACE to 0. |
+| **NEW IDENTITY** | Rare | 55 | Set TRACE to 0 and remove every TRACER from your hand, draw pile and discard pile. *(TRACE-002 / CAPS-002, designer 2026-11-29; was "Remove 1 TRACE strike, and set TRACE to 0.")* |
 
-**Why these:** each common CAP is a clean emergency button (BW, shields, TRACE, healing, STR). The uncommons solve specific problems (escape, a bad hand, RAM, CORTEX). The rares are rescues: ZERO-DAY gets you past any subroutine, and NEW IDENTITY undoes a strike.
+**Why these:** each common CAP is a clean emergency button (BW, shields, TRACE, healing, STR). The uncommons solve specific problems (escape, a bad hand, RAM, CORTEX). The rares are rescues: ZERO-DAY gets you past any subroutine, and NEW IDENTITY wipes your TRACE and every TRACER (TRACE-002).
 
 ### 2.1 JACK OUT timing (APPROVED 2026-11-12, UPL-003)
 
 JACK OUT can be used at any time during your turn **between card plays**, including the first turn of an encounter. It **cannot** be used:
 
 1. **During the Corporation Response** (CAPS are your-turn only, UPL-001).
-2. **Under LOCKDOWN** (3rd TRACE strike; existing canon).
-3. **While a Black ICE has an unbroken subroutine** (2nd TRACE strike). Break the hunter's hold first.
+2. ~~Under LOCKDOWN~~ *(retired with LOCKDOWN by TRACE-002, 2026-11-29)*.
+3. **While a Black ICE has an unbroken subroutine** (it joins when a TRACER is in your hand at the end of your turn; TRACE-002). Break the hunter's hold first.
 4. **At the Central Node.** There's no fleeing the corporation's core.
 5. **After you've BREACHED the current layer.** Leave normally instead (Core Rules §8.2).
 
 *The escape limit added by UPL-007 was removed by UPL-009. The escape itself was retired by MAP-003, so the point is now moot.*
 
-**Why:** the TRACE strikes now escalate in steps: the 1st makes playing harder, the 2nd makes escaping harder, the 3rd makes escaping impossible. JACK OUT stays a real emergency button everywhere else, and its cost (the CAP, the card reward and the Node reward) keeps it from becoming a cheap way to skip encounters.
+**Why:** a Black ICE that has you in its grip blocks the escape, and there's no fleeing the Central Node. JACK OUT stays a real emergency button everywhere else, and its cost (the CAP, the card reward and the Node reward) keeps it from becoming a cheap way to skip encounters. *(The strike-ladder reasoning that stood here went with TRACE-002.)*
 
 ### 2.2 Bootleg CAPS (optional)
 The Bible says black-market CAPS "aren't certified." To bring that in:
@@ -75,7 +75,7 @@ An Uplink always offers the same layout, so players learn it quickly:
 | Shelf | What's on it | Notes |
 |---|---|---|
 | **Card shelf** (random) | **6 cards:** 4 shared + 2 from your Rustler's pool | Rarity rolled 60/30/10. **One random card is on sale at 50% off.** |
-| **CAP shelf** (random) | **3 CAPS** | Rarity rolled 60/30/10. One may be BOOTLEG (if §2.2 is approved). |
+| **CAP shelf** (random) | **3 CAPS** | Rarity rolled 60/30/10 (built by CAPS-002). One may be BOOTLEG (if §2.2 is approved). |
 
 **No basic cards are sold here** (BASIC-001, Core Rules §3.1a). The old reserve shelf (PROBE, PULP Shield, SCRUB) is removed: starter cards are the weakest cards, and Rustlers come to the Uplink to replace them, not to add more.
 
@@ -127,9 +127,9 @@ With cards at 40 / 60 / 90 CRED (about 50 on average), that buys **2–3 cards p
 
 ## 6. Phase 4 decision record (all APPROVED, 2026-11-12)
 
-1. **CAPS rules:** 3 slots; 0 BW during your turn only; gone after use; only JACK OUT blocked by LOCKDOWN; bought, chosen as Node rewards, or a 20% drop after BREACH (§1). — **APPROVED 2026-11-12 (UPL-001)**
+1. **CAPS rules:** 3 slots; 0 BW during your turn only; gone after use; only JACK OUT has extra limits (LOCKDOWN retired by TRACE-002); bought, chosen as Node rewards, or a 20% drop after BREACH (§1). — **APPROVED 2026-11-12 (UPL-001)**
 2. **The 12 CAPS** and their prices (20 / 35 / 55 CRED) (§2). — **APPROVED 2026-11-12 (UPL-002)**
-3. **JACK OUT gives −5 TRACE**, and can't be used during the Corporation Response, under LOCKDOWN, while a Black ICE has an unbroken subroutine, at the Central Node, or after BREACH; only between card plays (§2, §2.1, §5). — **APPROVED 2026-11-12 (UPL-003)**
+3. **JACK OUT gives −5 TRACE**, and can't be used during the Corporation Response, while a Black ICE has an unbroken subroutine, at the Central Node, or after BREACH; only between card plays (§2, §2.1, §5). — **APPROVED 2026-11-12 (UPL-003)**
 4. **Bootleg CAPS:** half price, 25% chance to fizzle for +3 TRACE; sold only at the Black Market Uplink, never given as rewards (§2.2). — **APPROVED 2026-11-12 (UPL-004)**
 5. **Uplink layout:** ~~reserve shelf with 2 of PROBE / PULP Shield / SCRUB~~ (removed by BASIC-001, 2026-11-13: basic cards are never sold), 6 random cards (4 shared + 2 Rustler) with one on sale, 3 CAPS (§3). — **APPROVED 2026-11-12 (UPL-005)**
 6. *(Historical; superseded by Core Rules §8.3, NODE-AUTHORITY-001.)* **Uplink services and card removal:** no reroll for now; **Clinic** at about 1 Uplink in 3 (remove all CORTEX for 50 CRED); **Wipe** at every Uplink (remove 1 card per visit, 50 CRED, +25 each use per run); **data purge** event at some SIGNAL UNCLEAR Nodes (remove 1 card for +5 TRACE or −5 VITAE) (§3, §3.1, §3.2). — **APPROVED 2026-11-12 (UPL-006)**

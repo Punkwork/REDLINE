@@ -79,14 +79,14 @@ IRONWATCH follows the approved ICE design rules (`REDLINE_ICE_CORP1.md` §2): th
 
 ## 5. Black ICE: LETHAL FORCE
 
-Joins on the left at the **2nd TRACE strike** (Core Rules §7).
+Joins on the left when a TRACER is in your hand at the end of your turn and there's no Black ICE yet (Core Rules §7, TRACE-002).
 
 | ICE | Type | STR | Subroutines | Threat |
 |---|---|---|---|---|
 | **LETHAL FORCE** | VOID | 6 | [S1] PULP 5 · [S2] PULP 5 | 10 |
 
 - **No DEADLOCK**, like every Black ICE: you can race to BREACH instead of fighting it.
-- It's the most dangerous Black ICE yet. In IRONWATCH, the 2nd strike is a VITAE emergency, not just a nuisance.
+- It's the most dangerous Black ICE yet. In IRONWATCH, a TRACER held at the end of a turn is a VITAE emergency, not just a nuisance.
 
 ---
 

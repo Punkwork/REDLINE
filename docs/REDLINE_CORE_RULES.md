@@ -63,6 +63,8 @@ Each card can also carry **tags**, shown under the type:
 ### 3.2 Card states
 
 - **CACHE:** a CACHED card stays in your hand at end of turn instead of being discarded. It stays until played or until the Node ends, **unless its card effect specifies an earlier expiry**. CACHED cards are extra; they don't reduce your DRAW. SMASH & GRAB's paid uninstall (RIOT-005) CACHES another hand card until the end of the Rustler's next turn; see `REDLINE_RUSTLERS.md` for the full approved effect.
+- **DEAD CODE** *(TRACE-002)*: the card can't be played (TRACER, MEMORY).
+- **PERSISTENT** *(TRACE-002)*: the card can't be BURNED (GARBAGE COLLECT, UNINSTALLER and the like can't choose it). It can still be discarded. TRACER is PERSISTENT.
 - **BURNED:** the card is removed from play for the rest of the **encounter**; when the encounter ends, it goes to your discard pile (BURNED-001, BURNED-001a, designer 2026-11-27; was "the rest of the Node"). At a Node's end everything returns to your deck as usual. **Bloatware** never comes back: cleared SPAM disappears for good (BURNED-001b), and Bloatware BURNED any other way is removed too (interpretation to confirm).
 
 ---
@@ -213,19 +215,13 @@ You can also **lower ICE STR** with cards like PROBE (−2 STR for the rest of t
 
 - TRACE is a meter from **0 to 40**. ICE, Bloatware and some of your own cards add TRACE.
 - **50% (20 TRACE):** a warning mark. Nothing happens automatically, but some cards check "while TRACE is 20 or more."
-- **100% (40 TRACE): STRIKE.** The corporation locates you. Each strike is worse than the last:
+- **100% (40 TRACE): the corporation locates you** *(TRACE-002, designer 2026-11-29; replaces the strike ladder, CORE-004)*. Whenever TRACE reaches 40 during an encounter, a **TRACER** goes into your draw pile and TRACE is set to **20**. That's all: there are no strikes and no LOCKDOWN. (If TRACE reaches 40 outside an encounter, it waits at 40 and this happens as the next encounter starts.)
+- **TRACER** (Bloatware; **DEAD CODE**, **PERSISTENT**): if it's in your hand at the end of your turn, **+3 TRACE** (each TRACER), and **Black ICE joins the encounter** on the left if there is none. Not after you've BREACHED the encounter. A TRACER can be discarded. TRACERs leave with the Node (§3.1).
+- **Black ICE** has no DEADLOCK (`REDLINE_ICE_CORP1.md` §6). **On the Corporation turn after it joins, it sets up:** it reveals its first subroutine, which activates it. Nothing of it fires that turn; it fires from the next Corporation turn.
+- TRACE stays with you through the whole corporation and resets when you enter the next one.
+- **DEAD DROP's WIPE TRAIL** (−20 TRACE) and cards like GHOST SIGNAL help you stay below 40.
 
-| Strike | What the corporation does | TRACE drops to |
-|---|---|---|
-| **1st** | Puts 1 **Tracer** Bloatware into your draw pile for the rest of the Node. | 20 |
-| **2nd** | **Black ICE** joins the current encounter on the left (or the next encounter, if you've already BREACHED). | 20 |
-| **3rd** | **LOCKDOWN** for the rest of the Node: you can't leave a Node early, and JACK OUT CAPS don't work. Black ICE joins as well. | 10 |
-
-- Strikes and TRACE stay with you through the whole corporation and reset when you enter the next one.
-- Further strikes after the 3rd repeat the 3rd strike.
-- **DEAD DROP's WIPE TRAIL** (−20 TRACE) and cards like GHOST SIGNAL help you avoid strikes.
-
-> Tracer card and Black ICE profiles are designed in Phase 3 (cards and ICE).
+> TRACER and HOUSE CALL profiles: `REDLINE_ICE_CORP1.md` §4 and §6.
 
 ---
 
@@ -244,9 +240,9 @@ After you BREACH a layer that isn't the last, choose:
 - **Go deeper:** take on the next layer and its CRED reserve. You must BREACH the final layer to earn the Node's card reward (§9.1; CORE-011).
 - **Leave the Node:** keep banked CRED, but receive **no card reward** and no Node completion reward. Perform normal Node cleanup and move forward to choose your next Node. **CORE-011 supersedes the former early-exit card reward.**
 
-You can't leave under LOCKDOWN.
+*(TRACE-002: there is no LOCKDOWN any more, so leaving early is always allowed.)*
 
-**JACK OUT CAP [CHANGED]:** use it **during** an encounter to escape immediately, as if you'd left after BREACH. You **move forward**, not back. This keeps the run strictly forward-only and fixes the old conflict with JACK OUT retreating. JACK OUT gives −5 TRACE and has timing limits (not during the Corporation Response, under LOCKDOWN, while a Black ICE has an unbroken subroutine, at the Central Node, or after BREACH): see `REDLINE_UPLINK_AND_CAPS.md` §2.1 (UPL-003).
+**JACK OUT CAP [CHANGED]:** use it **during** an encounter to escape immediately, as if you'd left after BREACH. You **move forward**, not back. This keeps the run strictly forward-only and fixes the old conflict with JACK OUT retreating. JACK OUT gives −5 TRACE and has timing limits (not during the Corporation Response, while a Black ICE has an unbroken subroutine, at the Central Node, or after BREACH; the LOCKDOWN limit went with TRACE-002): see `REDLINE_UPLINK_AND_CAPS.md` §2.1 (UPL-003).
 
 ### 8.3 Other Nodes: the Node authority (NODE-AUTHORITY-001)
 
@@ -302,7 +298,7 @@ Non-ICE Nodes don't shuffle or reset your deck.
 - Staying in an encounter longer to extract more is a risk you choose.
 
 ### 9.3 Node completion [NEW]
-Clearing **every** layer of an ICE Node gives one extra reward: a CAP. **[CHANGED by NODE-AUTHORITY-001]** The free PATCHWORK option is removed: deck engineering belongs to the Console Lab (§8.3). **[CHANGED by CORE-010]** The rare card option is removed; a full clear already gets the best card odds (§9.1), and this keeps card rewards at about 30 per run.
+Clearing **every** layer of an ICE Node gives one extra reward: a CAP. **[CAPS-002, designer 2026-11-29]** It's **random**, with no choice, from all rarities, **rarity weighted** (common 60%, uncommon 30%, rare 10%); every CAP given as a reward works this way. With all 3 CAP slots full, you choose a CAP to replace with it (the same window as at the Uplink) or leave it. PATCHWORK comes in a later build. **[CHANGED by NODE-AUTHORITY-001]** The free PATCHWORK option is removed: deck engineering belongs to the Console Lab (§8.3). **[CHANGED by CORE-010]** The rare card option is removed; a full clear already gets the best card odds (§9.1), and this keeps card rewards at about 30 per run.
 
 ### 9.4 Clean Node bonus [NEW]
 Complete a Node without gaining any TRACE during it: **+5 CRED** (working value).
@@ -362,7 +358,7 @@ The row-16 boss is a boss-style ICE encounter. **[HEARTH-001, designer 2026-11-2
 There is no escape. UPL-007's 4-Node escape (countermeasure ICE, doubled TRACE, one SAFEHOUSE) is history; see the Later amendments table and Master Design MAP-003. Each corporation's former escape ICE are now regular Tier 2 ICE (ESCAPE-ICE-001).
 
 ### 10.4 Moving to the next corporation
-Keep your deck, PATCHWORK and Ghostware (including the payload). Restore VITAE to max. Remove all CORTEX counters. Reset TRACE and strikes to 0.
+Keep your deck, PATCHWORK and Ghostware (including the payload). Restore VITAE to max. Remove all CORTEX counters. Reset TRACE to 0 *(TRACE-002: there are no strikes to reset)*.
 
 ### 10.5 Run length target [CHANGED by UPL-007]
 **75–100 minutes** for a full run (previously 45–75). **Breakdown for the 16-row map (estimate, Claude 2026-11-28):** measured over every route of the 20 generated maps, an average route has the Opening Node (1 encounter), about 3.2 Tier 1 ICE Nodes (1 layer each), row 9 (an ordinary Tier 2 ICE Node with 2 layers on about 71% of routes, the Mini-Boss on 29%), about 2.8 Tier 2 ICE Nodes after it (1–2 layers each, PACE-008) and the 3-layer boss: **about 13 encounters per corporation, about 39 per run** (the old 10-row estimate was 16 and 48, including 3 escape encounters). At the PACE-001 turn targets that is broadly inside the target; the Training Node playtest should measure real minutes per encounter before these numbers are fixed. *Assumed:* the Mini-Boss is one encounter; Tier 2 Nodes average 1.5 layers.
@@ -444,7 +440,7 @@ When approved, this document **supersedes** the following. They stay in the Mast
 | CORE-001 | **CORTEX BUFFER** replaces SYN BUFFER in the Generalist deck (§13). | Approved |
 | CORE-002 | **WATCHDOG `[S2]`** becomes DISCARD 1 (§14). | Approved |
 | CORE-003 | **Max VITAE 30** at start; healing capped at Max VITAE; raising Max VITAE also raises current VITAE by the same amount (§2). Supersedes VITAE-CAPACITY-001. | Approved |
-| CORE-004 | **TRACE strike ladder** as written (§7). Fills TRACE-004. | Approved |
+| CORE-004 | **TRACE strike ladder** as written (§7). Fills TRACE-004. | Approved; **superseded by TRACE-002 (2026-11-29)** |
 | CORE-005 | **Leaving a Node early** between layers, and **JACK OUT moving forward** (§8.2). | Approved |
 | CORE-006 | **Card reward (1 of 3, or skip) after every BREACH** (§9.1). | Approved; **superseded by CORE-010** |
 | CORE-007 | **Map shows likely Node contents**, with some SIGNAL UNCLEAR (§10.1). Supersedes RUN-005 hidden contents. | Approved |
@@ -650,3 +646,6 @@ REPRISE is the first approved application; its card-specific eligibility and tar
 | EASTER-EGG-001 | New Node: **EASTER EGG**, one free random Ghostware, mandatory to take; at most twice per corporation map; mandatory at row 10 on HALCYON (§8.3, §10.1). |
 | MAP-UI-002 | Player-facing names: the Mini-Boss is a **SENTRY**, the boss the **CENTRAL INTELLIGENCE**; the rules keep their terms (§8.3, §10.1). |
 | HEARTH-001 | THE HEARTH, HALCYON's Central Node: one layer of three ICE, reserve 80, BREACH heal, +100 CRED victory, rewards at survived completion (§10.2); **GUARD X** subroutine effect (§5.2). Replaces the 3-layer stand-in and ICE-007's THERMOSTAT boost and automatic HEARTH growth. |
+| TRACE-002 | **No TRACE strikes.** TRACE reaching 40 in an encounter puts a TRACER in the draw pile and sets TRACE to 20. TRACER (DEAD CODE, PERSISTENT) in hand at end of turn: +3 TRACE each, and Black ICE joins if there is none (not after BREACH); Black ICE sets up on its first Corporation turn (reveals its first subroutine, fires from the next). No LOCKDOWN. New keywords DEAD CODE and PERSISTENT (§3). Supersedes CORE-004's strike ladder (§7). Mentions of strikes or LOCKDOWN in the earlier records in this document (CORE-011, UI-PROTOCOL-001, TRACE-DEF-001) are history. |
+| CAPS-002 | The remaining UPL-002 CAPS built; NEW IDENTITY now reads "Set TRACE to 0 and remove every TRACER from your hand, draw pile and discard pile." Reward CAPS are random, rarity weighted 60/30/10; a full ICE Node clear gives one; a full rack asks which to replace (§9.3). JACK OUT loses its LOCKDOWN limit (§8.2). |
+

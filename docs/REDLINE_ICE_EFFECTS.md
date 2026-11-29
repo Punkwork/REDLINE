@@ -11,7 +11,7 @@ Every subroutine effect and ICE mechanic in one place. **Order** is the sequence
 |---:|---|---|:-:|---|---|---|
 | 1 | **PULP X** | Take X damage: SHIELD first, then VITAE. | 1 | FORTRESS | SHIELD cards, breaking it | In build |
 | 1 | **DEADLOCK** | Does nothing, but blocks BREACH until broken. Every main ICE has one. | 1 | All | Break it to BREACH | In build |
-| 2 | **TRACE X** | Add X to the TRACE meter (strikes at 40). | 1 | TUMBLER | SCRUB, GHOST SIGNAL, PROXY CHAIN, breaking it | In build |
+| 2 | **TRACE X** | Add X to the TRACE meter (at 40 a TRACER goes into the draw pile, TRACE-002). | 1 | TUMBLER | SCRUB, GHOST SIGNAL, PROXY CHAIN, breaking it | In build |
 | 3 | **Two effects (⊕)** | One subroutine does two things, e.g. PULP 2 + TRACE 2; one break stops both. | 2 | All | Break it first | In build |
 | 4 | **INSERT SPAM** | Put SPAM Bloatware into your draw or discard pile (pay 1 BW to clear it from hand). | 2 | TUMBLER | SPAM FILTER, UNINSTALLER | In build |
 | 5 | **DEADLOCK ×2** | A DEADLOCK that needs two breaks (shown 1/2). | 2 | FORTRESS | Plan two breaks | In build |
@@ -46,7 +46,7 @@ The mini-boss sits at row 9, so its ability is the one new thing on that Node; e
 | 5 | **FORTRESS** | Everything visible, fires every turn, highest STR. | 1 | FORTRESS | In build |
 | 10 | **VOID face-down** | Subroutines hidden until they fire or a PROBE reveals them. | 2 | VOID | In build |
 | 8 | **WARY / LETHAL forms** | Below half STR: WARY. Also half its subroutines broken: LETHAL, PULP and TRACE double. | 3 | All (Black ICE: look only) | In build |
-| — | **Black ICE** | Joins at the 2nd TRACE strike; no DEADLOCK. | 2 | VOID | In build |
+| — | **Black ICE** | Joins when a TRACER is in hand at the end of the turn (TRACE-002); no DEADLOCK. | 2 | VOID | In build |
 
 **Teaching rule:** an encounter introduces at most **one** row the player hasn't seen. The core-loop slice breaks this rule today (four rows introduce about ten effects); the MAP-003 corporation map spreads them out.
 

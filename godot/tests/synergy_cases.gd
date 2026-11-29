@@ -298,11 +298,12 @@ func ordered_compile_regression() -> void:
 func null_pointer_strike_regression() -> void:
  var g := game("RIOT"); g.enter_node(0); g.hand.clear(); g.bw = 30
  g.enc.ice.assign([g._new_ice("CAPTCHA")]); g.enc.ice[0].seen.fill(true)
- g.reduce_ice_str(0, 8); g.trace = 39; g.strikes = 1
+ g.reduce_ice_str(0, 8); g.trace = 39
  var c := g._new_inst("NULL_POINTER"); g.hand.append(c); g.play_card(c.uid, 0)
  var target: Dictionary = g.enc.ice[0]
  g.choose_sub(0, 1)
- check.call(g.pending.ice == 1 and is_same(g.enc.ice[1], target) and g.card_break_ok(1, 0), "NULL POINTER keeps target through TRIPWIRE strike")
+ # TRACE-002: TRACE maxing out mid-break adds a TRACER; no ICE joins mid-turn, so the target keeps its index.
+ check.call(g.pending.ice == 0 and is_same(g.enc.ice[0], target) and g.card_break_ok(0, 0), "NULL POINTER keeps its target when TRACE maxes out mid-break")
 
 func zeroed_lifecycle() -> void:
  var g := game("RIOT"); g.enter_node(0)

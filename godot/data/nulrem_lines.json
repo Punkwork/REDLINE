@@ -1801,6 +1801,7 @@
    "trigger": "EV-14",
    "mode": "The Reluctant Guardian",
    "text": "First strike. They know someone's here. They don't know it's you. Yet.",
+   "retired": "TRACE-002: mentions TRACE strikes, retired 2026-11-29",
    "tags": {}
   },
   {
@@ -1817,6 +1818,7 @@
    "trigger": "EV-14",
    "mode": "The Cynic",
    "text": "Strike one. The corporation clearing its throat.",
+   "retired": "TRACE-002: mentions TRACE strikes, retired 2026-11-29",
    "tags": {}
   },
   {

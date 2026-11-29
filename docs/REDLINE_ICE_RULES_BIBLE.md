@@ -35,7 +35,7 @@ Each type owns one kind of threat, and its rules follow from that threat.
 - **PROPOSED:** the biggest single hits in a tier (PULP 5–6, CORTEX), traded for **lower STR**, so a VOID is cheap to break once you can see what it does.
 
 ### Black ICE
-- **LOCKED:** joins on the left at TRACE strike 2; has **no DEADLOCK**, so it must be survived or broken, never BREACHED around. HOUSE CALL is a VOID.
+- **LOCKED:** joins on the left when a TRACER is in hand at the end of the turn (TRACE-002); has **no DEADLOCK**, so it must be survived or broken, never BREACHED around. HOUSE CALL is a VOID.
 - **PROPOSED:** Black ICE never carry passive abilities or subtypes.
 
 ---

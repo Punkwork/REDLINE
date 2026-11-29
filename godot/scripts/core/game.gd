@@ -4,6 +4,7 @@ extends RefCounted
 ## Rules: REDLINE_CORE_RULES.md v0.2 (§2 resources, §4 turn, §5 ICE, §6 damage, §7 TRACE, §8 Nodes, §9 rewards, §10.1a Opening Node).
 
 const MAX_TRACE := 40
+const OVERLOAD_TRACE := 20   # TRACE-002: TRACE after an overload adds a TRACER
 ## STRIP-001 (2026-11-21): the stripped core-loop test build. When true, the rules below apply:
 ## BW-001 3 BW, PROBE-001/003, BREACH-001 parting shot, TURN-001 draw before the response, BURST-001,
 ## CACHE-001 (CACHE ends with the encounter), no bloat tax and no FORTRESS PULP rolls. See docs/REDLINE_CORE_LOOP.md.
@@ -31,7 +32,6 @@ var vitae := START_VITAE
 var max_vitae := START_VITAE
 var cred := 0
 var trace := 0
-var strikes := 0
 var cortex := 0
 var run_deck: Array = []      # [{uid, id}]
 var next_uid := 1
@@ -73,10 +73,12 @@ const CAP_SLOTS := 3          # UPL-001
 var caps: Array = []          # CAPS-TEST-001: [{uid, id}], at most CAP_SLOTS
 var uplink: UplinkVisit = null   # UPLINK-SPEC-001: the open Black Market Uplink visit (phase "UPLINK")
 var reward_cap := ""          # the CAP added with the last Node reward ("" when none)
+var cap_offer := ""           # CAPS-002: a rewarded CAP waiting for a free slot (the rack was full): replace one or decline
+var ram_bonus_node := 0       # CAPS-002: MEMORY SPIKE's +2 RAM until the end of the Node
+## CAPS-002 (designer 2026-11-29): a CAP given as a reward is random, rarity always weighted (the Uplink shelf's 60/30/10).
+const CAP_WEIGHTS := {"COMMON": 60, "UNCOMMON": 30, "RARE": 10}
 var bw := 0
 var shield := 0
-var lockdown := false
-var pending_black := false
 var trace_gained_node := 0
 var low_vitae_warned := false
 var reward_options: Array = []
@@ -94,7 +96,7 @@ var log: Array = []
 var log_tags := {}
 var lucida_pending: Array[Dictionary] = []
 var broken_ice := {}
-var strikes_by_corp := {}
+var tracers_by_corp := {}   # TRACE-002: TRACERs added by TRACE overload, per corporation (the ad profile reads it)
 
 
 
@@ -115,6 +117,7 @@ func new_run(who: String = "GENERALIST") -> void:
 	ghostware.clear()
 	caps.clear()
 	reward_cap = ""
+	cap_offer = ""   # CAPS-002
 	payload_options = []   # HEARTH-001
 	easter_egg_gift = ""   # EASTER-EGG-001
 	compiled_queue.clear()
@@ -128,14 +131,13 @@ func new_run(who: String = "GENERALIST") -> void:
 	lucida_pending.clear()
 	played.clear()
 	broken_ice.clear()
-	strikes_by_corp.clear()
+	tracers_by_corp.clear()
 	for id in CardDB.RUSTLERS[rustler].starter:
 		run_deck.append(_new_inst(id))
 	vitae = START_VITAE
 	max_vitae = START_VITAE
 	cred = 0
 	trace = 0
-	strikes = 0
 	cortex = 0
 	row = -1
 	available = [0]
@@ -337,7 +339,6 @@ func add_ghostware(id: String) -> void:
 ## bought mid-run waits for the next corporation. Only HALCYON is playable, so nothing calls this in play yet.
 func begin_corporation() -> void:
 	trace = 0
-	strikes = 0
 	if ghostware.has("BLACK_MIRROR"):
 		trace = 10
 		_say("BLACK MIRROR: this corporation starts at 10 TRACE.")
@@ -369,8 +370,6 @@ func _start_ice_node() -> void:
 	layer = 0
 	layers_cleared = 0
 	drained_layers = 0
-	lockdown = false
-	pending_black = false
 	trace_gained_node = 0
 	low_vitae_warned = false
 	draw_pile = []
@@ -427,9 +426,8 @@ func _start_encounter() -> void:
 	# GHOST-BUILD-001: FIRST CONTACT, the first ICE you meet in each Node (layer 1's leftmost) gets −2 STR.
 	if layer == 0 and not enc.ice.is_empty() and ghostware.has("FIRST_CONTACT"):
 		enc.ice[0].str_mod -= 2
-	if pending_black:
-		pending_black = false
-		_add_black_ice()
+	# TRACE-002: TRACE that reached its maximum outside an encounter overloads as the encounter starts.
+	if trace >= MAX_TRACE: _trace_overload()
 	for ice in enc.ice:
 		if not seen_ice.has(ice.id):
 			seen_ice[ice.id] = true
@@ -591,13 +589,19 @@ func deadlock_view() -> Dictionary:
 				done += deadlock_steps(d.subs[s]) if ice.broken[s] else int(ice.break_progress[s])
 	return {"done": done, "seen": seen_total, "unseen": unseen}
 
+## TRACE-002: is a Black ICE in this encounter?
+func _black_ice_present() -> bool:
+	return not enc.is_empty() and enc.ice.any(func(x): return bool(ice_definition(x).get("black", false)))
+
+## TRACE-002: Black ICE joins on the left. It sets up on the next Corporation turn (reveals S1, fires nothing).
 func _add_black_ice() -> void:
-	for ice in enc.ice:
-		if ice.id == "HOUSE_CALL":
-			return
-	enc.ice.push_front(_new_ice("HOUSE_CALL"))
+	if _black_ice_present(): return
+	var b := _new_ice("HOUSE_CALL")
+	b["setup"] = true
+	enc.ice.push_front(b)
 	_mark_seen()
 	_say("Black ICE HOUSE CALL joins on the left. It has no DEADLOCK.")
+	_event("EV-15", {"ice": "HOUSE_CALL"})
 
 func is_opening() -> bool:
 	return node.get("opening", false)
@@ -763,7 +767,7 @@ func _finish_scan() -> void:
 	draw_cards(1)
 
 func ram_total() -> int:
-	var t := BASE_RAM + (1 if ghostware.has("EXPANDED_MEMORY") else 0) + (2 if ghostware.has("LONG_MEMORY") else 0)   # GHOST-BUILD-001
+	var t := BASE_RAM + ram_bonus_node + (1 if ghostware.has("EXPANDED_MEMORY") else 0) + (2 if ghostware.has("LONG_MEMORY") else 0)   # GHOST-BUILD-001; CAPS-002 MEMORY SPIKE
 	for p in installed:
 		t += CardDB.def(p.inst.id).get("ram_bonus", 0)
 	return t
@@ -781,8 +785,8 @@ func can_play(uid: int) -> Dictionary:
 	if inst.is_empty():
 		return {"ok": false, "reason": "Not in hand"}
 	var d := CardDB.def(inst.id)
-	if (inst.id == "GARBAGE_COLLECT" or d.get("compiled", []).has("GARBAGE_COLLECT")) and hand.size() < 2:
-		return {"ok": false, "reason": "Need another hand card to BURN"}
+	if (inst.id == "GARBAGE_COLLECT" or d.get("compiled", []).has("GARBAGE_COLLECT")) and hand.filter(func(c): return c.uid != uid and not CardDB.persistent(c.id)).is_empty():
+		return {"ok": false, "reason": "Need another hand card to BURN"}   # TRACE-002: PERSISTENT cards can't be BURNED
 	if d.get("unplayable", false):
 		return {"ok": false, "reason": "Can't be played"}
 	if CORE_LOOP and inst.id == "DEFRAG" and hand.size() < 2:
@@ -970,7 +974,8 @@ func _resolve_script(inst: Dictionary, target: int) -> bool:
 			discard.append(inst)
 			phase = "CHOICE"
 		"GARBAGE_COLLECT":
-			pending = {"kind": "burn_hand", "options": hand.map(func(c): return c.uid), "card_uid": inst.uid}
+			# TRACE-002: PERSISTENT cards (TRACER) can't be BURNED.
+			pending = {"kind": "burn_hand", "options": hand.filter(func(c): return not CardDB.persistent(c.id)).map(func(c): return c.uid), "card_uid": inst.uid}
 			discard.append(inst)
 			phase = "CHOICE"
 		"TAIL_CALL":
@@ -1140,7 +1145,7 @@ func _resolve_script(inst: Dictionary, target: int) -> bool:
 		"UNINSTALLER":
 			var opts := []
 			for c in hand:
-				if CardDB.def(c.id).type == "BLOATWARE":
+				if CardDB.def(c.id).type == "BLOATWARE" and not CardDB.persistent(c.id):   # TRACE-002: PERSISTENT can't be BURNED
 					opts.append(c.uid)
 			if opts.is_empty():
 				draw_cards(CardDB.param("UNINSTALLER", "draw"))
@@ -1272,9 +1277,12 @@ func _end_turn_effects() -> void:
 		elif p.inst.id == "SILENT_PARTNER":
 			if enc.cloak_turn > 0:
 				extract(2 * enc.cloak_turn + amp + long_game)
-	for c in hand:
-		if c.id == "TRACER":
-			add_trace(3, false)
+	# TRACE-002 (designer 2026-11-29): each TRACER in hand: +3 TRACE; then Black ICE joins if there is none (not after BREACH).
+	var tracers := hand.filter(func(c): return c.id == "TRACER").size()
+	for _t in tracers:
+		add_trace(3, false)
+	if tracers > 0 and not enc.is_empty() and not enc.get("breached", false) and not _black_ice_present():
+		_add_black_ice()
 	# MEMORY-LANE-001: each MEMORY in hand (CACHED included) removes 2 SHIELD, floored at 0, before cleanup, the next
 	# draw, the response and any PARTING SHOT. It deals no VITAE damage.
 	var lost := memory_shield_loss()
@@ -1447,10 +1455,20 @@ func _begin_response() -> void:
 	for st in response_preview():
 		var ice: Dictionary = enc.ice[st.ice]
 		st["ref"] = ice
+		if ice.get("setup", false): continue   # TRACE-002: Black ICE sets up this turn (below); none of its keys fire
 		if not st.skipped and not ice.get("recharging", false) and not _inert(st.effects):
 			response_queue.append(st)
 		if ice_definition(ice).type == "VOID" and not enc.resp_void.has(ice):
 			enc.resp_void.append(ice)
+	# TRACE-002 (designer 2026-11-29): on its first Corporation turn a Black ICE sets up: it reveals its first subroutine,
+	# which activates it (it fires from the next Corporation turn). This turn doesn't count as one of its VOID steps.
+	for ice in enc.ice:
+		if ice.get("setup", false):
+			ice.erase("setup")
+			ice.seen[0] = true
+			ice["reveal"] = maxi(int(ice.get("reveal", 0)), 1)
+			_say("%s sets up: its first subroutine is revealed." % ice_definition(ice).name)
+			_event("BLACK_ICE_SETUP", {"ice": ice.id})
 	if not animate:
 		_continue_response()
 
@@ -1846,8 +1864,7 @@ func break_sub(i: int, s: int, pick_uid: int = -1) -> bool:
 		ice.rainbow = -1 if ice.rainbow == p.inst.uid else p.inst.uid
 	if pk.get("shield_per_break", 0) > 0:
 		shield += pk.shield_per_break
-	# Mark the break first: TRACE from the break can cause a strike that adds Black ICE on the left
-	# and shifts every ICE index.
+	# Mark the break first (riders and TRACE from the break follow it).
 	_do_break(i, s)
 	if phase == "DEAD": return true   # HEARTH-001: a fatal GUARD hit ends the run here
 	# CARD-REVIEW-001 (designer 2026-11-28): card-specific break riders.
@@ -1971,16 +1988,13 @@ func _after_breach() -> void:
 	_expire_protocols()
 	layers_cleared = layer + 1
 	if layer + 1 < node.layers.size():
-		if lockdown:
-			go_deeper()
-			return
 		phase = "DEEPER"
 		_event("EV-08")
 	else:
 		_finish_node(true)
 
 func go_deeper() -> void:
-	if phase != "DEEPER" and not lockdown:
+	if phase != "DEEPER":
 		return
 	layer += 1
 	# Between layers: Programs stay (RAM too); Protocols have already expired (_after_breach); everything
@@ -2003,7 +2017,7 @@ func _return_burned() -> void:
 	burned = []
 
 func leave_node() -> void:
-	if phase != "DEEPER" or lockdown:
+	if phase != "DEEPER":
 		return
 	_finish_node(false)
 
@@ -2021,23 +2035,19 @@ func _finish_node(full: bool) -> void:
 		_end_ice_node()
 		_complete_map_step()
 		return
-	reward_note = "Full clear: completion reward (CAP or PATCHWORK) is not in this slice."
+	reward_note = ""
 	reward_cap = ""
 	reward_ghostware = ""
 	if node.get("miniboss", false):
-		_miniboss_rewards()   # MEMORY-LANE-001: the mini-boss package instead of the ordinary roll
+		_miniboss_rewards()   # MEMORY-LANE-001: the mini-boss package (its CAP is this Node's completion CAP)
 	else:
 		reward_options = [] if ghostware.has("ONE_TRICK") and footprint() >= footprint_cap() - 4 else _roll_rewards(layers_cleared)
+		# CAPS-002 (Core Rules §9.3): a full clear of an ICE Node gives a random CAP, rarity weighted. It supersedes the
+		# CAPTCHA Node's test-only common CAP (CAPS-TEST-001). PATCHWORK waits for a later build.
+		grant_random_cap()
 	if node.get("central", false):
 		_central_rewards()   # HEARTH-001: victory CRED, Signal barcode, payload; then the card reward
 		return
-	# CAPS-TEST-001 (designer 2026-11-27): the CAPTCHA Node also gives a random common CAP.
-	if String(node.get("name", "")) == "CAPTCHA":
-		var got := grant_random_cap("COMMON")
-		if got != "":
-			reward_note = "CAPTCHA bonus: %s added to your CAPS (%s)" % [CardDB.CAPS[got].name, CardDB.CAPS[got].text]
-		else:
-			reward_note = "CAPTCHA bonus: your CAP slots are full, so no CAP this time."
 	phase = "REWARD"
 	_event("EV-27")
 
@@ -2058,8 +2068,8 @@ func _miniboss_rewards() -> void:
 		add_ghostware(g)
 		reward_ghostware = g
 		got.append("Ghostware %s" % CardDB.GHOSTWARE[g].name)
-	var cap := grant_random_cap("COMMON")
-	got.append("CAP %s" % CardDB.CAPS[cap].name if cap != "" else "no CAP (slots full)")
+	var cap := grant_random_cap()   # CAPS-002: random, rarity weighted
+	got.append("CAP %s" % CardDB.CAPS[cap].name if cap != "" else "no CAP")
 	if MINIBOSS_CRED > 0:
 		cred += MINIBOSS_CRED
 		got.append("%d CRED" % MINIBOSS_CRED)
@@ -2166,7 +2176,7 @@ func _end_ice_node() -> void:
 	installed = []
 	rack = []
 	enc = {}
-	lockdown = false
+	ram_bonus_node = 0   # CAPS-002: MEMORY SPIKE lasts the Node
 
 # =====================================================================
 # Damage, healing, TRACE (Core Rules §6, §7)
@@ -2239,6 +2249,9 @@ func take_pulp(n: int) -> void:
 ## stops the discards: no overflow damage. CACHED cards are in the hand, so they can be discarded.
 func add_cortex(n: int) -> void:
 	if n <= 0: return
+	if not enc.is_empty() and enc.get("stabilized", false):   # CAPS-002: STABILIZER prevents all CORTEX this encounter
+		_say("STABILIZER: CORTEX %d prevented." % n)
+		return
 	if not enc.is_empty():
 		if _rack_has("FAILSAFE") and not enc.failsafe_used:
 			enc.failsafe_used = true
@@ -2264,18 +2277,58 @@ func add_cortex(n: int) -> void:
 	_event("EV-17", {"cortex": n, "discarded": lost.size()})
 
 ## CAPS-TEST-001: CAPS (UPL-001). Returns the CAP id added, or "" when the slots are full.
-func grant_random_cap(rarity: String) -> String:
+## CAPS-002: a random CAP id, rarity weighted (CAP_WEIGHTS) over the rarities that have CAPS; "" if there are none.
+## `exclude` keeps ids out (the Uplink shelf doesn't stock the same CAP twice). `r` is the RNG to roll with.
+func random_cap_id(exclude: Array = [], r: RandomNumberGenerator = null) -> String:
+	var roll := r if r != null else rng
+	var pools := {}
+	var total := 0
+	for rar in CAP_WEIGHTS:
+		var p: Array = CardDB.caps_of(rar).filter(func(id): return not exclude.has(id))
+		if p.is_empty(): continue
+		pools[rar] = p
+		total += int(CAP_WEIGHTS[rar])
+	if total == 0: return ""
+	var x := roll.randi_range(1, total)
+	for rar in pools:
+		x -= int(CAP_WEIGHTS[rar])
+		if x <= 0:
+			var p: Array = pools[rar]
+			return String(p[roll.randi_range(0, p.size() - 1)])
+	return ""
+
+## CAPS-002: give a random CAP (rarity weighted). With the rack full (UPL-001) it waits as cap_offer: the Rustler picks a CAP
+## to replace, or declines (take_cap_offer). Returns the CAP id ("" when none exist).
+func grant_random_cap() -> String:
+	var id := random_cap_id()
+	if id == "": return ""
+	reward_cap = id
 	if caps.size() >= CAP_SLOTS:
-		_say("CAP slots full: no CAP taken.")
-		return ""
-	var pool := CardDB.caps_of(rarity)
-	if pool.is_empty(): return ""
-	var id: String = pool[rng.randi_range(0, pool.size() - 1)]
+		cap_offer = id
+		_say("CAP rack full: choose a CAP to replace with %s, or leave it." % CardDB.CAPS[id].name)
+		return id
 	caps.append({"uid": next_uid, "id": id})
 	next_uid += 1
-	reward_cap = id
 	_say("CAP added: %s." % CardDB.CAPS[id].name)
 	return id
+
+## CAPS-002: resolve a waiting CAP offer: replace the CAP with uid `replace_uid` (it is lost), or -1 to decline.
+func take_cap_offer(replace_uid: int) -> bool:
+	if cap_offer == "": return false
+	if replace_uid >= 0:
+		var k := -1
+		for j in caps.size():
+			if int(caps[j].uid) == replace_uid: k = j
+		if k < 0: return false
+		var old: String = caps[k].id
+		caps[k] = {"uid": next_uid, "id": cap_offer}
+		next_uid += 1
+		_say("%s replaces %s." % [CardDB.CAPS[cap_offer].name, CardDB.CAPS[old].name])
+	else:
+		_say("%s left behind: your CAP rack is unchanged." % CardDB.CAPS[cap_offer].name)
+		reward_cap = ""
+	cap_offer = ""
+	return true
 
 func cap_needs_target(uid: int) -> bool:
 	for c in caps:
@@ -2294,16 +2347,58 @@ func use_cap(uid: int, target: int = -1) -> bool:
 	if d.get("target", false) and (target < 0 or target >= enc.ice.size()):
 		_say("Choose an ICE for %s." % d.name)
 		return false
+	var why := cap_blocked(id)
+	if why != "":
+		_say("%s: %s" % [d.name, why])
+		return false
+	if id == "ZERO_DAY" and _breaker_targets({"same_ice": true}, target).is_empty():
+		_say("ZERO-DAY: that ICE has no subroutine you can break.")
+		return false
+	caps.remove_at(idx)
+	_say("CAP %s injected: %s" % [d.name, d.text])
 	match id:
 		"BW_SPIKE": bw += 2
 		"BULWARK": shield += 8
 		"FLUSH": trace = maxi(0, trace - 8)
 		"NANOSUTURE": heal(8)
 		"CRACKER": reduce_ice_str(target, 4)
-		_: return false
-	caps.remove_at(idx)
-	_say("CAP %s injected: %s" % [d.name, d.text])
+		# CAPS-002 (UPL-002 values; designer 2026-11-29)
+		"REFRESH":
+			for c in hand.duplicate(): discard.append(_take_from(hand, c.uid))
+			draw_cards(5)
+		"MEMORY_SPIKE": ram_bonus_node += 2
+		"STABILIZER": enc["stabilized"] = true
+		"ZERO_DAY":
+			# Break 1 subroutine on that ICE, ignoring type and STR: the Rustler picks the key (one-key choice skipped).
+			var options := _breaker_targets({"same_ice": true}, target)
+			if options.size() == 1: _do_break(options[0].x, options[0].y)
+			else:
+				pending = {"kind": "card_break", "n": 1, "ice": target, "breaker": {"same_ice": true}, "card": "ZERO-DAY"}
+				phase = "CHOICE"
+		"SYSTEM_RESTORE":
+			for pile in [hand, draw_pile, discard]:
+				for c in pile.filter(func(x): return String(CardDB.def(x.id).type) == "BLOATWARE"): pile.erase(c)
+		"NEW_IDENTITY":
+			trace = 0
+			for pile in [hand, draw_pile, discard]:
+				for c in pile.filter(func(x): return x.id == "TRACER"): pile.erase(c)
+		"JACK_OUT":
+			# UPL-003 / TRACE-002: leave now, move forward; banked CRED kept; no card or completion reward; −5 TRACE.
+			trace = maxi(0, trace - 5)
+			_expire_protocols()
+			_cleanup()
+			_finish_node(false)
 	return true
+
+## CAPS-002: why a CAP can't be used right now ("" when it can). JACK OUT (UPL-003, as amended by TRACE-002): not at the
+## Central Node, not after a BREACH, not while a Black ICE has an unbroken subroutine.
+func cap_blocked(id: String) -> String:
+	if id != "JACK_OUT": return ""
+	if node.get("central", false): return "there's no leaving the Central Node."
+	if enc.get("breached", false): return "you've BREACHED: leave normally."
+	for ice in enc.ice:
+		if bool(ice_definition(ice).get("black", false)) and ice.broken.has(false): return "a Black ICE still holds you."
+	return ""
 
 func heal(n: int) -> void:
 	vitae = min(max_vitae, vitae + n)
@@ -2341,35 +2436,19 @@ func add_trace(n: int, during_response: bool) -> void:
 		enc.trace_gained_enc += n
 	if before < 20 and trace >= 20 and trace < MAX_TRACE:
 		_event("EV-13")
-	while trace >= MAX_TRACE:
-		_strike()
+	# TRACE-002: TRACE at its maximum during an encounter overloads (outside one it waits at the maximum until the next).
+	while trace >= MAX_TRACE and not enc.is_empty():
+		_trace_overload()
+	trace = mini(trace, MAX_TRACE)
 
-func _strike() -> void:
-	strikes += 1
-	var corp := corporation
-	strikes_by_corp[corp] = int(strikes_by_corp.get(corp, 0)) + 1
-	match strikes:
-		1:
-			trace = 20
-			draw_pile.insert(rng.randi_range(0, draw_pile.size()), _new_inst("TRACER"))
-			_say("TRACE STRIKE 1: a TRACER is in your draw pile for the rest of the Node.")
-			_event("EV-14")
-		2:
-			trace = 20
-			if enc.get("breached", false):
-				pending_black = true
-			else:
-				_add_black_ice()
-			_event("EV-15")
-		_:
-			trace = 10
-			lockdown = true
-			if enc.get("breached", false):
-				pending_black = true
-			else:
-				_add_black_ice()
-			_say("LOCKDOWN: you can't leave this Node early.")
-			_event("EV-16")
+## TRACE-002 (designer 2026-11-29; replaces the TRACE strikes, CORE-004): the corporation locates you. A TRACER goes into
+## the draw pile and TRACE is set to 20. Nothing else: no strikes, no LOCKDOWN (TRACER itself brings the Black ICE).
+func _trace_overload() -> void:
+	trace = OVERLOAD_TRACE
+	draw_pile.insert(rng.randi_range(0, draw_pile.size()), _new_inst("TRACER"))
+	tracers_by_corp[corporation] = int(tracers_by_corp.get(corporation, 0)) + 1
+	_say("TRACE maxed out: a TRACER is in your draw pile. TRACE drops to %d." % OVERLOAD_TRACE)
+	_event("EV-14", {"card": "TRACER"})
 
 func _reactive_cloak() -> void:
 	if enc.decoy:

@@ -52,7 +52,7 @@ HALCYON's atrium, mascots, plaques and break states are approved (CHROME-001, VI
 | Reward | "Comfort score 96. Your home now unlocks as you approach: no keys, ever." |
 | Status toast | "Everyone is home." *(approved, background tile)* |
 | Cracking toast | "Is everything okay? We're just checking on you." *(approved)* |
-| Strike modal | **"We see you."** / "HALCYON has located you. We've added something to help us keep in touch." *(approved)* |
+| Strike modal *(TRACE-002: shown when a TRACER goes in)* | **"We see you."** / "HALCYON has located you. We've added something to help us keep in touch." *(approved)* |
 | Mask off | ICE wording: "Your plan cannot be cancelled." *(approved)*; background: "Doors will not open." *(approved)* |
 
 **Bloatware:** TRACER and SPAM keep their approved footers, *"We just want to stay in touch."* and *"Recommended for you."*

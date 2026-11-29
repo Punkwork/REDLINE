@@ -125,6 +125,15 @@ const FLYOUT := {
 		## Translucency caps keep the console readable underneath (UI-TYPO-001a: nothing hidden).
 		"mask_alpha": 0.55, "letter_alpha": 0.55, "image_alpha": 0.50, "grow": 0.10,
 		"ease_in": 0.5, "ease_out": 2.0},
+	## TRACE-002 (designer 2026-11-29): TRACE maxed out and a TRACER went into the draw pile. Wording and treatment
+	## (the corporation's Institutional Transmission) are interpretations to confirm.
+	"tracer_inserted": {"text": "TRACER INSERTED", "treatment": "institutional_transmission",
+		"timing": {"enter": 0.20, "reveal": 0.08, "hold": 0.80, "exit": 0.22},
+		"lines": ["TRACER", "INSERTED"],
+		"ink": Color("#FFF1DC"), "edge": Color("#FFB020"), "band": Color("#1E0802"),
+		"font": FONT_FLYOUT_HEAVY, "px": 66, "kicker_font": FONT_FLYOUT_TRACKED, "kicker_px": 36, "kicker_tracking": 24.0, "kicker_ink": Color("#FFB84A"),
+		"acquire": [[0.0, 0.0], [0.03, 0.45], [0.07, 0.25], [0.10, 0.75], [0.15, 0.55], [0.20, 1.0]],
+		"slices": 7, "fizzle_shift": 90.0, "ease_in": 1.0, "ease_out": 1.8},
 	"parting_shot": {"text": "PARTING SHOT", "treatment": "corner_slingshot",
 		"timing": {"enter": 0.30, "reveal": 0.07, "hold": 0.55, "exit": 0.23},
 		"lines": ["PARTING", "SHOT"],

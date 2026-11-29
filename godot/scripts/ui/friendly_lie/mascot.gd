@@ -188,7 +188,7 @@ func setup(owner_view, i: int, state: String) -> void:
  if id == "HOUSE_CALL":
   place(FriendlyLook.panel(Color("#1B0709")),Vector2(113,143),Vector2(140,59))
   var black_header := FriendlyLook.panel(FriendlyLook.RED); place(black_header,Vector2(32,-8),Vector2(410,24))
-  var joined := FriendlyLook.label("BLACK ICE · JOINED AT STRIKE %d" % view.game.strikes,11,FriendlyLook.TONER,FriendlyLook.BOLD); joined.position=Vector2(8,3); black_header.add_child(joined)
+  var joined := FriendlyLook.label("BLACK ICE · JOINED",11,FriendlyLook.TONER,FriendlyLook.BOLD); joined.position=Vector2(8,3); black_header.add_child(joined)
  var entries: Array = WORDS.get(id, ["Just a quick check!", "Please stay on this screen.", "ACCESS DENIED."])
  var line: String = entries[2 if lethal else (1 if wary else 0)]
  if view.corporation_state=="cracking" and not lethal:

@@ -212,7 +212,7 @@ static func biggest_hit(game: Game) -> int:
 static func mood(game: Game, i: int) -> String:
 	if game.enc.get("breached", false): return "wary"
 	if Game.CORE_LOOP: return game.ice_form(i).to_lower()
-	if game.strikes >= 2 or game.ice_definition(game.enc.ice[i]).get("black", false): return "lethal"
+	if alarm(game) >= 2 or game.ice_definition(game.enc.ice[i]).get("black", false): return "lethal"
 	return "wary" if game.trace >= 20 or game.enc.ice[i].broken.has(true) else "cheery"
 
 # ----- Words, ported unchanged from Build 12 (encounter.gd effect_text / effect_rule, main._effect_word).
@@ -315,12 +315,17 @@ static func cap_models(game: Game) -> Array:
 			"art": "res://assets/architecture_v2/caps/%s.png" % id})
 	return out
 
-## ARCH-V2-006c: the hostile reveal as 0..1, from TRACE and strikes (the ADP bleed curve; Friendly 0,
-## Cracking 20%–60% from TRACE 20 to 39, strike 1 counts as Cracking, Mask off (2+ strikes) 100%).
+## ARCH-V2-006c: the hostile reveal as 0..1 (the ADP bleed curve; Friendly 0, Cracking 20%–60% from TRACE 20 to 39,
+## Mask off 100%). TRACE-002: with the strikes gone, Mask off is a Black ICE in the encounter (alarm 2).
 static func hostile_reveal(game: Game) -> float:
-	if game.strikes >= 2: return 1.0
-	if game.strikes == 0 and game.trace < 20: return 0.0
-	return AtomicDecoPunk.reveal(AtomicDecoPunk.target(game.trace, game.strikes, false))
+	if alarm(game) >= 2: return 1.0
+	if game.trace < 20: return 0.0
+	return AtomicDecoPunk.reveal(AtomicDecoPunk.target(game.trace, alarm(game), false))
+
+## TRACE-002: the facade's alarm level for presentation (was the strike count): 2 while a Black ICE is in the
+## encounter, else 0. Presentation only; rules never read it.
+static func alarm(game: Game) -> int:
+	return 2 if not game.enc.is_empty() and game._black_ice_present() else 0
 
 ## ARCH-V2-006b: Ghostware for the reel, ORIGIN first (as the prototype's rail).
 static func ghostware_models(game: Game) -> Array:

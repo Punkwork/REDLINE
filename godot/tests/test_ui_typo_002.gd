@@ -17,6 +17,9 @@ const APPROVED := {
 	"mask_off": {"text": "MASK OFF", "s": 1.7, "treatment": "masked_revelation"},
 	"parting_shot": {"text": "PARTING SHOT", "s": 1.15, "treatment": "corner_slingshot"},
 	"full_extraction": {"text": "RESERVE EXTRACTED", "s": 1.7, "treatment": "atomic_ascension"},
+	# TRACE-002 (designer 2026-11-29: notify the player when a TRACER goes into the draw pile; wording and treatment are
+	# interpretations to confirm). LOCKDOWN and MASK OFF stay as approved components but are no longer triggered.
+	"tracer_inserted": {"text": "TRACER INSERTED", "s": 1.3, "treatment": "institutional_transmission"},
 }
 const ORIGINAL_FLYOUT_PX := 76   # the original proposed flyout scale PARTING SHOT is 85% of
 const DARK := Color(0.04, 0.03, 0.03)
@@ -64,7 +67,7 @@ func run() -> void:
 	quit(int(failed > 0))
 
 func test_tokens() -> void:
-	check(VasTokens.FLYOUT.size() == APPROVED.size(), "seven flyout treatments (LETHAL is not a flyout)")
+	check(VasTokens.FLYOUT.size() == APPROVED.size(), "%d flyouts (LETHAL is not a flyout)" % APPROVED.size())
 	check(not VasTokens.FLYOUT.has("ice_lethal"), "no global LETHAL flyout")
 	for k in APPROVED:
 		var a: Dictionary = APPROVED[k]
@@ -247,7 +250,7 @@ func test_mask_and_extraction() -> void:
 	await frames()
 
 func snapshot(g: Game) -> String:
-	return JSON.stringify([g.vitae, g.trace, g.cred, g.bw, g.shield, g.phase, g.strikes, g.lockdown, g.hand.size(),
+	return JSON.stringify([g.vitae, g.trace, g.cred, g.bw, g.shield, g.phase, g.tracers_by_corp, g.hand.size(),
 		g.draw_pile.size(), g.discard.size(), g.response_queue.size(), g.enc.get("reserve", 0), g.enc.get("breached", false)])
 
 func test_triggering() -> void:
@@ -275,13 +278,14 @@ func test_triggering() -> void:
 		sb.flyout.advance(10.0)
 	else:
 		check(false, "the test encounter has a reserve to extract")
-	# Strikes: MASK OFF then LOCKDOWN, through the rules.
+	# TRACE-002: TRACE reaching 40 announces TRACER INSERTED; Black ICE joining announces no MASK OFF or LOCKDOWN.
 	g.add_trace(40 - g.trace, false); sb.refresh()
-	g.add_trace(40 - g.trace, false); sb.refresh()
-	check(sb.flyout.kind == "mask_off", "second strike announces MASK OFF")
-	g.add_trace(40 - g.trace, false); sb.refresh()
+	check(sb.flyout.kind == "tracer_inserted", "TRACE 40 announces TRACER INSERTED")
+	sb.flyout.advance(10.0)
+	g._add_black_ice(); sb.refresh()
 	var seen: Array = sb.flyout.queued(); seen.append(sb.flyout.kind)
-	check(seen.has("lockdown"), "LOCKDOWN announced")
+	check(not seen.has("lockdown") and not seen.has("mask_off"), "no strike flyouts (TRACE-002)")
+	g.enc.ice.pop_front(); sb.refresh()
 	sb.flyout.advance(10.0); sb.flyout.advance(10.0); sb.flyout.advance(10.0)
 	# LETHAL: local lens on that ICE only; no flyout and no red wash.
 	sb.flash.color.a = 0.0

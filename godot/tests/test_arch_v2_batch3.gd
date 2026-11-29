@@ -27,11 +27,11 @@ func frames(n := 3) -> void:
 
 func run() -> void:
 	root.size = Vector2i(1600, 1000)
-	print("- header: eye, strikes, LOCKDOWN, legend, Ghostware reel")
+	print("- header: eye, legend, Ghostware reel")
 	await test_header()
 	print("- rail: LAYER, CRED and extraction ants, log, parting shot")
 	await test_rail()
-	print("- events: flyouts, strikes, LOCKDOWN, wash, break feedback, virus chips")
+	print("- events: flyouts, TRACER inserted, Black ICE wash, break feedback, virus chips")
 	await test_events()
 	print("- cards: CACHED icon, drag to play, show board, pile viewers, NEXT DRAW")
 	await test_cards()
@@ -60,11 +60,11 @@ func test_header() -> void:
 	check(eye.reveal > 0.2 and eye.reveal < 0.6, "Cracking reveal between 20%% and 60%% at TRACE 30 (%.2f)" % eye.reveal)
 	var warm := eye.lens_colour()
 	check(warm.r > cool.r and warm.g < cool.g, "lens warms toward red as the reveal grows")
-	g.strikes = 2; sb.refresh()
-	check(is_equal_approx(eye.reveal, 1.0) and eye.lens_colour().is_equal_approx(HudWidgets.EyeLamp.HOT), "Mask off: full red")
-	check(eye.strikes == 2 and not eye.lockdown, "two strike lamps lit")
-	g.strikes = 3; g.lockdown = true; sb.refresh()
-	check(eye.lockdown and eye.title == "LOCKDOWN", "LOCKDOWN shown on the eye")
+	# TRACE-002: Mask off is a Black ICE in the encounter (no strikes, no strike lamps, no LOCKDOWN).
+	g._add_black_ice(); sb.refresh()
+	check(is_equal_approx(eye.reveal, 1.0) and eye.lens_colour().is_equal_approx(HudWidgets.EyeLamp.HOT), "Mask off (Black ICE): full red")
+	check(not "strikes" in eye and not "lockdown" in eye and eye.title == "THE EYE", "no strike lamps or LOCKDOWN on the eye")
+	g.enc.ice.pop_front(); sb.refresh()
 	# Hover: place line, reveal and the legend with icons.
 	eye.grab_focus(); await frames(2)
 	check(sb.inspector.visible and is_same(sb.inspector.subject, eye), "eye explains itself on focus")
@@ -86,9 +86,9 @@ func test_header() -> void:
 	check(sb.inspector.visible and sb.inspector.find_child("Image", true, false).get_child_count() > 0, "hover shows the Ghostware picture")
 	check(_inspector_text(sb).contains("ONE TRICK"), "hover names the Ghostware")
 	reel.window.release_focus(); sb.inspector.close()
-	var before := [g.trace, g.strikes, g.ghostware.size(), g.bw]
+	var before := [g.trace, g.tracers_by_corp.duplicate(), g.ghostware.size(), g.bw]
 	sb.refresh(); sb.refresh()
-	check([g.trace, g.strikes, g.ghostware.size(), g.bw] == before, "refresh does not change Game")
+	check([g.trace, g.tracers_by_corp.duplicate(), g.ghostware.size(), g.bw] == before, "refresh does not change Game")
 	sb.queue_free(); await frames()
 
 func test_rail() -> void:
@@ -142,18 +142,20 @@ func test_events() -> void:
 	await frames()
 	var g := sb.game
 	sb.flyout.advance(10.0)
-	# A strike through the rules: TRACE reaches 40.
+	# TRACE-002: TRACE reaches 40 through the rules: a TRACER goes into the draw pile.
 	g.add_trace(40 - g.trace, false); sb.refresh()
-	check(sb.last_events.any(func(e): return e.t == "EV-14"), "strike event read by the screen")
+	check(sb.last_events.any(func(e): return e.t == "EV-14"), "TRACER-added event read by the screen")
 	check(g.events.is_empty(), "events drained once")
-	check(sb.flyout.kind != "strike" and not sb.flyout.queued().has("strike") and not VasTokens.FLYOUT.has("strike"), "no TRACE STRIKE banner (ARCH-V2-006j)")
-	check(sb.eye.strikes == 1, "first strike lamp lit")
-	check(sb.flash.color.a > 0.0, "red wash on a strike")
-	# Second and third strikes: MASK OFF, then LOCKDOWN with its flyout.
-	g.add_trace(40 - g.trace, false); g.add_trace(40 - g.trace, false); sb.refresh()
-	check(g.lockdown and sb.eye.lockdown, "LOCKDOWN on the eye")
+	var kinds0: Array = sb.flyout.queued(); kinds0.append(sb.flyout.kind)
+	check(kinds0.has("tracer_inserted"), "TRACER INSERTED flyout announced")
+	check(sb.find_child("TracerArrival", true, false) != null, "the TRACER flies to the DECK counter")
+	check(sb.flash.color.a > 0.0, "red wash when the TRACER goes in")
+	check(not VasTokens.FLYOUT.has("strike"), "no TRACE STRIKE banner (ARCH-V2-006j)")
+	# Black ICE joins (a TRACER in hand at END TURN): a red wash; MASK OFF and LOCKDOWN are no longer announced.
+	sb.flyout.advance(10.0)
+	g._add_black_ice(); sb.refresh()
 	var kinds: Array = sb.flyout.queued(); kinds.append(sb.flyout.kind)
-	check(kinds.has("lockdown"), "LOCKDOWN flyout announced")
+	check(not kinds.has("lockdown") and not kinds.has("mask_off"), "no MASK OFF or LOCKDOWN flyouts (TRACE-002)")
 	check(sb.flyout.queued().size() <= EventFlyout.QUEUE_MAX, "flyout queue capped")
 	var total := 0.0
 	while sb.flyout.playing and total < 20.0:
@@ -166,8 +168,7 @@ func test_events() -> void:
 	await frames(); g = sb.game; sb.flyout.advance(10.0); sb.refresh()
 	g.add_trace(40 - g.trace, false); sb.refresh()
 	check(sb.flash.color.a == 0.0, "reduced motion: no red wash")
-	g.add_trace(40 - g.trace, false); sb.refresh()
-	check(sb.flyout.kind == "mask_off", "reduced motion: banners still announce")
+	check(sb.flyout.kind == "tracer_inserted", "reduced motion: banners still announce")
 	sb.queue_free(); await frames()
 	# Break feedback through a real paid break; virus chips from the ICE's counters.
 	sb = sandbox(); await frames(); g = sb.game
@@ -321,9 +322,9 @@ func test_speakers() -> void:
 	var p0: IcePanel = sb.lane.panels()[0]
 	check(l.position.x < sb.ledger.position.x and r.position.x > sb.rail.position.x + sb.rail.size.x, "left grille under the left avatar, right one under the right ICE")
 	check(sb.find_child("NulRemNote", true, false) == null and sb.find_child("Ticker", true, false) == null, "no NUL/REM note or ticker on screen")
-	# A line through the real picker on a strike (EV-14 always speaks).
+	# A line through the real picker when a TRACER goes in (EV-14 always speaks).
 	g.add_trace(40 - g.trace, false); sb.refresh()
-	check(not sb.nr_lines.is_empty(), "NUL/REM picks a line for the strike")
+	check(not sb.nr_lines.is_empty(), "NUL/REM picks a line for the TRACER")
 	check(r.speaking > 0.0, "grilles glow while NUL/REM speaks")
 	l.grab_focus(); await frames(2)
 	check(_inspector_text(sb).contains(String(sb.nr_lines[-1].text)), "hover shows the line's text")
@@ -358,17 +359,17 @@ func test_sequencer() -> void:
 	check(not sb.responding and not sb.sequencer.running, "sequencer done, back to the Rustler")
 	check(sb.last_effect_sound != "", "steps sound their effect type (%s)" % sb.last_effect_sound)
 	sb.queue_free(); await frames()
-	# Paced (not instant): holds while a strike flyout plays; cancel stops it cleanly.
+	# Paced (not instant): holds while an announcement flyout plays; cancel stops it cleanly.
 	sb = sandbox(); await frames(); g = sb.game
 	sb.instant = false; sb.step_seconds = 0.05
 	sb.flyout.advance(10.0)
-	sb.flyout.announce("lockdown")
-	check(sb.sequencer.hold.call(), "a LOCKDOWN banner holds the response")
+	sb.flyout.announce("tracer_inserted")
+	check(sb.sequencer.hold.call(), "a TRACER INSERTED banner holds the response")
 	sb.end_turn()
 	await frames(4)
 	var before_q: int = g.response_queue.size()
 	check(sb.responding and before_q > 0 and sb.ctrl.fired.is_empty(), "nothing resolves while the flyout holds")
-	sb.flyout.advance(10.0); sb.flyout.advance(10.0)   # LOCKDOWN, then the queued CORP COUNTERMEASURE
+	sb.flyout.advance(10.0); sb.flyout.advance(10.0)   # TRACER INSERTED, then the queued CORP COUNTERMEASURE
 	await create_timer(0.6).timeout
 	check(sb.ctrl.fired.size() > 0 or not sb.responding, "response continues after the flyout")
 	sb.sequencer.cancel()

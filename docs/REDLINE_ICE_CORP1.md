@@ -16,7 +16,7 @@
 **Why it fits PANOPTICON:** the first corporation shows the most ordinary form of surveillance, the kind people invite into their homes. Its ICE are named after everyday devices and agreements.
 
 **How it plays:**
-- **Lots of TRACE and Bloatware**, light PULP. It teaches the TRACE meter and strikes before damage becomes deadly.
+- **Lots of TRACE and Bloatware**, light PULP. It teaches the TRACE meter and TRACERs before damage becomes deadly.
 - **SPAM** is HALCYON's signature Bloatware: junk that clogs your hand until you pay to clear it.
 - **First CORTEX appears late** (HOME ASSISTANT), as a warning of what's to come.
 
@@ -82,11 +82,11 @@ To keep ICE comparable, each effect has a **threat value**. The total threat of 
 | Card | Type | Effect | Source |
 |---|---|---|---|
 | **SPAM** | BLOATWARE | Can't be played normally. **Pay 1 BW to clear it:** it's BURNED for the rest of the Node. | HALCYON ICE |
-| **TRACER** | BLOATWARE | Can't be played. **If TRACER is in your hand at the end of your turn: +3 TRACE.** | 1st TRACE strike (Core Rules §7) |
+| **TRACER** | BLOATWARE | **DEAD CODE. PERSISTENT.** If TRACER is in your hand at the end of your turn: **+3 TRACE, and Black ICE joins the encounter if there is none.** | TRACE reaching 40 (Core Rules §7, TRACE-002) |
 
 **Why SPAM works:** clearing it costs BW, and ignoring it shrinks your effective hand. It's a small, constant tax that grows if you let it pile up, like junk mail.
 
-**Why TRACER works:** it pushes you toward the 2nd strike unless you get rid of it fast, which you can't, so you have to play around it.
+**Why TRACER works:** it can't be played or BURNED, only discarded, so you have to play around it: hold it at the end of your turn and the corporation sends its Black ICE (TRACE-002).
 
 Both are removed at the end of the Node, as with all Bloatware.
 
@@ -138,7 +138,7 @@ These supersede the Tier 1 table below and the Opening Node ICE (§8.4) **for th
 
 ## 6. Black ICE: HOUSE CALL
 
-Joins on the left at the **2nd TRACE strike** (Core Rules §7).
+Joins on the left when a TRACER is in your hand at the end of your turn and there's no Black ICE yet (not after BREACH); on the next Corporation turn it sets up, revealing its first subroutine (Core Rules §7, TRACE-002).
 
 | ICE | Type | STR | Subroutines | Threat |
 |---|---|---|---|---|

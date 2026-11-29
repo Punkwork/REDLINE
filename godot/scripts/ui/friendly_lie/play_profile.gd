@@ -18,7 +18,7 @@ var run_finished := false
 func reset(game: Game) -> void:
  card_plays = game.played.duplicate()
  broken_ice = game.broken_ice.duplicate()
- traces = game.strikes_by_corp.duplicate()
+ traces = game.tracers_by_corp.duplicate()
  longest_hover = 0.0
  encounter = {}
  run_finished = false
@@ -28,7 +28,7 @@ func observe(game: Game, enabled: bool) -> void:
  var changed := not encounter.is_empty() and (not is_same(encounter, game.enc) or game.phase in ["DEEPER", "REWARD", "DEAD"])
  if enabled and (changed or finished):
   var data := LocalRecord.read(PATH)
-  for grouping in [["plays", game.played, card_plays], ["breaks", game.broken_ice, broken_ice], ["strikes", game.strikes_by_corp, traces]]:
+  for grouping in [["plays", game.played, card_plays], ["breaks", game.broken_ice, broken_ice], ["strikes", game.tracers_by_corp, traces]]:
    var counts: Dictionary = data.get(grouping[0], {})
    for key in grouping[1]:
     var delta: int = grouping[1][key] - int(grouping[2].get(key, 0))
@@ -40,7 +40,7 @@ func observe(game: Game, enabled: bool) -> void:
  if changed or finished:
   card_plays = game.played.duplicate()
   broken_ice = game.broken_ice.duplicate()
-  traces = game.strikes_by_corp.duplicate()
+  traces = game.tracers_by_corp.duplicate()
   longest_hover = 0.0
  if finished: run_finished = true
  encounter = {} if game.phase in ["DEEPER", "REWARD", "DEAD"] else game.enc
