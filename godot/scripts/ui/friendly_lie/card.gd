@@ -656,7 +656,7 @@ func setup(owner_view, id: String, card_uid: int) -> void:
   if graft in Game.GRAFT_PARTS:
    stencil.hide()
    add_graft_art(graft, lay.art)
- var stamp := " · ".join([d.type] + ([view.skin.corporation] if corp else Array(d.tags)))
+ var stamp := " · ".join([d.type] + ([view.skin.corporation] if corp else Array(d.tags).map(func(t): return String(t) + (" (%s)" % CardDB.icepick_type(d) if String(t) == "ICEPICK" and CardDB.icepick_type(d) != "" else ""))))   # ICEPICK-TYPE-001
  var stamp_font: Font = view.skin.font if corp else preload("res://assets/fonts/RoutedGothic.ttf")
  var stamp_size := PCB_TYPE_MAX
  while stamp_size > PCB_TYPE_MIN and stamp_font.get_string_size(stamp, HORIZONTAL_ALIGNMENT_LEFT, -1, stamp_size).x > lay.type.size.x:
@@ -840,7 +840,7 @@ func build_concept_face(d: Dictionary, id: String, rule: String, corp: bool, rar
  cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; cost.vertical_alignment = VERTICAL_ALIGNMENT_CENTER; cost.position = dial.position; cost.size = dial.size; body.add_child(cost)
  # Type line and CARDS-005 corner icons along the bottom strip.
  var strip_y := CONCEPT_RECT.position.y + 690.0 * CONCEPT_RECT.size.y / 840.0
- var stamp := " · ".join([d.type] + ([view.skin.corporation] if corp else Array(d.tags)))
+ var stamp := " · ".join([d.type] + ([view.skin.corporation] if corp else Array(d.tags).map(func(t): return String(t) + (" (%s)" % CardDB.icepick_type(d) if String(t) == "ICEPICK" and CardDB.icepick_type(d) != "" else ""))))   # ICEPICK-TYPE-001
  var type_line := FriendlyLook.label(stamp, 9, Color("#5A4A3A"), preload("res://assets/fonts/BarlowCondensed-SemiBold.ttf")); type_line.name = "TypeStamp"
  type_line.clip_text = true; type_line.position = Vector2(CONCEPT_RECT.position.x + 10, strip_y + 4); type_line.size = Vector2(90, 14); body.add_child(type_line)
  var icons := corner_icons(d)

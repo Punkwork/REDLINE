@@ -129,7 +129,7 @@ class ProgramScreen extends Control:
 			if p.get("pick", false):
 				var b: Dictionary = p.get("boost", {})
 				defs.append({"kind": "boost", "ok": b.get("ok", false), "n": int(b.get("cost", 0)),
-					"title": "BOOST: +%d STR for %d BW (until the end of your turn)" % [int(b.get("amt", 1)), int(b.get("cost", 0))]})
+					"title": "BOOST: +%d STR for %d BW (until uninstalled or the Node ends)" % [int(b.get("amt", 1)), int(b.get("cost", 0))]})
 			if p.get("skeleton", false):   # SKELETON-KEY-001
 				defs.append({"kind": "skeleton", "ok": p.get("skeleton_ok", false), "n": int(p.get("skeleton_cost", 2)),
 					"title": "BREAK: %d BW. Up to %d visible subroutines on one ICE at STR 0 (any type); then SKELETON KEY uninstalls." % [int(p.get("skeleton_cost", 2)), int(p.get("skeleton_n", 3))]})

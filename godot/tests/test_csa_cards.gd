@@ -38,12 +38,12 @@ const METADATA := ["status", "decisions", "divergence", "approved_text", "unreso
 const APPROVED_FIELDS := {"PROBE": ["modes"], "PIVOT": ["zeroed_reduction"]}   # CSA-04b PROBE-004a; CSA-04d PIVOT
 ## Approved field removals since the snapshot: id -> [fields].
 const APPROVED_REMOVED := {"PIVOT": ["chain"], "STACK_SMASH": ["target"]}   # CARD-REVIEW-001: STACK SMASH hits every ICE   # CSA-04d, CHAIN-PARK-001: CHAIN removed from all current cards
-## RIOT-006, then SKELETON-KEY-001: SKELETON KEY replaces one PROBE.
-const RIOT_STARTER := ["SLEDGE", "SKELETON_KEY", "BRUTE_FORCE", "SHATTER", "OVERLOAD", "PROBE", "PROBE", "PROBE", "FEEDBACK",
+## RIOT-006, then SKELETON-KEY-001 (designer 2026-11-29, revised): SKELETON KEY added (16 cards).
+const RIOT_STARTER := ["SLEDGE", "SKELETON_KEY", "BRUTE_FORCE", "SHATTER", "OVERLOAD", "PROBE", "PROBE", "PROBE", "PROBE", "FEEDBACK",
 	"ADRENAL_SPIKE", "PULP_SHIELD", "PULP_SHIELD", "PULP_SHIELD", "LAY_LOW", "BASIC_EXTRACTOR"]
-## SKELETON-KEY-001: SKELETON KEY replaces GHOST SIGNAL in the Generalist starter.
+## SKELETON-KEY-001 (revised): SKELETON KEY added to the Generalist starter; GHOST SIGNAL stays (13 cards).
 const GENERALIST_STARTER := ["FORTRESS_ICEPICK", "TUMBLER_ICEPICK", "VOID_ICEPICK", "BASIC_EXTRACTOR", "CORTEX_BUFFER",
-	"PULP_SHIELD", "PULP_SHIELD", "PULP_SHIELD", "PROBE", "PROBE", "PROBE", "SKELETON_KEY"]
+	"PULP_SHIELD", "PULP_SHIELD", "PULP_SHIELD", "PROBE", "PROBE", "PROBE", "GHOST_SIGNAL", "SKELETON_KEY"]
 ## SYNERGY-PLAYTEST-002 rarities (Master Design, playtest values): the shared reward pools that gain them.
 const PLAYTEST_REWARDS := {
 	"SHARED/COMMON": ["COUNTERINTELLIGENCE", "FEEDBACK_LOOP", "ADAPTIVE_DEFENCE", "FOLLOW_THROUGH", "ESCALATION", "AFTERBURN"],
@@ -108,8 +108,7 @@ func _initialize() -> void:
 	for key in snap.pools:
 		var p: PackedStringArray = String(key).split("/")
 		var live: Array = CardDB.reward_pool(p[0], p[1])
-		var expected_pool: Array = (snap.pools[key] as Array).filter(func(id): return not REPLACED.has(id))   # SKELETON-KEY-001: now a starter card
-		check(same(live.filter(func(id): return not PLAYTEST.has(id)), expected_pool), "reward_pool(%s) unchanged apart from the playtest cards and replaced records" % key)
+		check(same(live.filter(func(id): return not PLAYTEST.has(id)), snap.pools[key]), "reward_pool(%s) unchanged apart from the playtest cards" % key)   # SKELETON KEY stays a shared RARE
 		var added: Array = live.filter(func(id): return PLAYTEST.has(id))
 		check(same(added, PLAYTEST_REWARDS.get(key, [])), "reward_pool(%s) adds the approved playtest cards %s (SYNERGY-PLAYTEST-002)" % [key, added])
 	for r in snap.caps_of:

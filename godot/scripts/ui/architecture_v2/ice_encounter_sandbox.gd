@@ -80,7 +80,7 @@ const KEY_LEGEND := [
 	["DISCARD", "DISCARD: discard cards from your hand."],
 	["CORTEX", "CORTEX: each point discards a random card now and adds a counter; each counter is −1 DRAW."],   # CORTEX-001
 	["BW_DRAIN", "BW DRAIN: less BANDWIDTH next turn."],
-	["DEADLOCK", "DEADLOCK: does nothing itself; break every DEADLOCK to BREACH."],
+	["DEADLOCK", "DEADLOCK: break every DEADLOCK to BREACH. Unbroken, it calls home: +0, then +1, +2, +3… TRACE each response."],   # DEADLOCK-CALLS-HOME-001
 	["INSERT", "INSERT: Bloatware goes into your deck."],
 	["BOOTING", "BOOTING: locked now, opens on a later turn."],
 	["PASSIVE", "PASSIVE: the ICE's standing ability."],
@@ -105,6 +105,8 @@ var end_run_key: HudWidgets.EndRunKey
 var responding := false
 var meters := {}
 var memory_forecast: Control   # MEMORY-LANE-001: MemoryForecast
+var cortex_now: Control        # CORTEX-UI-001: CortexReadout (always shown)
+var cortex_incoming: Control   # CORTEX-UI-001: CortexReadout (incoming, when the next response can deal CORTEX)
 var turn_counter: HudWidgets.FlipCounter
 var phase_plaque: HudWidgets.PhasePlaque
 var trace_gauge: HudWidgets.TraceGauge
@@ -461,6 +463,48 @@ func _build_meters() -> void:
 	memory_forecast.position = Vector2(RACK.end.x + 4.0, sh.position.y)
 	memory_forecast.visible = false
 	stage.add_child(memory_forecast)
+	# CORTEX-UI-001 (designer 2026-11-29): CORTEX always visible beside VITAE (counters and the −DRAW they cause), and
+	# the next response's incoming CORTEX beside incoming PULP.
+	cortex_now = CortexReadout.new(); cortex_now.name = "CortexReadout"; cortex_now.inspector = inspector
+	cortex_now.size = Vector2(68, (meters.VITAE as Control).size.y)
+	cortex_now.position = Vector2(RACK.end.x + 4.0, (meters.VITAE as Control).position.y)
+	stage.add_child(cortex_now)
+	cortex_incoming = CortexReadout.new(); cortex_incoming.name = "CortexIncoming"; cortex_incoming.inspector = inspector
+	cortex_incoming.incoming = true
+	cortex_incoming.size = Vector2(68, (meters.PULP as Control).size.y)
+	cortex_incoming.position = Vector2(RACK.end.x + 4.0, (meters.PULP as Control).position.y)
+	cortex_incoming.visible = false
+	stage.add_child(cortex_incoming)
+
+## CORTEX-UI-001: the CORTEX readout. Now: the brain glyph, the counters, and the −DRAW they cause. Incoming: "+N" on a
+## dashed frame (a forecast, like MEMORY's), shown only when the next response can deal CORTEX. Hover/focus explains.
+class CortexReadout extends HudWidgets.Explained:
+	var incoming := false
+	var n := 0
+	func set_count(v: int) -> void:
+		n = v
+		queue_redraw()
+	func _draw() -> void:
+		var r := Rect2(Vector2.ZERO, size)
+		var violet := Color("#B98CFF")
+		draw_rect(r, Color("#140F1E"))
+		if incoming:
+			var dash := 5.0
+			for side in [[r.position, Vector2(r.end.x, r.position.y)], [Vector2(r.position.x, r.end.y), r.end], [r.position, Vector2(r.position.x, r.end.y)], [Vector2(r.end.x, r.position.y), r.end]]:
+				var a: Vector2 = side[0]; var b: Vector2 = side[1]
+				var steps := int(a.distance_to(b) / dash)
+				for k in range(0, steps, 2):
+					draw_line(a.lerp(b, float(k) / steps), a.lerp(b, float(mini(k + 1, steps)) / steps), violet, 2.0)
+		else:
+			draw_rect(r, Color(violet, 0.8 if n > 0 else 0.35), false, 2.0)
+		var g := size.y * 0.66
+		var ico: Texture2D = IceKey.art("ICON_CORTEX_LIGHT")
+		if ico: draw_texture_rect(ico, Rect2(Vector2(4, (size.y - g) / 2.0), Vector2(g, g)), false, violet if n > 0 or incoming else Color(violet, 0.5))
+		var f := VasTokens.FONT_PLAQUE
+		var px := int(size.y * 0.62)
+		var txt := ("+%d" % n) if incoming else str(n)
+		draw_string(f, Vector2(g + 8, size.y / 2.0 + px * 0.36), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, px, violet.lightened(0.35) if n > 0 or incoming else Color(VasTokens.IVORY, 0.6))
+		focus_ring()
 
 ## MEMORY-LANE-001: MEMORY's pending SHIELD loss: a photo glyph and "−N" in SHIELD blue on a dashed frame, so it
 ## reads apart from the incoming-PULP meter. Hover/focus explains it.
@@ -676,6 +720,18 @@ func refresh() -> void:
 			"It comes off before the Corporation Response or PARTING SHOT, so incoming PULP then hits what's left. It deals no VITAE damage itself.",
 			"Discard it (DEFRAG) or burn it (UNINSTALLER) to keep your SHIELD."]
 	var inc := VisibleStateAdapter.incoming(game)
+	# CORTEX-UI-001: counters now (each −1 DRAW) and the next response's CORTEX.
+	cortex_now.set_count(game.cortex)
+	cortex_now.title = "CORTEX %d" % game.cortex
+	cortex_now.lines = ["%d CORTEX counter%s: −%d DRAW (you draw %d)." % [game.cortex, "" if game.cortex == 1 else "s", game.cortex, game.draw_size()],
+		"CORTEX damage: each point discards a random card from your hand at once and adds a counter (−1 DRAW each).",
+		"VOID ICE are the main source. The Uplink Clinic removes counters; they clear at the next corporation."]
+	cortex_incoming.visible = int(inc.cortex) > 0 and game.phase in ["PLAYER", "CHOICE"]
+	if cortex_incoming.visible:
+		cortex_incoming.set_count(int(inc.cortex))
+		cortex_incoming.title = "CORTEX INCOMING: UP TO %d" % int(inc.cortex)
+		cortex_incoming.lines = ["The next Corporation Response can deal up to %d CORTEX (subroutines you can see, unbroken)." % int(inc.cortex),
+			"Each point: a random discard from your hand and a CORTEX counter (−1 DRAW each). Break those subroutines to stop it."]
 	var incoming: int = inc.pulp
 	if inc.parting:
 		meters.PULP.set_value(incoming, maxi(1, game.vitae), 10, str(incoming), "PARTING SHOT: PULP %d · TRACE %d" % [inc.pulp, inc.trace])

@@ -128,11 +128,6 @@ func node_end_unchanged() -> void:
 	## Leaving the Node: everything returns to the deck, as before (Core Rules §3.1); BURNED changes nothing there.
 	var g := two_encounter_node()
 	g.bw = 5
-	# SKELETON-KEY-001: GHOST SIGNAL left the Generalist starter; give this run a deck copy to burn.
-	if not g.run_deck.any(func(c): return c.id == "GHOST_SIGNAL"):
-		var copy: Dictionary = g._new_inst("GHOST_SIGNAL")
-		g.run_deck.append(copy)
-		g.draw_pile.append({"uid": copy.uid, "id": copy.id, "cached": false})
 	var gs := hand(g, "GHOST_SIGNAL")
 	g.play_card(int(gs.uid))
 	g.enc.breached = true

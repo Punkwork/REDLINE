@@ -266,13 +266,7 @@ func breach_and_rewards() -> void:
 	while not g.response_queue.is_empty(): g.response_step()
 	g.response_finish()
 	check(g.phase == "REWARD" and g.reward_options.size() == 3, "surviving the PARTING SHOT: a choice of 3 cards (%s)" % [g.reward_options])
-	# SKELETON-KEY-001: the core-loop SHARED pool now holds 2 rares (REPRISE, BURN NOTICE). RIOT's own pool has none in
-	# this build, so its third slot falls back below RARE; the Generalist (the playable Rustler) still gets 3 rares.
-	check(g.reward_options.slice(0, 2).all(func(id): return String(CardDB.def(id).rarity) == "RARE"), "both shared slots are rare (%s)" % [g.reward_options])
-	for seed in [1, 2, 3, 4, 5]:
-		var gg := Game.new(seed); gg.new_run("GENERALIST")
-		var opts: Array = gg._roll_rewards(1, "RARE")
-		check(opts.size() == 3 and opts.all(func(id): return String(CardDB.def(id).rarity) == "RARE"), "Generalist mini-boss reward: 3 rares (seed %d: %s)" % [seed, opts])
+	check(g.reward_options.all(func(id): return String(CardDB.def(id).rarity) == "RARE"), "all 3 are rare (%s)" % [g.reward_options])
 	check(g.ghostware.size() == gw + 1 and g.reward_ghostware != "", "plus 1 Ghostware (%s)" % g.reward_ghostware)
 	check(g.caps.size() == caps + 1, "plus 1 CAP")
 	g._miniboss_rewards()

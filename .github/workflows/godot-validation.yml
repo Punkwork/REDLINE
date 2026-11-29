@@ -104,6 +104,8 @@ jobs:
           "$GODOT" --headless --path godot --script res://tests/test_pt14_feedback.gd 2>&1 | tee -a /tmp/rules.log
           # SKELETON-KEY-001: SKELETON KEY, the general Icepick (card, starters, rules, CRT key).
           "$GODOT" --headless --path godot --script res://tests/test_spec_skeleton_key.gd 2>&1 | tee -a /tmp/rules.log
+          # 2026-11-29 rules: DEADLOCK calls home, RECHARGE, BOOST-002, Icepick type, CORTEX readout.
+          "$GODOT" --headless --path godot --script res://tests/test_spec_rules_20261129.gd 2>&1 | tee -a /tmp/rules.log
           if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed' /tmp/import.log /tmp/rules.log; then exit 1; fi
       - name: Architecture V2 ICE encounter screenshots (ARCH-V2-003; runs under CORE_LOOP)
         shell: bash

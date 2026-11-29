@@ -5,6 +5,9 @@ extends RefCounted
 ## TUNE-001: STR +1 (OPENING) / +2 (T1, BLACK); PULP ×4/3 rounded up.
 ## Each Rustler turn after the first, the window moves one step (conveyor). TUMBLER pools are placeholders for playtest.
 
+## RECHARGE-001 (designer 2026-11-29): "recharge": N. Every Nth Corporation Response this ICE goes through (the Nth,
+## 2Nth…), it recharges and none of its subroutines fire. Fixed per ICE so players can learn it: Opening and Tier 1 ICE
+## every 2 or 3 responses, Tier 2, Black ICE and the Mini-Boss every 4 or 5. Neighbours get different periods.
 const DEFS := {
 	# STRIP-001 (2026-11-21): core-loop values (docs/REDLINE_CORE_LOOP.md §3). STR +2 (STR-001), no passives,
 	# fixed PULP (no curves or rolls), about a third less threat, no CORTEX, no BOOTING. COOKIE BANNER is about PULP.
@@ -12,68 +15,68 @@ const DEFS := {
 	# FORM-002 (designer, 2026-11-21, after Playtest 8): every TRACE subroutine +2, every PULP subroutine +1.
 	# SUB-001 (designer, 2026-11-21, after Playtest 9): 1–2 more subroutines per ICE, one with two effects,
 	# new effects HARDEN, SHIELD_BREAK, RETALIATE, CORTEX back on VOIDs, DEADLOCK ×2 on two FORTRESSES.
-	"ACCEPT_ALL": {"name": "ACCEPT ALL", "type": "TUMBLER", "str": 6, "tier": "OPENING", "slots": 1,
+	"ACCEPT_ALL": {"name": "ACCEPT ALL", "type": "TUMBLER", "str": 6, "tier": "OPENING", "recharge": 3, "slots": 1,
 		"subs": [[{"k": "PULP", "v": 3}], [{"k": "PULP", "v": 2}, {"k": "INSERT", "card": "SPAM", "to": "draw", "v": 1}], [{"k": "PULP", "v": 3}]]},
-	"REJECT_ALL": {"name": "REJECT ALL", "type": "TUMBLER", "str": 6, "tier": "OPENING", "slots": 1,
+	"REJECT_ALL": {"name": "REJECT ALL", "type": "TUMBLER", "str": 6, "tier": "OPENING", "recharge": 2, "slots": 1,
 		"subs": [[{"k": "PULP", "v": 2}, {"k": "TRACE", "v": 2, "then": [{"k": "DISCARD", "v": 1}]}], [{"k": "DEADLOCK"}], [{"k": "HARDEN", "v": 1}], [{"k": "PULP", "v": 3}]]},
-	"COOKIE_WALL": {"name": "COOKIE WALL", "type": "FORTRESS", "str": 7, "tier": "T1",
+	"COOKIE_WALL": {"name": "COOKIE WALL", "type": "FORTRESS", "str": 7, "tier": "T1", "recharge": 2,
 		"subs": [[{"k": "PULP", "v": 2}], [{"k": "TRACE", "v": 2, "then": [{"k": "PULP", "v": 2}]}], [{"k": "SHIELD_BREAK"}], [{"k": "PULP", "v": 3}], [{"k": "DEADLOCK"}]]},
-	"TERMS_OF_SERVICE": {"name": "TERMS OF SERVICE", "type": "FORTRESS", "str": 9, "tier": "T1",
+	"TERMS_OF_SERVICE": {"name": "TERMS OF SERVICE", "type": "FORTRESS", "str": 9, "tier": "T1", "recharge": 3,
 		"subs": [[{"k": "PULP", "v": 3}], [{"k": "INSERT", "card": "SPAM", "to": "discard", "v": 1}, {"k": "PULP", "v": 2}], [{"k": "RETALIATE", "v": 2}], [{"k": "PULP", "v": 3}], [{"k": "DEADLOCK", "v": 2}]]},
-	"AUTO_RENEW": {"name": "AUTO-RENEW", "type": "FORTRESS", "str": 7, "tier": "T1",
+	"AUTO_RENEW": {"name": "AUTO-RENEW", "type": "FORTRESS", "str": 7, "tier": "T1", "recharge": 3,
 		"subs": [[{"k": "PULP", "v": 2}], [{"k": "HARDEN", "v": 1}], [{"k": "PULP", "v": 2}, {"k": "BW_DRAIN", "v": 1}], [{"k": "PULP", "v": 3}], [{"k": "DEADLOCK", "v": 2}]]},
 	# TUNE-002 (Playtest 11): AMEND 2 → 1 and TERMS OF SERVICE PULP 4 → 3.
 	# AMEND-001: CONSENT FORM supports TERMS OF SERVICE; its AMEND boosts the ICE to its right for that response.
-	"CONSENT_FORM": {"name": "CONSENT FORM", "type": "TUMBLER", "str": 6, "tier": "T1", "slots": 2,
+	"CONSENT_FORM": {"name": "CONSENT FORM", "type": "TUMBLER", "str": 6, "tier": "T1", "recharge": 2, "slots": 2,
 		"subs": [[{"k": "TRACE", "v": 3, "then": [{"k": "DISCARD", "v": 1}]}], [{"k": "DEADLOCK"}], [{"k": "AMEND", "v": 1}], [{"k": "HARDEN", "v": 1}], [{"k": "DEADLOCK"}]]},
-	"CAPTCHA": {"name": "CAPTCHA", "type": "TUMBLER", "str": 6, "tier": "T1", "slots": 2,
+	"CAPTCHA": {"name": "CAPTCHA", "type": "TUMBLER", "str": 6, "tier": "T1", "recharge": 2, "slots": 2,
 		"subs": [[{"k": "DISCARD", "v": 1}], [{"k": "DEADLOCK"}], [{"k": "TRACE", "v": 3, "then": [{"k": "DISCARD", "v": 1}]}], [{"k": "BW_DRAIN", "v": 1}], [{"k": "DEADLOCK"}], [{"k": "TRACE", "v": 4, "then": [{"k": "HARDEN", "v": 1}]}]]},
-	"DOORBELL_CAM": {"name": "DOORBELL CAM", "type": "VOID", "str": 5, "tier": "T1",
+	"DOORBELL_CAM": {"name": "DOORBELL CAM", "type": "VOID", "str": 5, "tier": "T1", "recharge": 3,
 		"subs": [[{"k": "PULP", "v": 4}], [{"k": "TRACE", "v": 2, "then": [{"k": "CORTEX", "v": 1}]}], [{"k": "TRACE", "v": 3, "then": [{"k": "PULP", "v": 2}]}], [{"k": "DEADLOCK"}]]},
-	"HOUSE_CALL": {"name": "HOUSE CALL", "type": "VOID", "str": 9, "tier": "BLACK", "black": true,
+	"HOUSE_CALL": {"name": "HOUSE CALL", "type": "VOID", "str": 9, "tier": "BLACK", "recharge": 5, "black": true,
 		"subs": [[{"k": "PULP", "v": 5}], [{"k": "PULP", "v": 5}]]},
-	"FREE_TRIAL": {"name": "FREE TRIAL", "type": "TUMBLER", "str": 4, "tier": "T2", "slots": 2, "ability": "REBOOT_SPAM", "ability_text": "Whenever you REBOOT: INSERT 1 SPAM into draw.", "subs": [[{"k": "TRACE", "v": 2}], [{"k": "DEADLOCK"}], [{"k": "PULP", "v": 3}], [{"k": "DEADLOCK"}]]},
+	"FREE_TRIAL": {"name": "FREE TRIAL", "type": "TUMBLER", "str": 4, "tier": "T2", "recharge": 4, "slots": 2, "ability": "REBOOT_SPAM", "ability_text": "Whenever you REBOOT: INSERT 1 SPAM into draw.", "subs": [[{"k": "TRACE", "v": 2}], [{"k": "DEADLOCK"}], [{"k": "PULP", "v": 3}], [{"k": "DEADLOCK"}]]},
 	# MAP-TIER-001 / MAP-TIER-001a / ESCAPE-ICE-001 (designer 2026-11-28): HALCYON's Tier 2 roster, placed on row 9's
 	# ordinary ICE Nodes and rows 10–15 of the generated map. Sources: REDLINE_ICE_CORP1.md §5 Tier 2 table and the former
 	# escape ICE (REDLINE_UPGRADES_EVENTS_ESCAPE.md §4). Working values, designer's "quickest method" (2026-11-28): the doc
 	# values plus STR-001 (+2 STR) and FORM-002 (TRACE +2, PULP +1); no SUB-001 subroutines invented. Reactive abilities
 	# held (designer 2026-11-28) except DEADBOLT's STR floor; SMART LOCK's +1 STR is ENTRENCH, reserved for THE GRID.
 	# PANIC BUTTON's TRACER goes into the draw pile (designer 2026-11-28; the doc said hand). FREE TRIAL is unchanged.
-	"SMART_LOCK": {"name": "SMART LOCK", "type": "FORTRESS", "str": 8, "tier": "T2",
+	"SMART_LOCK": {"name": "SMART LOCK", "type": "FORTRESS", "str": 8, "tier": "T2", "recharge": 5,
 		"subs": [[{"k": "PULP", "v": 4}, {"k": "DEADLOCK"}]]},
-	"PANIC_ROOM": {"name": "PANIC ROOM", "type": "FORTRESS", "str": 6, "tier": "T2",
+	"PANIC_ROOM": {"name": "PANIC ROOM", "type": "FORTRESS", "str": 6, "tier": "T2", "recharge": 4,
 		"subs": [[{"k": "PULP", "v": 5}], [{"k": "DEADLOCK"}], [{"k": "DEADLOCK"}]]},
-	"LOYALTY_PROGRAM": {"name": "LOYALTY PROGRAM", "type": "TUMBLER", "str": 5, "tier": "T2",
+	"LOYALTY_PROGRAM": {"name": "LOYALTY PROGRAM", "type": "TUMBLER", "str": 5, "tier": "T2", "recharge": 5,
 		"subs": [[{"k": "INSERT", "card": "SPAM", "to": "draw", "v": 1}], [{"k": "TRACE", "v": 4}, {"k": "DEADLOCK"}]]},
-	"FIRMWARE_UPDATE": {"name": "FIRMWARE UPDATE", "type": "TUMBLER", "str": 6, "tier": "T2",
+	"FIRMWARE_UPDATE": {"name": "FIRMWARE UPDATE", "type": "TUMBLER", "str": 6, "tier": "T2", "recharge": 4,
 		"subs": [[{"k": "PURGE_ALL"}], [{"k": "PULP", "v": 4}], [{"k": "DEADLOCK"}]]},
-	"NANNY_CAM": {"name": "NANNY CAM", "type": "VOID", "str": 5, "tier": "T2",
+	"NANNY_CAM": {"name": "NANNY CAM", "type": "VOID", "str": 5, "tier": "T2", "recharge": 5,
 		"subs": [[{"k": "PULP", "v": 4}], [{"k": "TRACE", "v": 4}, {"k": "DEADLOCK"}]]},
-	"HOME_ASSISTANT": {"name": "HOME ASSISTANT", "type": "VOID", "str": 6, "tier": "T2",
+	"HOME_ASSISTANT": {"name": "HOME ASSISTANT", "type": "VOID", "str": 6, "tier": "T2", "recharge": 4,
 		"subs": [[{"k": "CORTEX", "v": 1}], [{"k": "PULP", "v": 3}, {"k": "DEADLOCK"}]]},
-	"REPO_DRONE": {"name": "REPO DRONE", "type": "VOID", "str": 5, "tier": "T2",
+	"REPO_DRONE": {"name": "REPO DRONE", "type": "VOID", "str": 5, "tier": "T2", "recharge": 5,
 		"subs": [[{"k": "PULP", "v": 5}], [{"k": "PULP", "v": 5}, {"k": "DEADLOCK"}]]},
-	"ALARM_PANEL": {"name": "ALARM PANEL", "type": "TUMBLER", "str": 5, "tier": "T2",
+	"ALARM_PANEL": {"name": "ALARM PANEL", "type": "TUMBLER", "str": 5, "tier": "T2", "recharge": 4,
 		"subs": [[{"k": "TRACE", "v": 5}], [{"k": "DEADLOCK"}]]},
-	"MOTION_SENSOR": {"name": "MOTION SENSOR", "type": "VOID", "str": 5, "tier": "T2",
+	"MOTION_SENSOR": {"name": "MOTION SENSOR", "type": "VOID", "str": 5, "tier": "T2", "recharge": 5,
 		"subs": [[{"k": "PULP", "v": 4}, {"k": "DEADLOCK"}]]},
-	"DEADBOLT": {"name": "DEADBOLT", "type": "FORTRESS", "str": 8, "tier": "T2", "str_floor": 3,
+	"DEADBOLT": {"name": "DEADBOLT", "type": "FORTRESS", "str": 8, "tier": "T2", "recharge": 4, "str_floor": 3,
 		"ability_text": "Its STR can't be reduced below 3.",
 		"subs": [[{"k": "PULP", "v": 5}], [{"k": "DEADLOCK"}]]},
-	"PANIC_BUTTON": {"name": "PANIC BUTTON", "type": "TUMBLER", "str": 4, "tier": "T2",
+	"PANIC_BUTTON": {"name": "PANIC BUTTON", "type": "TUMBLER", "str": 4, "tier": "T2", "recharge": 5,
 		"subs": [[{"k": "INSERT", "card": "TRACER", "to": "draw", "v": 1}], [{"k": "DEADLOCK"}]]},
 	# MEMORY-LANE-001 (designer brief 2026-11-28; MINIBOSS-002): HALCYON's row-9 mini-boss, one FORTRESS, printed values as
 	# approved (no tier-wide increase). S2 is one compound key: its SPAM goes in whether or not the TRACE lands. S5 needs
 	# two breaks. FOND MEMORIES is its signature attack (Game._fond_memories): not a subroutine, can't be broken or
 	# disabled. Avatar: its own designer art (avatars/MEMORY_LANE_lethal.png, BOSS-AVATAR-001), found by its id.
-	"MEMORY_LANE": {"name": "MEMORY LANE", "type": "FORTRESS", "str": 8, "tier": "MINIBOSS",
+	"MEMORY_LANE": {"name": "MEMORY LANE", "type": "FORTRESS", "str": 8, "tier": "MINIBOSS", "recharge": 5,
 		"signature": "FOND_MEMORIES",
 		"subs": [[{"k": "PULP", "v": 3}], [{"k": "TRACE", "v": 2}, {"k": "INSERT", "card": "SPAM", "to": "draw", "v": 1}],
 			[{"k": "HARDEN", "v": 1}], [{"k": "PULP", "v": 4}], [{"k": "DEADLOCK", "v": 2}]]},
 	# CONSISTENCY-001a (designer 2026-11-27): experimental. CHAIN_PULP fires off the Rustler's CHAIN bonus, and CHAIN is parked
 	# (CHAIN-PARK-001); not on any map until redesigned. ICE data moves to a canonical record in CSA-07.
-	"PATTERN_ANALYSIS": {"name": "PATTERN ANALYSIS", "status": "experimental", "type": "VOID", "str": 4, "tier": "T2", "ability": "CHAIN_PULP", "subs": [[{"k": "PULP", "v": 3}], [{"k": "DEADLOCK"}]]},
-	"RECURRING_DREAM": {"name": "RECURRING DREAM", "type": "TUMBLER", "str": 4, "tier": "T2", "slots": 2, "ability": "REBOOT_FORGET", "subs": [[{"k": "FORGET", "v": 1}], [{"k": "TRACE", "v": 2}], [{"k": "DEADLOCK"}]]},
+	"PATTERN_ANALYSIS": {"name": "PATTERN ANALYSIS", "status": "experimental", "type": "VOID", "str": 4, "tier": "T2", "recharge": 5, "ability": "CHAIN_PULP", "subs": [[{"k": "PULP", "v": 3}], [{"k": "DEADLOCK"}]]},
+	"RECURRING_DREAM": {"name": "RECURRING DREAM", "type": "TUMBLER", "str": 4, "tier": "T2", "recharge": 4, "slots": 2, "ability": "REBOOT_FORGET", "subs": [[{"k": "FORGET", "v": 1}], [{"k": "TRACE", "v": 2}], [{"k": "DEADLOCK"}]]},
 }
 
 ## The slice's HALCYON route: 4 rows. Each node: kind, layers (each layer = list of ICE ids left→right + reserve).

@@ -67,6 +67,10 @@ func prime(g: Game) -> void:
 	## Test fixture only (identical on both twins): enough BW to break, and a TUMBLER Icepick installed.
 	g.bw = 30
 	var tp := g.hand.filter(func(c): return c.id == "TUMBLER_ICEPICK")
+	if tp.is_empty():   # SKELETON-KEY-001: the 13-card deck may leave it in the draw pile; fetch it (both twins alike)
+		var dp := g.draw_pile.filter(func(c): return c.id == "TUMBLER_ICEPICK")
+		if not dp.is_empty():
+			g.draw_pile.erase(dp[0]); g.hand.append(dp[0]); tp = [dp[0]]
 	if not tp.is_empty(): g.play_card(tp[0].uid)
 	g.bw = 30
 
@@ -559,6 +563,9 @@ func test_rig_bay() -> void:
 	root.add_child(sb)
 	await process_frame
 	var tp := sb.game.hand.filter(func(c): return c.id == "TUMBLER_ICEPICK")
+	if tp.is_empty():   # SKELETON-KEY-001: the 13-card deck may leave it in the draw pile; fetch it
+		var dp := sb.game.draw_pile.filter(func(c): return c.id == "TUMBLER_ICEPICK")
+		if not dp.is_empty(): sb.game.draw_pile.erase(dp[0]); sb.game.hand.append(dp[0]); tp = [dp[0]]
 	if not tp.is_empty(): sb.ctrl.request_play(int(tp[0].uid)); sb.refresh()
 	await process_frame
 	var carts := sb.rig_bay.cartridges()

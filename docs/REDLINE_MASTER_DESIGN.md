@@ -4181,3 +4181,30 @@ Designer notes from HALCYON PLAYTEST 14, as given (summarised):
 **Designer:** "There needs to be a general ICEPICK program that costs 1BW to install. It is available to all Rustlers and maybe should be in their starting deck. It has 0 STR. and its strength cannot be raised. [2BW] break up to 3 subroutines on 1 ICE of any type and uninstall this ICEPICK." Then: "it can only break an ice whose strength is 0. maybe that should be explicitly stated on the card. SKELETON KEY is good. It only ignores type but not strength and only breaks visible subroutines. (that should be explicit as well)", and "skeleton key should go in all starter decks but each deck will need to remove a card", and "it takes up 2 RAM slots". Asked about the existing SKELETON KEY (CARD-003, a rare any-type Icepick): **the new card replaces it**. Removals: **Generalist loses GHOST SIGNAL; RIOT loses one PROBE**; ECHO and VECTOR are to be decided later (unchanged until then).
 
 **APPROVED as given:** SKELETON KEY, PROGRAM — ICEPICK, 1 BW to install, 2 RAM; STR 0, which can't be raised; [2 BW]: on one ICE of any type whose STR is 0, break up to 3 of its visible subroutines, then this program uninstalls. Card wording, starter decks and the build: SKELETON-KEY-001 commit; current definitions are `godot/data/cards.json` and the generated card blocks (Core Rules §13, Rustlers, Card Pools). Interpretations to confirm are in HANDOFF.
+
+**SKELETON-KEY-001 revised (designer 2026-11-29):** "Restore GHOST SIGNAL as it was prior to removal. It is a necessary card at 1 BW. Instead of removing GHOST SIGNAL from starter decks, simply add the SKELETON KEY to the deck making them 13 and 16 cards." Also: "don't add skeleton key to echo and vector and add skeleton key back in as a reward (RARE slot)… keep the skeleton key as a reward for now." **Current:** Generalist 13 cards (GHOST SIGNAL kept, SKELETON KEY added), RIOT 16 (4 PROBE kept, SKELETON KEY added), ECHO and VECTOR unchanged; SKELETON KEY is a shared RARE reward (and in the core-loop pool). Supersedes the removals above.
+
+## DEADLOCK-CALLS-HOME-001 — DEADLOCKs call home (designer, 2026-11-29)
+
+**Designer** (on PT14-FB-001 (6), the stall flaw): "for item 6 - I want deadlock calls home. That is a nice solution." **APPROVED:** an unbroken DEADLOCK adds TRACE each time it fires in a Corporation Response, escalating: none the first time, then 1, 2, 3… per DEADLOCK per encounter. Current definition: Core Rules §5.2. *Interpretations (HANDOFF):* the count is per DEADLOCK effect and restarts each encounter (layer); it is TRACE like any other (GHOST SIGNAL applies; a LETHAL ICE doubles it; JAMMER, which cancels a TRACE subroutine, doesn't apply to it); recharging ICE don't call.
+
+## CORTEX-UI-001 — CORTEX on the encounter screen (designer, 2026-11-29)
+
+**Designer** (PT14-FB-001 (4)): "add the cortex readout and incoming forecast." **APPROVED:** a CORTEX readout always shown with the meters (counters and the −DRAW they cause, explained on hover) and the next response's incoming CORTEX beside incoming PULP. Presentation: UI Bible §2b note. Core Rules §6 already defined CORTEX damage (no rules change).
+
+## BOOST-002, RECHARGE-001, ICE-TYPE-002, ICEPICK-TYPE-001 — Core rules changes (designer, 2026-11-29)
+
+**Designer:** "MAKE THESE CHANGES TO the CORE GAME RULES As well as in the game build.
+1. When a player increases an icepick's strength, the strength remains till the icepick is uninstalled or the node ends.
+2. (This will now be a general ICE ATTRIBUTE) Each ice needs to recharge their systems. So each ice will have an internal timer depending on the tier and complexity: For each ICE they will recharge on a different schedule (once every 2, or 3 or 4 or 5 corporate countermeasures/response) and NOT fire their (active) subroutines. This gives the player a chance to reset. Weak ice will recharge every 2 or 3 corp turns, and tier 2 ice will recharge every 4 or 5 turns. It will appear random at first, but if the player plays a specific ICE enough they will be able to remember at which response/countermeasure the ice will recharge.
+3. Tumbler ICE have rotating subroutines that activate and execute, which allows for them to have more than 2 subroutines. Fortresses should have one or two subroutines. That's it. they have high strength and few subroutines. Void ICE are special in that they are more deadly and can have generally more than 2 subroutines however, their strength is not so high as fortresses. These are general attributes. I want to revisit building ICE with these general rules in place in order to build a gradually escalating and evolving group of ice for each corporation. So as a start, Fortresses will have to be revised as a whole.
+4. Restore GHOST SIGNAL … (SKELETON-KEY-001 revised, above).
+5. Cards like Rainbow Table don't display what kind of icepick they are… That needs to be fixed."
+
+Asked about details, the designer chose: recharge periods **fixed per ICE** (same every run); a recharge response **still counts as a response** for everything else; **no countdown** (RECHARGING shows only when it happens); for FORTRESSES, **propose a revision table first**, "with which 2-3 subroutines each (fortress) keeps."
+
+- **BOOST-002 APPROVED:** Core Rules §4.2. Supersedes BOOST-001.
+- **RECHARGE-001 APPROVED:** Core Rules §5.1; values are each ICE's `recharge` field (`godot/scripts/core/ice.gd`), assigned by Claude Code within the designer's ranges (HANDOFF).
+- **ICE-TYPE-002 APPROVED (type profiles):** Core Rules §5.1. **The FORTRESS revision is PROPOSED** (HANDOFF table), not built. Open point: the designer said "one or two subroutines" in the rule and "2-3" for the revision table; the table keeps 1–3 and the count is confirmed with its approval.
+- **ICEPICK-TYPE-001 APPROVED:** Icepick cards name the ICE type they break (PROGRAM · ICEPICK (TUMBLER); ANY for any-type picks) on the card face, the reward card and the inspector.
+

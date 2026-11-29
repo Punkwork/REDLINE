@@ -139,6 +139,12 @@ UI-INSPECTOR-001 and ICE inspectors use T1–T5 as applicable; node classificati
 5. RESERVE EXTRACTED's gold completes as the CRED readout lands on its new value (the ledger's 0.9 s count-up and 0.45 s settle). If the flyout waits in the queue, a CRED count still in progress restarts with it; one that has already landed isn't replayed.
 6. RUSTLER TURN keeps the 76 px provisional scale, and PARTING SHOT is 85% of it (65 px).
 
+**Encounter screen additions (2026-11-29; decision records in Master Design):**
+- **CORTEX readout (CORTEX-UI-001):** a violet-framed readout just right of the meter rack, level with VITAE: brain glyph and the CORTEX counter count, always shown; hover explains the −DRAW. When the next response can deal CORTEX, a dashed-frame "+N" beside incoming PULP (like MEMORY's SHIELD forecast beside SHIELD).
+- **RECHARGING (RECHARGE-001):** while an ICE recharges during a Corporation Response, a "RECHARGING" plate shows over its portrait, above the status strip, clear of keys and plates. No countdown and no warning beforehand.
+- **Icepick type (ICEPICK-TYPE-001):** an Icepick's type line names the ICE type it breaks: "PROGRAM · ICEPICK (TUMBLER)", "(ANY)" for any-type picks, on the card face, the reward card and the inspector.
+- **DEADLOCK (DEADLOCK-CALLS-HOME-001):** the key's rule line says it calls home and shows the next call's TRACE; the incoming TRACE forecast includes it.
+
 ## 2c. HALCYON encounter reveals (HALCYON-REVEAL-001, designer brief 2026-11-29; BUILT, review pending)
 
 **Current specification** for the two full-screen, SHMUP-inspired motion-typography transitions into HALCYON's special encounters: **MEMORY LANE** (the optional Sentinel encounter, the row-9 Mini-Boss Node) and **THE HEARTH** (the Central Node). Decision record: Master Design HALCYON-REVEAL-001. Implementation values (wording, stage timings, palette, sizes, sound cues) live once in `godot/scripts/ui/architecture_v2/vas_tokens.gd` (`ENCOUNTER_REVEAL`, `REVEAL_RED`, `REVEAL_PX`); tune them there. Presentation only: no change to either encounter's rules, cards, ICE, rewards, CRED, VITAE, map placement, turn timing or RNG.

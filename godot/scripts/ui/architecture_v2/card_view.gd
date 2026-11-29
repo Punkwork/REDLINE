@@ -64,7 +64,9 @@ func frame_color() -> Color:
 
 func type_line() -> String:
 	var parts := [String(model.get("type", ""))]
-	for t in model.get("tags", []): parts.append(String(t))
+	var it := String(model.get("itype", ""))
+	# ICEPICK-TYPE-001: an Icepick names the ICE type it breaks (PROGRAM · ICEPICK (TUMBLER)).
+	for t in model.get("tags", []): parts.append(String(t) + (" (%s)" % it if String(t) == "ICEPICK" and it != "" else ""))
 	return " · ".join(parts)
 
 static func art_for(path: String) -> Texture2D:

@@ -45,6 +45,9 @@ func prime() -> void:
 	## Fixture only: BW to break with, and the TUMBLER Icepick installed (same as test_arch_v2_ice.gd).
 	sb.game.bw = 30
 	var tp := sb.game.hand.filter(func(c): return c.id == "TUMBLER_ICEPICK")
+	if tp.is_empty():   # SKELETON-KEY-001: the 13-card deck may leave it in the draw pile; fetch it
+		var dp := sb.game.draw_pile.filter(func(c): return c.id == "TUMBLER_ICEPICK")
+		if not dp.is_empty(): sb.game.draw_pile.erase(dp[0]); sb.game.hand.append(dp[0]); tp = [dp[0]]
 	if not tp.is_empty(): sb.ctrl.request_play(tp[0].uid)
 	sb.game.bw = 30
 	sb.refresh()

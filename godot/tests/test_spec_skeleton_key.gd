@@ -1,9 +1,8 @@
 extends SceneTree
 ## SKELETON-KEY-001 (designer 2026-11-29): SKELETON KEY, the general Icepick. Expected values are the designer's
 ## words, not the implementation: 1 BW to install, 2 RAM; STR 0 that can't be raised; [2 BW] on one ICE of any type
-## whose STR is 0, break up to 3 of its visible subroutines, then it uninstalls; in the Generalist starter instead of
-## GHOST SIGNAL and in RIOT's instead of one PROBE (ECHO and VECTOR unchanged until decided); it replaces the CARD-003
-## rare SKELETON KEY. Rules state is driven through Game (and the V2 screen for the CRT key and DONE).
+## whose STR is 0, break up to 3 of its visible subroutines, then it uninstalls; added to the Generalist (13) and RIOT
+## (16) starters, not ECHO or VECTOR; a shared RARE reward; it replaces the CARD-003 rare SKELETON KEY. Rules state is driven through Game (and the V2 screen for the CRT key and DONE).
 
 var passed := 0
 var failed := 0
@@ -42,16 +41,14 @@ func test_card() -> void:
 	print("  text: ", t)
 	for phrase in ["STR 0", "can't be raised", "2 BW", "any type", "whose STR is 0", "up to 3", "visible subroutines", "uninstall"]:
 		check(t.contains(phrase), "the card says \"%s\"" % phrase)
-	check(not d.has("boost_cost") and String(d.rarity) == "STARTER", "a starter card (replaces the CARD-003 rare)")
+	check(String(d.rarity) == "RARE", "a RARE reward card (designer 2026-11-29)")
 	var gen: Array = CardDB.STARTER_GENERALIST
-	check(gen.has("SKELETON_KEY") and not gen.has("GHOST_SIGNAL") and gen.size() == 12, "Generalist: SKELETON KEY instead of GHOST SIGNAL (12 cards)")
+	check(gen.has("SKELETON_KEY") and gen.has("GHOST_SIGNAL") and gen.size() == 13, "Generalist: SKELETON KEY added, GHOST SIGNAL kept (13 cards)")
 	var riot: Array = CardDB.STARTER_RIOT
-	check(riot.has("SKELETON_KEY") and riot.count("PROBE") == 3 and riot.size() == 15, "RIOT: SKELETON KEY instead of one PROBE (15 cards)")
-	check(not CardDB.STARTER_ECHO.has("SKELETON_KEY") and not CardDB.STARTER_VECTOR.has("SKELETON_KEY"), "ECHO and VECTOR unchanged until the designer decides")
-	for pool in ["SHARED", "GENERALIST", "ECHO", "RIOT", "VECTOR"]:
-		for rar in ["COMMON", "UNCOMMON", "RARE"]:
-			check(not CardDB.reward_pool(pool, rar).has("SKELETON_KEY"), "not a reward (%s %s)" % [pool, rar])
-	check(not CardDB.CORE_POOL.has("SKELETON_KEY"), "not in the core-loop reward pool")
+	check(riot.has("SKELETON_KEY") and riot.count("PROBE") == 4 and riot.size() == 16, "RIOT: SKELETON KEY added (16 cards, 4 PROBE)")
+	check(not CardDB.STARTER_ECHO.has("SKELETON_KEY") and not CardDB.STARTER_VECTOR.has("SKELETON_KEY"), "not in ECHO or VECTOR (designer 2026-11-29)")
+	check(CardDB.reward_pool("SHARED", "RARE").has("SKELETON_KEY"), "a shared RARE reward")
+	check(CardDB.CORE_POOL.has("SKELETON_KEY"), "in the core-loop reward pool")
 
 ## The N2A encounter (AUTO-RENEW FORTRESS + CAPTCHA TUMBLER) with SKELETON KEY installed and 3 BW.
 func setup() -> Game:

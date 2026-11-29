@@ -470,7 +470,7 @@
 			],
 			"bw": 1,
 			"ram": 2,
-			"rarity": "STARTER",
+			"rarity": "RARE",
 			"skeleton": {
 				"str": 0,
 				"cost": 2,
@@ -3045,6 +3045,7 @@
 			"PROBE",
 			"PROBE",
 			"PROBE",
+			"GHOST_SIGNAL",
 			"SKELETON_KEY"
 		],
 		"ECHO": [
@@ -3067,6 +3068,7 @@
 			"BRUTE_FORCE",
 			"SHATTER",
 			"OVERLOAD",
+			"PROBE",
 			"PROBE",
 			"PROBE",
 			"PROBE",
@@ -3100,6 +3102,7 @@
 		"RAINBOW_TABLE",
 		"TASER",
 		"STUN_BATON",
+		"SKELETON_KEY",
 		"MULTITOOL",
 		"ADAPTER",
 		"DEEP_PROBE",

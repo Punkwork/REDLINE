@@ -857,8 +857,39 @@ Designer decision 2026-11-29 (record: Master Design SKELETON-KEY-001).
 | Item | Owner | Status |
 |---|---|---|
 | SKELETON KEY replaces the CARD-003 rare of that name: PROGRAM — ICEPICK, 1 BW, 2 RAM, STARTER; STR 0 that can't be raised; 2 BW: one ICE of any type whose STR is 0, break up to 3 of its visible subroutines, then it uninstalls to the discard pile | Claude Code | **BUILT** (commit in the development log): `cards.json` record (`skeleton` block); `Game.can_skeleton`, `use_skeleton`, `finish_card_break` (an optional card_break); CRT key on the V2 screen; the CHOOSE plaque reads "SKELETON KEY: BREAK UP TO n MORE" with DONE; `test_spec_skeleton_key` 65/0 in CI |
-| Starters: Generalist loses GHOST SIGNAL, RIOT loses one PROBE; both gain SKELETON KEY | Claude Code | **BUILT**; card docs regenerated; Core Rules §13 and the Card Pools history updated |
-| ECHO and VECTOR: which card each drops for SKELETON KEY | Designer | **WAITING** (decks unchanged until decided) |
-| Mini-boss "choose 1 of 3 rare cards" for non-Generalist Rustlers | Designer | **NOTE**: the core-loop SHARED rare pool is now 2 cards (REPRISE, BURN NOTICE; SKELETON KEY was the third). The Generalist still gets 3 rares (its MULTITOOL fills the third slot). ECHO, RIOT and VECTOR have no core-loop rares of their own, so their third slot would fall back to a lower rarity once they're playable |
+| Starters (revised by the designer the same day): GHOST SIGNAL stays; SKELETON KEY is **added** to the Generalist (13 cards) and RIOT (16 cards, 4 PROBE kept); not to ECHO or VECTOR | Claude Code | **BUILT** (revision commit in the development log); card docs regenerated; Core Rules §13, Card Pools, Rustlers updated |
+| SKELETON KEY stays a shared **RARE** reward (and in the core-loop pool) | Claude Code | **BUILT**: the mini-boss's three rares are full again |
 
-*Interpretations to confirm:* (1) SKELETON KEY is a STARTER card, so it left the shared reward and Uplink pools (starter basics are never rewards, BASIC-001); (2) it is paid for and uninstalled when you use it, then you choose the breaks; DONE ends early (even with 0 breaks; the 2 BW is spent); (3) "visible" uses the normal break limits: active or revealed (a TUMBLER's slots, a VOID's revealed subroutines), not BOOTING-locked, SEQUENCED order respected; (4) the first break fixes the ICE, the next must be on the same one; (5) the key is on the V2 encounter screen's CRT only (the legacy Friendly Lie screen has no button for it); (6) the CRT shows it as "STR 0 · ANY"; the key glyph is drawn (no art yet). SIM=1 now reports 451 checks (two per-card core-pool checks covered SKELETON KEY).
+*Interpretations to confirm:* (1) superseded: SKELETON KEY is a RARE reward again (designer); (2) it is paid for and uninstalled when you use it, then you choose the breaks; DONE ends early (even with 0 breaks; the 2 BW is spent); (3) "visible" uses the normal break limits: active or revealed (a TUMBLER's slots, a VOID's revealed subroutines), not BOOTING-locked, SEQUENCED order respected; (4) the first break fixes the ICE, the next must be on the same one; (5) the key is on the V2 encounter screen's CRT only (the legacy Friendly Lie screen has no button for it); (6) the CRT shows it as "STR 0 · ANY"; the key glyph is drawn (no art yet). SIM=1 now reports 451 checks (two per-card core-pool checks covered SKELETON KEY).
+
+## 2026-11-29 rules batch — DEADLOCK-CALLS-HOME-001, CORTEX-UI-001, BOOST-002, RECHARGE-001, ICE-TYPE-002, ICEPICK-TYPE-001 (Claude Code)
+
+Designer decisions 2026-11-29 (records: Master Design; current rules: Core Rules §4.2, §5.1, §5.2 and the 2026-11-29 Later amendments table).
+
+| Item | Owner | Status |
+|---|---|---|
+| DEADLOCK-CALLS-HOME-001: an unbroken DEADLOCK adds TRACE each response it fires in: none, then 1, 2, 3… per DEADLOCK per encounter | Claude Code | **BUILT** (`Game.deadlock_key`, `_effect_value_base`, `_apply_effect`; incoming TRACE forecast and key text include it) |
+| CORTEX-UI-001: CORTEX readout always shown beside VITAE; incoming CORTEX beside incoming PULP | Claude Code | **BUILT** (`CortexReadout` on the V2 screen; `VisibleStateAdapter.incoming().cortex`, riders included as "up to") |
+| BOOST-002: Icepick boosts last until uninstalled or the Node ends (supersedes BOOST-001) | Claude Code | **BUILT** (no per-turn or per-layer reset; SHATTER's SLEDGE penalty still ends with its encounter) |
+| RECHARGE-001: every ICE recharges every N responses and fires none of its subroutines that response | Claude Code | **BUILT** (`recharge` on every ICE; `_begin_response`; RECHARGING plate on the ICE panel while it happens) |
+| ICEPICK-TYPE-001: Icepick cards name the ICE type they break | Claude Code | **BUILT** (`CardDB.icepick_type`; V2 card face, inspector and the reward screen's card) |
+| ICE-TYPE-002: FORTRESS revision | Designer | **WAITING**: proposal below |
+
+**RECHARGE-001 periods assigned (interpretation; tune in `ice.gd`):** Opening: ACCEPT ALL 3, REJECT ALL 2. Tier 1: COOKIE WALL 2, TERMS OF SERVICE 3, AUTO-RENEW 3, CONSENT FORM 2, CAPTCHA 2, DOORBELL CAM 3. Tier 2: FREE TRIAL 4, SMART LOCK 5, PANIC ROOM 4, LOYALTY PROGRAM 5, FIRMWARE UPDATE 4, NANNY CAM 5, HOME ASSISTANT 4, REPO DRONE 5, ALARM PANEL 4, MOTION SENSOR 5, DEADBOLT 4, PANIC BUTTON 5, RECURRING DREAM 4. Black ICE HOUSE CALL 5; Mini-Boss MEMORY LANE 5; experimental PATTERN ANALYSIS (on no map) 5. ICE that share a layer were given different periods where possible (AUTO-RENEW 3 / CAPTCHA 2; ACCEPT ALL 3 / REJECT ALL 2).
+
+**ICE-TYPE-002 FORTRESS revision — PROPOSED (not built).** Rule: high STR, few subroutines. Tier 1 FORTRESSES drop to 3 subroutines (DEADLOCK included) with +2 STR; Tier 2 ones keep their 1–3 subroutines and move above Tier 1 in STR.
+
+| FORTRESS | Tier | Now | Proposed STR | Keeps | Drops |
+|---|---|---|---|---|---|
+| COOKIE WALL | 1 | STR 7, 5 subs | **9** | TRACE 2 ▸ PULP 2 · PULP 3 · DEADLOCK | PULP 2 · SHIELD BREAK |
+| AUTO-RENEW | 1 | STR 7, 5 subs | **9** | HARDEN 1 · PULP 2 + −1 BW · DEADLOCK ×2 | PULP 2 · PULP 3 |
+| TERMS OF SERVICE | 1 | STR 9, 5 subs | **11** | INSERT SPAM + PULP 2 · RETALIATE 2 · DEADLOCK ×2 | PULP 3 · PULP 3 |
+| SMART LOCK | 2 | STR 8, 1 sub | **12** | PULP 4 + DEADLOCK | — |
+| PANIC ROOM | 2 | STR 6, 3 subs | **11** | PULP 5 · DEADLOCK · DEADLOCK | — |
+| DEADBOLT | 2 | STR 8, 2 subs | **12** (floor 3 kept) | PULP 5 · DEADLOCK | — |
+| MEMORY LANE (Mini-Boss) | — | STR 8, 5 subs | **12** | PULP 4 · TRACE 2 + INSERT SPAM · DEADLOCK ×2 (FOND MEMORIES unchanged) | PULP 3 · HARDEN 1 |
+
+Questions with the table: (a) 1–2 or 2–3 subroutines (the rule said 1–2, the request said 2–3; the table keeps 1–3, DEADLOCK counted); (b) does a DEADLOCK count toward the limit; (c) MEMORY LANE's subroutines were your MEMORY-LANE-001 brief: revise it too, or leave it for its own playtest.
+
+*Interpretations to confirm:* (1) DEADLOCK calls home is per DEADLOCK effect, restarts each layer, doubles on a LETHAL ICE, isn't cancelled by JAMMER; (2) the recharge plate sits over the portrait above the status strip; the NEXT RESPONSE rail and incoming forecasts still show a recharging ICE's subroutines (no warning, as chosen); (3) incoming CORTEX counts a TRACE rider's CORTEX ("up to"); (4) the old CORTEX stamp on the paperclipped note stays as well.
+

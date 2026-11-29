@@ -55,14 +55,14 @@ Rule: every starter card is the weakest version of its role, with at least one c
 |---|---|---|---|
 | PROBE (−2 STR or reveal all hidden VOID subroutines; PROBE-004a) | All | DEEP PROBE (twice the effect per card), BALANCED LOAD, STRESS TEST, KEYLOGGER | — |
 | PULP Shield (+3 SHIELD) | All | HARDENED SHELL, MIRROR, SURGE PROTECTOR | — |
-| GHOST SIGNAL | ECHO, VECTOR *(Generalist until SKELETON-KEY-001)* | SCRUB (not BURNED), PROXY CHAIN, VANISH | — |
+| GHOST SIGNAL | Generalist, ECHO, VECTOR | SCRUB (not BURNED), PROXY CHAIN, VANISH | — |
 | Basic Extractor (3 CRED) | All | DATA SIPHON, SKIMMER | — |
 | FORTRESS Icepick | Generalist | **BATTERING RAM**, JACKHAMMER | BATTERING RAM gains a free first break each turn |
 | TUMBLER Icepick | Generalist | PASSKEY, RAINBOW TABLE | — |
 | VOID Icepick | Generalist | TASER, STUN BATON | — |
 | CORTEX BUFFER | Generalist | FAILSAFE | — |
 | HUSH | ECHO | PASSKEY, RAINBOW TABLE | **HUSH weakened:** STR 4 → 3, boost 1 → 2 BW (it was better than PASSKEY) |
-| BORROWED CREDENTIALS | ECHO | SIDE CHANNEL, ~~SKELETON KEY~~, ADAPTER *(the CARD-003 rare SKELETON KEY was replaced by SKELETON-KEY-001)* | ECHO-005: replaces BACKDOOR; 1 BW + 8 CRED for chosen-ICE HUSH compatibility this turn |
+| BORROWED CREDENTIALS | ECHO | SIDE CHANNEL, SKELETON KEY *(redesigned by SKELETON-KEY-001)*, ADAPTER | ECHO-005: replaces BACKDOOR; 1 BW + 8 CRED for chosen-ICE HUSH compatibility this turn |
 | SLOW DRIP | ECHO | DATA SIPHON, SILENT PARTNER, LONG GAME | — |
 | SMOKESCREEN | ECHO | MIRROR, PATIENCE, PROXY CHAIN | — |
 | DEAD AIR | ECHO | STASH (CACHE 2) | — |
@@ -74,16 +74,16 @@ Rule: every starter card is the weakest version of its role, with at least one c
 | LAY LOW | RIOT | SCRUB, CRASH CART, NO WITNESSES | **Weakened:** −5 → −3 TRACE (it beat SCRUB) |
 | SMASH & GRAB | RIOT | DATA SIPHON (no TRACE), SKIMMER | — |
 | STINGER | VECTOR | TASER, STUN BATON | **Weakened:** STR 2 → 0 (TASER had nothing over it) |
-| RUNTIME ERROR | VECTOR | HOST TAKEOVER, ~~SKELETON KEY~~ *(replaced, SKELETON-KEY-001)* | — |
+| RUNTIME ERROR | VECTOR | HOST TAKEOVER, SKELETON KEY *(redesigned by SKELETON-KEY-001)* | — |
 | INJECT | VECTOR | WORMHOLE, COCKTAIL, FUSE → MEGADOSE | — |
 | REPLICATOR, OUTBREAK | VECTOR | INCUBATOR, PANDEMIC | — |
 
 **Effect on difficulty:** the starter decks got weaker, not the rewards stronger (apart from BATTERING RAM), so ICE didn't need raising. The Opening Nodes still take every Rustler 3+ turns (about 4 on average); their pace comes from BOOTING.
 
-## 3. Shared pool (30 cards)
+## 3. Shared pool (31 cards)
 
-### 3.1 Icepicks — covering weak ICE types (6)
-<!-- GENERATED:cards ids=BATTERING_RAM,JACKHAMMER,PASSKEY,RAINBOW_TABLE,TASER,STUN_BATON -->
+### 3.1 Icepicks — covering weak ICE types (7)
+<!-- GENERATED:cards ids=BATTERING_RAM,JACKHAMMER,PASSKEY,RAINBOW_TABLE,TASER,STUN_BATON,SKELETON_KEY -->
 *Generated from `godot/data/cards.json` by `tools/csa/gen_card_docs.py`. Edit the card records, not this table.*
 
 | Card | Rarity | Type / tags | Cost | Effect |
@@ -94,9 +94,10 @@ Rule: every starter card is the weakest version of its role, with at least one c
 | **RAINBOW TABLE** | Uncommon | PROGRAM — ICEPICK (TUMBLER) | 1 BW, 1 RAM | STR 2. Boost: 1 BW → +1 STR. Break: 1 BW for up to 2 subroutines on the same ICE. |
 | **TASER** | Common | PROGRAM — ICEPICK (VOID) | 1 BW, 1 RAM | STR 2. Boost: 1 BW → +1 STR. Break: 1 BW. If TASER breaks at least one subroutine on an ICE, disable that ICE's PARTING SHOT. |
 | **STUN BATON** | Uncommon | PROGRAM — ICEPICK (VOID) | 1 BW, 1 RAM | STR 2. Boost: 1 BW → +1 STR. Break: 1 BW. Each break: +2 SHIELD. |
+| **SKELETON KEY** | Rare | PROGRAM — ICEPICK | 1 BW, 2 RAM | STR 0; its STR can't be raised. 2 BW: choose one ICE of any type whose STR is 0. Break up to 3 of its visible subroutines, then uninstall this. |
 <!-- /GENERATED -->
 
-*History:* BATTERING RAM gained its free first break in BASIC-001, so it beats the FORTRESS Icepick and SLEDGE. **SKELETON-KEY-001 (designer 2026-11-29):** the any-type rare SKELETON KEY (CARD-003: STR 3, boost 2 BW, break 1 BW) left this pool; the name now belongs to a starter card, the general Icepick (Generalist and RIOT starters; `REDLINE_RUSTLERS.md`).
+*History:* BATTERING RAM gained its free first break in BASIC-001, so it beats the FORTRESS Icepick and SLEDGE. **SKELETON-KEY-001 (designer 2026-11-29):** SKELETON KEY was redesigned as the general Icepick (the CARD-003 version was STR 3, boost 2 BW, break 1 BW). It stays a shared RARE reward and is also in the Generalist and RIOT starter decks (`REDLINE_RUSTLERS.md`).
 
 ### 3.2 Extractors and CRED (3)
 <!-- GENERATED:cards ids=DATA_SIPHON,SKIMMER,PAYDAY -->

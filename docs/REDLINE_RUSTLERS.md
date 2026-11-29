@@ -62,7 +62,7 @@ VECTOR's starter deck uses only **ROT**. The other strains appear as card reward
 
 **Playstyle:** the tutorial Rustler. Has an Icepick for every ICE type, so no encounter is a dead end, but each Icepick needs boosting to handle stronger ICE. Good at learning the game; outgrown once you know it.
 
-### Starter deck (12) — Core Rules §13 (SKELETON-KEY-001: SKELETON KEY replaced GHOST SIGNAL, designer 2026-11-29)
+### Starter deck (13) — Core Rules §13 (SKELETON-KEY-001: SKELETON KEY added, designer 2026-11-29)
 
 <!-- GENERATED:starter rustler=GENERALIST -->
 *Generated from `godot/data/cards.json` by `tools/csa/gen_card_docs.py`. Edit the card records, not this table.*
@@ -76,6 +76,7 @@ VECTOR's starter deck uses only **ROT**. The other strains appear as card reward
 | 1 | **CORTEX BUFFER** | PROGRAM | 1 BW, 1 RAM | Once per encounter, prevent 1 CORTEX. |
 | 3 | **PULP Shield** | SCRIPT — CLOAK | 1 BW | +3 SHIELD. |
 | 3 | **PROBE** | SCRIPT — EXPLOIT | 0 BW | Choose one: Target ICE: −2 STR this encounter. OR Target VOID: Reveal all hidden subroutines. Costs 1 additional BW for each PROBE already played on the target ICE this turn. |
+| 1 | **GHOST SIGNAL** | SCRIPT — CLOAK | 1 BW | The first TRACE added in the next Corporation Response becomes 0. BURNED. |
 | 1 | **SKELETON KEY** | PROGRAM — ICEPICK | 1 BW, 2 RAM | STR 0; its STR can't be raised. 2 BW: choose one ICE of any type whose STR is 0. Break up to 3 of its visible subroutines, then uninstall this. |
 <!-- /GENERATED -->
 
@@ -147,7 +148,7 @@ It doesn't come from your hand, so your first hand stays full.
 
 **Playstyle:** loud. Most of RIOT's cards are cheap but add TRACE. Above 20 TRACE, RIOT gets an extra BW every turn, and the game becomes managing how close to a strike you dare to get. Fast encounters, low CRED, high risk.
 
-### Starter deck (15 — RIOT-002/004)
+### Starter deck (16 — RIOT-002/004; SKELETON-KEY-001 added SKELETON KEY)
 
 <!-- GENERATED:starter rustler=RIOT -->
 *Generated from `godot/data/cards.json` by `tools/csa/gen_card_docs.py`. Edit the card records, not this table.*
@@ -159,7 +160,7 @@ It doesn't come from your hand, so your first hand stays full.
 | 1 | **BRUTE FORCE** | SCRIPT — EXPLOIT | 1 BW, +4 TRACE | Break 1 subroutine on any ICE with STR 4 or less. (+4 TRACE) |
 | 1 | **SHATTER** | SCRIPT — EXPLOIT | 1 BW, +3 TRACE | This turn, SLEDGE can break subroutines on target ICE of any type. At the end of your turn, SLEDGE drops to STR 0 for the rest of the encounter. (+3 TRACE) |
 | 1 | **OVERLOAD** | SCRIPT — EXPLOIT | 0 BW, +2 TRACE | Target ICE: −2 STR this encounter. (+2 TRACE) |
-| 3 | **PROBE** | SCRIPT — EXPLOIT | 0 BW | Choose one: Target ICE: −2 STR this encounter. OR Target VOID: Reveal all hidden subroutines. Costs 1 additional BW for each PROBE already played on the target ICE this turn. |
+| 4 | **PROBE** | SCRIPT — EXPLOIT | 0 BW | Choose one: Target ICE: −2 STR this encounter. OR Target VOID: Reveal all hidden subroutines. Costs 1 additional BW for each PROBE already played on the target ICE this turn. |
 | 1 | **FEEDBACK** | SCRIPT — EXPLOIT | 2 BW | Target ICE: −1 STR this encounter for every 10 TRACE you have. |
 | 1 | **ADRENAL SPIKE** | SCRIPT | 0 BW, +2 TRACE | Gain 1 BW. (+2 TRACE) |
 | 3 | **PULP Shield** | SCRIPT — CLOAK | 1 BW | +3 SHIELD. |
@@ -169,7 +170,7 @@ It doesn't come from your hand, so your first hand stays full.
 
 **Signature:** SLEDGE. **Fallback:** BRUTE FORCE.
 
-*History (decision records in Master Design):* SHATTER: new in RIOT-002, redesigned in RIOT-003, kept at +3 TRACE by RIOT-004; readings confirmed 2026-11-17 (any one ICE of any type; STR 0 until the encounter ends). RIOT-002: OVERLOAD was 2 copies, PROBE 1, PULP Shield 2. BASIC-001: ADRENAL SPIKE was 2 BW; LAY LOW was −5. SMASH & GRAB (RIOT-005) left the deck under RIOT-006. SKELETON-KEY-001 (designer 2026-11-29): SKELETON KEY replaced one PROBE (4 → 3).
+*History (decision records in Master Design):* SHATTER: new in RIOT-002, redesigned in RIOT-003, kept at +3 TRACE by RIOT-004; readings confirmed 2026-11-17 (any one ICE of any type; STR 0 until the encounter ends). RIOT-002: OVERLOAD was 2 copies, PROBE 1, PULP Shield 2. BASIC-001: ADRENAL SPIKE was 2 BW; LAY LOW was −5. SMASH & GRAB (RIOT-005) left the deck under RIOT-006. SKELETON-KEY-001 (designer 2026-11-29): SKELETON KEY added (16 cards).
 
 ### ORIGIN Ghostware — REDLINER
 <!-- GENERATED:ghostware ids=REDLINER -->

@@ -40,6 +40,8 @@ static func ice_model(game: Game, ctrl: EncounterController, i: int, biggest: in
 		"mood": mood(game, i), "breached": bool(game.enc.get("breached", false)),
 		## UI-TYPO-002 LETHAL lens: the ICE has turned LETHAL (FORM-001); not Black ICE's look-only form.
 		"lethal": bool(ice.get("lethal", false)),
+		## RECHARGE-001: recharging this response (shown only while it happens; no countdown).
+		"recharging": bool(ice.get("recharging", false)),
 		"passive": String(d.get("ability_text", "")), "zeroed": bool(ice.get("zeroed", false)),
 		"keys": keys, "pool": pool, "hidden_pool": game.hidden_count(i) if tumbler else 0,
 		"broken": ice.broken.count(true), "subs": d.subs.size(),
@@ -226,7 +228,7 @@ static func effect_rule(e: Dictionary) -> String:
 	match String(e.k):
 		"PULP": t = "Lose %d VITAE (SHIELD blocks)." % v
 		"TRACE": t = "Gain %d TRACE." % v
-		"DEADLOCK": t = "Blocks BREACH until broken."
+		"DEADLOCK": t = "Blocks BREACH until broken. Calls home: each Corporation Response it fires in adds TRACE: none the first time, then 1, 2, 3…" + ((" Next: +%d TRACE." % int(e.calls) if int(e.calls) > 0 else " Next: no TRACE yet.") if e.has("calls") else "")   # DEADLOCK-CALLS-HOME-001
 		"DISCARD": t = "Discard %d card%s at the start of your next turn." % [v, "" if v == 1 else "s"]
 		"INSERT": t = "Put %d %s into your %s." % [v, e.get("card", ""), String(e.get("to", "draw pile")).replace("_", " ")]
 		"BW_DRAIN": t = "You have %d less BW next turn." % v
@@ -256,7 +258,7 @@ static func card_model(game: Game, c: Dictionary, where: String = "hand") -> Dic
 	var im := CardDB.inspector_model(id)
 	var play := game.can_play(int(c.uid)) if where == "hand" else {"ok": true, "reason": ""}
 	return {"uid": int(c.uid), "id": id, "name": String(im.name), "type": String(im.type), "classification": String(im.classification),
-		"tags": im.tags, "bw": int(im.costs.bw), "cred": int(im.costs.cred), "trace": int(im.costs.trace),
+		"tags": im.tags, "itype": String(im.get("itype", "")), "bw": int(im.costs.bw), "cred": int(im.costs.cred), "trace": int(im.costs.trace),
 		"text": game.card_text(id) if game.has_method("card_text") else String(im.rules),
 		"target": bool(game.play_def(id).get("target", false)), "playable": bool(play.get("ok", false)), "reason": String(play.get("reason", "")),
 		"art": String(im.art),
@@ -324,7 +326,7 @@ static func place_line(game: Game) -> String:
 ## PT11-UI / R03: what the next response deals, or after a BREACH what the parting shot deals at
 ## END TURN (DEADLOCKs never fire in the parting shot). Visible steps only. PULP includes RETALIATE.
 static func incoming(game: Game) -> Dictionary:
-	var out := {"pulp": 0, "trace": 0, "parting": bool(game.enc.get("breached", false))}
+	var out := {"pulp": 0, "trace": 0, "cortex": 0, "parting": bool(game.enc.get("breached", false))}
 	if game.enc.is_empty(): return out
 	for step in game.response_preview():
 		if step.skipped or step.hidden: continue
@@ -334,6 +336,11 @@ static func incoming(game: Game) -> Dictionary:
 			if e.k == "PULP": out.pulp += game.pulp_taken(int(e.get("v", 0)))   # GHOST-BUILD-001: BURNOUT CHIP +2 per source
 			elif e.k == "RETALIATE": out.pulp += game.pulp_taken(int(e.get("dmg", 0)))
 			elif e.k == "TRACE": out.trace += int(e.get("v", 0))
+			elif e.k == "DEADLOCK": out.trace += int(e.get("calls", 0))   # DEADLOCK-CALLS-HOME-001
+			elif e.k == "CORTEX": out.cortex += int(e.get("v", 0))   # CORTEX-UI-001
+			if e.k == "TRACE":   # CORTEX-UI-001: a rider's CORTEX counts too (it lands if any of the TRACE does)
+				for rider in e.get("then", []):
+					if String(rider.get("k", "")) == "CORTEX": out.cortex += int(rider.get("v", 0))
 	return out
 
 ## ARCH-V2-006d: the ledger's values.

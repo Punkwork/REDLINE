@@ -79,7 +79,7 @@ Each card can also carry **tags**, shown under the type:
 5. **First turn of each encounter only:** draw cards equal to your DRAW (6, reduced by CORTEX, §6). On every later turn your hand was already drawn at the end of your previous turn (4.3).
 6. **Resolve any DISCARD** that ICE dealt in the last Corporation Response: choose the cards from your hand. *(FIX-001.)*
 
-**4.2 Your turn:** play cards, install Programs, deploy Protocols, use Icepicks, in any order. You can **boost an installed Icepick** at any time on your turn by paying its boost cost; boosts last **until the end of your turn** *(BOOST-001; supersedes FIX-002's encounter-long boosts)*. End when you choose by pressing **END TURN**.
+**4.2 Your turn:** play cards, install Programs, deploy Protocols, use Icepicks, in any order. You can **boost an installed Icepick** at any time on your turn by paying its boost cost; a boost lasts **until that Icepick is uninstalled or the Node ends**, so it carries across turns and into deeper layers *(BOOST-002, designer 2026-11-29; supersedes BOOST-001's end-of-turn boosts)*. End when you choose by pressing **END TURN**.
 
 **4.3 End of your turn** *(TURN-001)*
 1. Resolve "end of turn" effects (for example, Extractors pay out); temporary CACHE durations count down.
@@ -119,11 +119,12 @@ WHITE PICKET FENCE — FORTRESS — STR 3
 ```
 
 - **Types** *(ICEBIBLE-001; see the ICE Rules Bible)*:
-  - **FORTRESS** — generally the highest STR; few subroutines, almost all PULP (the odd other effect; TRACE rare). Everything is visible and fires every turn.
-  - **TUMBLER** — where the quirks and puzzles happen. Its subroutines rotate through a few slots (§5.4). *(Replaced SIGYL, ROT-001.)*
-  - **VOID** — where the deadly happens. Its subroutines start face-down (§5.6). VOID ICE are the main source of CORTEX damage, but any ICE can deal it.
+  - **FORTRESS** — **high STR and few subroutines** *(ICE-TYPE-002, designer 2026-11-29: "Fortresses should have one or two subroutines… high strength and few subroutines"; the FORTRESS revision proposal keeps 2–3 each and awaits approval, HANDOFF)*. Almost all PULP (the odd other effect; TRACE rare). Everything is visible and fires every response.
+  - **TUMBLER** — where the quirks and puzzles happen. Its subroutines rotate through a few slots (§5.4), which is what lets a TUMBLER carry **more than two subroutines**. *(Replaced SIGYL, ROT-001.)*
+  - **VOID** — where the deadly happens: **more deadly, generally more than two subroutines, but lower STR than a FORTRESS** *(ICE-TYPE-002)*. Its subroutines start face-down (§5.6). VOID ICE are the main source of CORTEX damage, but any ICE can deal it.
   - *(WALL, CODE GATE and SENTRY were renamed by NAME-001.)*
 - **STR** is the ICE's strength. Your Icepick needs equal or higher strength to break it.
+- **RECHARGE** *(RECHARGE-001, designer 2026-11-29; a general ICE attribute)*: every ICE recharges on its own fixed schedule, **once every N Corporation Responses** (its Nth, 2Nth, 3Nth… response). On that response **none of its subroutines fire** (DEADLOCKs don't call home either), giving the Rustler a chance to reset. Weak ICE (Opening and Tier 1) recharge every **2 or 3** responses; Tier 2 ICE (and Black ICE and the Mini-Boss) every **4 or 5**. N is fixed for each ICE, the same every run, so it looks random at first but a player who meets an ICE often can learn it. It is still a Corporation Response for everything else: TUMBLERs rotate, VOIDs advance, PULP curves and HARDENING step, FOND MEMORIES counts; a PURGE or BLACKOUT turn isn't a response and doesn't count. There is no countdown: the ICE shows **RECHARGING** only when it happens. Current values: the `recharge` field of each ICE in `godot/scripts/core/ice.gd`.
 - The **main ICE** is always the right-most; support ICE sit to its left.
 - Every encounter has at least one **DEADLOCK** somewhere.
 
@@ -137,7 +138,7 @@ WHITE PICKET FENCE — FORTRESS — STR 3
 | **−X BW** | You have X less BW on your next turn. The DETAINER's signature (§5.5). |
 | **DISCARD X** | Discard X cards of your choice **at the start of your next turn, after you draw** (FIX-001). |
 | **TRACE X** | Add X to your TRACE meter (§7). |
-| **DEADLOCK** | Blocks BREACH while unbroken. Does nothing on its own. |
+| **DEADLOCK** | Blocks BREACH while unbroken. **Calls home** *(DEADLOCK-CALLS-HOME-001, designer 2026-11-29)*: each time an unbroken DEADLOCK fires in a Corporation Response it adds TRACE equal to the number of times it has fired before in this encounter: none the first time, then 1, 2, 3… Each DEADLOCK counts for itself; the count starts again in each encounter (each layer). It is TRACE like any other (GHOST SIGNAL and a LETHAL ICE's doubling apply). DEADLOCKs never fire in the PARTING SHOT. *(Was: "Does nothing on its own." Stalling with only DEADLOCKs left now costs TRACE.)* |
 | **FORGET X** | X random non-CACHED cards in your hand go to the **bottom of your draw pile**. *(LUCIDA; added by ICE3-002, changed by ICE3-002a.)* |
 | Others | Printed on the ICE: strengthen other ICE, insert Bloatware, and so on. |
 
@@ -390,7 +391,8 @@ Keep your deck, PATCHWORK and Ghostware (including the payload). Restore VITAE t
 | 1 | **CORTEX BUFFER** **[CHANGED]** | PROGRAM | 1 BW, 1 RAM | Once per encounter, prevent 1 CORTEX. *(Replaces SYN BUFFER, since SyN is removed. Deliberately not tagged CLOAK, so installing it doesn't power up WATCHDOG.)* |
 | 3 | PULP Shield | SCRIPT — CLOAK | 1 BW | +3 SHIELD. |
 | 3 | PROBE | SCRIPT — EXPLOIT | 0 BW base | Choose one: Target ICE: −2 STR this encounter. OR Target VOID: Reveal all hidden subroutines. Costs 1 additional BW for each PROBE already played on the target ICE this turn. |
-| 1 | **SKELETON KEY** **[SKELETON-KEY-001]** | PROGRAM — ICEPICK (any type) | 1 BW, 2 RAM | STR 0; its STR can't be raised. 2 BW: choose one ICE of any type whose STR is 0. Break up to 3 of its visible subroutines, then uninstall this. *(Replaces GHOST SIGNAL in this deck, designer 2026-11-29; current card data: `godot/data/cards.json`.)* |
+| 1 | GHOST SIGNAL | SCRIPT — CLOAK | 1 BW | The first TRACE added during the next Corporation Response is reduced to 0. BURNED for the rest of the Node. |
+| 1 | **SKELETON KEY** **[SKELETON-KEY-001]** | PROGRAM — ICEPICK (any type) | 1 BW, 2 RAM | STR 0; its STR can't be raised. 2 BW: choose one ICE of any type whose STR is 0. Break up to 3 of its visible subroutines, then uninstall this. *(Added to this deck, which is now 13 cards, designer 2026-11-29; current card data: `godot/data/cards.json`.)* |
 
 ---
 
@@ -623,3 +625,13 @@ REPRISE is the first approved application; its card-specific eligibility and tar
 | MAP-TIER-001 | **ICE tier by row:** Tier 1 ICE before the Mini-Boss (rows 2–8), Tier 2 after it (rows 10–15) (§10.1). Replaces MAP-002's rows 2–5 / 6–9 split. **MAP-TIER-001a:** row 9's ordinary ICE Nodes (2 layers) are Tier 2. |
 | ESCAPE-ICE-001 | Each corporation's former escape ICE are regular **Tier 2** ICE (§10.3); the Black ICE that joined escape encounter 3 stay Black ICE. |
 | SIGNAL-002 | The First Signal item is a **Signal barcode** (was a punch card, SIGNAL-001): an extra item from each boss; the three barcodes overlaid form the Signal (§10.2). |
+
+### Later amendments (2026-11-29, designer; decision records in Master Design)
+
+| ID | Change |
+|---|---|
+| BOOST-002 | An Icepick boost lasts until that Icepick is uninstalled or the Node ends (§4.2). Supersedes BOOST-001 (end of turn) and FIX-002 (encounter). |
+| DEADLOCK-CALLS-HOME-001 | An unbroken DEADLOCK adds escalating TRACE each time it fires in a Corporation Response: none, then 1, 2, 3… per DEADLOCK per encounter (§5.2). Closes the "break all but the DEADLOCKs, then drain the reserve" stall. |
+| RECHARGE-001 | Every ICE recharges every N Corporation Responses (Tier 1: 2–3; Tier 2: 4–5); on that response none of its subroutines fire (§5.1). |
+| ICE-TYPE-002 | Type profiles: FORTRESS high STR, few subroutines; TUMBLER can carry more than two because they rotate; VOID more deadly, generally more than two, lower STR than a FORTRESS (§5.1). The FORTRESS roster is to be revised to match (proposal awaiting approval). |
+| SKELETON-KEY-001 | SKELETON KEY, the general Icepick, added to the Generalist (13 cards, §13) and RIOT (16) starters and kept as a shared RARE reward. |

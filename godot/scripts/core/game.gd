@@ -407,8 +407,10 @@ func _start_encounter() -> void:
 		if not seen_ice.has(ice.id):
 			seen_ice[ice.id] = true
 			_event("EV-05", {"ice": ice.id})
+	# BOOST-002 (designer 2026-11-29): Icepick boosts last until the program is uninstalled or the Node ends, so a new
+	# layer keeps them. Only SHATTER's "SLEDGE at STR 0 for the rest of the encounter" ends with its encounter.
 	for p in installed:
-		p.boost = 0
+		if int(p.boost) < 0: p.boost = 0
 	pulp_stats.encounters += 1
 	if node_tax_pending:
 		node_tax_pending = false
@@ -590,9 +592,7 @@ func _start_turn() -> void:
 		shield += (2 + amp) * _rack_count("PAIN_TOLERANCE")
 	enc.breaks_turn = 0
 	for p in installed:
-		p.free_used = false
-		if CORE_LOOP:
-			p.boost = 0   # BOOST-001: Icepick boosts last until the end of your turn
+		p.free_used = false   # BOOST-002: boosts are no longer cleared each turn (BOOST-001 superseded)
 	enc["toolbelt_used"] = false
 	for ice in enc.ice:
 		ice.rainbow = -1
@@ -1365,10 +1365,18 @@ func _begin_response() -> void:
 		if not animate:
 			response_finish()
 		return
+	# RECHARGE-001 (designer 2026-11-29): an ICE on its recharge response fires none of its subroutines. It is
+	# still a Corporation Response for everything else (rotation, VOID steps, curves, HARDENING, FOND MEMORIES).
+	for ice in enc.ice:
+		var per := int(ice_definition(ice).get("recharge", 0))
+		ice["recharging"] = per > 0 and (int(ice.corp_turns) + 1) % per == 0
+		if ice.recharging:
+			_say("%s recharges: none of its subroutines fire this response." % ice_definition(ice).name)
+			_event("ICE_RECHARGE", {"ice": ice.id})
 	for st in response_preview():
 		var ice: Dictionary = enc.ice[st.ice]
 		st["ref"] = ice
-		if not st.skipped:
+		if not st.skipped and not ice.get("recharging", false):
 			response_queue.append(st)
 		if ice_definition(ice).type == "VOID" and not enc.resp_void.has(ice):
 			enc.resp_void.append(ice)
@@ -1393,6 +1401,8 @@ func response_step() -> Dictionary:
 		_apply_effect(effect_value(st.ref, e))
 		var key := escalation_key(st.ref, e)
 		if key != "": st.ref.escalation[key] = int(st.ref.escalation.get(key, 0)) + 1
+		var dl := deadlock_key(st.ref, e)   # DEADLOCK-CALLS-HOME-001: count this call
+		if dl != "": st.ref.escalation[dl] = int(st.ref.escalation.get(dl, 0)) + 1
 		if phase == "DEAD":
 			break
 	return st
@@ -1402,6 +1412,7 @@ func response_finish() -> void:
 		return
 	for ice in enc.ice:
 		ice.erase("amend")   # AMEND lasts one response
+		ice.erase("recharging")   # RECHARGE-001: back online for the next response
 	enc.erase("jammer")   # JAMMER lasts one response
 	if enc.get("parting", false):
 		enc.parting = false
@@ -1477,7 +1488,13 @@ func _apply_effect(e: Dictionary) -> void:
 				for rider in e.get("then", []):
 					_apply_effect(effect_value(acting_ice, rider))
 		"CORTEX": add_cortex(e.v)
-		"DEADLOCK": pass
+		"DEADLOCK":
+			# DEADLOCK-CALLS-HOME-001 (designer 2026-11-29): an unbroken DEADLOCK calls home when it fires in a
+			# Corporation Response: +TRACE equal to the times it has fired before this encounter (0, 1, 2, 3…).
+			var calls := int(e.get("calls", 0))
+			if calls > 0:
+				_say("DEADLOCK calls home: +%d TRACE." % calls)
+				add_trace(calls, true)
 		"BW_DRAIN": enc.bw_drain += e.v
 		# SUB-001 (core loop): new subroutine effects
 		"HARDEN":
@@ -1716,7 +1733,7 @@ func break_info(i: int, s: int, pick_uid: int = -1) -> Dictionary:
 	return best
 
 func can_boost(uid: int) -> Dictionary:
-	## FIX-002: boost an installed Icepick by hand. Boosts last until the encounter ends.
+	## Boost an installed Icepick by hand. BOOST-002: the boost lasts until it is uninstalled or the Node ends.
 	var p := _installed_entry(uid)
 	if p.is_empty() or not CardDB.def(p.inst.id).has("pick"):
 		return {"ok": false, "cost": 0, "amt": 0}
@@ -2584,9 +2601,10 @@ func effect_value(ice: Dictionary, e: Dictionary) -> Dictionary:
 	if out.k == "RETALIATE":   # SUB-001: PULP X for each subroutine already broken on this ICE
 		out = out.duplicate()
 		out["dmg"] = int(out.v) * int(ice.get("broken", []).count(true))
-	if CORE_LOOP and ice.get("lethal", false) and out.k in ["PULP", "TRACE", "RETALIATE"]:
+	if CORE_LOOP and ice.get("lethal", false) and out.k in ["PULP", "TRACE", "RETALIATE", "DEADLOCK"]:
 		out = out.duplicate()
 		if out.k == "RETALIATE": out.dmg = int(out.dmg) * 2
+		elif out.k == "DEADLOCK": out.calls = int(out.get("calls", 0)) * 2   # its TRACE, doubled like any TRACE
 		else: out.v = int(out.v) * 2
 	return out
 
@@ -2613,6 +2631,11 @@ func _update_form(i: int) -> void:
 		_event("ICE_LETHAL", {"ice": ice.id})
 
 func _effect_value_base(ice: Dictionary, e: Dictionary) -> Dictionary:
+	if e.k == "DEADLOCK":   # DEADLOCK-CALLS-HOME-001: the TRACE its next call adds
+		var dl := deadlock_key(ice, e)
+		e = e.duplicate()
+		e["calls"] = int(ice.get("escalation", {}).get(dl, 0)) if dl != "" else 0
+		return e
 	var key := escalation_key(ice, e)
 	if e.k == "PULP":
 		for roll in ice.get("pulp_rolls", []):
@@ -2817,6 +2840,15 @@ static func deadlock_steps(effects: Array) -> int:
 	for e in effects:
 		if e.k == "DEADLOCK": return maxi(1, int(e.get("v", 1)))
 	return 1
+
+## DEADLOCK-CALLS-HOME-001: the per-encounter call count of one DEADLOCK effect ("DL:sub:effect").
+func deadlock_key(ice: Dictionary, e: Dictionary) -> String:
+	if e.k != "DEADLOCK": return ""
+	var subs: Array = ice_definition(ice).subs
+	for si in subs.size():
+		for ei in subs[si].size():
+			if is_same(subs[si][ei], e): return "DL:%d:%d" % [si, ei]
+	return ""
 
 func escalation_key(ice: Dictionary, e: Dictionary) -> String:
 	if not e.get("escalate", false) or not e.k in ["TRACE", "DISCARD", "FORGET"]: return ""

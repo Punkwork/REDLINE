@@ -146,13 +146,20 @@ func test_forms() -> void:
 func test_sub_001() -> void:
 	var g := opening(6)
 	g.bw = 20
-	# BOOST-001: boosts end with the turn
+	# BOOST-002 (designer 2026-11-29): a boost lasts until the Icepick is uninstalled or the Node ends.
 	var pick: Dictionary = g.installed[0]
 	g.boost_pick(pick.inst.uid)
-	t.check(g.pick_str(pick) == 3, "boost +1 this turn")
+	t.check(g.pick_str(pick) == 3, "boost +1")
 	g.end_turn()
 	if g.phase == "CHOICE": g.choose(g.hand[0].uid)
-	t.check(g.pick_str(g.installed[0]) == 2, "BOOST-001: boost gone next turn")
+	t.check(g.pick_str(g.installed[0]) == 3, "BOOST-002: the boost is still there next turn")
+	var pid: int = int(g.installed[0].inst.uid)
+	g.unload(pid)
+	t.check(g._installed_entry(pid).is_empty(), "BOOST-002: uninstalled")
+	var again: Dictionary = g._find(g.discard, pid)
+	if not again.is_empty():
+		g.discard.erase(again); g.hand.append(again); g.bw = 20; g.play_card(pid)
+		t.check(g.pick_str(g._installed_entry(pid)) == 2, "BOOST-002: reinstalled, the boost is gone")
 	# HARDEN, SHIELD_BREAK, RETALIATE
 	var ice: Dictionary = g.enc.ice[1]
 	var before := g.ice_str(1)

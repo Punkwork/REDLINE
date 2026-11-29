@@ -193,12 +193,22 @@ static func def(id: String) -> Dictionary:
 static func inspector_model(id: String, records: Dictionary = {}) -> Dictionary:
 	var d: Dictionary = records[id] if not records.is_empty() else def(id)
 	var tags: Array = d.get("tags", [])
+	# ICEPICK-TYPE-001 (designer 2026-11-29): an Icepick says which ICE type it breaks: ICEPICK (TUMBLER), (ANY)…
+	var it := icepick_type(d)
 	return {"id": id, "name": String(d.get("name", id)),
-		"classification": " · ".join([String(d.get("type", ""))] + tags.map(func(t): return String(t))),
+		"classification": " · ".join([String(d.get("type", ""))] + tags.map(func(t): return String(t) + (" (%s)" % it if String(t) == "ICEPICK" and it != "" else ""))),
+		"itype": it,
 		"type": String(d.get("type", "")), "tags": tags,
 		"costs": {"bw": int(d.get("bw", 0)), "cred": int(d.get("cred_cost", 0)), "trace": int(d.get("trace_cost", 0))},
 		"rules": rules_text(id, records) if (records.has(id) or RECORDS.has(id)) else String(d.get("text", "")), "flavour": String(d.get("flavor", "")),
 		"art": art_path(id)}
+
+## The ICE type an Icepick breaks, from its record: its pick profile's itype (FORTRESS, TUMBLER, VOID or ANY), ANY for
+## SKELETON KEY; "" for a card that isn't an Icepick.
+static func icepick_type(d: Dictionary) -> String:
+	if d.has("pick"): return String(d.pick.get("itype", ""))
+	if d.has("skeleton"): return "ANY"
+	return ""
 
 ## CARD-ART-001: a card's illustration. Imported art is JPEG (<ID>.jpg, 600x520, quality 92, 4:4:4);
 ## older art is PNG. Returns the .jpg when it exists, else the .png path (which may not exist: callers

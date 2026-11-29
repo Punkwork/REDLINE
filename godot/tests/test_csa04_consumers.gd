@@ -104,7 +104,8 @@ func test_uplink_contract() -> void:
 			for id in pool.shared + pool.rustler: sold[id] = true
 	var starters := []
 	for deck in [CardDB.STARTER_GENERALIST, CardDB.STARTER_ECHO, CardDB.STARTER_RIOT, CardDB.STARTER_VECTOR]: starters += deck
-	check(starters.all(func(id): return not sold.has(id)), "no starter or basic card is ever on the shelf (BASIC-001)")
+	# SKELETON-KEY-001 (designer 2026-11-29): SKELETON KEY is in two starters and also a RARE reward, so it may be sold.
+	check(starters.all(func(id): return id == "SKELETON_KEY" or not sold.has(id)), "no starter or basic card is ever on the shelf (BASIC-001; SKELETON KEY excepted)")
 	check(not sold.has("KEYLOGGER") and not sold.has("STASH") and not sold.has("MINIMALIST"), "pending and experimental cards are never on the shelf")
 	# Propagation: a change to the canonical price table reaches the contract.
 	var copy: Dictionary = CardDB.DATA.duplicate(true)
