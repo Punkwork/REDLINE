@@ -12,3 +12,5 @@ PR activity (native links): none.
 To-dos (native issue links): HANDOFF HALCYON-REVEAL-001 (THE HEARTH's real ICE WAITING; dedicated sounds OPEN; ten interpretations to confirm).
 Blockers / unverified results: hands-on look and feel of the motion at full frame rate on the designer's machine; Windows export not run.
 Recommended priorities: designer review of the reveal frames in `docs/visual/fixtures/halcyon-reveal-001/` and the interpretations.
+
+Session 2 (2026-11-29): BOSS-AVATAR-001 `7516b16`; HALCYON PLAYTEST 14 cut: prep `18692e2`, `release` a6f4476 → 18692e2, [release run](https://github.com/Punkwork/REDLINE/actions/runs/46209349548) passed, [artifact](https://github.com/Punkwork/REDLINE/actions/runs/46209349548/artifacts/15289365994). Tag `playtest-14` waits for the designer. Note: this container's clone was shallow, so the first fast-forward check failed until `git fetch --unshallow`.

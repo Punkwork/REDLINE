@@ -3898,3 +3898,7 @@ Designer notes (Master Design PT13-FB-001):
 - Voice: new `VoiceQueue` (an `AudioStreamPlayer`), owned by `main.gd` and passed to the V2 screen. A new clip waits for the one playing; one clip at most waits and the newest replaces it; mute clears. It is tested with real clips on the dummy audio driver.
 - Inspector: the fallback card face is drawn undimmed. Tests check that the illustration, the fallback and the "Can't play now" wording are all undimmed.
 - Tests: `test_pt13_feedback.gd` 10/0 (new, in CI) and `test_ui_inspector_001.gd` 59/0. All other suites unchanged (test_game 433/0, SIM=1 433/0; parity 4,029/0). `shot_arch_v2_ice` 42, `shot_cred_cost` 4/0, `shot_probe_modes` 3, typography fixture PASS; the app fixtures that drive `main.voice` (`shot`, `shot_reel`) are clean.
+
+## 2026-11-28 — BURNED-001 interpretations and PROBE prompt approved (Claude Code)
+
+Designer, 05:44: "Burned 001 works" (both BURNED-001 interpretations approved) and "the probe mode prompt looks good" (PROBE-004a visual review passed). Recorded in Master Design (CSA-04 record) and HANDOFF. The PIVOT interpretation remains open. Docs only.
