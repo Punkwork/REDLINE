@@ -57,6 +57,7 @@ func run() -> void:
 	root.add_child(sb)
 	await frames()
 	sb.attach(g)
+	sb.finish_reveal()   # HALCYON-REVEAL-001: this fixture documents the encounter after its reveal
 	# One completed response: one lamp lit, FOND MEMORIES due as the next one completes.
 	for c in g.hand.duplicate():
 		if c.id == "PULP_SHIELD" and g.can_play(c.uid).ok: g.play_card(c.uid)

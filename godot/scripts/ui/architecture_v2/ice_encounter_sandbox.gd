@@ -37,6 +37,9 @@ const AD := Rect2(1196, 1, 306, 94)
 ## ARCH-V2-007c (designer 2026-11-26): ADP graffiti stickers in the header gap before the ad plate.
 const GRAFFITI := Rect2(1092, 4, 104, 90)
 const GRAFFITI_MAX := 2
+## HALCYON-REVEAL-001: the encounter identity plate (MEMORY LANE, THE HEARTH) in the header's negative
+## space between the CAPS rack and the graffiti gap; the reveal lands the name here.
+const IDENTITY := Rect2(872, 24, 212, 48)
 ## ARCH-V2-007f (designer 2026-11-26 22:12: "the graffiti isn't even necessary. i would remove it for
 ## now"): off. The code stays so it can come back without rework.
 const SHOW_GRAFFITI := false
@@ -167,6 +170,11 @@ var _pending_target := -1
 var _mode_prompt: Dictionary = {}
 var choice: ChoiceOverlay
 var _target_plaque: Control
+## HALCYON-REVEAL-001: the full-screen encounter reveal (one component for every configured reveal)
+## and the header plate its identity lands in. _reveal_key: the Node entry already revealed.
+var reveal: EncounterReveal
+var identity_plate: PanelContainer
+var _reveal_key := ""
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -184,7 +192,9 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_fit)
 	_fit()
 	## The music plays only while the screen is shown (the app hides it outside encounters).
-	visibility_changed.connect(func(): if music: music.set_active(is_visible_in_tree()))
+	visibility_changed.connect(func():
+		if not is_visible_in_tree() and reveal: reveal.cancel()   # scene change or run end: never strand it
+		if music: music.set_active(is_visible_in_tree() and not is_revealing()))
 	if game == null and not embedded: start(SEED)
 
 func start(seed: int, rustler: String = "GENERALIST") -> void:
@@ -210,6 +220,7 @@ signal end_run_requested   ## ARCH-V2-008b: the app confirms, then ends the run 
 var embedded := false
 func attach(g: Game) -> void:
 	if sequencer and sequencer.running: sequencer.cancel()
+	if reveal and game != g: reveal.cancel()
 	responding = false
 	game = g
 	nr.rustler = String(CardDB.RUSTLERS.get(String(g.rustler), {}).get("nulrem", "Generalist")) if g.rustler != "" else "Generalist"
@@ -296,6 +307,60 @@ func _build() -> void:
 	bb.add_child(_button("RESTART ENCOUNTER", func(): start(SEED)))
 	_banner.position = Vector2(REF.x / 2 - 260, 300); _banner.custom_minimum_size = Vector2(520, 180); _banner.hide()
 	add_child(inspector)
+	_build_reveal()
+
+## HALCYON-REVEAL-001: above everything on this screen (the hand 100, log 150, inspector 200) and below
+## the app's dialogs (300). It takes the pointer while it plays; _input refuses keys.
+func _build_reveal() -> void:
+	reveal = EncounterReveal.new(); reveal.name = "EncounterReveal"; reveal.z_index = 260
+	add_child(reveal)
+	reveal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	reveal.header = func() -> Rect2: return _stage_rect_to(reveal, IDENTITY)
+	reveal.formation = func() -> Array:
+		return lane.panels().map(func(p): return {"id": String(p.ice_ref.id), "rect": _global_rect_to(reveal, p.get_global_rect())})
+	reveal.cue = func(id: String):
+		if music and FriendlyMusic.EFFECTS.has(id): music.play_effect(id)
+	reveal.cue_stop = func():
+		if music:
+			for id in music.effect_players: music.effect_players[id].stop()
+	reveal.finished.connect(func(_id): _reveal_done())
+	reveal.cancelled.connect(func(_id): _reveal_done())
+
+func is_revealing() -> bool:
+	return reveal != null and reveal.playing
+
+## Start the reveal configured for this Node's entry (stable Node metadata; EncounterReveal.reveal_for),
+## once per entry however often the screen refreshes. The encounter and opening hand are already
+## prepared by the rules (enter_node); the reveal only covers them. Rules state is never touched.
+func _check_reveal() -> void:
+	if reveal == null or game == null or game.enc.is_empty(): return
+	var id := EncounterReveal.reveal_for(game)
+	if id == "" or int(game.enc.get("turn", 0)) > 1: return
+	var key := "%d|%s|%d" % [game.get_instance_id(), String(game.node.get("id", "")), game.path.size()]
+	if key == _reveal_key: return
+	_reveal_key = key
+	reveal.reduced_motion = reduced_motion
+	inspector.close()
+	cancel_aim()
+	flyout.hold()                     # ordinary flyouts wait in their own queue
+	if music: music.set_active(false)  # the reveal's cues and silences only
+	reveal.begin(id)
+
+func _reveal_done() -> void:
+	if flyout: flyout.release()       # the normal event queue resumes
+	if music: music.set_active(is_visible_in_tree())
+	if is_inside_tree() and game != null: refresh()
+
+## Skip to the end (tests and fixtures that need the encounter as the player first gets it).
+func finish_reveal() -> void:
+	if reveal: reveal.finish()
+
+func _stage_rect_to(c: Control, r: Rect2) -> Rect2:
+	return _global_rect_to(c, Rect2(stage.get_global_transform() * r.position, r.size * stage.scale))
+
+func _global_rect_to(c: Control, r: Rect2) -> Rect2:
+	var inv := c.get_global_transform().affine_inverse()
+	return Rect2(inv * r.position, r.size * inv.get_scale())
 
 func _fit() -> void:
 	var vp := get_viewport_rect().size
@@ -339,6 +404,17 @@ func _build_header() -> void:
 	ad_copy = _label("", 19, Color("#8E2A1E"), VasTokens.FONT_PLAQUE_SEMI)
 	ad_copy.add_theme_constant_override("line_spacing", -4)
 	ad_copy.position = Vector2(AD.size.x * 0.07, AD.size.y * 0.3); ad_plate.add_child(ad_copy)
+	# HALCYON-REVEAL-001: the identity plate (pearl on slate, teal rule: the HALCYON identity colours).
+	identity_plate = PanelContainer.new(); identity_plate.name = "IdentityPlate"
+	identity_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	identity_plate.add_theme_stylebox_override("panel", _box(EncounterReveal.SLATE, EncounterReveal.TEAL, 3, 4, 6))
+	identity_plate.position = IDENTITY.position; identity_plate.size = IDENTITY.size
+	identity_plate.custom_minimum_size = IDENTITY.size
+	var il := _label("", VasTokens.type_px("T1"), EncounterReveal.PEARL, VasTokens.type_font("T1", false, VasTokens.TYPE_CRITICAL_WEIGHT))
+	il.name = "Identity"; il.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; il.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	identity_plate.add_child(il)
+	identity_plate.hide()
+	stage.add_child(identity_plate)
 
 func _build_left_rail() -> void:
 	## Lower left (ARCH-V2-003s): the CRT holds the rig (installed programs as draggable chips),
@@ -484,14 +560,14 @@ func _build_tray() -> void:
 func request_end_run() -> void:
 	## ARCH-V2-008b: never mid-response. Inside the app, main.gd asks for confirmation (RUN-001);
 	## the standalone sandbox ends the run through the controller.
-	if responding: return
+	if responding or is_revealing(): return
 	if embedded:
 		end_run_requested.emit()
 	elif ctrl.end_run():
 		refresh()
 
 func end_turn() -> void:
-	if responding: return
+	if responding or is_revealing(): return
 	if ctrl.end_turn() and game.phase == "RESPONSE":
 		await play_response()
 
@@ -545,6 +621,7 @@ func _announce_turn() -> void:
 func refresh() -> void:
 	if game == null or game.enc.is_empty() and embedded: return
 	ctrl.rebind_if_new_encounter()
+	_check_reveal()
 	flyout.reduced_motion = reduced_motion
 	inspector.reduced_motion = reduced_motion
 	## UI-TYPO-002 MASK OFF: the corporation's actual artwork shows through the letterforms.
@@ -621,8 +698,11 @@ func refresh() -> void:
 	counters.rows[1].lines = ["Click to see your discard pile."]
 	counters.rows[2].lines = ["Click to see what's burned."]
 	protocol_note.set_stamps(_stamps())
-	end_key.set_enabled(not responding and game.phase == "PLAYER")
-	end_run_key.set_enabled(not responding and game.phase in ["PLAYER", "CHOICE", "READY_RIG"])
+	end_key.set_enabled(not responding and not is_revealing() and game.phase == "PLAYER")
+	end_run_key.set_enabled(not responding and not is_revealing() and game.phase in ["PLAYER", "CHOICE", "READY_RIG"])
+	var ident := EncounterReveal.identity_for(game)
+	identity_plate.visible = ident != "" and not is_revealing()
+	(identity_plate.get_child(0) as Label).text = ident
 	_refresh_rig()
 	_refresh_hand()
 	var done := not (game.phase in ["PLAYER", "RESPONSE", "CHOICE", "READY_RIG"])
@@ -995,6 +1075,7 @@ func _build_target_plaque() -> Control:
 	return pc
 
 func _unhandled_input(e: InputEvent) -> void:
+	if is_revealing(): get_viewport().set_input_as_handled(); return
 	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_M:
 		toggle_voice(); get_viewport().set_input_as_handled(); return
 	if pile_view.visible and e.is_action_pressed("ui_cancel"):
@@ -1027,7 +1108,7 @@ func _card_view(m: Dictionary) -> CardView:
 ## anywhere else cancels. A plain click (release on the card) keeps the arrow until the next click.
 ## Esc or right-click cancels. Keyboard play keeps the CHOOSE AN ICE plaque.
 func start_aim(uid: int, cv: CardView) -> void:
-	if responding or game.phase != "PLAYER": return
+	if responding or is_revealing() or game.phase != "PLAYER": return
 	aiming_uid = uid; _aim_moved = false
 	_pending_target = uid
 	inspector.close()
@@ -1042,7 +1123,7 @@ func start_aim(uid: int, cv: CardView) -> void:
 ## CAPS-TEST-001: inject a CAP from the rack. CRACKER aims like a targeted card (press and drag to an
 ## ICE, or click then click the ICE); the others inject at once. One controller call.
 func inject_cap(uid: int, slot: Control) -> void:
-	if responding or game.phase != "PLAYER": return
+	if responding or is_revealing() or game.phase != "PLAYER": return
 	if game.cap_needs_target(uid):
 		if aiming_uid >= 0: cancel_aim()
 		aiming_uid = uid; aiming_cap = true; _aim_moved = false
@@ -1090,6 +1171,9 @@ func cancel_aim() -> void:
 	lane.set_targeting(false)
 
 func _input(e: InputEvent) -> void:
+	## HALCYON-REVEAL-001: input stays locked until the prepared encounter is revealed.
+	if is_revealing() and (e is InputEventKey or e is InputEventMouseButton or e is InputEventJoypadButton or e.is_action_type()):
+		get_viewport().set_input_as_handled(); return
 	if aiming_uid < 0: return
 	if e is InputEventMouseMotion:
 		aim_at(e.global_position)
@@ -1107,7 +1191,7 @@ func _input(e: InputEvent) -> void:
 ## C04 (PT11-UI 2): a card dragged out of the hand. Untargeted cards play when dropped anywhere above
 ## the hand tray; targeted cards play on the ICE panel they were dropped on. One controller call.
 func _on_card_dropped(uid: int, at: Vector2) -> void:
-	if responding or game.phase != "PLAYER": return
+	if responding or is_revealing() or game.phase != "PLAYER": return
 	var p := (at - stage.global_position) / stage.scale
 	var c := game.hand.filter(func(x): return int(x.uid) == uid)
 	if c.is_empty(): return

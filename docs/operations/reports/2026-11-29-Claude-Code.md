@@ -1,0 +1,14 @@
+# Daily agent report
+
+Date (Toronto): 2026-11-29
+Agent: Claude Code
+Session time: one session (cloud container)
+Branch / commit: `architecture-v2`, the HALCYON-REVEAL-001 commit (hash reported in the session)
+Branch drift (heads of architecture-v2, main, release; main = prototype-baseline?): architecture-v2 `7da95e5` at start; main `21922ad` = `prototype-baseline` (unchanged); release `a6f4476` (not touched).
+Work completed: HALCYON-REVEAL-001: one reusable `EncounterReveal` for MEMORY LANE (HALCYON SENTINEL) and THE HEARTH (HALCYON CORE INTELLIGENCE), strictly sequential text stages, input lock, flyout-queue hold, cancellation; new test `test_halcyon_reveal` (379/0) and fixture `shot_halcyon_reveal` (33 frames), both in CI; UI Bible §2c, Master Design, ARCHITECTURE, HANDOFF, log.
+Surprises (IDs and evidence, or none observed): the Central Node still plays the slice stand-in (layer 1 COOKIE WALL, one ICE; `Game.use_generated_map`), so THE HEARTH's three-ICE formation (ICE Corp 1 §7) cannot be shown with real content; the reveal reads the live layer. No map-to-encounter transition exists to reuse for the route-line pull.
+Missing tools (IDs, attempts, workaround, or none observed): Godot not preinstalled in the container; downloaded the official 4.3 Linux build, as CI does. The GitHub plugin MCP server failed to connect (proxy); not needed.
+PR activity (native links): none.
+To-dos (native issue links): HANDOFF HALCYON-REVEAL-001 (THE HEARTH's real ICE WAITING; dedicated sounds OPEN; ten interpretations to confirm).
+Blockers / unverified results: hands-on look and feel of the motion at full frame rate on the designer's machine; Windows export not run.
+Recommended priorities: designer review of the reveal frames in `docs/visual/fixtures/halcyon-reveal-001/` and the interpretations.

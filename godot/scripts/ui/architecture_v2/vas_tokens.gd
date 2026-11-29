@@ -175,3 +175,56 @@ static func luminance(c: Color) -> float:
 static func contrast(a: Color, b: Color) -> float:
 	var la := luminance(a); var lb := luminance(b)
 	return (maxf(la, lb) + 0.05) / (minf(la, lb) + 0.05)
+
+# HALCYON-REVEAL-001 (designer brief 2026-11-29): full-screen encounter reveals (UI Bible §2c). One
+# reusable EncounterReveal plays every entry below; each is chosen by stable Node metadata (the
+# corporation and a Node flag the map builder sets), never by a displayed name. Three text stages
+# (WARNING, the activation text, the encounter identity) are separate, consecutive screens with a
+# black-only stage between each pair. Every timing is an initial playtest target: tune it here.
+# `phases` are [stage, seconds] in order; `duration` / `reduced_motion_duration` are their sums.
+## WARNING and ACTIVATED use these reds on black only (no HALCYON colour before the identity).
+const REVEAL_RED := {
+	"field": Color("#000000"),       # primary field
+	"field_2": Color("#050000"),     # secondary field
+	"oxblood": Color("#240003"),     # atmosphere
+	"band": Color("#420006"),        # abstract motion bands
+	"trail": Color("#70000A"),       # motion trails
+	"text": Color("#E53935"),        # required warning text (4.97:1 on #000000)
+	"peak": Color("#FF3038"),        # the single peak flash
+}
+const REVEAL_FONT := preload("res://assets/fonts/Jost-600-Semi.ttf")
+const ENCOUNTER_REVEAL := {
+	"HALCYON_SENTINEL": {
+		"reveal_id": "HALCYON_SENTINEL", "corporation": "HALCYON", "node_flag": "miniboss",
+		"warning_text": "WARNING",
+		"activation_text": "HALCYON SENTINEL\nACTIVATED",
+		"identity_text": "MEMORY LANE",
+		"duration": 2.8, "reduced_motion_duration": 1.75,
+		"identity_reveal_style": "settle",            # identity settles, then hands off to the header
+		"activation_style": "oversized_entry",        # line 1 enters oversized, ACTIVATED strikes beneath
+		"fan": false,
+		"phases": [["blackout", 0.20], ["warning", 0.40], ["separation_1", 0.10], ["activation", 1.15],
+			["separation_2", 0.15], ["identity", 0.55], ["handoff", 0.25]],
+		"reduced_phases": [["blackout", 0.12], ["warning", 0.36], ["separation_1", 0.12], ["activation", 0.50],
+			["separation_2", 0.12], ["identity", 0.33], ["handoff", 0.20]],
+		## Existing FriendlyMusic effect ids (placeholders until dedicated reveal sounds exist).
+		"cues": {"warning": "hit_trace", "activated": "hit_harden", "identity": "seat"},
+	},
+	"HALCYON_CORE": {
+		"reveal_id": "HALCYON_CORE", "corporation": "HALCYON", "node_flag": "central",
+		"warning_text": "WARNING",
+		"activation_text": "HALCYON CORE INTELLIGENCE\nACTIVATED",
+		"identity_text": "THE HEARTH",
+		"duration": 3.7, "reduced_motion_duration": 2.10,
+		"identity_reveal_style": "settle_formation",  # identity settles, then the prepared ICE open left to right
+		"activation_style": "extreme_travel",         # line 1 crosses the screen at extreme scale
+		"fan": true,                                  # HALCYON sunrise-fan geometry behind the activation
+		"phases": [["blackout", 0.35], ["warning", 0.40], ["separation_1", 0.10], ["activation", 1.40],
+			["separation_2", 0.15], ["identity", 0.65], ["formation", 0.65]],
+		"reduced_phases": [["blackout", 0.15], ["warning", 0.36], ["separation_1", 0.12], ["activation", 0.55],
+			["separation_2", 0.12], ["identity", 0.35], ["formation", 0.45]],
+		"cues": {"blackout": "end_turn", "warning": "hit_trace", "activated": "hit_harden", "identity": "seat"},
+	},
+}
+## Settled type sizes at 1080 px tall; each is shrunk further if a line would not fit the width.
+const REVEAL_PX := {"warning": 170, "activation": 104, "activated": 132, "identity": 150, "fit": 0.86}

@@ -48,10 +48,24 @@ func _ready() -> void:
 	set_process(false)
 	hide()
 
+## HALCYON-REVEAL-001: while a full-screen encounter reveal plays, arrivals wait in this same queue
+## (nothing shows above or under the reveal); release() resumes the queue when the reveal ends.
+var held := false
+
+func hold() -> void:
+	held = true
+
+func release() -> void:
+	held = false
+	if not playing and not _queue.is_empty():
+		var next := String(_queue.pop_front())
+		_queued = String(_queue[0]) if not _queue.is_empty() else ""
+		_start(next)
+
 func announce(k: String) -> void:
 	if not VasTokens.FLYOUT.has(k): return
 	if playing and k == kind: return
-	if playing:
+	if playing or held:
 		if not _queue.has(k) and _queue.size() < QUEUE_MAX: _queue.append(k)
 		_queued = String(_queue[0]) if not _queue.is_empty() else ""
 		return

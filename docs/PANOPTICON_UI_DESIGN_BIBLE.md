@@ -139,6 +139,35 @@ UI-INSPECTOR-001 and ICE inspectors use T1–T5 as applicable; node classificati
 5. RESERVE EXTRACTED's gold completes as the CRED readout lands on its new value (the ledger's 0.9 s count-up and 0.45 s settle). If the flyout waits in the queue, a CRED count still in progress restarts with it; one that has already landed isn't replayed.
 6. RUSTLER TURN keeps the 76 px provisional scale, and PARTING SHOT is 85% of it (65 px).
 
+## 2c. HALCYON encounter reveals (HALCYON-REVEAL-001, designer brief 2026-11-29; BUILT, review pending)
+
+**Current specification** for the two full-screen, SHMUP-inspired motion-typography transitions into HALCYON's special encounters: **MEMORY LANE** (the optional Sentinel encounter, the row-9 Mini-Boss Node) and **THE HEARTH** (the Central Node). Decision record: Master Design HALCYON-REVEAL-001. Implementation values (wording, stage timings, palette, sizes, sound cues) live once in `godot/scripts/ui/architecture_v2/vas_tokens.gd` (`ENCOUNTER_REVEAL`, `REVEAL_RED`, `REVEAL_PX`); tune them there. Presentation only: no change to either encounter's rules, cards, ICE, rewards, CRED, VITAE, map placement, turn timing or RNG.
+
+**Strict text sequencing (absolute).** Three text stages, each its own screen, never more than one visible: **WARNING** → black → the activation text → black → the encounter identity. Text never crossfades into text: the outgoing words reach zero opacity and are removed before a black-only interval (≥ 0.10 s) and only then does the next group appear. Background motion uses lines, scan bands, frames and fan geometry only; no earlier words survive as afterimages, repetitions, bands, shadows or outlines. Never shown: Mini-Boss, Boss, Final Boss, Central Boss.
+
+| Reveal (trigger) | Exact words, in order | Stages, seconds (full motion) | Reduced motion |
+|---|---|---|---|
+| **HALCYON_SENTINEL** (HALCYON Node with the `miniboss` flag, entered) | WARNING · HALCYON SENTINEL / ACTIVATED · MEMORY LANE | blackout 0.20 · WARNING 0.40 · black 0.10 · activation 1.15 · black 0.15 · identity 0.55 · handoff 0.25 = **2.80** | 0.12 · 0.36 · 0.12 · 0.50 · 0.12 · 0.33 · 0.20 = **1.75** (max 1.8) |
+| **HALCYON_CORE** (HALCYON Node with the `central` flag, entered; first layer) | WARNING · HALCYON CORE INTELLIGENCE / ACTIVATED · THE HEARTH | blackout 0.35 · WARNING 0.40 · black 0.10 · activation 1.40 · black 0.15 · identity 0.65 · ICE formation 0.65 = **3.70** | 0.15 · 0.36 · 0.12 · 0.55 · 0.12 · 0.35 · 0.45 = **2.10** (max 2.2) |
+
+**Stages**
+- **Blackout:** input locked; the encounter and opening hand are already prepared by the rules behind opaque `#000000`; no text.
+- **WARNING:** one controlled flash: a rapid appearance in peak red `#FF3038` settling to `#E53935`, a short readable hold, a rapid disappearance to zero. No strobe.
+- **Activation:** HALCYON SENTINEL enters at oversized SHMUP scale (3×, from the right); HALCYON CORE INTELLIGENCE crosses the screen at extreme scale (4.2×). The moving part may leave the viewport; the settled line fits. ACTIVATED strikes in beneath with a relay-like impact (scale 1.45 → 1, a short drop, the relay cue). Behind it: dark-red scan bands, trails and closing surveillance frames; THE HEARTH adds the HALCYON sunrise fan. Hold, then fade every part to zero.
+- **Identity:** appears once in peak red on pure black, then settles into HALCYON pearl `#EDF4F0` on a slate `#20343B` plate with a teal `#165B55` rule while the field turns to a translucent slate wash and the prepared HALCYON room and interface emerge.
+- **Handoff (MEMORY LANE):** the name travels into the encounter header's identity plate; the overlay is removed and input restored.
+- **Formation (THE HEARTH):** the prepared ICE windows stay behind closed black apertures from the identity on, then open left to right in the encounter's own order (read from the live ICE lane: no presentation roster). THE HEARTH stays as the identity, then travels into the header plate.
+
+**Palette states.** WARNING and ACTIVATED use black and red only: field `#000000`, secondary `#050000`, oxblood `#240003`, bands `#420006`, trails `#70000A`, required text `#E53935` (4.97:1 on black), peak `#FF3038`. The red type sits on a black strip so it always reads on `#000000`. HALCYON colours (pearl, slate, teal from CHROME-001's look, `FriendlyLook`) and the encounter's chrome, brass and seafoam return only with the identity.
+
+**Reduced motion.** The same stages and the same strict separation, as plain fades in place: no shake, scaling, diagonal or horizontal travel, repeated flashing, strobing, parallax or moving bands (the bands and frames are static); the identity fades in place while the header plate takes over; THE HEARTH's windows fade open in order without moving apertures.
+
+**Runtime.** Triggered by stable Node metadata (corporation + Node flag), never by a displayed name, once per Node entry. The overlay sits above the encounter screen (z 260; the app's dialogs stay above it), takes every pointer event, and the screen refuses keys and every action until it ends. Ordinary flyouts wait in the existing EventFlyout queue and resume afterwards (RUSTLER TURN first). The music pauses for the reveal's own cues; each black separation cuts them. Hiding the screen (run end, scene change), attaching another run or freeing the screen cancels it cleanly: never a black screen, locked input or orphaned overlay. The identity then stays in the header plate for the whole Node.
+
+**Sound (placeholders, existing effects).** Blackout (THE HEARTH): `end_turn`; WARNING: `hit_trace` pulse; ACTIVATED: `hit_harden` relay; identity: `seat`. Silence in the separations. Dedicated cues (distorted startup chime, shutter or slide-projector advance, household chord) need new assets.
+
+**Validation.** `godot/tests/test_halcyon_reveal.gd` (in CI) and `godot/tests/shot_halcyon_reveal.gd` (33 frames, in CI); captures in [`visual/fixtures/halcyon-reveal-001/`](visual/fixtures/halcyon-reveal-001/README.md).
+
 ## 3. Existing Master Design UI decisions (extract)
 **CARDS-003 — PCB glow cartridges (APPROVED, 2026-11-19).** Supersedes the CARDS-002 palette table above and its rarity finishes, ivory print and amber-on-field numbers. Designer: "Go with this dark panel tint for now it works. Yes i want these stencil designs. Commit these changes to the cards for godot." It was reviewed in 17 iterations on the `review/cards-002` branch, which is never merged.
 
