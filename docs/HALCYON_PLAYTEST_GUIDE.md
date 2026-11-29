@@ -1,6 +1,6 @@
-# PANOPTICON — HALCYON PLAYTEST 14 (next build)
+# PANOPTICON — HALCYON PLAYTEST 14
 
-**Build status:** guide updated 2026-11-28 for the next playtest build; no build is cut yet. When the designer authorizes it (RELEASE-002 step 1), `config/version` becomes `0.14.0-playtest.14` (expected) and the selection screen line is updated to match. Until then this file describes `architecture-v2`, not a released build.
+**Build:** HALCYON PLAYTEST 14, `0.14.0-playtest.14`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 14 · CORE LOOP · 0.14.0-playtest.14**.
 
 This build is still the **core-loop test** (STRIP-001: the Generalist only; break, defend, build) on the Playtest 13 encounter screen, now with **a full 16-row HALCYON map**. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md` (one row per encounter) and note anything about the map, the Uplink and Tier 2 ICE.
 
@@ -19,6 +19,12 @@ This build is still the **core-loop test** (STRIP-001: the Generalist only; brea
 - **Tier 2 values are working values** (the designer's quickest method: the design table plus the core-loop +2 STR and FORM-002). They have fewer subroutines than today's Tier 1, so **Tier 2 may feel easier than Tier 1**: please note how it compares.
 - **CRED reserves vary (CRED-RESERVE-001):** every run rolls each layer's reserve within ±20% of its base: Tier 1 about 12–18, Tier 2 about 18–28 (layer 1) and 24–36 (layer 2); COOKIE BANNER is always 23. Note what you extract per corporation.
 - **The boss (row 16)** is a 3-layer stand-in (CONSENT WALL, DOORBELL, then TERMS & CONDITIONS) until the boss is designed.
+
+**New in 14: encounter reveals (HALCYON-REVEAL-001) and boss avatars (BOSS-AVATAR-001).**
+- **Entering MEMORY LANE** plays a full-screen reveal (about 3 s): **WARNING**, then black, then **HALCYON SENTINEL ACTIVATED**, then black, then **MEMORY LANE**, which settles into the encounter's header plate. **Entering the boss** plays the longer one (about 4 s): **WARNING**, **HALCYON CORE INTELLIGENCE ACTIVATED**, then **THE HEARTH**, and the ICE windows open left to right. Input waits until the reveal ends; with Reduced motion on, both are shorter plain fades.
+- The boss is still the stand-in above, so THE HEARTH's reveal opens the stand-in's ICE (COOKIE WALL first), not SMART SPEAKER, THERMOSTAT and THE HEARTH, which aren't built yet. The sounds are placeholders.
+- **MEMORY LANE has its own avatar** (the photo-album lady), always in its LETHAL look.
+- Please note: was each word readable, did the order (one screen at a time, black between) feel right, and did it feel too long on a second visit?
 
 **Other changes since Playtest 13**
 - **Signal barcodes (SIGNAL-002):** the First Signal punch cards are now barcodes. Beating the boss gives HALCYON's barcode; hover the eye for "Signal barcodes n / 3". The barcode art is a proposal under designer review.

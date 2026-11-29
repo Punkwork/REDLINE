@@ -34,3 +34,12 @@ Keep it quick: one row per encounter. Rules for this build: `REDLINE_CORE_LOOP.m
 7. I didn't miss anything from the old screen. If you did, what? ______
 8. Screen bugs or anything hard to read: one line each.
 
+## Playtest 14: the map, Uplink, MEMORY LANE and the reveals (1–5, 5 = strongly yes)
+1. Reading the map (next row, the boss and Mini-Boss, reveals after a full extraction) helped me choose a route.
+2. The Black Market Uplink was worth visiting (cards, CAPS, Ghostware, the Clinic).
+3. Tier 2 ICE felt harder than Tier 1. If not, which felt easy? ______
+4. MEMORY LANE's FOND MEMORIES and MEMORY cards changed a decision (rush the DEADLOCKs or stay to extract).
+5. The MEMORY LANE reveal (WARNING · HALCYON SENTINEL ACTIVATED · MEMORY LANE) was readable and exciting, not too long.
+6. The boss reveal (WARNING · HALCYON CORE INTELLIGENCE ACTIVATED · THE HEARTH) was readable and exciting, not too long.
+7. Reveal or map bugs, or anything hard to read: one line each.
+
