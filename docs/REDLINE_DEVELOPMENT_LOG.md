@@ -71,22 +71,11 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — PI
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — CSA-04e–h: Inspector model, generated doc views, Uplink contract, decision backfill (Claude Code).
 
-## 2026-11-28 — CSA-04e–h accepted; PT13 audio confirmed; PULP Shield traced (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — CSA-04e–h accepted; PT13 audio confirmed; PULP Shield traced (Claude Code).
 
-Designer, 06:34–06:35:
-- CSA-04e–h accepted. `param()` and `rules_text()` templates stay in CSA-04, which remains open.
-- "sound effect never wait their turn only voice lines" confirms PT13-FB-001 (c) as built.
-- The Uplink screen background is `BG_NODE_UPLINK.png`, already in `godot/assets/concept/backgrounds/` (the image supplied is byte-identical).
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — PLAYER-KNOWLEDGE-001: Priority 4B (Codex).
 
-PULP Shield's record now cites GENERALIST-001 and GENERALIST-012 (121 of 127 records). The other six are Deck Synergy §9 example cards awaiting a designer ruling. Docs and data only; `validate_cards.py` and the Python tests pass.
-
-## 2026-11-28 — PLAYER-KNOWLEDGE-001: Priority 4B (Codex)
-
-Recorded designer approval of sections 1–8 in [Master Design §4](REDLINE_MASTER_DESIGN.md#player-knowledge-001--priority-4b-persistent-player-knowledge). Section 9 remains outside approval. Branch-wide Git search found no ID collision. Checked source tables, links and documentation scope. Implementation and behavioural validation remain pending.
-
-## 2026-11-28 — DSY-CARDS-001: Deck Synergy example cards approved (Claude Code)
-
-Designer, 06:57: "Approved all cards." WARM BOOT, SHORT LOOP, ROLLING RESTART, PORT SCAN, STACK SMASH and CLEAN BUILD cite the decision that introduced their mechanic (DSY-004, DSY-007, DSY-008, DSY-009) plus DSY-CARDS-001. Every card record now cites a decision (127 of 127), and `tests/python/test_csa_cards.py` fails on any new record without one. Record: `bddbdfb`. Data and docs only; `validate_cards.py` and the Python tests pass (67/0).
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — DSY-CARDS-001: Deck Synergy example cards approved (Claude Code).
 
 ## 2026-11-28 — CARD-ART-001: 83 card illustrations imported as JPEG (Claude Code)
 
@@ -354,3 +343,7 @@ CI passed on the prep commit `18692e2` ([run 748](https://github.com/Punkwork/RE
 ## 2026-11-29 — PT14-FB-001: Playtest 14 interface fixes (Claude Code)
 
 Designer feedback on Playtest 14. (1) `card.gd`: the HOVER-001 view uses an absolute z (350) so it draws above the app's dialogs (overlay 300, pinned inspector 310); the reward cards drop their tooltip and show changed key-card estimates under the card (`main.gd`). (2) `main.gd` `_overlay_select`: settings and the ad in a 560 px column beside the Rustler portraits. (3) `ice_panel.gd`: the LETHAL lens starts right-aligned under the name plate and, once the key rows settle, slides left of any key or reel it would cross (`key_rects`, `_place_lens`). New `test_pt14_feedback` (in CI). CORTEX display (4) and the stall fix (6) recorded as proposals for the designer; SKELETON KEY (5) follows as SKELETON-KEY-001. No rules change.
+
+## 2026-11-29 — SKELETON-KEY-001: SKELETON KEY built (Claude Code)
+
+Designer decision: a general Icepick, SKELETON KEY, replacing the CARD-003 rare of the same name; in the Generalist starter instead of GHOST SIGNAL and RIOT's instead of one PROBE (ECHO and VECTOR to be decided). `cards.json`: new record (1 BW, 2 RAM, STARTER, `skeleton` {str 0, cost 2, n 3, max_str 0}; wording says ICE of any type whose STR is 0, visible subroutines, STR can't be raised), starters, out of the core pool. `game.gd`: `can_skeleton`, `use_skeleton` (pay, uninstall, optional card_break on one ICE at STR 0) and `finish_card_break`. V2: CRT key (`rig_bay.gd`), `EncounterController.request_skeleton` / `request_finish_break`, the plaque's DONE. Tests: new `test_spec_skeleton_key` 65/0 (in CI); `test_csa_cards` records the replacement and the two starter changes; Python register RIOT PROBE 3; `test_spec_burned` adds its own GHOST SIGNAL; `test_spec_memory_lane` checks the Generalist's 3 rares and RIOT's 2 shared rares. Docs: generated card blocks, Core Rules §13, Rustlers and Card Pools history, Master Design, HANDOFF.

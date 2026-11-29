@@ -3915,3 +3915,20 @@ Designer decision 05:59 (Master Design PIVOT-001). Canonical record `PIVOT` text
 - **04h** (`3c53973`): decision IDs backfilled from evidence (48 → 120 of 127 records; method in CSA §8a). A guard test fails on any new record without a decision.
 - Tests: `test_csa04_consumers` 32/0; `test_csa_cards` 517/0; Python 67/0; all other suites unchanged (test_game 433/0; parity 4,029/0). The previous push's CI passed (run 46138750547).
 - Open for the designer: CSA-04 acceptance, and whether `param()` and `rules_text()` templates belong to CSA-04 or CSA-06.
+
+## 2026-11-28 — CSA-04e–h accepted; PT13 audio confirmed; PULP Shield traced (Claude Code)
+
+Designer, 06:34–06:35:
+- CSA-04e–h accepted. `param()` and `rules_text()` templates stay in CSA-04, which remains open.
+- "sound effect never wait their turn only voice lines" confirms PT13-FB-001 (c) as built.
+- The Uplink screen background is `BG_NODE_UPLINK.png`, already in `godot/assets/concept/backgrounds/` (the image supplied is byte-identical).
+
+PULP Shield's record now cites GENERALIST-001 and GENERALIST-012 (121 of 127 records). The other six are Deck Synergy §9 example cards awaiting a designer ruling. Docs and data only; `validate_cards.py` and the Python tests pass.
+
+## 2026-11-28 — PLAYER-KNOWLEDGE-001: Priority 4B (Codex)
+
+Recorded designer approval of sections 1–8 in [Master Design §4](REDLINE_MASTER_DESIGN.md#player-knowledge-001--priority-4b-persistent-player-knowledge). Section 9 remains outside approval. Branch-wide Git search found no ID collision. Checked source tables, links and documentation scope. Implementation and behavioural validation remain pending.
+
+## 2026-11-28 — DSY-CARDS-001: Deck Synergy example cards approved (Claude Code)
+
+Designer, 06:57: "Approved all cards." WARM BOOT, SHORT LOOP, ROLLING RESTART, PORT SCAN, STACK SMASH and CLEAN BUILD cite the decision that introduced their mechanic (DSY-004, DSY-007, DSY-008, DSY-009) plus DSY-CARDS-001. Every card record now cites a decision (127 of 127), and `tests/python/test_csa_cards.py` fails on any new record without one. Record: `bddbdfb`. Data and docs only; `validate_cards.py` and the Python tests pass (67/0).

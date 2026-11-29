@@ -166,7 +166,9 @@ class LiveFile(unittest.TestCase):
         # CSA-04d aligned PIVOT; CARD-REVIEW-001's REPRISE, STACK SMASH, TASER and VOID ICEPICK were built on 2026-11-28.
         self.assertEqual(reg["divergent"], [])
         self.assertNotIn("PROBE", [c for c, _ in reg["divergent"]])   # CSA-04b: PROBE aligned
-        self.assertEqual(LIVE["starters"]["RIOT"].count("PROBE"), 4)   # RIOT-006
+        self.assertEqual(LIVE["starters"]["RIOT"].count("PROBE"), 3)   # RIOT-006 (4), then SKELETON-KEY-001 (one PROBE out)
+        self.assertIn("SKELETON_KEY", LIVE["starters"]["RIOT"])         # SKELETON-KEY-001
+        self.assertNotIn("GHOST_SIGNAL", LIVE["starters"]["GENERALIST"]) # SKELETON-KEY-001
         self.assertNotIn("SMASH_AND_GRAB", LIVE["starters"]["RIOT"])
 
 

@@ -8,7 +8,11 @@ var passed := 0
 var failed := 0
 
 ## Approved data changes since the C1 snapshot: what -> decision ID. Everything else must match the snapshot.
-const APPROVED_CHANGES := {"RUSTLERS.RIOT.starter": "RIOT-006"}
+const APPROVED_CHANGES := {"RUSTLERS.RIOT.starter": "RIOT-006", "RUSTLERS.GENERALIST.starter": "SKELETON-KEY-001",
+	"RUSTLERS.RIOT.starter (2)": "SKELETON-KEY-001", "SKELETON_KEY": "SKELETON-KEY-001"}
+## SKELETON-KEY-001 (designer 2026-11-29): records the designer replaced outright (the CARD-003 rare SKELETON KEY became
+## the starter general Icepick). Their snapshot entries no longer apply; test_spec_skeleton_key.gd checks the new card.
+const REPLACED := {"SKELETON_KEY": "SKELETON-KEY-001"}
 ## CSA-03 C3: approved wording now shown (CONSISTENCY-001a conflict table). id -> [field, new value].
 const APPROVED_TEXT := {
 	# CARD-REVIEW-001 (designer 2026-11-28), built 2026-11-28:
@@ -34,8 +38,12 @@ const METADATA := ["status", "decisions", "divergence", "approved_text", "unreso
 const APPROVED_FIELDS := {"PROBE": ["modes"], "PIVOT": ["zeroed_reduction"]}   # CSA-04b PROBE-004a; CSA-04d PIVOT
 ## Approved field removals since the snapshot: id -> [fields].
 const APPROVED_REMOVED := {"PIVOT": ["chain"], "STACK_SMASH": ["target"]}   # CARD-REVIEW-001: STACK SMASH hits every ICE   # CSA-04d, CHAIN-PARK-001: CHAIN removed from all current cards
-const RIOT_STARTER := ["SLEDGE", "BRUTE_FORCE", "SHATTER", "OVERLOAD", "PROBE", "PROBE", "PROBE", "PROBE", "FEEDBACK",
+## RIOT-006, then SKELETON-KEY-001: SKELETON KEY replaces one PROBE.
+const RIOT_STARTER := ["SLEDGE", "SKELETON_KEY", "BRUTE_FORCE", "SHATTER", "OVERLOAD", "PROBE", "PROBE", "PROBE", "FEEDBACK",
 	"ADRENAL_SPIKE", "PULP_SHIELD", "PULP_SHIELD", "PULP_SHIELD", "LAY_LOW", "BASIC_EXTRACTOR"]
+## SKELETON-KEY-001: SKELETON KEY replaces GHOST SIGNAL in the Generalist starter.
+const GENERALIST_STARTER := ["FORTRESS_ICEPICK", "TUMBLER_ICEPICK", "VOID_ICEPICK", "BASIC_EXTRACTOR", "CORTEX_BUFFER",
+	"PULP_SHIELD", "PULP_SHIELD", "PULP_SHIELD", "PROBE", "PROBE", "PROBE", "SKELETON_KEY"]
 ## SYNERGY-PLAYTEST-002 rarities (Master Design, playtest values): the shared reward pools that gain them.
 const PLAYTEST_REWARDS := {
 	"SHARED/COMMON": ["COUNTERINTELLIGENCE", "FEEDBACK_LOOP", "ADAPTIVE_DEFENCE", "FOLLOW_THROUGH", "ESCALATION", "AFTERBURN"],
@@ -72,6 +80,9 @@ func _initialize() -> void:
 	check(CardDB.DEFS.keys().filter(func(id): return PLAYTEST.has(id)).size() == PLAYTEST.size(), "the ten playtest cards are dealt and played")
 	check(CardDB.CAPS.keys() == snap.cap_keys, "CAP order unchanged")
 	for id in snap.defs:
+		if REPLACED.has(id):
+			check(CardDB.DEFS.has(id) and CardDB.def(id).has("skeleton") and (CardDB.def(id).decisions as Array).has(REPLACED[id]), "%s replaced by %s" % [id, REPLACED[id]])
+			continue
 		var old: Dictionary = snap.defs[id]
 		if APPROVED_TEXT.has(id):
 			check(CardDB.def(id).text == APPROVED_TEXT[id], "%s shows its approved wording (C3)" % id)
@@ -86,6 +97,7 @@ func _initialize() -> void:
 		check(only_metadata_added(CardDB.def(id), snap.defs[id]), "def(%s) adds only %s" % [id, METADATA])
 		check(same(CardDB.roles(id), snap.roles[id]), "roles(%s) unchanged" % id)
 	for cid in snap.compiled:
+		if Array(String(cid).split("::")).any(func(part): return REPLACED.has(part)): continue   # built from a replaced card
 		var exp: Dictionary = snap.compiled[cid].duplicate(true)
 		for part in String(cid).split("::").slice(1):
 			if APPROVED_TEXT.has(part):
@@ -96,7 +108,8 @@ func _initialize() -> void:
 	for key in snap.pools:
 		var p: PackedStringArray = String(key).split("/")
 		var live: Array = CardDB.reward_pool(p[0], p[1])
-		check(same(live.filter(func(id): return not PLAYTEST.has(id)), snap.pools[key]), "reward_pool(%s) unchanged apart from the playtest cards" % key)
+		var expected_pool: Array = (snap.pools[key] as Array).filter(func(id): return not REPLACED.has(id))   # SKELETON-KEY-001: now a starter card
+		check(same(live.filter(func(id): return not PLAYTEST.has(id)), expected_pool), "reward_pool(%s) unchanged apart from the playtest cards and replaced records" % key)
 		var added: Array = live.filter(func(id): return PLAYTEST.has(id))
 		check(same(added, PLAYTEST_REWARDS.get(key, [])), "reward_pool(%s) adds the approved playtest cards %s (SYNERGY-PLAYTEST-002)" % [key, added])
 	for r in snap.caps_of:
@@ -105,7 +118,11 @@ func _initialize() -> void:
 		if r == "RIOT":
 			var expected: Dictionary = snap.rustlers[r].duplicate(true)
 			expected.starter = RIOT_STARTER
-			check(same(CardDB.RUSTLERS[r], expected), "RUSTLERS[RIOT]: only the approved RIOT-006 starter change")
+			check(same(CardDB.RUSTLERS[r], expected), "RUSTLERS[RIOT]: only the approved RIOT-006 and SKELETON-KEY-001 starter changes")
+		elif r == "GENERALIST":
+			var expected_g: Dictionary = snap.rustlers[r].duplicate(true)
+			expected_g.starter = GENERALIST_STARTER
+			check(same(CardDB.RUSTLERS[r], expected_g), "RUSTLERS[GENERALIST]: only the approved SKELETON-KEY-001 starter change")
 		else:
 			check(same(CardDB.RUSTLERS[r], snap.rustlers[r]), "RUSTLERS[%s] unchanged (starter deck included)" % r)
 	# --- CSA-03 C2 ---

@@ -1098,6 +1098,47 @@ func unload(uid: int) -> void:
 			installed.remove_at(i)
 			return
 
+## SKELETON-KEY-001 (designer 2026-11-29): SKELETON KEY, the general Icepick. STR 0 that can't be raised (it has
+## no pick profile, so boosts never apply). Its paid action, {skeleton.cost} BW: choose one ICE of any type whose STR is
+## {skeleton.max_str}; break up to {skeleton.n} of its visible subroutines (the normal limits: active or revealed, not
+## BOOTING-locked, SEQUENCED order); then it uninstalls to the discard pile. Paid and uninstalled at once; the breaks
+## are an optional card_break choice the Rustler can finish early.
+func can_skeleton(uid: int) -> Dictionary:
+	if phase != "PLAYER":
+		return {"ok": false, "reason": "Not your turn"}
+	var program := _installed_entry(uid)
+	if program.is_empty() or not CardDB.def(program.inst.id).has("skeleton"):
+		return {"ok": false, "reason": "SKELETON KEY must be installed"}
+	var sk: Dictionary = CardDB.def(program.inst.id).skeleton
+	if bw < int(sk.cost):
+		return {"ok": false, "reason": "Need %d BW" % int(sk.cost)}
+	if _breaker_targets(_skeleton_breaker(sk), -1).is_empty():
+		return {"ok": false, "reason": "No ICE at STR %d with a visible subroutine to break" % int(sk.max_str)}
+	return {"ok": true, "reason": ""}
+
+func _skeleton_breaker(sk: Dictionary) -> Dictionary:
+	return {"n": int(sk.n), "same_ice": true, "max_str": int(sk.max_str)}
+
+func use_skeleton(uid: int) -> bool:
+	if not can_skeleton(uid).ok:
+		return false
+	var sk: Dictionary = CardDB.def(_installed_entry(uid).inst.id).skeleton
+	bw -= int(sk.cost)
+	unload(uid)
+	pending = {"kind": "card_break", "n": int(sk.n), "ice": -1, "breaker": _skeleton_breaker(sk),
+		"card": "SKELETON KEY", "optional": true}
+	phase = "CHOICE"
+	_say("SKELETON KEY: break up to %d visible subroutines on one ICE at STR %d, then it's uninstalled." % [int(sk.n), int(sk.max_str)])
+	return true
+
+## An optional card_break (SKELETON KEY's "up to") can be finished before every break is used.
+func finish_card_break() -> bool:
+	if phase != "CHOICE" or pending.get("kind", "") != "card_break" or not pending.get("optional", false):
+		return false
+	pending = {}
+	phase = "PLAYER"
+	return true
+
 func can_uninstall_cache(uid: int) -> Dictionary:
 	if phase != "PLAYER":
 		return {"ok": false, "reason": "Not your turn"}

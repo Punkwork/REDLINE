@@ -5,7 +5,7 @@ extends RefCounted
 ##
 ## Fixture controls (a plausible row-9 Generalist; nothing else changed):
 ##   deck   the Generalist starter (FORTRESS / TUMBLER / VOID ICEPICK, BASIC EXTRACTOR, CORTEX BUFFER, PULP SHIELD ×3,
-##          PROBE ×3, GHOST SIGNAL) + six rewards from the core pool: BATTERING RAM, DEFRAG, HARDENED SHELL,
+##          PROBE ×3, SKELETON KEY (SKELETON-KEY-001; GHOST SIGNAL before 2026-11-29)) + six rewards from the core pool: BATTERING RAM, DEFRAG, HARDENED SHELL,
 ##          UNINSTALLER, JAMMER, STIM PATCH (18 cards)
 ##   entry  VITAE 24 / 30, TRACE 12, CRED 60, no Ghostware, no CAPS, no strikes
 ##   rules  3 BW a turn (BW-001), Icepick boosts last the turn (BOOST-001), everything else as built.

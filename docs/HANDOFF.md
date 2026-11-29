@@ -849,3 +849,16 @@ Designer notes 2026-11-29 (record: Master Design PT14-FB-001).
 | (6) Stall flaw: break all but the DEADLOCKs, drain the reserve, then breach | Designer | **WAITING**: proposed fixes (no rule changed). **Recommended: "DEADLOCK calls home"**: each unbroken DEADLOCK adds escalating TRACE in each Corporation Response (0, 1, 2, 3…, like ESCALATE ↑), so stalling costs only while you choose not to break it, through the existing TRACE → strikes → LOCKDOWN track. Alternatives: a dwell sweep (escalating TRACE every response after turn 3, whatever is broken); noisy extraction (TRACE per Extractor payout); a bleeding reserve (the layer's reserve shrinks each response after BOOTING) |
 
 Tests: `test_pt14_feedback` (in CI). Captures: `docs/visual/fixtures/pt14-fb-001/`.
+
+## SKELETON-KEY-001 — SKELETON KEY, the general Icepick (Claude Code, 2026-11-29)
+
+Designer decision 2026-11-29 (record: Master Design SKELETON-KEY-001).
+
+| Item | Owner | Status |
+|---|---|---|
+| SKELETON KEY replaces the CARD-003 rare of that name: PROGRAM — ICEPICK, 1 BW, 2 RAM, STARTER; STR 0 that can't be raised; 2 BW: one ICE of any type whose STR is 0, break up to 3 of its visible subroutines, then it uninstalls to the discard pile | Claude Code | **BUILT** (commit in the development log): `cards.json` record (`skeleton` block); `Game.can_skeleton`, `use_skeleton`, `finish_card_break` (an optional card_break); CRT key on the V2 screen; the CHOOSE plaque reads "SKELETON KEY: BREAK UP TO n MORE" with DONE; `test_spec_skeleton_key` 65/0 in CI |
+| Starters: Generalist loses GHOST SIGNAL, RIOT loses one PROBE; both gain SKELETON KEY | Claude Code | **BUILT**; card docs regenerated; Core Rules §13 and the Card Pools history updated |
+| ECHO and VECTOR: which card each drops for SKELETON KEY | Designer | **WAITING** (decks unchanged until decided) |
+| Mini-boss "choose 1 of 3 rare cards" for non-Generalist Rustlers | Designer | **NOTE**: the core-loop SHARED rare pool is now 2 cards (REPRISE, BURN NOTICE; SKELETON KEY was the third). The Generalist still gets 3 rares (its MULTITOOL fills the third slot). ECHO, RIOT and VECTOR have no core-loop rares of their own, so their third slot would fall back to a lower rarity once they're playable |
+
+*Interpretations to confirm:* (1) SKELETON KEY is a STARTER card, so it left the shared reward and Uplink pools (starter basics are never rewards, BASIC-001); (2) it is paid for and uninstalled when you use it, then you choose the breaks; DONE ends early (even with 0 breaks; the 2 BW is spent); (3) "visible" uses the normal break limits: active or revealed (a TUMBLER's slots, a VOID's revealed subroutines), not BOOTING-locked, SEQUENCED order respected; (4) the first break fixes the ICE, the next must be on the same one; (5) the key is on the V2 encounter screen's CRT only (the legacy Friendly Lie screen has no button for it); (6) the CRT shows it as "STR 0 · ANY"; the key glyph is drawn (no art yet). SIM=1 now reports 451 checks (two per-card core-pool checks covered SKELETON KEY).

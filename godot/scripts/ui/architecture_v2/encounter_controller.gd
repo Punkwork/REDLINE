@@ -149,6 +149,22 @@ func request_uninstall_cache(uid: int) -> bool:
 	_after()
 	return ok
 
+## SKELETON-KEY-001: SKELETON KEY's paid break (one Game call), and finishing its "up to" breaks early.
+func request_skeleton(uid: int) -> bool:
+	if not game.can_skeleton(uid).get("ok", false): return false
+	game_calls += 1
+	var ok := game.use_skeleton(uid)
+	if active_program == uid: active_program = -1
+	_after()
+	return ok
+
+func request_finish_break() -> bool:
+	if game.phase != "CHOICE" or not game.pending.get("optional", false): return false
+	game_calls += 1
+	var ok := game.finish_card_break()
+	_after()
+	return ok
+
 func request_unload(uid: int) -> bool:
 	if game.phase != "PLAYER" or game._installed_entry(uid).is_empty(): return false
 	game_calls += 1

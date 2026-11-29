@@ -130,6 +130,9 @@ class ProgramScreen extends Control:
 				var b: Dictionary = p.get("boost", {})
 				defs.append({"kind": "boost", "ok": b.get("ok", false), "n": int(b.get("cost", 0)),
 					"title": "BOOST: +%d STR for %d BW (until the end of your turn)" % [int(b.get("amt", 1)), int(b.get("cost", 0))]})
+			if p.get("skeleton", false):   # SKELETON-KEY-001
+				defs.append({"kind": "skeleton", "ok": p.get("skeleton_ok", false), "n": int(p.get("skeleton_cost", 2)),
+					"title": "BREAK: %d BW. Up to %d visible subroutines on one ICE at STR 0 (any type); then SKELETON KEY uninstalls." % [int(p.get("skeleton_cost", 2)), int(p.get("skeleton_n", 3))]})
 			if p.get("cache", false):
 				defs.append({"kind": "cache", "ok": p.get("cache_ok", false), "n": 1, "title": "UNINSTALL: 1 BW (SMASH & GRAB)"})
 			defs.append({"kind": "eject", "ok": p.get("can_unload", false), "n": -1, "title": "EJECT: unload this program (0 BW)"})
@@ -178,6 +181,10 @@ class ProgramScreen extends Control:
 			var bw: Texture2D = IceKey.art("ICON_BW")
 			if bw: draw_texture_rect(bw, Rect2(Vector2(pad, y2), Vector2(isz, isz)), false, col)
 			draw_string(rf, Vector2(pad + isz + 8, y2 + isz * 0.78), str(int(prog.get("break_cost", 1))), HORIZONTAL_ALIGNMENT_LEFT, -1, int(isz * 0.8), col)
+		elif prog.get("skeleton", false):
+			# SKELETON-KEY-001: STR 0 (can't be raised), any ICE type.
+			draw_string(rf, Vector2(pad, y + isz * 0.78), "STR 0", HORIZONTAL_ALIGNMENT_LEFT, info_w, int(isz * 0.8), col)
+			draw_string(rf, Vector2(pad, y + row_h + isz * 0.78), "ANY", HORIZONTAL_ALIGNMENT_LEFT, info_w, int(isz * 0.8), col)
 		else:
 			var ico: Texture2D = IceKey.art("ICON_PASSIVE_LIGHT")
 			if ico: draw_texture_rect(ico, Rect2(Vector2(pad, y), Vector2(isz, isz)), false, col)
@@ -218,6 +225,11 @@ class CrtAction extends HudWidgets.Explained:
 				draw_rect(Rect2(c + Vector2(-s * 0.9, -s * 0.6), Vector2(s * 1.1, s * 1.5)), col, false, 2.0)
 				draw_line(c + Vector2(0, 0), c + Vector2(s * 1.1, 0), col, 2.0)
 				draw_colored_polygon(PackedVector2Array([c + Vector2(s * 1.3, 0), c + Vector2(s * 0.7, -s * 0.45), c + Vector2(s * 0.7, s * 0.45)]), col)
+			"skeleton":   # SKELETON-KEY-001: a key (bow and bit)
+				draw_arc(c + Vector2(-s * 0.55, 0), s * 0.45, 0, TAU, 16, col, 2.0, true)
+				draw_line(c + Vector2(-s * 0.1, 0), c + Vector2(s * 1.1, 0), col, 2.0)
+				draw_line(c + Vector2(s * 0.75, 0), c + Vector2(s * 0.75, s * 0.45), col, 2.0)
+				draw_line(c + Vector2(s * 1.05, 0), c + Vector2(s * 1.05, s * 0.35), col, 2.0)
 			"eject":
 				draw_colored_polygon(PackedVector2Array([c + Vector2(0, -s * 1.0), c + Vector2(s * 1.0, s * 0.2), c + Vector2(-s * 1.0, s * 0.2)]), col)
 				draw_rect(Rect2(c + Vector2(-s * 1.0, s * 0.5), Vector2(s * 2.0, s * 0.4)), col)

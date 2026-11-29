@@ -430,6 +430,7 @@ func _build_left_rail() -> void:
 		match kind:
 			"boost": ctrl.request_boost(uid)
 			"cache": ctrl.request_uninstall_cache(uid)
+			"skeleton": ctrl.request_skeleton(uid)
 			"eject": ctrl.request_unload(uid)
 		refresh())
 	stage.add_child(rig_bay)
@@ -948,6 +949,8 @@ func _refresh_rig() -> void:
 			"itype": String(pk.get("itype", "")), "break_cost": int(pk.get("break_cost", 0)),
 			"boost": game.can_boost(int(p.inst.uid)) if d.has("pick") else {},
 			"cache": d.get("uninstall_cache", false), "cache_ok": game.can_uninstall_cache(int(p.inst.uid)).get("ok", false),
+			"skeleton": d.has("skeleton"), "skeleton_ok": game.can_skeleton(int(p.inst.uid)).get("ok", false) and not responding,
+			"skeleton_cost": int(d.get("skeleton", {}).get("cost", 0)), "skeleton_n": int(d.get("skeleton", {}).get("n", 0)),
 			"can_unload": game.phase == "PLAYER" and not responding})
 	var act := ctrl.active_program if not game._installed_entry(ctrl.active_program).is_empty() else ctrl.active_pick()
 	rig_bay.sync(progs, act)
@@ -958,17 +961,24 @@ func _refresh_hand() -> void:
 	hand_fan.clear()
 	choice.open(_choice_spec())
 	var patient_zero := game.phase == "CHOICE" and String(game.pending.get("kind", "")) == "patient_zero"
+	## SKELETON-KEY-001: an optional break ("up to N") shows how many are left and a DONE key; the breaks are
+	## chosen on the lit subroutine keys.
+	var optional_break := game.phase == "CHOICE" and String(game.pending.get("kind", "")) == "card_break" and bool(game.pending.get("optional", false))
 	var targeting := (_pending_target >= 0 and game.phase == "PLAYER") or patient_zero
 	if not targeting or patient_zero: _pending_target = -1
 	var plaque_text := "PATIENT ZERO: CHOOSE AN ICE TO INFECT (1 ROT)" if patient_zero else "CHOOSE AN ICE"
+	if optional_break:
+		plaque_text = "%s: BREAK UP TO %d MORE (VISIBLE, ICE AT STR 0)" % [String(game.pending.get("card", "")), int(game.pending.get("n", 0))]
 	var plaque_label := _target_plaque.get_child(0).get_child(0) as Label
+	var plaque_btn := _target_plaque.get_child(0).get_child(1) as Button
 	if plaque_label.text != plaque_text:
 		plaque_label.text = plaque_text
-		_target_plaque.get_child(0).get_child(1).visible = not patient_zero   # PATIENT ZERO can't be skipped
+		plaque_btn.visible = not patient_zero   # PATIENT ZERO can't be skipped
+		plaque_btn.text = "DONE" if optional_break else "✕"
 		_target_plaque.reset_size()
 		_target_plaque.position.x = REF.x / 2.0 - _target_plaque.get_combined_minimum_size().x / 2.0
 	lane.set_targeting(targeting or (aiming_cap and game.phase == "PLAYER"))
-	_target_plaque.visible = targeting and aiming_uid < 0   # the arrow replaces the plaque for the mouse
+	_target_plaque.visible = (targeting and aiming_uid < 0) or optional_break   # the arrow replaces the plaque for the mouse
 	for c in game.hand:
 		var cv := _card_view(VisibleStateAdapter.card_model(game, c, "hand"))
 		cv.selected = int(c.uid) == _pending_target
@@ -1065,7 +1075,9 @@ func _build_target_plaque() -> Control:
 	pc.add_theme_stylebox_override("panel", sb)
 	var row := HBoxContainer.new(); row.add_theme_constant_override("separation", 14); pc.add_child(row)
 	row.add_child(_label("CHOOSE AN ICE", 22, VasTokens.FOCUS, VasTokens.FONT_PLAQUE))
-	var x := _button("✕", func(): _pending_target = -1; refresh())
+	var x := _button("✕", func():
+		if game.phase == "CHOICE" and bool(game.pending.get("optional", false)): ctrl.request_finish_break()   # SKELETON KEY: DONE
+		_pending_target = -1; refresh())
 	x.custom_minimum_size = Vector2(44, 44); x.tooltip_text = ""
 	row.add_child(x)
 	stage.add_child(pc)

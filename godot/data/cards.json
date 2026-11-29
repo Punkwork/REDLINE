@@ -468,23 +468,23 @@
 			"tags": [
 				"ICEPICK"
 			],
-			"bw": 2,
+			"bw": 1,
 			"ram": 2,
-			"rarity": "RARE",
-			"pick": {
-				"itype": "ANY",
-				"str": 3,
-				"boost_cost": 2,
-				"boost_amt": 1,
-				"break_cost": 1
+			"rarity": "STARTER",
+			"skeleton": {
+				"str": 0,
+				"cost": 2,
+				"n": 3,
+				"max_str": 0
 			},
-			"text": "STR {pick.str}. Boost: {pick.boost_cost} BW → +{pick.boost_amt} STR. Break: {pick.break_cost} BW. Works on FORTRESS, TUMBLER and VOID.",
+			"text": "STR {skeleton.str}; its STR can't be raised. {skeleton.cost} BW: choose one ICE of any type whose STR is {skeleton.max_str}. Break up to {skeleton.n} of its visible subroutines, then uninstall this.",
 			"status": {
 				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
-				"CARD-003"
+				"SKELETON-KEY-001",
+				"PT14-FB-001"
 			]
 		},
 		"DATA_SIPHON": {
@@ -3045,7 +3045,7 @@
 			"PROBE",
 			"PROBE",
 			"PROBE",
-			"GHOST_SIGNAL"
+			"SKELETON_KEY"
 		],
 		"ECHO": [
 			"HUSH",
@@ -3063,10 +3063,10 @@
 		],
 		"RIOT": [
 			"SLEDGE",
+			"SKELETON_KEY",
 			"BRUTE_FORCE",
 			"SHATTER",
 			"OVERLOAD",
-			"PROBE",
 			"PROBE",
 			"PROBE",
 			"PROBE",
@@ -3100,7 +3100,6 @@
 		"RAINBOW_TABLE",
 		"TASER",
 		"STUN_BATON",
-		"SKELETON_KEY",
 		"MULTITOOL",
 		"ADAPTER",
 		"DEEP_PROBE",
@@ -3148,7 +3147,8 @@
 	},
 	"starter_decisions": {
 		"GENERALIST": [
-			"GENERALIST-012"
+			"GENERALIST-012",
+			"SKELETON-KEY-001"
 		],
 		"ECHO": [
 			"ECHO-001",
@@ -3157,7 +3157,8 @@
 		],
 		"RIOT": [
 			"RIOT-002",
-			"RIOT-006"
+			"RIOT-006",
+			"SKELETON-KEY-001"
 		],
 		"VECTOR": []
 	},
