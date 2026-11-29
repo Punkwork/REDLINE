@@ -4237,3 +4237,9 @@ Asked about details, the designer chose: recharge periods **fixed per ICE** (sam
 ## RIOT-SELECT-001 — RIOT in the next build (designer, 2026-11-29)
 
 **Designer:** "i want to include riot in this next build. This is Riot's select image." **APPROVED:** the core-loop build offers RIOT beside the Generalist on the Rustler select screen (amends STRIP-001's Generalist-only select), with the designer's portrait (`godot/assets/concept/rustlers/RUSTLER_RIOT.png`, as RUSTLER-SELECT-001). RIOT's deck, ORIGIN (REDLINER) and rules are unchanged; every card in its starter has art. *Open (designer):* RIOT's own reward cards (SMASH, ROAR, CRASH CART… 14 cards) are not in the core-loop reward list (`core_pool`), so RIOT's Rustler reward slot falls back to a shared card (CORE-LOOP-REWARD-GAP), as the Generalist's does; adding them is a card-data change awaiting the designer.
+
+**Designer confirmations (2026-11-29, same session):**
+1. RIOT-SELECT-001's open point: RIOT's own reward cards stay out of the core-loop reward list **for now** ("no not yet"). RIOT's Rustler reward slot keeps falling back to a shared card.
+2. HEARTH-001 / MAP-UI-002 conflict: **confirmed**, "SENTRY" is allowed on screen only as the Mini-Boss Node's label; NAME-001's ban on it otherwise stands (the narrowed copy guard in `test_arch_v2_ice.gd`).
+3. The interpretations listed under UPLINK-UI-001 / MAP-004 / MAP-UI-002 / EASTER-EGG-001 and HEARTH-001 are **confirmed** ("correct").
+

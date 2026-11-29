@@ -337,3 +337,7 @@ HEARTH-001 with the Playtest 15 Uplink and map work: `74f9add` (on the session b
 
 RIOT-SELECT-001: designer: "i want to include riot in this next build. This is Riot's select image." RIOT is offered beside the Generalist (`main.gd`); portrait imported as `RUSTLER_RIOT.png` (561 × 701). Every RIOT starter card has art. Open: RIOT's reward cards aren't in `core_pool` (Master Design).
 
+## 2026-11-29 — Designer confirmations: RIOT rewards, SENTRY label, interpretations (Claude Code)
+
+Designer: (1) RIOT's own reward cards stay out of the core-loop reward list "not yet"; (2) "SENTRY" on screen only as the Node's label (copy guard as narrowed); (3) the UPLINK-UI-001 / MAP-004 / MAP-UI-002 / EASTER-EGG-001 and HEARTH-001 interpretations are correct. Recorded in Master Design and HANDOFF. No code change.
+
