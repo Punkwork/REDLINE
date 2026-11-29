@@ -139,6 +139,7 @@ WHITE PICKET FENCE — FORTRESS — STR 3
 | **DISCARD X** | Discard X cards of your choice **at the start of your next turn, after you draw** (FIX-001). |
 | **TRACE X** | Add X to your TRACE meter (§7). |
 | **DEADLOCK** | Blocks BREACH while unbroken. **Calls home** *(DEADLOCK-CALLS-HOME-001, designer 2026-11-29)*: each time an unbroken DEADLOCK fires in a Corporation Response it adds TRACE equal to the number of times it has fired before in this encounter: none the first time, then 1, 2, 3… Each DEADLOCK counts for itself; the count starts again in each encounter (each layer). It is TRACE like any other (GHOST SIGNAL and a LETHAL ICE's doubling apply). DEADLOCKs never fire in the PARTING SHOT. *(Was: "Does nothing on its own." Stalling with only DEADLOCKs left now costs TRACE.)* |
+| **GUARD X** *(GUARD-001, HEARTH-001, designer 2026-11-29)* | Protects one key on another ICE of the same encounter (linked to that ICE and its printed key, so it holds if Black ICE joins). A **successful break of the protected key while the GUARD key is active and unbroken** costs **one immediate PULP X** (normal damage: SHIELD first; the GUARD ICE's PULP modifiers apply). Breaking the GUARD first disarms it; breaking the GUARD ICE's other keys doesn't. GUARD never blocks a break and **never fires on its own**: not in a Corporation Response, not in the PARTING SHOT, not on a reveal, a failed or cancelled break, or a break of any other key. Where an action breaks several keys, GUARD is checked as the protected key's break resolves, in the existing order. On the final DEADLOCK it resolves **before** BREACH: a fatal hit ends the run with no BREACH. |
 | **FORGET X** | X random non-CACHED cards in your hand go to the **bottom of your draw pile**. *(LUCIDA; added by ICE3-002, changed by ICE3-002a.)* |
 | Others | Printed on the ICE: strengthen other ICE, insert Bloatware, and so on. |
 
@@ -261,7 +262,8 @@ You can't leave under LOCKDOWN.
 | <a id="node-safehouse"></a>**SAFEHOUSE** | **Physical recovery** | Choose one free service per visit: **PATCH UP** restores 30% of maximum VITAE, capped at maximum; **FORTIFY** raises maximum VITAE by 6% and current VITAE by the same amount, cumulative for the run, no further cap. Both round to the nearest whole number. The FIELD MEDIC Ghostware adds its healing here. | Card upgrades or other deck engineering; TRACE reduction |
 | <a id="node-dead-drop"></a>**DEAD DROP** | **Surveillance evasion** | Choose one free service per visit: **WIPE TRAIL** lowers current TRACE by 20 (not below 0); **GHOST TRAIL** halves incoming TRACE throughout the next ICE Node, all its encounters included; it persists through non-combat Nodes in between and ends when you leave that ICE Node. Fractional TRACE rounding, stacking and edge cases are still open. | VITAE recovery or other physical healing; card services |
 | <a id="node-signal-unclear"></a>**SIGNAL UNCLEAR** | **Discovery** | An unknown event: uncertainty, unexpected opportunities, decisions and risks (catalogue: `REDLINE_UPGRADES_EVENTS_ESCAPE.md` §3). Events may overlap other Nodes' functions **incidentally**, e.g. DATA PURGE (remove 1 card for +7 TRACE or −5 VITAE; UPL-006a) or BLACK CLINIC. Event balance is reviewed separately. | Predictable substitutes for another Node's dedicated service |
-| **Central Node** | Boss encounter | The corporation's boss encounter (§10). | — |
+| <a id="node-easter-egg"></a>**EASTER EGG** *(EASTER-EGG-001)* | **A gift** | The Rustler receives **1 random Ghostware** they don't already own (from the general Ghostware pool the Uplink sells). Taking it is **mandatory**: the Rustler clicks it to receive it, it joins their Ghostware, and they return to the map. Shown in the corporation's **friendly** room (HALCYON: `BG_HALCYON_CENTRAL.png`). At most **twice** on a corporation's map; on the **HALCYON** map it is mandatory at **row 10**, just after the Sentry (§10.1). | Purchases; card services; VITAE, CORTEX or TRACE services |
+| **Central Node** | Boss encounter (the **CENTRAL INTELLIGENCE** to the player, MAP-UI-002) | The corporation's boss encounter (§10). | — |
 
 <a id="node-boundaries"></a>**Boundaries and exceptions**
 - **Specialization governs dedicated Node services, not every source of an effect.** The Console Lab is the only non-combat Node with dedicated, predictable standalone card removal. That doesn't remove DECOMPILE (DSY-003, on the card reward; its mechanics, eligibility and timing are unchanged), incidental removal in approved SIGNAL UNCLEAR events, or removal inherent in approved modification mechanics such as FUSE. Card and Ghostware effects are not Node services.
@@ -319,17 +321,21 @@ Complete a Node without gaining any TRACE during it: **+5 CRED** (working value)
 |---|---|---|
 | 1 | The **Opening Node** only (§10.1a), the first of the route's ICE Nodes | Opening |
 | 2–8 | 3–4 Nodes per row: ICE, or one of the five other Node types (§8.3) | **Tier 1** |
-| 9 | The **Mini-Boss** Node (not on every route; MINIBOSS-001, `REDLINE_MINIBOSSES.md`); the other row-9 Nodes are ICE | Mini-Boss; the other ICE Nodes **Tier 2** (MAP-TIER-001a) |
-| 10–15 | 3–4 Nodes per row: ICE, or one of the five other Node types (§8.3) | **Tier 2** |
+| 9 | The **Mini-Boss** Node (the **SENTRY** to the player, MAP-UI-002; not on every route; MINIBOSS-001, `REDLINE_MINIBOSSES.md`); the other row-9 Nodes are ICE | Mini-Boss; the other ICE Nodes **Tier 2** (MAP-TIER-001a) |
+| 10 | **[MAP-004, HALCYON]** The **EASTER EGG** only (§8.3), which every route passes through | — |
+| 11–15 | 3–4 Nodes per row: ICE, or one of the five other Node types (§8.3) | **Tier 2** |
 | 16 | The corporation's **boss** (the Central Node, §10.2) | Boss |
 
 **ICE tiers by row [MAP-TIER-001, MAP-TIER-001a, designer 2026-11-28]:** before the Mini-Boss (rows 2–8), ICE Nodes draw Tier 1 ICE; from the Mini-Boss row on (row 9's ordinary ICE Nodes and rows 10–15), Tier 2. The rule is by row, so it holds whatever the generated map puts in each row. What each tier means (STR, threat, layers, rosters): `REDLINE_ICE_CORP1.md`–`3.md` §2 and `REDLINE_PACING.md`.
 
-**Every route [MAP-003b, MAP-003c, MAP-003f]:**
+**Every route [MAP-003b, MAP-003c, MAP-003f; CHANGED by MAP-004, designer 2026-11-29]:**
 - **8 encounters before the boss:** the Opening Node, 6 more ICE Nodes, and row 9 (the Mini-Boss or an ICE Node).
-- **7 other Nodes:** **2–3 Uplinks** and **at least 1 each** of SAFEHOUSE, DEAD DROP, Console Lab and SIGNAL UNCLEAR. The five valid mixes (Uplink, SAFEHOUSE, DEAD DROP, Console Lab, SIGNAL UNCLEAR) are (3,1,1,1,1), (2,2,1,1,1), (2,1,2,1,1), (2,1,1,2,1) and (2,1,1,1,2). Every Uplink has a Clinic (§8.3, MAP-003e).
-- **Spacing (working value, MAP-003c):** at most 4 ICE or 4 non-ICE Nodes in a row.
-- Generator and its validation: `prototypes/map/map003_generator.py --v5` and `prototypes/map/MAP003F_V5_REPORT.md` (interpretations I1–I5 there await the designer). The build reads its exported maps from `godot/data/maps/map003_v5.json`.
+- **7 other Nodes:** the **EASTER EGG** (row 10) and 6 more: **1–2 Uplinks** and **at least 1 each** of SAFEHOUSE, DEAD DROP, Console Lab and SIGNAL UNCLEAR. The valid mixes of those 6 (Uplink, SAFEHOUSE, DEAD DROP, Console Lab, SIGNAL UNCLEAR) are (2,1,1,1,1), (1,2,1,1,1), (1,1,2,1,1), (1,1,1,2,1) and (1,1,1,1,2). Every Uplink has a Clinic (§8.3, MAP-003e). *(MAP-003f's 2–3 Uplinks per route is superseded.)*
+- **Uplinks map-wide [MAP-004]:** at most **2 Uplinks** on the whole map in rows 2–8 (before the Sentry), at most 5 in all.
+- **No repeats [MAP-004]:** a Node never leads straight to another Node of the same type, except ICE → ICE. (What a SIGNAL UNCLEAR event turns out to be doesn't count.)
+- **Paths [MAP-004]:** built like Slay the Spire's map: on a 7-column grid, each path steps to the column left, straight ahead or right, and **paths never cross**, so choosing a path limits your later options. The only Nodes every route must reach are the Opening Node, the EASTER EGG and the boss.
+- **Spacing (working value, MAP-003c):** at most 4 ICE or 4 non-ICE Nodes in a row (the EASTER EGG counts as non-ICE).
+- Generator: `prototypes/map/map003_generator.py --v6` (`gen6`, every rule checked by `v6_check`); MAP-003f's V5 generator and `prototypes/map/MAP003F_V5_REPORT.md` are history. The build reads its exported maps from `godot/data/maps/map003_v5.json` (file name kept; content V6).
 
 MAP-002's rows 2–5 / 6–9 tier split and the `map.node_odds` ICE odds in `rules.json` belong to the retired 10-row map; MAP-TIER-001 replaces the split.
 
@@ -347,10 +353,10 @@ Every corporation starts with the same designed encounter, so every run gets **o
 | LUCIDA | **INTAKE** (BASELINE SCAN + ONBOARDING) | FORGET takes random cards, and CACHED cards are safe. |
 
 Details: `REDLINE_ICE_CORP1.md` §8.4, `REDLINE_ICE_CORP2.md` §6a, `REDLINE_ICE_CORP3.md` §7a.
-- Every route passes **2–3 Uplinks** (MAP-003f). Every Uplink has a Clinic (§8.3).
+- Every route passes **1–2 Uplinks** (MAP-004; was 2–3 under MAP-003f). Every Uplink has a Clinic (§8.3).
 
 ### 10.2 The boss (Central Node) and the payload [CHANGED by MAP-003]
-The row-16 boss is a boss-style ICE encounter (3 layers in the current build). Defeating it gives you the corporation's **payload**, an **encrypted data core**: choose **1 of 3 Ghostware**, **active immediately** (P5-009). Beating the boss also gives you the corporation's **Signal barcode**, an extra item (MAP-003, SIGNAL-001, SIGNAL-002): one fixed barcode per corporation, kept in the three-slot holder. The three barcodes, overlaid, form the First Signal; the full run's final act reads them (the M0'B\*L∞P and SCRAMBLE SYNC; end sequence still to be designed). With no escape, you leave with the payload and the barcode as soon as the boss falls. See `REDLINE_UPGRADES_EVENTS_ESCAPE.md` §2.5.
+The row-16 boss is a boss-style ICE encounter. **[HEARTH-001, designer 2026-11-29]** HALCYON's is **THE HEARTH**: **one layer, three ICE** (SMART SPEAKER, THERMOSTAT, THE HEARTH; values in `REDLINE_ICE_CORP1.md` §7), CRED reserve baseline **80** (rolled 64–96, CRED-RESERVE-001). Surviving its BREACH sets VITAE to the current maximum, once (SHIELD and TRACE unchanged); the PARTING SHOT still follows and can hurt. **Victory:** after you survive the PARTING SHOT, **+100 CRED** once, on top of everything extracted and the normal rewards below. A fatal GUARD hit or PARTING SHOT gives nothing. The rewards are granted on that survived completion, not at BREACH. Defeating it gives you the corporation's **payload**, an **encrypted data core**: choose **1 of 3 Ghostware**, **active immediately** (P5-009) *(HEARTH-001: one of the corporation's own Ghostware and two general ones)*, then the Node's card reward (§9.1). Beating the boss also gives you the corporation's **Signal barcode**, an extra item (MAP-003, SIGNAL-001, SIGNAL-002): one fixed barcode per corporation, kept in the three-slot holder. The three barcodes, overlaid, form the First Signal; the full run's final act reads them (the M0'B\*L∞P and SCRAMBLE SYNC; end sequence still to be designed). With no escape, you leave with the payload and the barcode as soon as the boss falls. See `REDLINE_UPGRADES_EVENTS_ESCAPE.md` §2.5.
 
 ### 10.3 Escape [RETIRED by MAP-003, 2026-11-21]
 There is no escape. UPL-007's 4-Node escape (countermeasure ICE, doubled TRACE, one SAFEHOUSE) is history; see the Later amendments table and Master Design MAP-003. Each corporation's former escape ICE are now regular Tier 2 ICE (ESCAPE-ICE-001).
@@ -635,3 +641,12 @@ REPRISE is the first approved application; its card-specific eligibility and tar
 | RECHARGE-001 | Every ICE recharges every N Corporation Responses (Tier 1: 2–3; Tier 2: 4–5); on that response none of its subroutines fire (§5.1). |
 | ICE-TYPE-002 | Type profiles: FORTRESS high STR and 2–3 subroutines (DEADLOCK counts); TUMBLER can carry more than two because they rotate; VOID more deadly, generally more than two, lower STR than a FORTRESS (§5.1). HALCYON's FORTRESSES revised to match (MEMORY LANE excepted for now). |
 | SKELETON-KEY-001 | SKELETON KEY, the general Icepick, added to the Generalist (13 cards, §13) and RIOT (16) starters and kept as a shared RARE reward. |
+
+### Later amendments (2026-11-29, designer, Playtest 15; decision records in Master Design)
+
+| ID | Change |
+|---|---|
+| MAP-004 | Map paths built Slay the Spire style on a 7-column grid, never crossing; no Node leads to another of the same type except ICE → ICE; 1–2 Uplinks per route (was 2–3), at most 2 on the map before the Sentry and 5 in all (§10.1). |
+| EASTER-EGG-001 | New Node: **EASTER EGG**, one free random Ghostware, mandatory to take; at most twice per corporation map; mandatory at row 10 on HALCYON (§8.3, §10.1). |
+| MAP-UI-002 | Player-facing names: the Mini-Boss is a **SENTRY**, the boss the **CENTRAL INTELLIGENCE**; the rules keep their terms (§8.3, §10.1). |
+| HEARTH-001 | THE HEARTH, HALCYON's Central Node: one layer of three ICE, reserve 80, BREACH heal, +100 CRED victory, rewards at survived completion (§10.2); **GUARD X** subroutine effect (§5.2). Replaces the 3-layer stand-in and ICE-007's THERMOSTAT boost and automatic HEARTH growth. |

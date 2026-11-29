@@ -179,18 +179,18 @@ func generated_map() -> void:
 			if n.next.is_empty(): bad.append(n.id + " (dead end)")
 	check(bad.is_empty(), "every Node links forward (%s)" % [bad])
 	check(g.map_rows.all(func(row): return row.all(func(n): return n.kind != "ICE" or not n.layers.is_empty())), "every ICE Node has an encounter")
-	# Layers (designer 2026-11-28): row 9's ICE Nodes have 2 layers, the BOSS 3, rows 1–8 one;
+	# Layers (designer 2026-11-28): row 9's ICE Nodes have 2 layers, the BOSS 1 (HEARTH-001), rows 1–8 one;
 	# rows 10–15 are Tier 2 Nodes with 1–2 layers (PACE-008, MAP-TIER-001).
 	var two := 0
 	var wrong := []
 	for ri in g.map_rows.size():
 		for n in g.map_rows[ri]:
 			if n.kind != "ICE": continue
-			var want := 3 if n.get("central", false) else (1 if n.get("miniboss", false) else (2 if ri == 8 else 1))   # MEMORY-LANE-001: the Mini-Boss is one encounter
+			var want := 1 if n.get("central", false) else (1 if n.get("miniboss", false) else (2 if ri == 8 else 1))   # MEMORY-LANE-001: the Mini-Boss is one encounter
 			if ri >= 9 and ri <= 14: want = clampi(n.layers.size(), 1, 2)
 			if n.layers.size() != want: wrong.append(n.id)
 			if n.layers.size() == 2: two += 1
-	check(wrong.is_empty() and two >= 1 and g.map_rows[15][0].layers.size() == 3, "at least one 2-layer Node and the 3-layer BOSS (%s)" % [wrong])
+	check(wrong.is_empty() and two >= 1 and g.map_rows[15][0].layers.size() == 1, "at least one 2-layer Node and the one-layer BOSS, THE HEARTH (HEARTH-001) (%s)" % [wrong])
 	# DEAD DROP, CONSOLE LAB, SIGNAL: their room, then back to the map.
 	var room_at := []
 	for ri in g.map_rows.size():
@@ -256,7 +256,8 @@ func visibility() -> void:
 	var always := {String(g.map_rows[0][0].id): true, String(g.map_rows[15][0].id): true}
 	for n in g.map_rows[8]:
 		if n.get("miniboss", false): always[String(n.id)] = true
-	check(start == always, "a new run shows row 1, the BOSS and the Mini-Boss only (designer 2026-11-28)")
+	always[String(g.map_rows[9][0].id)] = true   # EASTER-EGG-001: the row-10 EASTER EGG every route passes through
+	check(start == always, "a new run shows row 1, the BOSS, the Mini-Boss and the EASTER EGG only (designer 2026-11-28, 2026-11-29)")
 	var mb := Game.new(4)
 	mb.new_run("ECHO")
 	for k in 20:

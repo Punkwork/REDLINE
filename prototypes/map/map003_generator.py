@@ -54,7 +54,7 @@ def paths(rows,edges):
         for j in edges[ri][i]: walk(ri+1,j,acc)
     walk(0,0,[]); return out
 ok=bad=0
-_V1_RUN = __name__=="__main__" and "--v5" not in sys.argv   # MAP-003f: import-safe; v1-v4 output unchanged
+_V1_RUN = __name__=="__main__" and "--v5" not in sys.argv and "--v6" not in sys.argv   # MAP-003f: import-safe; v1-v4 output unchanged
 for s in (range(1000) if "--v2" not in sys.argv and _V1_RUN else []):
     g=gen(s)
     if not g: bad+=1; continue
@@ -412,3 +412,191 @@ if __name__=="__main__" and "--v5" in sys.argv:
     s=[int(x) for x in sys.argv[1:] if x.isdigit()]
     m=gen5(s[0]) if s else made[0]
     print("seed",m["seed"]); print(v5_render(m)); print("paths:",len(paths(m["rows"],m["edges"])))
+
+# --- MAP-004 v6: Slay the Spire-style paths, EASTER EGG, fewer Uplinks (designer, 2026-11-29) ---
+# Designer (Playtest 15): paths mustn't cross all over the place, so choosing a path limits your options (Slay the
+# Spire's map generator as reference); only ICE may follow a Node of the same type; at most 2 Uplinks up to the Sentry
+# (the Mini-Boss); an EASTER EGG Node mandatorily at row 10, just after the Sentry (EASTER-EGG-001).
+# Construction:
+#   1. paths: a 7-column grid. Rows 2-9 grow from the Opening Node, rows 11-15 from the EASTER EGG. As in Slay the
+#      Spire, V6_PATHS walks start in random columns (the first two apart) and step to column -1, 0 or +1, never
+#      across a link already drawn; the Nodes are the cells walked. Each row keeps 3-4 Nodes (MAP-003); row 9's
+#      Nodes all lead to the EASTER EGG (row 10), row 15's to the boss (row 16).
+#   2. types: exact backtracking search in row order. Every route: 8 encounters before the boss (row 1, 6 ICE in
+#      rows 2-8 and 11-15, row 9), 6 other Nodes in those rows with 1-2 UPLINKS and at least 1 each of SAFEHOUSE,
+#      DEAD DROP, CONSOLE LAB and SIGNAL, plus the EASTER EGG; at most 4 ICE or 4 non-ICE Nodes in a row (MAP-003c;
+#      the EASTER EGG counts as non-ICE); no link joins two Nodes of the same type unless both are ICE. Map-wide: at
+#      most V6_UPLINK_EARLY Uplinks in rows 2-8 and V6_UPLINK_MAX in all.
+#   3. the Sentry: one row-9 Node each of whose parents also leads to another row-9 (ICE) Node.
+# Output adds each Node's grid column ("col") so the map is drawn as built. Deterministic per seed.
+V6_COLS=7; V6_PATHS=5
+V6_EE=9; V6_LAST=14; V6_ROWS_LAST=15                     # row indices: row 10 = 9, row 15 = 14, row 16 = 15
+V6_FREE=[i for i in range(1,V6_LAST+1) if i not in (V5_MINI,V6_EE)]   # rows 2-8 and 11-15
+V6_ICE=6; V6_OTHER=6
+V6_UPLINK_EARLY=2; V6_UPLINK_MAX=5
+V6_OTHER_TYPES=("UPLINK","SAFEHOUSE","DEAD DROP","CONSOLE LAB","SIGNAL")
+V6_WEIGHTS=(0.6,1.2,1.2,1.2,1.2)
+V6_LIMITS={"attempts":400,"segment_attempts":400,"type_steps":20000}
+def _v6_cross(links,a,b):
+    return any((a-x)*(b-y)<0 for x,y in links)
+def _v6_segment(r,first,last):
+    """Rows first..last (indices) walked Slay the Spire style. Returns ({row: sorted cols}, {(row,col): set(next cols)})."""
+    for _ in range(V6_LIMITS["segment_attempts"]):
+        cells={i:set() for i in range(first,last+1)}; nxt={}; ok=True
+        starts=[]
+        for p in range(V6_PATHS):
+            c=r.randrange(V6_COLS)
+            while p==1 and c==starts[0]: c=r.randrange(V6_COLS)
+            starts.append(c)
+        for c in starts:
+            cells[first].add(c)
+            for row in range(first,last):
+                used=[(a,b) for (rr,a),bs in nxt.items() if rr==row for b in bs]
+                opts=[d for d in (c-1,c,c+1) if 0<=d<V6_COLS and not _v6_cross(used,c,d)]
+                if not opts: ok=False; break
+                d=r.choice(opts); nxt.setdefault((row,c),set()).add(d); cells[row+1].add(d); c=d
+            if not ok: break
+        if ok and all(3<=len(cells[i])<=4 for i in cells):
+            return {i:sorted(v) for i,v in cells.items()},nxt
+    return None
+def _v6_layout(r):
+    a=_v6_segment(r,1,V5_MINI); b=_v6_segment(r,V6_EE+1,V6_LAST)
+    if not a or not b: return None
+    cols={0:[3],V6_EE:[3],V6_ROWS_LAST:[3]}; cols.update(a[0]); cols.update(b[0])
+    nxt={(0,3):set(cols[1]),(V6_EE,3):set(cols[V6_EE+1])}
+    nxt.update(a[1]); nxt.update(b[1])
+    for c in cols[V5_MINI]: nxt[(V5_MINI,c)]={3}
+    for c in cols[V6_LAST]: nxt[(V6_LAST,c)]={3}
+    rows=[[{"col":c} for c in cols[i]] for i in range(V6_ROWS_LAST+1)]
+    edges=[[sorted(cols[i+1].index(d) for d in nxt[(i,q["col"])]) for q in rows[i]] for i in range(V6_ROWS_LAST)]
+    return rows,edges
+def _v6_types(r,rows,edges,stats):
+    par={(ri+1,j):[i for i in range(len(rows[ri])) if j in edges[ri][i]] for ri in range(len(rows)-1) for j in range(len(rows[ri+1]))}
+    # Per Node, over every route reaching it: ICE count c (all routes must agree), (min UPLINK, max UPLINK, min
+    # SAFEHOUSE, min DEAD DROP, min CONSOLE LAB, min SIGNAL), longest ICE run mi / non-ICE run mo ending here.
+    S={}; T={}; ups={"early":0,"all":0}; steps=[0]
+    flat=[(ri,j) for ri in range(len(rows)) for j in range(len(rows[ri]))]
+    def fixed(ri):
+        if ri==0 or ri==V5_MINI: return "ICE"
+        if ri==V6_EE: return "EASTER EGG"
+        if ri==V6_ROWS_LAST: return "BOSS"
+        return None
+    def state(ri,j,t):
+        if ri==0: return {"c":0,"lo":(0,0,0,0,0,0),"mi":1,"mo":0}
+        ps=[S[(ri-1,i)] for i in par[(ri,j)]]
+        if len({p["c"] for p in ps})!=1: return None
+        if t!="ICE" and any(T[(ri-1,i)]==t for i in par[(ri,j)]): return None   # MAP-004: only ICE follows its own type
+        c=ps[0]["c"]
+        lo=[min(p["lo"][0] for p in ps),max(p["lo"][1] for p in ps)]+[min(p["lo"][k] for p in ps) for k in range(2,6)]
+        mi=max(p["mi"] for p in ps); mo=max(p["mo"] for p in ps)
+        if t=="BOSS": return {"c":c,"lo":tuple(lo),"mi":0,"mo":0} if c==V6_ICE else None
+        if t=="ICE":
+            c+=1 if ri in V6_FREE else 0; mi+=1; mo=0
+        else:
+            mo+=1; mi=0
+            if t in V6_OTHER_TYPES:
+                k=V6_OTHER_TYPES.index(t)
+                if k==0: lo[0]+=1; lo[1]+=1
+                else: lo[k+1]+=1
+        if mi>V5_MAX_RUN or mo>V5_MAX_RUN: return None
+        left=sum(1 for x in V6_FREE if x>ri); nc=sum(1 for x in V6_FREE if x<=ri)-c
+        if c>V6_ICE or nc>V6_OTHER or V6_ICE-c>left or V6_OTHER-nc>left: return None
+        lo_u=max(0,1-lo[0]); hi_u=2-lo[1]
+        if lo_u>hi_u or lo_u+sum(max(0,1-x) for x in lo[2:])>V6_OTHER-nc: return None
+        return {"c":c,"lo":tuple(lo),"mi":mi,"mo":mo}
+    def dfs(n):
+        if n==len(flat): return True
+        steps[0]+=1
+        if steps[0]>V6_LIMITS["type_steps"]: return False
+        ri,j=flat[n]; f=fixed(ri)
+        if f: opts=[f]
+        else:
+            need=V6_ICE-S[(ri-1,par[(ri,j)][0])]["c"]; left=sum(1 for x in V6_FREE if x>=ri)
+            pool=list(range(5)); others=[]
+            while pool:                                  # weighted order of the other types (Uplinks rarer)
+                x=r.random()*sum(V6_WEIGHTS[t] for t in pool)
+                for t in pool:
+                    x-=V6_WEIGHTS[t]
+                    if x<0: break
+                others.append(V6_OTHER_TYPES[t]); pool.remove(t)
+            opts=(["ICE"]+others) if r.random()<need/max(1,left) else (others[:2]+["ICE"]+others[2:])
+        for t in opts:
+            early=1 if ri<V5_MINI else 0
+            if t=="UPLINK" and (ups["all"]>=V6_UPLINK_MAX or (early and ups["early"]>=V6_UPLINK_EARLY)): continue
+            s=state(ri,j,t)
+            if s is None: continue
+            S[(ri,j)]=s; T[(ri,j)]=t
+            if t=="UPLINK": ups["all"]+=1; ups["early"]+=early
+            if dfs(n+1): return True
+            if t=="UPLINK": ups["all"]-=1; ups["early"]-=early
+            del S[(ri,j)]; del T[(ri,j)]
+            if steps[0]>V6_LIMITS["type_steps"]: return False
+        return False
+    ok=dfs(0); stats["type_steps"]+=steps[0]
+    return T if ok else None
+def gen6(seed):
+    """MAP-004 map for an integer seed: dict(status "ok"|"failed", seed, rows (each Node {"t","col"}), edges, stats, reason)."""
+    r=random.Random("MAP-004/V6/%d"%seed)
+    stats={"attempts":0,"type_steps":0}
+    for _ in range(V6_LIMITS["attempts"]):
+        stats["attempts"]+=1
+        lay=_v6_layout(r)
+        if lay is None: continue
+        rows,edges=lay
+        prev=V5_MINI-1
+        cand=[j for j in range(len(rows[V5_MINI])) if all(len(edges[prev][i])>=2 for i in range(len(rows[prev])) if j in edges[prev][i])]
+        if not cand: continue
+        T=_v6_types(r,rows,edges,stats)
+        if T is None: continue
+        mini=r.choice(cand)
+        out=[[{"t":("MINIBOSS" if ri==V5_MINI and j==mini else T[(ri,j)]),"col":q["col"]} for j,q in enumerate(row)] for ri,row in enumerate(rows)]
+        return {"status":"ok","seed":seed,"rows":out,"edges":edges,"stats":stats,"reason":None}
+    return {"status":"failed","seed":seed,"rows":None,"edges":None,"stats":stats,"reason":"no valid map within limits (constraints not relaxed)"}
+def v6_json(m):
+    """Map as JSON-ready data, with each Node's grid column. MINIBOSS is the Sentry, BOSS the Central Intelligence."""
+    return {"version":"V6","decision":"MAP-004","seed":m["seed"],
+            "rows":[[{"id":"r%dn%d"%(ri+1,i),"type":q["t"],"col":q["col"],"next":["r%dn%d"%(ri+2,j) for j in (m["edges"][ri][i] if ri<len(m["edges"]) else [])]}
+                     for i,q in enumerate(row)] for ri,row in enumerate(m["rows"])]}
+def v6_check(m):
+    """Every rule MAP-004 promises, on every route and map-wide. Returns a list of problems (empty = valid)."""
+    bad=[]; rows,edges=m["rows"],m["edges"]
+    for ri in range(1,V6_LAST+1):
+        if ri!=V6_EE and not 3<=len(rows[ri])<=4: bad.append("row %d has %d Nodes"%(ri+1,len(rows[ri])))
+    if len(rows[V6_EE])!=1 or rows[V6_EE][0]["t"]!="EASTER EGG": bad.append("row 10 is not one EASTER EGG")
+    if sum(q["t"]=="MINIBOSS" for q in rows[V5_MINI])!=1: bad.append("row 9 needs exactly one Sentry")
+    for ri in range(len(edges)):
+        e=[(rows[ri][i]["col"],rows[ri+1][j]["col"]) for i in range(len(rows[ri])) for j in edges[ri][i]]
+        if any((a-x)*(b-y)<0 for a,b in e for x,y in e): bad.append("links cross between rows %d and %d"%(ri+1,ri+2))
+        for i in range(len(rows[ri])):
+            for j in edges[ri][i]:
+                t=rows[ri][i]["t"]
+                if t==rows[ri+1][j]["t"] and t!="ICE": bad.append("%s follows %s (row %d)"%(t,t,ri+2))
+    early=sum(q["t"]=="UPLINK" for ri in range(1,V5_MINI) for q in rows[ri])
+    if early>V6_UPLINK_EARLY: bad.append("%d Uplinks before the Sentry"%early)
+    if sum(q["t"]=="UPLINK" for row in rows for q in row)>V6_UPLINK_MAX: bad.append("too many Uplinks")
+    for p in paths(rows,edges):
+        if not(len(p)==16 and p[0]=="ICE" and p[15]=="BOSS" and p[8] in("ICE","MINIBOSS") and p[9]=="EASTER EGG"): bad.append("route shape"); break
+        if p.count("ICE")+p.count("MINIBOSS")!=8: bad.append("route with %d encounters"%(p.count("ICE")+p.count("MINIBOSS"))); break
+        if not 1<=p.count("UPLINK")<=2 or any(p.count(t)<1 for t in V6_OTHER_TYPES[1:]) or sum(p.count(t) for t in V6_OTHER_TYPES)!=V6_OTHER:
+            bad.append("route mix %s"%[p.count(t) for t in V6_OTHER_TYPES]); break
+        ks=["I" if t in("ICE","MINIBOSS") else "O" for t in p[:15]]
+        if not all(len(set(ks[i:i+V5_MAX_RUN+1]))>1 for i in range(15-V5_MAX_RUN)): bad.append("spacing"); break
+    return bad
+def v6_render(m):
+    a=dict(ab,SIGNAL="SIG?"); a["EASTER EGG"]="EGG"
+    lines=[]
+    for ri,row in enumerate(m["rows"]):
+        cells=["      "]*V6_COLS
+        for q in row: cells[q["col"]]="%-6s"%a[q["t"]]
+        lines.append(("%2d  %s"%(ri+1,"".join(cells))).rstrip())
+    return "\n".join(lines)
+if __name__=="__main__" and "--v6" in sys.argv:
+    import time
+    t0=time.time(); ok=0; seed=0; made=[]
+    while ok<50 and seed<2000:
+        m=gen6(seed); seed+=1
+        if m["status"]=="ok":
+            probs=v6_check(m); assert not probs, (m["seed"],probs)
+            ok+=1; made.append(m)
+    print("v6: %d valid maps from %d seeds in %.1fs; every route checked (v6_check)"%(ok,seed,time.time()-t0))
+    print(v6_render(made[0])); print("routes:",len(paths(made[0]["rows"],made[0]["edges"])))

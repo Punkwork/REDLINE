@@ -115,6 +115,8 @@ func new_run(who: String = "GENERALIST") -> void:
 	ghostware.clear()
 	caps.clear()
 	reward_cap = ""
+	payload_options = []   # HEARTH-001
+	easter_egg_gift = ""   # EASTER-EGG-001
 	compiled_queue.clear()
 	compiled_owner = {}
 	compiled_target = {}
@@ -154,6 +156,8 @@ func map_row(r: int) -> Array:
 ## The run's corporation map. Defaults to the four-row HALCYON slice (IceDB.MAP); the app uses a
 ## MAP-003f V5 map instead (use_generated_map). Rows of {id, kind, name, layers, next: [indices]}.
 var map_rows: Array = IceDB.MAP
+var payload_options: Array = []   # HEARTH-001: the Central Node's Ghostware payload offer (1 of 3)
+var easter_egg_gift := ""   # EASTER-EGG-001: the Ghostware waiting in the EASTER EGG Node
 var map_seed := -1   # which generated map (index into godot/data/maps/map003_v5.json), -1 = slice
 const MAP_DATA := "res://data/maps/map003_v5.json"
 
@@ -184,6 +188,7 @@ func use_generated_map(k: int) -> void:
 			var t := String(q.type)
 			var n := {"id": String(q.id), "kind": t, "name": t, "layers": [],
 				"next": (q.next as Array).map(func(x): return int(next_ids[String(x)]))}
+			if q.has("col"): n["col"] = int(q.col)   # MAP-004: the Node's grid column, so the map draws as generated
 			match t:
 				"ICE", "MINIBOSS":
 					n.kind = "ICE"
@@ -205,12 +210,14 @@ func use_generated_map(k: int) -> void:
 						if ri == 8:   # row 9 (the Mini-Boss stand-in): 2 layers
 							n.layers.append(later[(ri + i + 1) % later.size()].layers[0].duplicate(true))
 					if t == "MINIBOSS": n["miniboss"] = true
-				"BOSS":   # 3 layers: CONSENT WALL, DOORBELL, then TERMS & CONDITIONS
+				"BOSS":   # HEARTH-001: the corporation's Central Node, one layer of three ICE (the stand-in layers are gone)
 					n.kind = "ICE"
-					n.name = String(IceDB.MAP[3][0].name)
-					n.layers = [later[1].layers[0].duplicate(true), later[2].layers[0].duplicate(true), later[3].layers[0].duplicate(true)]
+					var boss: Dictionary = IceDB.BOSS.get(corporation, IceDB.BOSS.HALCYON)
+					n.name = String(boss.name)
+					n.layers = [{"ice": (boss.ice as Array).duplicate(), "reserve": 0}]   # rolled in _roll_reserves
 					n["central"] = true
 				"UPLINK": n.name = "BLACK MARKET UPLINK"
+				"EASTER EGG": n.name = "EASTER EGG"   # EASTER-EGG-001: one free random Ghostware (Core Rules §8.3)
 				"SAFEHOUSE": n.name = "SAFEHOUSE"
 				_: n["unbuilt"] = true
 			row.append(n)
@@ -272,6 +279,15 @@ func enter_node(index: int) -> void:
 		phase = "NODE_ROOM"
 		_say("%s: services not in this build." % node.name)
 		return
+	if node.kind == "EASTER EGG":
+		# EASTER-EGG-001 (Core Rules §8.3): one random Ghostware the Rustler doesn't own, from the general pool the
+		# Uplink sells. Claiming it is mandatory (claim_easter_egg); then back to the map.
+		phase = "EASTER_EGG"
+		var pool: Array = CardDB.ghostware_for_sale().filter(func(id): return not ghostware.has(id))
+		pool.sort()
+		easter_egg_gift = String(pool[rng.randi_range(0, pool.size() - 1)]) if not pool.is_empty() else ""
+		_say("EASTER EGG." if easter_egg_gift != "" else "EASTER EGG: you already carry every Ghostware it could give.")
+		return
 	if node.kind == "UPLINK":
 		# UPLINK-SPEC-001: stock on entry, no combat turn or reshuffle; leave_uplink() goes back to the map.
 		phase = "UPLINK"
@@ -287,6 +303,16 @@ func enter_node(index: int) -> void:
 
 func leave_room() -> void:
 	if phase != "NODE_ROOM": return
+	_complete_map_step()
+
+## EASTER-EGG-001: take the gift (mandatory: the room's only way out). Adds it to the Rustler's Ghostware.
+func claim_easter_egg() -> void:
+	if phase != "EASTER_EGG": return
+	if easter_egg_gift != "":
+		add_ghostware(easter_egg_gift)
+		_say("EASTER EGG: %s added to your Ghostware." % CardDB.GHOSTWARE[easter_egg_gift].name)
+		_event("EASTER_EGG", {"ghostware": easter_egg_gift})
+	easter_egg_gift = ""
 	_complete_map_step()
 
 func leave_uplink() -> void:
@@ -397,6 +423,7 @@ func _start_encounter() -> void:
 		"purge_limit": IceDB.CORPS.HALCYON.purge_limit, "purges": 0, "purged_now": false, "skipped": false}
 	for id in L.ice:
 		enc.ice.append(_new_ice(id))
+	_link_guards()
 	# GHOST-BUILD-001: FIRST CONTACT, the first ICE you meet in each Node (layer 1's leftmost) gets −2 STR.
 	if layer == 0 and not enc.ice.is_empty() and ghostware.has("FIRST_CONTACT"):
 		enc.ice[0].str_mod -= 2
@@ -426,6 +453,49 @@ func _start_encounter() -> void:
 		pending = {"kind": "patient_zero"}
 		phase = "CHOICE"
 		_say("PATIENT ZERO: choose an ICE to INFECT with 1 ROT.")
+
+## HEARTH-001 / GUARD-001: bind each GUARD key to the ICE instance it protects (by reference, so Black ICE joining on the
+## left can't shift it) and that ICE's key by its printed index. ice.guard = {guard key index: protected ICE}.
+func _link_guards() -> void:
+	for ice in enc.ice:
+		var d := ice_definition(ice)
+		for gs in d.subs.size():
+			for e in d.subs[gs]:
+				if e.k != "GUARD": continue
+				for target in enc.ice:
+					if target.id == String(e.link) and not is_same(target, ice):
+						if not ice.has("guard"): ice["guard"] = {}
+						ice.guard[gs] = target
+						break
+
+## The GUARD key protecting key s of `target`, as {ice, sub, e}, or {} when none.
+func guard_for(target: Dictionary, s: int) -> Dictionary:
+	if enc.is_empty(): return {}
+	for g in enc.ice:
+		for gs in g.get("guard", {}):
+			if not is_same(g.guard[gs], target): continue
+			for e in ice_definition(g).subs[gs]:
+				if e.k == "GUARD" and int(e.link_sub) == s:
+					return {"ice": g, "sub": int(gs), "e": e}
+	return {}
+
+## Is that GUARD live: its key active and unbroken? (GUARD-001: breaking it first disarms it.)
+func guard_live(gd: Dictionary) -> bool:
+	if gd.is_empty(): return false
+	var gi: int = enc.ice.find(gd.ice)
+	return gi >= 0 and not gd.ice.broken[gd.sub] and is_active(gi, gd.sub)
+
+## HEARTH-001: a successful break of a GUARDed key while its GUARD is live costs one immediate PULP hit (normal damage:
+## SHIELD first), with the ICE's runtime PULP modifiers. Never blocks the break; never fires in a response or PARTING SHOT.
+func _guard_check(target: Dictionary, s: int) -> void:
+	var gd := guard_for(target, s)
+	if not guard_live(gd): return
+	var hit: Dictionary = effect_value(gd.ice, {"k": "PULP", "v": int(gd.e.v)})
+	var before := vitae
+	var shield_before := shield
+	_say("GUARD: %s answers the break: PULP %d." % [ice_definition(gd.ice).name, int(hit.v)])
+	take_pulp(int(hit.v))
+	_event("GUARD_HIT", {"ice": gd.ice.id, "sub": gd.sub, "pulp": int(hit.v), "vitae_lost": before - vitae, "shield_lost": shield_before - shield})
 
 func _new_ice(id: String, definition: Dictionary = {}) -> Dictionary:
 	var d := IceDB.def(id) if definition.is_empty() else definition
@@ -985,6 +1055,7 @@ func _resolve_script(inst: Dictionary, target: int) -> bool:
 				var idx: int = enc.ice.find(r[0])
 				if idx >= 0 and sub_breakable(idx, r[1]):
 					_do_break(idx, r[1])
+					if phase == "DEAD": return true   # HEARTH-001: a fatal GUARD hit stops the rest
 		"NO_WITNESSES":
 			if trace >= 30:
 				trace = 10
@@ -1246,7 +1317,7 @@ func _begin_parting_shot() -> void:
 	enc["parting"] = true
 	enc["parting_vitae"] = vitae
 	for st in response_preview():
-		if st.skipped or st.hidden or _has_deadlock(st.effects):
+		if st.skipped or st.hidden or _has_deadlock(st.effects) or _inert(st.effects):
 			continue
 		if enc.ice[st.ice].get("no_parting_shot", false):
 			continue   # TASER broke a subroutine on this ICE (CARD-REVIEW-001)
@@ -1376,7 +1447,7 @@ func _begin_response() -> void:
 	for st in response_preview():
 		var ice: Dictionary = enc.ice[st.ice]
 		st["ref"] = ice
-		if not st.skipped and not ice.get("recharging", false):
+		if not st.skipped and not ice.get("recharging", false) and not _inert(st.effects):
 			response_queue.append(st)
 		if ice_definition(ice).type == "VOID" and not enc.resp_void.has(ice):
 			enc.resp_void.append(ice)
@@ -1496,6 +1567,7 @@ func _apply_effect(e: Dictionary) -> void:
 				_say("DEADLOCK calls home: +%d TRACE." % calls)
 				add_trace(calls, true)
 		"BW_DRAIN": enc.bw_drain += e.v
+		"GUARD": pass   # HEARTH-001 / GUARD-001: never fires on its own (only a break of its linked key, _guard_check)
 		# SUB-001 (core loop): new subroutine effects
 		"HARDEN":
 			if not acting_ice.is_empty():
@@ -1777,6 +1849,7 @@ func break_sub(i: int, s: int, pick_uid: int = -1) -> bool:
 	# Mark the break first: TRACE from the break can cause a strike that adds Black ICE on the left
 	# and shifts every ICE index.
 	_do_break(i, s)
+	if phase == "DEAD": return true   # HEARTH-001: a fatal GUARD hit ends the run here
 	# CARD-REVIEW-001 (designer 2026-11-28): card-specific break riders.
 	match String(p.inst.id):
 		"VOID_ICEPICK": _reveal_next(ice)          # reveal the next concealed subroutine on that ICE
@@ -1816,12 +1889,23 @@ func _do_break(i: int, s: int) -> bool:
 		core_stats.threat_breaks += 1
 	if enc.breaks_turn == 3:
 		_event("EV-12")
+	# HEARTH-001: GUARD resolves when the protected key's break resolves, before any BREACH. A fatal hit ends the run.
+	if ice.broken[s]:
+		_guard_check(ice, s)
+		if phase == "DEAD":
+			return true
 	if not enc.breached and _all_deadlocks_broken():
 		enc.breached = true
 		core_stats.breaches += 1
 		_event("EV-07")
-		if node.get("central", false) and layer == node.layers.size() - 1:
-			_award_punch_card()
+		# HEARTH-001: the Central Node's Signal barcode is granted on a survived completion (_finish_node), not here.
+		# HEARTH-001: surviving THE HEARTH's BREACH sets VITAE to the current maximum, once. SHIELD and TRACE stay.
+		if enc.ice.any(func(x): return bool(ice_definition(x).get("breach_heal", false))) and not enc.get("breach_healed", false):
+			enc["breach_healed"] = true
+			var healed := max_vitae - vitae
+			vitae = max_vitae
+			_say("THE HEARTH falls silent: VITAE restored to %d." % max_vitae)
+			_event("BREACH_HEAL", {"amount": healed, "vitae": vitae})
 		_say("BREACH. Press END TURN: unbroken subroutines fire a parting shot." if CORE_LOOP else "BREACH. Press END TURN: the Corporation Response is skipped.")
 	if d.get("passive", "") == "TRIPWIRE":
 		add_trace(1, false)
@@ -1865,6 +1949,10 @@ func deadlock_count() -> Vector2i:
 				total += deadlock_steps(d.subs[s])
 				done += deadlock_steps(d.subs[s]) if ice.broken[s] else int(ice.break_progress[s])
 	return Vector2i(done, total)
+
+## HEARTH-001: a key that never fires on its own (GUARD): left out of responses and PARTING SHOTS.
+static func _inert(effects: Array) -> bool:
+	return not effects.is_empty() and effects.all(func(e): return e.k == "GUARD")
 
 static func _has_deadlock(effects: Array) -> bool:
 	for e in effects:
@@ -1920,6 +2008,7 @@ func leave_node() -> void:
 	_finish_node(false)
 
 func _finish_node(full: bool) -> void:
+	if node.get("central", false) and node.get("rewarded", false): return   # HEARTH-001: completion runs once
 	if trace_gained_node == 0:
 		cred += CLEAN_NODE_BONUS
 		_say("Clean Node: +%d CRED." % CLEAN_NODE_BONUS)
@@ -1939,6 +2028,9 @@ func _finish_node(full: bool) -> void:
 		_miniboss_rewards()   # MEMORY-LANE-001: the mini-boss package instead of the ordinary roll
 	else:
 		reward_options = [] if ghostware.has("ONE_TRICK") and footprint() >= footprint_cap() - 4 else _roll_rewards(layers_cleared)
+	if node.get("central", false):
+		_central_rewards()   # HEARTH-001: victory CRED, Signal barcode, payload; then the card reward
+		return
 	# CAPS-TEST-001 (designer 2026-11-27): the CAPTCHA Node also gives a random common CAP.
 	if String(node.get("name", "")) == "CAPTCHA":
 		var got := grant_random_cap("COMMON")
@@ -1971,7 +2063,52 @@ func _miniboss_rewards() -> void:
 	if MINIBOSS_CRED > 0:
 		cred += MINIBOSS_CRED
 		got.append("%d CRED" % MINIBOSS_CRED)
-	reward_note = "MINI-BOSS: choose a rare card. Also: %s." % ", ".join(got)
+	reward_note = "SENTRY: choose a rare card. Also: %s." % ", ".join(got)   # MAP-UI-002: the player reads SENTRY
+
+## HEARTH-001 (Core Rules §10.2): a survived Central Node clear (BREACH, END TURN, PARTING SHOT) gives, once: the victory
+## CRED (IceDB.BOSS_VICTORY_CRED, on top of everything extracted), the corporation's Signal barcode, and the payload,
+## choose 1 of 3 Ghostware (one of the corporation's own, two general; active at once). The card reward follows.
+## A fatal GUARD hit or PARTING SHOT never reaches here (phase DEAD).
+func _central_rewards() -> void:
+	if node.get("rewarded", false): return
+	node["rewarded"] = true
+	var bonus := int(IceDB.BOSS_VICTORY_CRED.get(corporation, 0))
+	if bonus > 0:
+		cred += bonus
+		_say("CENTRAL INTELLIGENCE down: +%d CRED." % bonus)
+		_event("VICTORY_CRED", {"cred": bonus})
+	_award_punch_card()
+	payload_options = _payload_offer()
+	reward_note = "Victory: +%d CRED and the %s Signal barcode." % [bonus, corporation]
+	if payload_options.is_empty():
+		phase = "REWARD"
+		_event("EV-27")
+		return
+	phase = "PAYLOAD"
+	_event("PAYLOAD")
+
+## The payload offer: one of the corporation's own Ghostware and two general ones, none already owned. General ones come
+## from the Uplink's pool (approved and built). The corporation's own aren't built yet (HANDOFF: integration gap), so
+## that slot offers its record; with none left it takes a third general one.
+func _payload_offer() -> Array:
+	var own: Array = CardDB.GHOSTWARE.keys().filter(func(id): return String(CardDB.GHOSTWARE[id].get("set", "")) == corporation and not ghostware.has(id))
+	var general: Array = CardDB.ghostware_for_sale().filter(func(id): return not ghostware.has(id))
+	own.sort(); general.sort()
+	var out := []
+	if not own.is_empty(): out.append(own[rng.randi_range(0, own.size() - 1)])
+	while out.size() < 3 and not general.is_empty():
+		out.append(general.pop_at(rng.randi_range(0, general.size() - 1)))
+	return out
+
+## HEARTH-001: take one payload Ghostware (active immediately), then the card reward.
+func choose_payload(id: String) -> void:
+	if phase != "PAYLOAD" or not payload_options.has(id): return
+	add_ghostware(id)
+	reward_ghostware = id
+	_say("Payload decrypted: %s." % CardDB.GHOSTWARE[id].name)
+	payload_options = []
+	phase = "REWARD"
+	_event("EV-27")
 
 func _roll_rewards(cleared: int, force_rarity := "") -> Array:
 	## 2 shared + 1 Rustler-specific (RUSTLER-007); each slot rolls rarity by depth (Core Rules §9.1), or takes force_rarity.
@@ -2291,7 +2428,8 @@ func _reveal_ahead() -> void:
 func map_visible(r: int, i: int) -> bool:
 	if r <= row + 1: return true
 	var n: Dictionary = map_rows[r][i]
-	return revealed.has(String(n.id)) or n.get("central", false) or n.get("miniboss", false)
+	# EASTER-EGG-001: the EASTER EGG, which every route passes through, shows from the start like the Sentry and the boss.
+	return revealed.has(String(n.id)) or n.get("central", false) or n.get("miniboss", false) or n.kind == "EASTER EGG"
 
 # =====================================================================
 # helpers
@@ -2541,6 +2679,9 @@ func _choose_sub(i: int, s: int) -> void:
 		return
 	var target_ref: Dictionary = enc.ice[i]
 	_do_break(i, s)
+	if phase == "DEAD":   # HEARTH-001: a fatal GUARD hit ends the run
+		pending = {}
+		return
 	pending.n -= 1
 	if pending.breaker.get("same_ice", false):
 		pending.ice = enc.ice.find(target_ref)

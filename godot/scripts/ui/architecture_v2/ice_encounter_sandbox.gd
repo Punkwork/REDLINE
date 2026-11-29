@@ -782,6 +782,17 @@ func _handle_events() -> void:
 		if FLASH_EVENTS.has(t) and not reduced_motion: _flash(FLASH_EVENTS[t])
 		if t in ["EV-14", "EV-15", "EV-16"]: music.play_strike()
 		if t == "PUNCH_CARD": _punch_arrives(String(e.get("corp", game.corporation)))
+		# HEARTH-001: the GUARD hit rises from the GUARD key in PULP red (distinct from the PARTING SHOT forecast, which
+		# never includes it), with a short red wash; the BREACH heal rises from the VITAE meter in VITAE green.
+		if t == "GUARD_HIT":
+			var ref: Dictionary = {}
+			for x in game.enc.get("ice", []):
+				if x.id == String(e.ice): ref = x
+			_rise("GUARD  −%d" % int(e.get("vitae_lost", 0)) if int(e.get("vitae_lost", 0)) > 0 else "GUARD  SHIELD −%d" % int(e.get("shield_lost", 0)),
+				_key_center(ref, int(e.sub)), Color("#FF6A4A"), "GuardFeedback")
+			if not reduced_motion: _flash(0.30)
+		if t == "BREACH_HEAL" and int(e.get("amount", 0)) > 0:
+			_rise("+%d VITAE" % int(e.amount), (meters.VITAE as Control).get_global_rect().get_center(), Color("#7FE08A"), "HealFeedback")
 	_on_events(last_events)
 
 ## ARCH-V2-006f: NUL/REM picks one line per batch of events (Build 12's priority order), speaks it
@@ -838,12 +849,20 @@ func _flash(peak: float) -> void:
 ## I11: a small "−n BW" rises from the key a paid break used (none for free breaks).
 func _break_feedback(ice_ref: Dictionary, sub: int, spent: int) -> void:
 	if spent <= 0: return
+	_rise("−%d BW" % spent, _key_center(ice_ref, sub), VasTokens.AMBER, "BreakFeedback")
+
+## Where a key sits on screen (the screen's centre if it isn't drawn).
+func _key_center(ice_ref: Dictionary, sub: int) -> Vector2:
 	var key: Control = null
 	for p in lane.panels():
 		if is_same(p.ice_ref, ice_ref): key = p.find_child("Key_S%d" % (sub + 1), true, false)
-	var at := key.get_global_rect().get_center() if key else get_viewport_rect().size / 2.0
-	var l := _label("−%d BW" % spent, 26, VasTokens.AMBER, VasTokens.FONT_PLAQUE)
-	l.name = "BreakFeedback"
+	return key.get_global_rect().get_center() if key else get_viewport_rect().size / 2.0
+
+## A short label that rises and fades from a point (I11's break feedback; HEARTH-001's GUARD and heal). Reduced motion:
+## it stays still and goes after 0.9 s.
+func _rise(text: String, at: Vector2, col: Color, node_name: String) -> void:
+	var l := _label(text, 26, col, VasTokens.FONT_PLAQUE)
+	l.name = node_name
 	l.add_theme_constant_override("outline_size", 6); l.add_theme_color_override("font_outline_color", Color(0.04, 0.03, 0.03))
 	l.z_index = 160; l.top_level = true
 	add_child(l)

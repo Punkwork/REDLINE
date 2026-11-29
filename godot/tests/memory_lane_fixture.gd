@@ -1,7 +1,8 @@
 extends RefCounted
 ## MEMORY-LANE-001: the reproducible first-playtest entry point for MEMORY LANE (HALCYON's row-9 mini-boss).
-## Map 0 of godot/data/maps/map003_v5.json (row 9: the Mini-Boss is Node r9n0), run seed SEED. The Rustler has just
-## cleared row 8's Node r8n1, whose links lead to the Mini-Boss and to an ordinary Tier 2 Node (r9n2).
+## Map 0 of godot/data/maps/map003_v5.json (row 9: the Mini-Boss is Node r9n3), run seed SEED. The Rustler has just
+## left row 8's Node r8n2 (a DEAD DROP), whose links lead to the Mini-Boss and to an ordinary Tier 2 Node (r9n2).
+## MAP-004 (2026-11-29) regenerated the maps: was r9n0 / r8n1 on the V5 map 0.
 ##
 ## Fixture controls (a plausible row-9 Generalist; nothing else changed):
 ##   deck   the Generalist starter (FORTRESS / TUMBLER / VOID ICEPICK, BASIC EXTRACTOR, CORTEX BUFFER, PULP SHIELD ×3,
@@ -13,8 +14,8 @@ extends RefCounted
 
 const SEED := 9101
 const MAP := 0
-const MINIBOSS_INDEX := 0      ## r9n0 in row 9
-const FROM_ROW8 := 1           ## r8n1, just cleared
+const MINIBOSS_INDEX := 3      ## r9n3 in row 9 (MAP-004 maps)
+const FROM_ROW8 := 2           ## r8n2, just left
 const EXTRA := ["BATTERING_RAM", "DEFRAG", "HARDENED_SHELL", "UNINSTALLER", "JAMMER", "STIM_PATCH"]
 
 ## The run, standing on the map before row 9 (the Mini-Boss shows as its category only).

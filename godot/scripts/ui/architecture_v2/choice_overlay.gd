@@ -99,7 +99,8 @@ func _build() -> void:
 	var models: Array = spec.get("cards", [])
 	if not models.is_empty():
 		# One or two rows; cards shrink only when there are many (12-card hands).
-		var per_row := mini(models.size(), 7)
+		# UPLINK-UI-001 (1): a whole run deck (up to ~36 cards) fits in four rows of up to ten.
+		var per_row := mini(models.size(), 7 if models.size() <= 21 else 10)
 		var rows := ceili(float(models.size()) / per_row)
 		var k := clampf(minf(1180.0 / (per_row * (CardView.BASE.x + 14.0)), (560.0 / rows) / (CardView.BASE.y + 14.0)), 0.6, 1.25)
 		var grid := GridContainer.new(); grid.columns = per_row

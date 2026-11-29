@@ -279,6 +279,10 @@ func _icon(k: String, c: Vector2, s: float, col: Color) -> void:
 			draw_line(c + Vector2(-s * 0.5, s * 0.5), c + Vector2(s * 0.5, -s * 0.5), col, s * 0.16, true)
 		"DEADLOCK":
 			_padlock(c, s, col, false)
+		"GUARD":   # HEARTH-001 / GUARD-001: a shield, drawn (no painted icon yet)
+			var sh := PackedVector2Array([c + Vector2(-s * 0.8, -s * 0.75), c + Vector2(0, -s * 0.95), c + Vector2(s * 0.8, -s * 0.75),
+				c + Vector2(s * 0.7, s * 0.2), c + Vector2(0, s * 0.95), c + Vector2(-s * 0.7, s * 0.2)])
+			draw_colored_polygon(sh, col)
 		_:
 			_glyph_text(k.substr(0, 2), c, s * 1.2, col)
 
@@ -294,3 +298,6 @@ func _badge(p: Vector2) -> void:
 			draw_rect(Rect2(p + Vector2(0, -6), Vector2(7, 4)), Color("#FFB85A"))
 		"up":
 			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -5), p + Vector2(5, 3), p + Vector2(-5, 3)]), Color("#FFB85A"))
+		"link":   # HEARTH-001: a GUARD link (two chain links)
+			draw_arc(p + Vector2(-2.5, 0), 3.6, 0, TAU, 12, Color("#FFB85A"), 1.6, true)
+			draw_arc(p + Vector2(2.5, 0), 3.6, 0, TAU, 12, Color("#FFB85A"), 1.6, true)

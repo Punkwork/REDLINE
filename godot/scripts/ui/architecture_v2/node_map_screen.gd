@@ -8,6 +8,9 @@ extends Control
 ## MAP-003a: only the Nodes Game.map_visible() allows are drawn (the next row, plus Nodes revealed by fully
 ## extracting a Node, the BOSS and the Mini-Boss); links show only between drawn Nodes. Presentation only: entering a Node is
 ## one Game call (enter_node). Positions are fitted to the board for review.
+## MAP-004: a Node with a grid column ("col", from the V6 generator) is drawn in that column, so the map reads as the
+## non-crossing paths it was built from. MAP-UI-002 (designer 2026-11-29): no row counter; one Uplink name (BLACK
+## MARKET UPLINK); to the player the Mini-Boss is a SENTRY and the boss the CENTRAL INTELLIGENCE (MAP-UI-002).
 
 signal node_chosen(index: int)
 
@@ -17,13 +20,17 @@ const AREA := Rect2(200, 205, 1110, 585)              ## the parchment inside th
 const PIN := 44.0
 const INK := Color("#5A3E28")
 const KIND_COL := {"ICE": Color("#C8452F"), "UPLINK": Color("#2E8C8A"), "SAFEHOUSE": Color("#3E8E5A"),
-	"DEAD DROP": Color("#6E5A9A"), "CONSOLE LAB": Color("#B8921E"), "SIGNAL": Color("#7A7A7A")}
+	"DEAD DROP": Color("#6E5A9A"), "CONSOLE LAB": Color("#B8921E"), "SIGNAL": Color("#7A7A7A"), "EASTER EGG": Color("#D9A93A")}
+## MAP-UI-002: what the player reads for each Node type.
+const KIND_NAME := {"UPLINK": "BLACK MARKET UPLINK", "SIGNAL": "SIGNAL UNCLEAR"}
+const GRID_COLS := 7
 const KIND_TEXT := {"ICE": "ICE Node: an encounter with the corporation's ICE.",
 	"UPLINK": "Black Market Uplink: buy cards and CAPS; the Clinic removes CORTEX.",
 	"SAFEHOUSE": "SAFEHOUSE: recover VITAE.",
 	"DEAD DROP": "DEAD DROP: its services are not in this build yet.",
 	"CONSOLE LAB": "Console Lab: its services are not in this build yet.",
-	"SIGNAL": "SIGNAL (unclear): its services are not in this build yet."}
+	"SIGNAL": "SIGNAL UNCLEAR: its services are not in this build yet.",
+	"EASTER EGG": "EASTER EGG: a free Ghostware, yours to take."}
 
 var game: Game
 var stage: Control
@@ -69,6 +76,9 @@ func pin_pos(r: int, i: int) -> Vector2:
 	var rows := game.map_rows.size()
 	var n: int = game.map_rows[r].size()
 	var x := AREA.position.x + (AREA.size.x * (r + 0.5) / rows)
+	var node: Dictionary = game.map_rows[r][i]
+	if node.has("col"):   # MAP-004: the generated grid column
+		return Vector2(x, AREA.position.y + AREA.size.y * (int(node.col) + 0.5) / GRID_COLS)
 	var gap := minf(150.0, AREA.size.y / maxf(1.0, n))
 	var y := AREA.position.y + AREA.size.y / 2.0 + (i - (n - 1) / 2.0) * gap
 	return Vector2(x, y)
@@ -94,7 +104,7 @@ func _build() -> void:
 func refresh() -> void:
 	if game == null: return
 	if pins.size() != game.map_rows.size(): _build()
-	title.text = "HALCYON NETWORK  ·  ROW %d OF %d" % [mini(game.row + 2, game.map_rows.size()), game.map_rows.size()]
+	title.text = "HALCYON NETWORK"   # MAP-UI-002: no row counter
 	var links := []
 	for r in game.map_rows.size() - 1:
 		for i in game.map_rows[r].size():
@@ -141,9 +151,11 @@ class Pin extends HudWidgets.Explained:
 		# MAP-003a / MINIBOSS-003: before you enter, a Node shows its type only (the Mini-Boss its category);
 		# its name and ICE show once visited. The Opening Node (row 1) is the same every run (§10.1a), so it's known.
 		var known := visited or row == 0
-		var category := "BOSS" if node.get("central", false) else ("MINI-BOSS" if node.get("miniboss", false) else kind)
+		# MAP-UI-002: the player reads SENTRY (Mini-Boss) and CENTRAL INTELLIGENCE (boss), and one Uplink name.
+		var shown := String(NodeMapScreen.KIND_NAME.get(kind, kind))
+		var category := "CENTRAL INTELLIGENCE" if node.get("central", false) else ("SENTRY" if node.get("miniboss", false) else shown)
 		title = String(node.get("name", kind)) if known else category
-		heading = "BOSS · CENTRAL NODE" if node.get("central", false) else ("MINI-BOSS" if node.get("miniboss", false) else kind)
+		heading = category
 		lines = [String(NodeMapScreen.KIND_TEXT.get(kind, ""))]
 		if kind == "ICE" and known:
 			for L in node.get("layers", []):
@@ -190,6 +202,15 @@ class Pin extends HudWidgets.Explained:
 				draw_line(c + Vector2(-s * 0.45, -s * 0.3), c + Vector2(0, s * 0.05), ink, 2.5); draw_line(c + Vector2(s * 0.45, -s * 0.3), c + Vector2(0, s * 0.05), ink, 2.5)
 			"CONSOLE LAB":
 				draw_arc(c, s * 0.4, 0, TAU, 24, ink, 3.0); draw_circle(c, s * 0.14, ink)
+			"EASTER EGG":   # EASTER-EGG-001: an egg with a zigzag band
+				var egg := PackedVector2Array()
+				for k in 24:
+					var a := TAU * k / 24.0
+					egg.append(c + Vector2(cos(a) * s * 0.36, sin(a) * s * (0.5 if sin(a) > 0 else 0.56) + s * 0.04))
+				draw_colored_polygon(egg, ink)
+				var band := PackedVector2Array()
+				for k in 7: band.append(c + Vector2(-s * 0.34 + k * s * 0.113, s * (0.02 if k % 2 == 0 else -0.1)))
+				draw_polyline(band, col, 2.5, true)
 			_:
 				var f := VasTokens.FONT_PLAQUE
 				var tw := f.get_string_size("?", HORIZONTAL_ALIGNMENT_LEFT, -1, int(s)).x

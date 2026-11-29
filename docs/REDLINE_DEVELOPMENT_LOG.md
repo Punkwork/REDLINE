@@ -87,32 +87,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — ST
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — UI-PROTOCOL-001: Protocol lifecycle, ten playtest cards, Active Protocol note (Claude Code).
 
-## 2026-11-28 — EFFECT-REPEAT-001: ECHO approved (ChatGPT)
-
-Designer approved the universal effect-repetition distinction and explicit Protocol trigger boundary, requesting immediate Core Rules commit. Canonical definition in Core Rules; approval recorded in Master Design and implementation validation in HANDOFF. Existing Rustler name ECHO retained; mechanic distinguished in context. Documentation only; no runtime, CardDB, release or test changes. Runtime parity not verified.
-
-
-## 2026-11-28 — CARD-REVIEW-001: eleven-card consolidated review (ChatGPT)
-
-Designer authorized CardDB update for eleven existing cards. Added flavor and strategy metadata, REACTIVE_ARMOUR rarity, OVERCLOCK threshold and FEEDBACK_LOOP wording; recorded approved divergent revisions for REPRISE and STACK_SMASH. No pool changes, new IDs, runtime changes or release. JSON record replacement verified in memory; Godot and CSA tests not run. See Master Design and HANDOFF for implementation reconciliation and approval caveats.
-
-## 2026-11-28 — TURN-001: turn sequence traced, Core Rules §4 reconciled (Claude Code)
-
-The designer's brief (09:08): Core Rules §4 doesn't match the build, and the Rustler draws before the Corporation Response.
-
-**Execution order** at the Playtest 13 release commit `a6f4476` (RELEASE-002, Claude, 2026-11-26; `release` head) and on `architecture-v2`; the `end_turn` → `_begin_parting_shot` code is identical in both. `CORE_LOOP` is true. Line numbers are for `game.gd` on `architecture-v2`.
-1. `end_turn` (970) records stats, then `_end_turn_effects` (981): Extractors pay out, TRACER +3, temporary CACHE counts down (999), BW to 0 (1001), SHATTER's SLEDGE drop.
-2. If BREACHED (1012): PARTING SHOT (`_begin_parting_shot`, BREACH-001), then `response_finish` → `_cleanup` → `_after_breach` (Protocols expire, then go deeper / LOCKDOWN / leave / reward).
-3. Otherwise (1020, TURN-001): `_cleanup` discards non-CACHED cards, then `draw_cards(draw_size())`, where DRAW = 6 − CORTEX, minimum 1 (461), then `_begin_response` (1120): PURGE check, then subroutines in order. CORTEX adds counters (1220, `add_cortex`); DISCARD is deferred to `enc.pending_discard` (1240, FIX-001).
-4. `response_finish` (1172): no cleanup in the core loop (1200), then `_start_turn` (395): rotate, BW 3 − drain, start-of-turn effects, SHIELD reset (427), no draw after turn 1 (447), then the deferred DISCARD choice from the hand (452).
-
-**Provenance.** TURN-001 was approved by the designer on 2026-11-21 (quote in Master Design's STRIP-001 record) for the core-loop build and implemented in `dd46f07` (STRIP-001, Claude). It was recorded in `REDLINE_CORE_LOOP.md` and HANDOFF but never in Core Rules §4, which kept HAND-CLEANUP-001's order (2026-11-17). That is a documentation gap, not an undocumented engine change. The only sequence test is `test_core_loop.gd` `test_turn_001_draw`, which checks the 6-card hand and that there is no draw at turn start.
-
-**PT13 vs `architecture-v2`.** The turn sequence is unchanged. Encounter-end differences: BURNED cards return to the discard pile (`e4bfb6e`, CSA-04c, BURNED-001/001a/001b) and Protocols expire (`0b80808`, UI-PROTOCOL-001). The playtest-13 tag isn't on the remote yet (designer step, RELEASE-002 §5).
-
-**Docs.** Core Rules §4 is rewritten to the build, with a TURN-001 amendment row and HAND-CLEANUP-001's timing marked superseded. Deck Synergy §6.2 now points to Core Rules instead of restating the timing. Master Design and HANDOFF have records.
-
-**Escalated:** whether BW-001, BOOST-001 and BREACH-001 (core-loop build values, marked as such in §4) replace the full-design values. Documentation only; no engine change.
+LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — EFFECT-REPEAT-001: ECHO approved (ChatGPT); 2026-11-28 — CARD-REVIEW-001: eleven-card consolidated review (ChatGPT); 2026-11-28 — TURN-001: turn sequence traced, Core Rules §4 reconciled (Claude Code).
 
 ## 2026-11-28 — CARD-REVIEW-001 tests aligned; CORTEX-001 built (Claude Code)
 
@@ -343,3 +318,16 @@ CI passed on the prep commit `76bc545` ([run 766](https://github.com/Punkwork/RE
 ## 2026-11-29 — RAM-UI-001: PROGRAM RAM on the card and in the inspector (Claude Code)
 
 Designer (Playtest 15): "The ram should be visible on both the card and the hover menu." Confirmed: the V2 card face (`card_view.gd`) drew only BW and CRED, and the inspector (`key_inspector.gd`) cost line only BW, CRED and TRACE; the Inspector contract (`CardDB.inspector_model`) didn't carry RAM. Built: `costs.ram` in the contract, `ram` in the V2 card model, a teal RAM chip on the card face and "· N RAM" in the inspector. `test_csa04_consumers` gains checks that every PROGRAM's record RAM reaches the card model, that the inspector names FORTRESS ICEPICK's 1 RAM and that a SCRIPT's names none. All 30 headless test scripts in the CI list pass (0 failed, no script errors; e.g. `test_game` 449/0, parity 4531/0); Python checks pass. Visually checked with a local render (FORTRESS ICEPICK, BASIC EXTRACTOR, RAM UPGRADE, PROBE and the inspector). Also confirmed for the designer, no change: the opening COOKIE BANNER has one DEADLOCK (REJECT ALL's; ACCEPT ALL has none, REJECT-001), and BREACH needs it broken. Interpretations to confirm: HANDOFF.
+
+## 2026-11-29 — UPLINK-UI-001, MAP-004, MAP-UI-002, EASTER-EGG-001 coded, untested (Claude Code)
+
+Designer's 11 Playtest 15 requests for the Uplink and the map (quoted in Master Design). Per the designer, no tests were run and nothing is committed until the go-ahead. Coded: `uplink_room.gd` (DECK key and deck viewer via `ChoiceOverlay`, `StatChip`, `CortexPips` and the Clinic result panel), `visible_state_adapter.gd` (`pile_models(…, "run")`, SENTRY / CENTRAL INTELLIGENCE in the place line), `choice_overlay.gd` (up to 10 cards a row for a whole deck), `map003_generator.py` (`gen6`, `v6_check`, `v6_json`), `export_maps.py` (exports V6), `game.gd` (Node grid column, EASTER EGG Node and `claim_easter_egg`, EASTER EGG always visible, SENTRY reward note), `node_map_screen.gd` (grid-column layout, wording, EASTER EGG pin), `node_room_screen.gd` and `main.gd` (EASTER EGG room), `encounter.gd` (legacy tier line). Core Rules §8.3 and §10.1, UI Bible, HANDOFF updated. The map file is not regenerated yet (that runs the generator). Interpretations to confirm: Master Design.
+
+## 2026-11-29 — HEARTH-001 built; Playtest 15 Uplink and map work tested (Claude Code)
+
+Designer brief: THE HEARTH replaces the row-16 stand-in (Master Design HEARTH-001). Built: `ice.gd` (SMART SPEAKER, THERMOSTAT, THE HEARTH; `IceDB.BOSS`, `BOSS_VICTORY_CRED`; boss reserve 80), `game.gd` (one-layer boss Node; GUARD: `_link_guards`, `guard_for`, `guard_live`, `_guard_check`, `_inert`; every break path stops on a fatal GUARD hit; BREACH heal; `_central_rewards`, `_payload_offer`, `choose_payload`, PAYLOAD phase; barcode moved from BREACH to survived completion; completion runs once), presentation (`visible_state_adapter.gd` GUARD rules and link badges, `ice_key.gd` shield glyph and link badge, `ice_encounter_sandbox.gd` GUARD hit / heal rising feedback, `main.gd` payload screen). Found and fixed while testing: a repeated completion call re-rolled the card reward and could pay the clean-Node bonus twice.
+
+The designer's brief asked for the required checks, so the UPLINK-UI-001 / MAP-004 / MAP-UI-002 / EASTER-EGG-001 work (coded untested earlier today) was tested with it: maps regenerated with `gen6` (50 of 50 generated maps pass `v6_check`; 20 exported). Tests updated for the new boss and map: `test_map_tier`, `test_uplink_map`, `test_map_uplink_ui` (EASTER EGG visible from the start), `memory_lane_fixture.gd` (map 0's Sentry is now r9n3), `test_arch_v2_ice` (copy guard exempts the MAP-UI-002 "SENTRY" label only; conflict with NAME-001 flagged in Master Design).
+
+Results: all 31 headless test scripts in the CI list pass with no script errors (e.g. `test_game` 449/0, parity 4531/0, `test_spec_hearth` 125/0, `test_spec_memory_lane` 247/0, `test_map_tier` 247/0, `test_uplink_map` 341/0); Python: card validation, generated docs, map export check, 88 unit tests OK; `shot_hearth` 4 written, 0 failures. Playtest (`playtest_hearth.gd`, fixture `hearth_fixture.gd`, seeds 9201–9206): RUSH clears in 4 turns taking one GUARD hit (−3 VITAE); SAFE in 5–6 with none; TRACE in 6–8, lowest VITAE before the heal (8–14); all 18 runs clear, +100 victory CRED each. Gaps and interpretations: HANDOFF (HEARTH-001).
+

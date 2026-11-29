@@ -545,9 +545,9 @@ func refresh() -> void:
 		_show_inspect("")
 
 	var map_active := use_v2 and g.phase == "MAP" and g.map_seed >= 0
-	var uplink_active := g.phase == "UPLINK" or g.phase == "NODE_ROOM"
+	var uplink_active := g.phase in ["UPLINK", "NODE_ROOM", "EASTER_EGG"]   # EASTER-EGG-001: the room screen
 	_show_screens(map_active, uplink_active)
-	var friendly_active := not g.enc.is_empty() and g.phase not in ["SELECT", "MAP", "SAFEHOUSE", "DEAD", "SLICE_DONE", "UPLINK", "NODE_ROOM"]
+	var friendly_active := not g.enc.is_empty() and g.phase not in ["SELECT", "MAP", "SAFEHOUSE", "DEAD", "SLICE_DONE", "UPLINK", "NODE_ROOM", "EASTER_EGG"]
 	var v2_active := friendly_active and v2 != null
 	if not v2_active:
 		_detect_tumbles()
@@ -601,11 +601,15 @@ func _show_screens(map_active: bool, uplink_active: bool) -> void:
 	if map_active and node_map == null:
 		node_map = NodeMapScreen.new(); node_map.name = "NodeMap"; add_child(node_map); move_child(node_map, overlay.get_index())
 		node_map.node_chosen.connect(func(idx): g.enter_node(idx); refresh())
-	var room_active := uplink_active and g.phase == "NODE_ROOM"
+	var room_active := uplink_active and g.phase in ["NODE_ROOM", "EASTER_EGG"]
 	uplink_active = uplink_active and g.phase == "UPLINK"
 	if room_active and node_room == null:
 		node_room = NodeRoomScreen.new(); node_room.name = "NodeRoom"; add_child(node_room); move_child(node_room, overlay.get_index())
-		node_room.leave_requested.connect(func(): g.leave_room(); refresh())
+		node_room.leave_requested.connect(func():
+			if g.phase == "EASTER_EGG": g.claim_easter_egg()   # nothing left to give: CONTINUE
+			else: g.leave_room()
+			refresh())
+		node_room.claim_requested.connect(func(): g.claim_easter_egg(); refresh())
 	if node_room:
 		node_room.visible = room_active
 		if room_active: node_room.attach(g)
@@ -1551,6 +1555,7 @@ func _build_overlay() -> void:
 				"field_kit": _overlay_options("FIELD KIT", "Choose a PROGRAM from your draw pile.", g.pending.options, g.draw_pile, func(u): g.choose(u); refresh())
 				"cache": _overlay_options(g.pending.get("title", "DEAD AIR"), g.pending.get("description", "Choose a card to CACHE: it stays in your hand at the end of your turn."), g.pending.options, g.hand, func(u): g.choose(u); refresh())
 		"DEEPER": _overlay_deeper()
+		"PAYLOAD": _overlay_payload()
 		"REWARD": _overlay_reward()
 		"SAFEHOUSE", "DEAD_DROP": _overlay_safehouse()
 		"SLICE_DONE": _overlay_end("SLICE COMPLETE", "You made it through HALCYON's first rows.\nVITAE %d · CRED %d · TRACE %d · strikes %d · deck %d cards" % [g.vitae, g.cred, g.trace, g.strikes, g.run_deck.size()])
@@ -1692,6 +1697,31 @@ func _overlay_deeper() -> void:
 	h.add_child(b)
 	v.add_child(h)
 	v.add_child(_lbl("VITAE %d · TRACE %d / 40 · CRED %d" % [g.vitae, g.trace, g.cred], 14, DIM))
+
+## HEARTH-001 (Core Rules §10.2): the Central Node's payload, an encrypted data core: choose 1 of 3 Ghostware, active at once.
+func _overlay_payload() -> void:
+	var v := _dim_box("PAYLOAD · ENCRYPTED DATA CORE", "Choose 1 Ghostware. It is active at once, for the rest of the run.\n" + g.reward_note, 1100)
+	var row := HBoxContainer.new(); row.name = "PayloadRow"
+	row.add_theme_constant_override("separation", 18)
+	v.add_child(row)
+	for id in g.payload_options:
+		var d: Dictionary = CardDB.GHOSTWARE[id]
+		var col := VBoxContainer.new(); col.custom_minimum_size = Vector2(320, 0)
+		row.add_child(col)
+		var art := "res://assets/concept/ghostware/GW_%s.png" % id
+		var t := TextureRect.new(); t.custom_minimum_size = Vector2(120, 120)   # the same box with or without art, so columns align
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		if ResourceLoader.exists(art): t.texture = load(art)
+		col.add_child(t)
+		col.add_child(_lbl(String(d.name), 20, Color("#ffd27a")))
+		col.add_child(_lbl(("%s GHOSTWARE" % String(d.get("set", ""))) if String(d.get("set", "")) != "GENERAL" else "GENERAL GHOSTWARE", 12, DIM))
+		var txt := _lbl(String(d.get("text", "")), 13, TEXT); txt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; txt.custom_minimum_size = Vector2(300, 0)
+		col.add_child(txt)
+		var b := Button.new(); b.name = "Payload_" + String(id); b.text = "TAKE"; b.custom_minimum_size = Vector2(200, 48)
+		var gid: String = id
+		b.pressed.connect(func(): g.choose_payload(gid); refresh())
+		col.add_child(b)
+	v.add_child(_lbl("VITAE %d / %d · TRACE %d · CRED %d" % [g.vitae, g.max_vitae, g.trace, g.cred], 14, DIM))
 
 func _overlay_reward() -> void:
 	var odds := g.reward_odds(g.layers_cleared)

@@ -33,7 +33,7 @@ const CAP_TINT_AT := [Vector2(100, 310), Vector2(140, 310)]
 const GHOST_ROW := Rect2(792, 818, 252, 92)          ## lower right, under the CAPS
 const REGISTER := Rect2(1092, 440, 222, 176)         ## the painted cash register
 const CLINIC := Rect2(1336, 60, 250, 530)            ## the painted security grille
-const LEDGER := Rect2(452, 920, 320, 56)             ## CRED and deck, on the floor edge
+const LEDGER := Rect2(452, 920, 880, 56)             ## CRED, deck and the Rustler's stats, on the floor edge (UPLINK-UI-001)
 const LEAVE := Rect2(1352, 920, 200, 56)
 
 const ENAMEL := Color("#3E5A46")
@@ -54,6 +54,9 @@ var ghost_slots: Array = []     # GhostSlot
 var register: RegisterSpot
 var cred_label: Label
 var deck_label: Label
+var deck_button: Button         # UPLINK-UI-001 (1): opens the whole deck, card by card
+var stats: Array = []           # UPLINK-UI-001 (2): StatChip, VITAE · TRACE · CORTEX
+var deck_view: ChoiceOverlay
 var dialog: PanelContainer
 var flash_t := 0.0
 
@@ -78,7 +81,11 @@ func _ready() -> void:
 	_build_ledger()
 	inspector = KeyInspector.new(); inspector.name = "Inspector"; add_child(inspector)
 	for cv in card_views: cv.inspector = inspector
-	for s in cap_slots + ghost_slots: s.inspector = inspector
+	for s in cap_slots + ghost_slots + stats: s.inspector = inspector
+	# UPLINK-UI-001 (1): the deck viewer (the encounter's pile viewer, view only); hover a card for the full card.
+	deck_view = ChoiceOverlay.new(); deck_view.name = "DeckView"; deck_view.size = REF; deck_view.inspector = inspector
+	deck_view.secondary.connect(func(_i): deck_view.open({}))
+	stage.add_child(deck_view)
 	clinic.inspector = inspector
 	get_viewport().size_changed.connect(_fit)
 	_fit()
@@ -164,7 +171,18 @@ func _build_ledger() -> void:
 	box.add_theme_stylebox_override("panel", sb)
 	var row := HBoxContainer.new(); row.add_theme_constant_override("separation", 22); box.add_child(row)
 	cred_label = _readout(VasTokens.AMBER); row.add_child(cred_label)
-	deck_label = _readout(VasTokens.IVORY); row.add_child(deck_label)
+	# UPLINK-UI-001 (1): DECK is a button: it opens every card in the deck. deck_label keeps the count.
+	deck_button = _styled(Button.new(), 20); deck_button.name = "Deck"; deck_button.flat = false
+	deck_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	deck_button.tooltip_text = ""
+	deck_button.pressed.connect(open_deck)
+	row.add_child(deck_button)
+	deck_label = _readout(VasTokens.IVORY); deck_label.visible = false; row.add_child(deck_label)
+	# UPLINK-UI-001 (2): the Rustler's stats, icon and number; hover explains.
+	for spec in [["VITAE", "ICON_VITAE", Color("#FF6B6B")], ["TRACE", "ICON_TRACE_LIGHT", VasTokens.AMBER], ["CORTEX", "ICON_CORTEX_LIGHT", Color("#B98CFF")]]:
+		var chip := StatChip.new(); chip.name = "Stat" + String(spec[0]); chip.kind = spec[0]; chip.icon = IceKey.art(spec[1]); chip.tint = spec[2]
+		chip.custom_minimum_size = Vector2(150 if spec[0] == "VITAE" else 118, 40); chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(chip); stats.append(chip)
 	stage.add_child(box)
 	var leave := _styled(Button.new(), 26); leave.name = "Leave"; leave.text = "LEAVE"; leave.position = LEAVE.position; leave.size = LEAVE.size
 	leave.pressed.connect(func(): leave_requested.emit())
@@ -220,6 +238,17 @@ func refresh() -> void:
 		ghost_slots[k].set_offer(v.ghostware[k] if k < v.ghostware.size() else {}, game.cred)
 	cred_label.text = "CRED %d" % game.cred
 	deck_label.text = "DECK %d" % game.run_deck.size()
+	deck_button.text = "DECK %d" % game.run_deck.size()
+	for chip in stats: chip.set_game(game)
+
+## UPLINK-UI-001 (1): every card in the run deck, sorted by name; hover or focus a card to read it in full.
+func open_deck() -> void:
+	if game == null: return
+	var models := VisibleStateAdapter.pile_models(game, "run")
+	inspector.close()
+	deck_view.open({"kind": "view_run_deck", "view": true, "title": "DECK · %d" % models.size(),
+		"text": "Every card in your deck, sorted by name. Hover a card to read it." if not models.is_empty() else "Empty.",
+		"cards": models, "secondary": {"label": "Close", "intent": "close"}})
 
 func _process(delta: float) -> void:
 	if flash_t > 0.0:
@@ -301,24 +330,39 @@ func _open_replace(k: int) -> void:
 	_button(v, "CANCEL", _close_dialog)
 
 ## The Clinic (Core Rules §8.3): CORTEX only, quantity chosen, price shown, confirmed.
+## UPLINK-UI-001 (3): CORTEX shows as icons: before, the counters you have with the ones you're about to remove marked;
+## after, the removed ones stay visible, struck out, beside the ones you still carry.
 func _open_clinic() -> void:
 	if game == null or game.uplink == null: return
 	var v := _dialog("CLINIC")
+	var pips := CortexPips.new(); pips.name = "CortexPips"; pips.custom_minimum_size = Vector2(520, 64); v.add_child(pips)
 	var info := Label.new(); info.add_theme_color_override("font_color", VasTokens.IVORY); v.add_child(info)
 	var n := [mini(1, game.cortex)]
 	var row := HBoxContainer.new(); row.add_theme_constant_override("separation", 10); v.add_child(row)
 	var confirm: Button
 	var redraw := func():
-		info.text = "CORTEX counters: %d.  Remove %d for %d CRED." % [game.cortex, n[0], game.uplink.clinic_price(n[0])] if game.cortex > 0 else "No CORTEX to remove."
+		pips.set_state(game.cortex, n[0], false)
+		info.text = "You have %d CORTEX.  Remove %d for %d CRED: you'll have %d." % [game.cortex, n[0], game.uplink.clinic_price(n[0]), game.cortex - n[0]] if game.cortex > 0 else "You have no CORTEX to remove."
 		if confirm: confirm.disabled = not game.uplink.can_clinic(n[0])
 	_button(row, "−", func(): n[0] = maxi(1, n[0] - 1); redraw.call())
 	_button(row, "+", func(): n[0] = mini(game.cortex, n[0] + 1); redraw.call())
 	confirm = _button(row, "REMOVE", func():
+		var before: int = game.cortex
 		var p: int = game.uplink.clinic_price(n[0])
-		if game.uplink.clinic(n[0]): _rung(p)
-		_close_dialog())
+		if not game.uplink.clinic(n[0]): return
+		_rung(p)
+		_clinic_done(before, before - game.cortex))
 	_button(row, "CANCEL", _close_dialog)
 	redraw.call()
+
+## UPLINK-UI-001 (3): the result: the removed counters shown struck out next to what's left.
+func _clinic_done(before: int, removed: int) -> void:
+	var v := _dialog("CLINIC")
+	var pips := CortexPips.new(); pips.name = "CortexPips"; pips.custom_minimum_size = Vector2(520, 64); v.add_child(pips)
+	pips.set_state(before, removed, true)
+	var info := Label.new(); info.add_theme_color_override("font_color", VasTokens.IVORY); v.add_child(info)
+	info.text = "Removed %d CORTEX.  You had %d; you now have %d." % [removed, before, before - removed]
+	_button(v, "DONE", _close_dialog)
 
 # ----- room parts
 
@@ -392,6 +436,7 @@ class GhostSlot extends HudWidgets.Explained:
 	var offer: Dictionary = {}
 	var affordable := false
 	var tex: Texture2D
+	var tag_text := ""   # EASTER-EGG-001: the gift's tag ("TAKE") instead of a price
 	func set_offer(o: Dictionary, cred: int = 0) -> void:
 		offer = o
 		affordable = not o.is_empty() and not o.sold and cred >= int(o.price)
@@ -436,7 +481,7 @@ class GhostSlot extends HudWidgets.Explained:
 			draw_string(f, c + Vector2(-tw / 2.0, px * 0.36), ini, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color(VasTokens.IVORY, 0.4 if offer.get("sold", false) else 0.95))
 		draw_arc(c, inner, 0, TAU, 48, Color(UplinkRoom.TARNISH, 0.8), 2.0, true)
 		if not offer.is_empty():
-			var t := "SOLD" if offer.sold else "%d CRED" % int(offer.price)
+			var t := tag_text if tag_text != "" else ("SOLD" if offer.sold else "%d CRED" % int(offer.price))
 			var f := VasTokens.FONT_PLAQUE
 			var tw := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 			var tag := Rect2(Vector2((size.x - tw) / 2.0 - 6, size.y - 22), Vector2(tw + 12, 20))
@@ -480,3 +525,58 @@ class ClinicSpot extends HudWidgets.Explained:
 		draw_rect(Rect2(p.position + Vector2((p.size.x - arm) / 2.0, p.size.y * 0.16), Vector2(arm, p.size.y * 0.68)), col)
 		draw_rect(Rect2(p.position + Vector2(p.size.x * 0.16, (p.size.y - arm) / 2.0), Vector2(p.size.x * 0.68, arm)), col)
 		focus_ring()
+
+## UPLINK-UI-001 (2): one of the Rustler's stats in the ledger: icon and number; hover/focus explains it.
+class StatChip extends HudWidgets.Explained:
+	var kind := ""
+	var icon: Texture2D
+	var tint := Color.WHITE
+	var text := ""
+	func set_game(g: Game) -> void:
+		match kind:
+			"VITAE":
+				text = "%d/%d" % [g.vitae, g.max_vitae]
+				title = "VITAE %d of %d" % [g.vitae, g.max_vitae]; lines = ["Your health. At 0 the run ends. The SAFEHOUSE restores it (Core Rules §8.3)."]
+			"TRACE":
+				text = str(g.trace)
+				title = "TRACE %d" % g.trace; lines = ["How closely the corporation is watching you. The DEAD DROP lowers it (Core Rules §8.3)."]
+			"CORTEX":
+				text = str(g.cortex)
+				title = "CORTEX %d" % g.cortex; lines = ["Each CORTEX counter draws you one card fewer. The Clinic here removes it."]
+		queue_redraw()
+	func _draw() -> void:
+		var r := Rect2(Vector2.ZERO, size)
+		draw_rect(r, Color("#14100C"))
+		draw_rect(r, Color(tint, 0.7), false, 2.0)
+		var g := size.y * 0.7
+		if icon: draw_texture_rect(icon, Rect2(Vector2(6, (size.y - g) / 2.0), Vector2(g, g)), false, tint)
+		var f := VasTokens.FONT_READOUT
+		var px := int(size.y * 0.55)
+		draw_string(f, Vector2(g + 12, size.y / 2.0 + px * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, VasTokens.IVORY)
+		focus_ring()
+
+## UPLINK-UI-001 (3): CORTEX counters as icons. `marked` of them (the last ones) are the ones being removed: before
+## the purchase they're outlined in red; after it (done) they stay in place, faded and struck out.
+class CortexPips extends Control:
+	var total := 0
+	var marked := 0
+	var done := false
+	func set_state(t: int, m: int, d: bool) -> void:
+		total = t; marked = m; done = d
+		queue_redraw()
+	func _draw() -> void:
+		var ico: Texture2D = IceKey.art("ICON_CORTEX_LIGHT")
+		var violet := Color("#B98CFF")
+		var s := minf(size.y - 8.0, 52.0)
+		if total > 8: s = minf(s, (size.x - 8.0) / total - 6.0)
+		for k in total:
+			var r := Rect2(Vector2(4 + k * (s + 6), (size.y - s) / 2.0), Vector2(s, s))
+			var gone := k >= total - marked
+			if gone and done:
+				if ico: draw_texture_rect(ico, r, false, Color(violet, 0.25))
+				draw_line(r.position, r.end, Color("#FF5A4A"), 3.0)
+				draw_line(Vector2(r.end.x, r.position.y), Vector2(r.position.x, r.end.y), Color("#FF5A4A"), 3.0)
+			else:
+				if ico: draw_texture_rect(ico, r, false, violet)
+				if gone: draw_rect(r.grow(2), Color("#FF5A4A"), false, 2.0)
+

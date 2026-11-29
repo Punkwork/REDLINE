@@ -120,7 +120,8 @@ func placement() -> void:
 				if row == 1:
 					if not (n.get("opening", false) or n.name == "COOKIE BANNER") or n.layers.size() != 1: wrong.append("%d opening" % row)
 				elif row == 16:
-					if not n.get("central", false) or n.layers.size() != 3: wrong.append("16 boss")
+					# HEARTH-001: THE HEARTH, one layer of three ICE (was a 3-layer stand-in)
+					if not n.get("central", false) or n.layers.size() != 1 or ids != ["SMART_SPEAKER", "THERMOSTAT", "THE_HEARTH"]: wrong.append("16 boss")
 				elif n.get("miniboss", false):
 					if row != 9: wrong.append("%d miniboss" % row)
 				elif row <= 8:
@@ -255,7 +256,8 @@ func reserves() -> void:
 					spread[v] = true
 					var ok := true
 					if ri == 0: ok = v == 23
-					elif n.get("central", false) or n.get("miniboss", false): ok = in_range(v, 53.0 / count)
+					elif n.get("central", false): ok = in_range(v, 80.0)   # HEARTH-001: one layer, base 80
+					elif n.get("miniboss", false): ok = in_range(v, 53.0 / count)
 					elif n.get("tier", "") == "T2": ok = in_range(v, [23, 30][li])
 					else: ok = in_range(v, [15, 23][li])
 					if not ok: wrong.append("map %d row %d %s layer %d: %d" % [k, ri + 1, n.id, li + 1, v])

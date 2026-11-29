@@ -128,6 +128,25 @@ static func key_model(game: Game, ctrl: EncounterController, i: int, s: int, ord
 		words.append(effect_text(e))
 		rules.append({"kind": String(e.k), "text": effect_rule(e)})
 	m.title = " + ".join(words)
+	# HEARTH-001 / GUARD-001: the GUARD key and the key it protects. While the protected key is concealed, GUARD says only
+	# that it protects a concealed key; once revealed, both keys show the link (badge) and name each other.
+	for source in d.subs[s]:
+		if source.k != "GUARD": continue
+		var target: Dictionary = ice.get("guard", {}).get(s, {})
+		var hit := int(game.effect_value(ice, {"k": "PULP", "v": int(source.v)}).v)
+		var tname := String(game.ice_definition(target).name) if not target.is_empty() else "another ICE"
+		var tsub := int(source.link_sub)
+		var shown: bool = not target.is_empty() and (target.seen[tsub] or target.broken[tsub])
+		rules = [{"kind": "GUARD", "text": ("GUARD %d: protects %s's key S%d. Breaking that key while this GUARD is active and unbroken costs PULP %d at once (SHIELD first). Break this key first to disarm it. It never fires on its own." % [int(source.v), tname, tsub + 1, hit]) if shown
+			else ("GUARD %d: protects a concealed key on %s. Breaking that key while this GUARD is active and unbroken costs PULP %d at once (SHIELD first). Break this key first to disarm it. It never fires on its own." % [int(source.v), tname, hit])}]
+		if not mini and shown and m.badge == "": m.badge = "link"
+	var gd := game.guard_for(ice, s)
+	if not gd.is_empty() and (ice.seen[s] or ice.broken[s]):
+		var ghit := int(game.effect_value(gd.ice, {"k": "PULP", "v": int(gd.e.v)}).v)
+		var live := game.guard_live(gd)
+		rules.append({"kind": "GUARD", "text": ("GUARDED by %s (S%d): breaking this key now costs PULP %d at once. Break the GUARD first to avoid it." % [String(game.ice_definition(gd.ice).name), gd.sub + 1, ghit]) if live
+			else "GUARD disarmed: breaking this key costs nothing extra."})
+		if not mini and live: m.badge = "link"
 	m.rules = rules
 	return m
 
@@ -150,7 +169,7 @@ static func response_model(game: Game, ctrl: EncounterController) -> Array:
 	else:
 		var breached: bool = game.enc.get("breached", false)
 		for st in game.response_preview():
-			if st.skipped: continue
+			if st.skipped or game._inert(st.effects): continue   # HEARTH-001: GUARD never fires in a response
 			# After a BREACH the rail previews the parting shot: no DEADLOCKs, no hidden steps (BREACH-001).
 			if breached and (st.hidden or game._has_deadlock(st.effects)): continue
 			steps.append({"ref": game.enc.ice[st.ice], "sub": st.sub, "done": false})
@@ -211,6 +230,7 @@ static func effect_word(e: Dictionary) -> String:
 			for rider in e.get("then", []): w += " ▸ " + effect_word(rider)
 			return w
 		"HARDEN": return "HARDEN +%d STR" % e.v
+		"GUARD": return "GUARD %d" % e.v
 		"RETALIATE": return "RETALIATE %d · PULP %d" % [e.v, int(e.get("dmg", 0))]
 		_: return "%s %d" % [e.k, e.get("v", 0)]
 
@@ -320,6 +340,8 @@ static func _ghost(n: String, text: String, origin: bool) -> Dictionary:
 static func place_line(game: Game) -> String:
 	var n: Dictionary = game.node
 	var tier := String(n.get("tier", "T1")).replace("T", "TIER ")
+	if n.get("miniboss", false): tier = "SENTRY"                    # MAP-UI-002: no Mini-Boss / boss language on screen
+	elif n.get("central", false): tier = "CENTRAL INTELLIGENCE"
 	var layers: Array = n.get("layers", [])
 	var lay := " · LAYER %d / %d" % [game.layer + 1, layers.size()] if layers.size() > 0 else ""
 	return "%s · %s · NODE %s %s%s" % [game.corporation, tier, String(n.get("id", "?")), String(n.get("name", "")), lay]
@@ -353,8 +375,9 @@ static func ledger(game: Game) -> Dictionary:
 ## C09: a pile to view. The draw pile is shown sorted by name so its order is never disclosed;
 ## discard and burned show in the order they arrived (newest last).
 static func pile_models(game: Game, pile: String) -> Array:
-	var src: Array = {"deck": game.draw_pile, "discard": game.discard, "burned": game.burned}.get(pile, [])
+	# UPLINK-UI-001 (1): "run" is the whole run deck (the Uplink's deck viewer).
+	var src: Array = {"deck": game.draw_pile, "discard": game.discard, "burned": game.burned, "run": game.run_deck}.get(pile, [])
 	var out := src.map(func(c): return card_model(game, c, "pile"))
-	if pile == "deck": out.sort_custom(func(a, b): return String(a.name) < String(b.name))
+	if pile == "deck" or pile == "run": out.sort_custom(func(a, b): return String(a.name) < String(b.name))
 	return out
 
