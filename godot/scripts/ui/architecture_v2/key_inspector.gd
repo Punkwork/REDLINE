@@ -104,6 +104,7 @@ func show_card(card: CardView) -> void:
 		var costs := "%d BW" % int(m.get("bw", 0))
 		if int(m.get("cred", 0)) > 0: costs += "  ·  %d CRED" % int(m.cred)
 		if int(m.get("trace", 0)) > 0: costs += "  ·  +%d TRACE" % int(m.trace)
+		if int(m.get("ram", 0)) > 0: costs += "  ·  %d RAM" % int(m.ram)   # RAM-UI-001
 		var notes := []
 		if bool(m.get("cached", false)):
 			var turns := int(m.get("cache_turns", 0))

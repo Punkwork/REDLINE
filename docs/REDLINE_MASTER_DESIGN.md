@@ -4210,3 +4210,6 @@ Asked about details, the designer chose: recharge periods **fixed per ICE** (sam
 
 **ICE-TYPE-002 FORTRESS revision APPROVED (designer 2026-11-29):** "2-3 subroutines, deadlock counts, leave memory lane for now." Built with the proposal's STR values as playtest values (HANDOFF; ICE Corp 1 Later amendments). SMART LOCK, which had one compound subroutine (PULP 4 + DEADLOCK), was split into two to meet the 2–3 rule (interpretation to confirm).
 
+## RAM-UI-001 — PROGRAM RAM on the card and in the inspector (designer, 2026-11-29)
+
+**Designer** (Playtest 15): "I noticed that on the program Cards and hover menu the RAM is not visible. The ram should be visible on both the card and the hover menu." **APPROVED (direction):** a card's RAM requirement shows on the Architecture V2 card face and in the shared hover inspector. The prototype card showed it (`godot/scripts/ui/main.gd`); the V2 card and inspector had dropped it. Presentation: UI Bible §2b note. RAM values stay in the card records (`godot/data/cards.json`); no rules change. *Interpretations to confirm (HANDOFF):* a teal RAM chip (the HUD RAM meter's colour) with the number inside, beside the BW medallion and after any CRED chip; shown only when RAM is above 0, so RAM-granting HARDWARE (RAM UPGRADE, CO-PROCESSOR) and non-PROGRAMs have none; the inspector's cost line reads "1 BW · 1 RAM".

@@ -27,6 +27,7 @@ const INK := Color("#2A1D0E")
 const SUB_INK := Color("#5E4B35")
 const RULES_BG := Color("#FBF3DC")
 const CRED_FACE := Color("#FFD34D")   ## CRED-COST-001: the game's CRED gold (RIcon.COL.CRED)
+const RAM_FACE := Color("#7FE0D0")   ## RAM-UI-001: the HUD RAM meter's teal
 const DIM := 0.55   ## how dark an unplayable card gets (ARCH-V2-006l)
 const TAG_COLORS := {"EXPLOIT": Color("#C8452F"), "CLOAK": Color("#7C4BA0"), "ICEPICK": Color("#3E8E5A"),
 	"EXTRACTOR": Color("#C9861E"), "VIRUS": Color("#7A9A2A"), "HARDWARE": Color("#5E6E7A"), "DEFENSE": Color("#D89A2A")}
@@ -123,6 +124,14 @@ func _release() -> void:
 	if is_instance_valid(inspector): inspector.close(self)
 	queue_redraw()
 
+## RAM-UI-001: the HUD's RAM chip glyph (a die with pins), small, in ink, at the chip's lower right.
+func _ram_glyph(c: Vector2, s: float) -> void:
+	draw_rect(Rect2(c - Vector2(s, s), Vector2(s, s) * 2.0), INK)
+	draw_rect(Rect2(c - Vector2(s, s) * 0.45, Vector2(s, s) * 0.9), RAM_FACE)
+	for o in [-s * 0.5, s * 0.5]:
+		draw_line(c + Vector2(o, -s * 1.5), c + Vector2(o, -s), INK, maxf(1.0, s * 0.35))
+		draw_line(c + Vector2(o, s), c + Vector2(o, s * 1.5), INK, maxf(1.0, s * 0.35))
+
 func _rr(r: Rect2, col: Color, radius: float, border := Color.TRANSPARENT, bw := 0.0) -> void:
 	var sb := StyleBoxFlat.new(); sb.bg_color = col; sb.set_corner_radius_all(int(radius)); sb.anti_aliasing = true
 	if bw > 0.0: sb.border_color = border; sb.set_border_width_all(maxi(1, int(bw)))
@@ -184,6 +193,17 @@ func _draw() -> void:
 		draw_string(cf, gc + Vector2(-cf.get_string_size(ct, HORIZONTAL_ALIGNMENT_LEFT, -1, cpx).x / 2.0, cpx * 0.36), ct, HORIZONTAL_ALIGNMENT_LEFT, -1, cpx, INK)
 		var cred_ico: Texture2D = V2Art.tex("icons/V2_ICON_CRED_LIGHT.png", 32)
 		if cred_ico: draw_texture_rect(cred_ico, Rect2(gc + Vector2(7, 5) * k, Vector2(10, 10) * k), false, INK)
+	# RAM-UI-001 (designer 2026-11-29: "The ram should be visible on both the card and the hover menu"): a teal
+	# RAM chip with the number inside, after the BW medallion (and the CRED chip), on cards that take RAM.
+	var ram := int(model.get("ram", 0))
+	if ram > 0:
+		var rc := mc + Vector2(30 if cred <= 0 else 60, 0) * k
+		draw_circle(rc + Vector2(0, 1.5) * k, 14 * k, Color(0, 0, 0, 0.35))
+		draw_circle(rc, 14 * k, Color("#151515"))
+		draw_circle(rc, 11.5 * k, RAM_FACE)
+		var rt := str(ram)
+		draw_string(cf, rc + Vector2(-cf.get_string_size(rt, HORIZONTAL_ALIGNMENT_LEFT, -1, cpx).x / 2.0, cpx * 0.36), rt, HORIZONTAL_ALIGNMENT_LEFT, -1, cpx, INK)
+		_ram_glyph(rc + Vector2(12, 10) * k, 3.2 * k)
 	# Name and type line, left-aligned.
 	var nf := VasTokens.FONT_PLAQUE
 	var name := String(model.get("name", "")).to_upper()

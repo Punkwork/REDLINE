@@ -199,7 +199,7 @@ static func inspector_model(id: String, records: Dictionary = {}) -> Dictionary:
 		"classification": " · ".join([String(d.get("type", ""))] + tags.map(func(t): return String(t) + (" (%s)" % it if String(t) == "ICEPICK" and it != "" else ""))),
 		"itype": it,
 		"type": String(d.get("type", "")), "tags": tags,
-		"costs": {"bw": int(d.get("bw", 0)), "cred": int(d.get("cred_cost", 0)), "trace": int(d.get("trace_cost", 0))},
+		"costs": {"bw": int(d.get("bw", 0)), "cred": int(d.get("cred_cost", 0)), "trace": int(d.get("trace_cost", 0)), "ram": int(d.get("ram", 0))},
 		"rules": rules_text(id, records) if (records.has(id) or RECORDS.has(id)) else String(d.get("text", "")), "flavour": String(d.get("flavor", "")),
 		"art": art_path(id)}
 

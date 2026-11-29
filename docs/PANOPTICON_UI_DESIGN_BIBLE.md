@@ -143,6 +143,7 @@ UI-INSPECTOR-001 and ICE inspectors use T1–T5 as applicable; node classificati
 - **CORTEX readout (CORTEX-UI-001):** a violet-framed readout just right of the meter rack, level with VITAE: brain glyph and the CORTEX counter count, always shown; hover explains the −DRAW. When the next response can deal CORTEX, a dashed-frame "+N" beside incoming PULP (like MEMORY's SHIELD forecast beside SHIELD).
 - **RECHARGING (RECHARGE-001):** while an ICE recharges during a Corporation Response, a "RECHARGING" plate shows over its portrait, above the status strip, clear of keys and plates. No countdown and no warning beforehand.
 - **Icepick type (ICEPICK-TYPE-001):** an Icepick's type line names the ICE type it breaks: "PROGRAM · ICEPICK (TUMBLER)", "(ANY)" for any-type picks, on the card face, the reward card and the inspector.
+- **RAM (RAM-UI-001):** a card that takes RAM shows it on the card face as a teal chip (the HUD RAM meter's colour) with the number inside, beside the BW medallion (after any CRED chip), and in the inspector's cost line ("1 BW · 1 RAM"). No chip at 0 RAM.
 - **DEADLOCK (DEADLOCK-CALLS-HOME-001):** the key's rule line says it calls home and shows the next call's TRACE; the incoming TRACE forecast includes it.
 
 ## 2c. HALCYON encounter reveals (HALCYON-REVEAL-001, designer brief 2026-11-29; BUILT, review pending)

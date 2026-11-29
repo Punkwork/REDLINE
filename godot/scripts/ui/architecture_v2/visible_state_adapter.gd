@@ -259,6 +259,7 @@ static func card_model(game: Game, c: Dictionary, where: String = "hand") -> Dic
 	var play := game.can_play(int(c.uid)) if where == "hand" else {"ok": true, "reason": ""}
 	return {"uid": int(c.uid), "id": id, "name": String(im.name), "type": String(im.type), "classification": String(im.classification),
 		"tags": im.tags, "itype": String(im.get("itype", "")), "bw": int(im.costs.bw), "cred": int(im.costs.cred), "trace": int(im.costs.trace),
+		"ram": int(im.costs.ram),   # RAM-UI-001: a PROGRAM's RAM on the card face and in the inspector
 		"text": game.card_text(id) if game.has_method("card_text") else String(im.rules),
 		"target": bool(game.play_def(id).get("target", false)), "playable": bool(play.get("ok", false)), "reason": String(play.get("reason", "")),
 		"art": String(im.art),
