@@ -180,3 +180,33 @@ Retain the proposed agenda's owners, dependencies, blockers and decision gates. 
 ## 2026-11-28 — Designer-authorized agenda amendment (2026-11-27)
 
 OPS-001: All six confirmed priorities retain their existing rank. Under priority 6, remove UI-BIBLE-001 / DOCS-MIG-001 migration revalidation from outstanding work. Master Design records the designer-approved UI-BIBLE-001 completion and DOCS-MIG-001 gate pass on November 25, including preservation, dependency repair, link validation, tests and retirement evidence. See [completion record](../REDLINE_MASTER_DESIGN.md#ui-bible-001-completion--documentation-migration-gate-passed-docs-mig-001-2026-11-25). This supersedes earlier open-for-review wording. DOCS-MIG-001 remains a standing governance requirement for future migrations; reopen this completed batch only on new evidence of a defect. Other priority 6 tasks and all existing authorization gates remain unchanged. Recorded evidence reviewed; original tests not rerun. No implementation or issue closure authorized.
+
+
+## 2026-11-29 — Proposed next working day agenda (review 2026-11-28)
+
+Pending designer confirmation. [Review evidence](reports/2026-11-28-ChatGPT.md); observed head 16e3c91, PT14 release/tag 18692e2, [CI](https://github.com/Punkwork/REDLINE/actions/runs/46217258950). Later-dated repository records already visible; chronology flagged in report. Preserve confirmed six ranks; update tasks to actual built/accepted state.
+
+| Rank | Canonical work | Proposed owner | Dependencies / blockers / decisions |
+|---|---|---|---|
+| 1 | Representative encounter #21 / RELEASE-002 / PT14-FB-001 | Designer + Claude Code | Validate PT14 Windows and distinguish newer fixes; prioritize stall flaw decision and real THE HEARTH formation authorization; MEMORY LANE human balance, undefined mini-boss CRED. No new cut without approval. |
+| 2 | CSA-05/06/07, STRATEGY-001 #25 | Claude Code + designer | CSA-04 closed; enforce pre-build conformance, independent tests, generated drift and append-only checks; review required-check ruleset and remaining Node consumers; card changes Claude Code only. |
+| 3 | M06 #24 / UI-INSPECTOR-001 / UI-TYPO-002 / HALCYON-REVEAL-001 | Designer + Claude Code | Jost/inspector/event treatments built and implementation choices approved; no redesign. Validate resource feedback coverage and reveal sequencing in play, reward hover/LETHAL fixes; CORTEX forecast proposal requires decision. |
+| 4 | #26 / SYNERGY-PLAYTEST-002 / PROTOCOL-DURATION-001 | Designer + Claude Code | Ten cards and lifecycle built; test acquisition, multi-encounter expiry and replay/loop safety in PT14; CHAIN remains parked. |
+| 5 | Uplink/map #28/#27 / MAP-003a | Designer + Claude Code | Integrated map/Uplink, visibility settled; validate economy and CAP vials, full-rack discard gap; Signal puzzle held; no reopening visibility. |
+| 6 | OPS-001 / #13–20/#22/#23 | ChatGPT review + designer/Claude Code | Reconcile issue evidence and branch ancestry, duplicate MINIBOSS-003 ID, date discrepancy and missing Claude report; UI-BIBLE-001 completed batch per explicit amendment, standing DOCS-MIG-001 gate retained. No issue closure or branch/settings changes. |
+
+No new approvals or implementation authorized. No new final milestone acceptance evidenced. Native issues remain authoritative.
+
+
+## 2026-11-29 — Designer-confirmed agenda (2026-11-28, 22:24 Toronto)
+
+OPS-001 — Designer explicitly confirms the November 29 proposed agenda above, in its proposed order:
+
+1. Representative ICE Encounter
+2. Canonical Source Architecture
+3. Typography and Motion Design System
+4. Protocol and Script playtest development
+5. Uplink and map integration
+6. Repository governance and documentation
+
+Retain the proposed agenda's owners, dependencies, blockers, decision gates and existing holds. This confirmation establishes priority order only; it does not authorize new implementation, card changes, merges, branches, releases, settings changes or issue closures beyond existing authorization. Approved designs remain closed unless explicitly reopened or new playtest evidence warrants designer review. UI-BIBLE-001 completed batch and standing DOCS-MIG-001 gate remain as recorded in the explicit November 28 agenda amendment. All agents use this shared record on architecture-v2 (ARCH-V2-002).
