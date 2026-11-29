@@ -4263,3 +4263,9 @@ Asked about details, the designer chose: recharge periods **fixed per ICE** (sam
 
 *Interpretations to confirm (HANDOFF):* the completion CAP supersedes the CAPTCHA Node's test-only common CAP (CAPS-TEST-001); the Sentry's package CAP is its completion CAP (not two), and it is now weighted too; THE HEARTH's full clear gives the completion CAP as well; ZERO-DAY skips the key choice when only one key can be broken; the 20% CAP drop after BREACH is still not built.
 
+## LOYALTY-AVATAR-001 — LOYALTY PROGRAM avatars (designer, 2026-11-29)
+
+**Designer:** "add loyalty program ICE images to the build". **APPROVED:** three designer avatars for LOYALTY PROGRAM, installed as `avatars/LOYALTY_PROGRAM_{cheery,wary,lethal}.png` (576 px; manifest `godot/assets/architecture_v2/MANIFEST.md`). Presentation only. *Interpretation to confirm:* moods by expression: grinning with the coin = cheery, frowning and pointing = wary, red-screen TV head = lethal.
+
+**Designer confirmation (2026-11-29, same session):** "decision 1-8 are approved": the TRACE-002 and CAPS-002 interpretations are **APPROVED**: (1) the TRACER INSERTED banner, styled like CORP COUNTERMEASURE; (2) TRACE 40 outside an encounter waits and overloads as the next encounter starts; (3) the facade's Mask off look follows a Black ICE in the encounter; (4) MEMORY reads DEAD CODE; (5) SYSTEM RESTORE removes TRACERs too; (6) the completion CAP replaces CAPTCHA's test-only common CAP; (7) the Sentry's package CAP is its completion CAP, and THE HEARTH gives a completion CAP; (8) ZERO-DAY skips the key choice when only one key can be broken.
+
