@@ -89,13 +89,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — UI
 
 LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — EFFECT-REPEAT-001: ECHO approved (ChatGPT); 2026-11-28 — CARD-REVIEW-001: eleven-card consolidated review (ChatGPT); 2026-11-28 — TURN-001: turn sequence traced, Core Rules §4 reconciled (Claude Code).
 
-## 2026-11-28 — CARD-REVIEW-001 tests aligned; CORTEX-001 built (Claude Code)
-
-Commits: `a3627dc` (TURN-001 docs), `939f676` (CARD-REVIEW-001 tests), `3c06ed0` (CORTEX-001).
-
-- **CI was red at `eb3dfc5`** (CARD-REVIEW-001, Punkwork/ChatGPT): the CSA job failed because `cards.json` changed without its tests. `939f676` aligns the tests only, with no engine or data change: OVERCLOCK fires on the fourth card (the engine already reads `nth`), REACTIVE ARMOUR is UNCOMMON, flavour and strategy are content fields, and STACK SMASH and REPRISE are the declared divergent records. **Open (Claude Code, not in this brief):** the CARD-REVIEW-001 engine changes for STACK SMASH (every ICE, no target) and REPRISE (EFFECT-REPEAT-001 ECHO: fresh legal target and mode, BURNED sources ineligible, repeat penalties).
-- **CORTEX-001** (designer-approved 2026-11-28): `add_cortex` discards one random card from the hand per unprevented point and adds one counter. CORTEX BUFFER and FAILSAFE prevention stop both. With too few cards in hand, it discards what's there; there's no overflow. Core Rules §6, the amendment row, the §5.2 table and the "What this replaces" note are updated; Master Design keeps the superseded "counters only" rule as history. The ICE key and legend wording is updated.
-- **Tests:** new `test_spec_cortex` 26/0 (in CI) covers: DRAW before the response; CORTEX hitting the new hand; three points → three discards; randomness; CORTEX BUFFER partial, complete and once per encounter; FAILSAFE; DRAW minimum 1; empty and short hands; no overflow; CACHE; DISCARD after CORTEX; SHIELD/VITAE unaffected; PARTING SHOT and the next encounter's draw. Unchanged: test_game 453/0 (also `SIM=1`), adp 17/0, signal_carbon 682/0, ICE 207/0, coverage 511/0, batch3 125/0, batch4 76/0, app 33/0, csa_cards 548/0, spec PROBE 32/0, BURNED 29/0, PIVOT 54/0, typo 172/0, inspector 59/0, PT13 10/0, CSA-04 47/0, UI-PROTOCOL-001 130/0 and 56/0, Python 84 passed. Parity 3,997/0 over 80 encounters; the action count fell from 3,949 to 3,917 because CORTEX discards now shrink some hands; both paths still agree. Fixtures: `shot_arch_v2_ice` 42, CRED 4/0, `shot_ui_protocol_001` 6, typography 32 PASS.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — CARD-REVIEW-001 tests aligned; CORTEX-001 built (Claude Code).
 
 ## 2026-11-28 — BW-001, BOOST-001, BREACH-001 general; CORTEX-001 CACHE ruling (Claude Code)
 
@@ -340,4 +334,12 @@ RIOT-SELECT-001: designer: "i want to include riot in this next build. This is R
 ## 2026-11-29 — Designer confirmations: RIOT rewards, SENTRY label, interpretations (Claude Code)
 
 Designer: (1) RIOT's own reward cards stay out of the core-loop reward list "not yet"; (2) "SENTRY" on screen only as the Node's label (copy guard as narrowed); (3) the UPLINK-UI-001 / MAP-004 / MAP-UI-002 / EASTER-EGG-001 and HEARTH-001 interpretations are correct. Recorded in Master Design and HANDOFF. No code change.
+
+## 2026-11-29 — ECHO-SELECT-001 coded, untested (Claude Code)
+
+Designer: "Add ECHO deck as well to the Roster of selectable Rustlers. Origin Ghostware is Low Profile." `main.gd` select roster Generalist, ECHO, RIOT (dialog 1500 wide, cards 280 with three); portrait `RUSTLER_ECHO.png` (561 × 701); `test_arch_v2_app` expects three portraits and checks ECHO's and RIOT's hover text. LOW PROFILE was already built (`Game.add_trace`). Per the designer, no tests run and nothing committed yet.
+
+## 2026-11-29 — ECHO-SELECT-001 tested and committed (Claude Code)
+
+Designer: "Go ahead with ECHO-SELECT-001 testing and commit." Import clean; all 31 headless scripts in the CI list pass with no script errors (`test_arch_v2_app` 35/0); `SIM=1` 449/0 and `SIM=1 SIM_ONLY=ECHO` 449/0; Python checks (card validation, generated docs, map export check, Node-authority scan, 88 unit tests) pass; V2 screenshot fixtures in the CI list pass. Select screen captured with three portraits, with ECHO hovered and with the ad: the dialog spans 50–1550 px in a 1600 px window, each card 280 × 400, and every hover text ends inside its card.
 

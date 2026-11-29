@@ -4243,3 +4243,7 @@ Asked about details, the designer chose: recharge periods **fixed per ICE** (sam
 2. HEARTH-001 / MAP-UI-002 conflict: **confirmed**, "SENTRY" is allowed on screen only as the Mini-Boss Node's label; NAME-001's ban on it otherwise stands (the narrowed copy guard in `test_arch_v2_ice.gd`).
 3. The interpretations listed under UPLINK-UI-001 / MAP-004 / MAP-UI-002 / EASTER-EGG-001 and HEARTH-001 are **confirmed** ("correct").
 
+## ECHO-SELECT-001 — ECHO in the next build (designer, 2026-11-29)
+
+**Designer:** "Add ECHO deck as well to the Roster of selectable Rustlers. Origin Ghostware is Low Profile." **APPROVED:** the core-loop build offers ECHO with the designer's portrait (`godot/assets/concept/rustlers/RUSTLER_ECHO.png`), order Generalist, ECHO, RIOT. ECHO's starter (12 cards; every card has art) and ORIGIN, LOW PROFILE (every TRACE gain is 1 less; already built), are unchanged. With three portraits the select dialog widens to 1500 and each card narrows to 280 (presentation; interpretation). As for RIOT, ECHO's own reward cards stay out of the core-loop reward list (`core_pool`), so its Rustler reward slot falls back to a shared card.
+

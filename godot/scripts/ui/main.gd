@@ -1802,7 +1802,11 @@ func _overlay_safehouse() -> void:
 	v.add_child(_carbon_button())
 
 func _overlay_select() -> void:
-	var v := _dim_box("CHOOSE YOUR RUSTLER", "Same stats for all: 30 VITAE, 4 BW, DRAW 6, 4 RAM. They differ by deck and ORIGIN Ghostware.", 1360)
+	# STRIP-001 offered the Generalist only; RIOT-SELECT-001 and ECHO-SELECT-001 (designer 2026-11-29) add RIOT and ECHO.
+	var roster: Array = ["GENERALIST", "ECHO", "RIOT"] if Game.CORE_LOOP else ["GENERALIST", "ECHO", "RIOT", "VECTOR"]
+	# ECHO-SELECT-001: three or more portraits beside the settings column need a wider dialog and narrower cards.
+	var card_w := 320 if roster.size() <= 2 else 280
+	var v := _dim_box("CHOOSE YOUR RUSTLER", "Same stats for all: 30 VITAE, 4 BW, DRAW 6, 4 RAM. They differ by deck and ORIGIN Ghostware.", 1360 if roster.size() <= 2 else 1500)
 	v.add_child(_lbl("HALCYON PLAYTEST 15 · CORE LOOP · " + str(ProjectSettings.get_setting("application/config/version", "")), 12, DIM))
 	# PT14-FB-001 (2): settings (and the ad that knows you) in a column beside the Rustler portraits, not stacked
 	# above and below them: with an ad the stacked screen ran past the bottom of the window.
@@ -1869,11 +1873,10 @@ func _overlay_select() -> void:
 	row.add_theme_constant_override("separation", 14)
 	row.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	body.add_child(row)
-	# STRIP-001: the core-loop build offered the Generalist only; RIOT-SELECT-001 (designer 2026-11-29) adds RIOT.
-	for who in (["GENERALIST", "RIOT"] if Game.CORE_LOOP else ["GENERALIST", "ECHO", "RIOT", "VECTOR"]):
+	for who in roster:
 		var r: Dictionary = CardDB.RUSTLERS[who]
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(320, 300)
+		b.custom_minimum_size = Vector2(card_w, 300)
 		b.clip_text = false
 		var col := VBoxContainer.new()
 		col.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -1887,12 +1890,12 @@ func _overlay_select() -> void:
 		for txt in ["\"%s\"" % r.quote, r.style]:
 			var l := _lbl(txt, 13, TEXT if txt == r.style else DIM)
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD
-			l.custom_minimum_size = Vector2(286, 0)
+			l.custom_minimum_size = Vector2(card_w - 34, 0)
 			col.add_child(l)
 		col.add_child(_lbl("ORIGIN · " + r.origin, 13, RIcon.COL.NULREM))
 		var ot := _lbl(r.origin_text, 12, Color("#a8d8b9"))
 		ot.autowrap_mode = TextServer.AUTOWRAP_WORD
-		ot.custom_minimum_size = Vector2(286, 0)
+		ot.custom_minimum_size = Vector2(card_w - 34, 0)
 		col.add_child(ot)
 		for c in col.get_children():
 			c.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1900,7 +1903,7 @@ func _overlay_select() -> void:
 		# quote, style and ORIGIN appear on an opaque panel while the card is hovered or focused.
 		var portrait_path := "res://assets/concept/rustlers/RUSTLER_%s.png" % who
 		if ResourceLoader.exists(portrait_path):
-			b.custom_minimum_size = Vector2(320, 400)
+			b.custom_minimum_size = Vector2(card_w, 400)
 			var portrait := TextureRect.new()
 			portrait.name = "Portrait"
 			portrait.texture = load(portrait_path)

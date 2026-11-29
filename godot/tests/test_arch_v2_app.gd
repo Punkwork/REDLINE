@@ -27,12 +27,13 @@ func run() -> void:
 	check(not app.v2.visible, "not shown before a run starts")
 	# RUSTLER-SELECT-001: the Generalist's portrait is the select button; its text shows on hover or focus.
 	var portraits: Array = app.overlay.find_children("Portrait", "TextureRect", true, false)
-	# RIOT-SELECT-001 (designer 2026-11-29): RIOT's portrait beside the Generalist's.
-	check(portraits.size() == 2 and portraits.all(func(p): return (p as TextureRect).texture != null), "Generalist and RIOT portraits on the select screen")
-	if portraits.size() == 2:
-		var rb = portraits[1].get_parent()
-		var rtexts: Array = rb.get_node("RustlerInfo").find_children("*", "Label", true, false).map(func(l): return String(l.text))
-		check(String((portraits[1] as TextureRect).texture.resource_path).ends_with("RUSTLER_RIOT.png") and rtexts.any(func(t): return t.contains("RIOT")) and rtexts.any(func(t): return t.contains("REDLINER")), "RIOT's portrait; its hover text names RIOT and REDLINER")
+	# RIOT-SELECT-001 / ECHO-SELECT-001 (designer 2026-11-29): Generalist, ECHO and RIOT portraits, in that order.
+	check(portraits.size() == 3 and portraits.all(func(p): return (p as TextureRect).texture != null), "Generalist, ECHO and RIOT portraits on the select screen")
+	if portraits.size() == 3:
+		for want in [[1, "RUSTLER_ECHO.png", "ECHO", "LOW PROFILE"], [2, "RUSTLER_RIOT.png", "RIOT", "REDLINER"]]:
+			var p: TextureRect = portraits[want[0]]
+			var rtexts: Array = p.get_parent().get_node("RustlerInfo").find_children("*", "Label", true, false).map(func(l): return String(l.text))
+			check(String(p.texture.resource_path).ends_with(want[1]) and rtexts.any(func(t): return t.contains(want[2])) and rtexts.any(func(t): return t.contains(want[3])), "%s's portrait; its hover text names %s and %s" % [want[2], want[2], want[3]])
 	if portraits.size() >= 1:
 		var pb = portraits[0].get_parent()
 		var info: Control = pb.get_node("RustlerInfo")
