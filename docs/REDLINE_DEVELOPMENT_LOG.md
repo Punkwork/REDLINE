@@ -85,16 +85,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — UI
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — STRATEGY-001: isolated Strategic Coverage Matrix (Codex).
 
-## 2026-11-28 — UI-PROTOCOL-001: Protocol lifecycle, ten playtest cards, Active Protocol note (Claude Code)
-
-Brief from the designer (07:38; issue #26). Commit `0b80808`.
-- **Engine (`game.gd`).** At encounter completion, Protocols expire to the discard pile once, in `_after_breach` (after BREACH, END TURN and PARTING SHOT, before progression or rewards), so normal progression, forced LOCKDOWN and leaving early all clean up. This fixes the go_deeper discrepancy noted in PROTOCOL-DURATION-001b. There is no RACK cap and no RAM use, and recursion reads the discard pile only. Card-play triggers run after each successful play (`_after_card_played`); a Protocol never fires for its own deployment. SALVAGE waits until no other choice is open (`_flush_salvage`), FEEDBACK LOOP hooks the ZEROED transition, and ADAPTIVE DEFENCE hooks PROGRAM installs. REPRISE repeats the previous SCRIPT's effect by the COMPILED-part pattern.
-- **Cards.** The ten SYNERGY-PLAYTEST-002 cards are `implemented` (design stays `playtest`), with parameters and templates (CSA-04i/j). They join the shared reward pool at their approved rarities.
-- **V2 screen.** `HudWidgets.ProtocolNote` on the paperclip note draws one icon per card in `game.rack` and scrolls vertically, with hover/focus through the shared inspector; the CORTEX/BW-drain stamps are kept. The three header PROTOCOL slots are removed. The SALVAGE choice reuses the retrieve overlay with its own title.
-- **Tests.** New `test_ui_protocol_001` 130/0 (mechanics, the ten cards, two- and three-layer fixtures, LOCKDOWN, early exit, fatal PARTING SHOT, card conservation, rewards) and `test_ui_protocol_note` 56/0 (zero/one/many/overflow, every icon reachable and inspected, adjacent parts unmoved, reset). New fixture `shot_ui_protocol_001` (6 shots). Updated: `test_arch_v2_coverage` 511/0 (header rack rows), `test_csa_cards` 548/0 (playtest cards in the pools), Python 84/0. Unchanged: test_game 453/0 (433 before: more built cards), adp 17/0, signal_carbon 682/0, ICE 207/0, batch3 125/0, batch4 76/0, app 33/0, parity 4,029/0, spec PROBE 32/0, BURNED 29/0, PIVOT 54/0, typo 172/0, inspector 59/0, PT13 10/0, CSA-04 47/0. Fixtures: `shot_arch_v2_ice` 42, CRED 4/0, typography 32 PASS.
-- **Docs.** Playtest checklist *Protocols* PR-1–PR-10, playtest guide, Card Pools pricing note, VAS asset spec note; Master Design's old lifecycle line marked historical; the coverage table and `ENCOUNTER_COVERAGE.md` were regenerated.
-- **Interpretations to confirm:** listed in HANDOFF (UI-PROTOCOL-001). No build cut.
-
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — UI-PROTOCOL-001: Protocol lifecycle, ten playtest cards, Active Protocol note (Claude Code).
 
 ## 2026-11-28 — EFFECT-REPEAT-001: ECHO approved (ChatGPT)
 
@@ -340,3 +331,7 @@ New `test_spec_rules_20261129` 60/0 (in CI): DEADLOCK calls 0,1,2,3,4 (one DEADL
 ## 2026-11-29 — ICE-TYPE-002: FORTRESS revision built (Claude Code)
 
 Designer: "2-3 subroutines, deadlock counts, leave memory lane for now." `ice.gd`: COOKIE WALL STR 9 (TRACE 2 ▸ PULP 2 · PULP 3 · DEADLOCK); AUTO-RENEW STR 9 (HARDEN 1 · PULP 2 + −1 BW · DEADLOCK ×2); TERMS OF SERVICE STR 11 (INSERT SPAM + PULP 2 · RETALIATE 2 · DEADLOCK ×2); SMART LOCK STR 12 (PULP 4 · DEADLOCK, split from one compound subroutine: interpretation); PANIC ROOM STR 11; DEADBOLT STR 12; MEMORY LANE unchanged. Docs: Core Rules §5.1 and the 2026-11-29 table, ICE Corp 1 Later amendments, Master Design, HANDOFF. Tests updated for the new subroutine indices (test_arch_v2_ice, test_ui_protocol_001, test_spec_pivot uses MEMORY LANE as its five-subroutine FORTRESS, test_spec_skeleton_key) and the Tier 2 FORTRESS values (test_map_tier). All CI suites 0 failed; SIM=1 449/0 (fewer per-subroutine checks); the Generalist bot now clears 18/30 slice runs (5/30 before this revision, 0/30 before today's rules): a balance signal for the designer. Fixtures all pass; canonical checks VALID. No release.
+
+## 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 15 prepared (Claude Code)
+
+Designer: "cut a build". Step 1: `config/version` 0.15.0-playtest.15; the selection screen reads HALCYON PLAYTEST 15; the guide gains a Playtest 15 section (boosts, recharge, DEADLOCK calls home, FORTRESS revision, SKELETON KEY, CORTEX readout, Icepick type, PT14 fixes); the core-loop checklist gains a Playtest 15 section. The cut follows once CI passes.

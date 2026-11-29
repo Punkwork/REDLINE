@@ -4,7 +4,7 @@ config_version=5
 [application]
 
 config/name="PANOPTICON"
-config/version="0.14.0-playtest.14"
+config/version="0.15.0-playtest.15"
 config/description="PANOPTICON vertical slice: HALCYON, all four Rustlers"
 run/main_scene="res://scenes/Main.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")

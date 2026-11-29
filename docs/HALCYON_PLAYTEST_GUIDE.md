@@ -1,4 +1,26 @@
-# PANOPTICON — HALCYON PLAYTEST 14
+# PANOPTICON — HALCYON PLAYTEST 15
+
+**Build:** HALCYON PLAYTEST 15, `0.15.0-playtest.15`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 15 · CORE LOOP · 0.15.0-playtest.15**.
+
+Still the **core-loop test** (the Generalist only) on the 16-row HALCYON map from Playtest 14 (its notes follow and still apply). Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`, including its new *Playtest 15* section.
+
+**New in 15: rules (Core Rules, 2026-11-29).**
+- **Boosts last:** an Icepick boost now lasts until that Icepick is uninstalled or the Node ends (across turns and into deeper layers), not just the turn.
+- **ICE recharge:** every ICE recharges on its own fixed schedule (Tier 1 every 2 or 3 Corporation Responses; Tier 2, the Black ICE and MEMORY LANE every 4 or 5). On that response none of its subroutines fire and it shows **RECHARGING**. There's no countdown: the same ICE always keeps the same rhythm, so you can learn it.
+- **DEADLOCKs call home:** an unbroken DEADLOCK adds TRACE each response it fires in: nothing the first time, then 1, 2, 3… Leaving only the DEADLOCKs to drain the reserve now costs TRACE. The incoming TRACE forecast includes it.
+- **FORTRESSES revised:** high STR, 2–3 subroutines each (DEADLOCK counts). COOKIE WALL STR 9 · AUTO-RENEW 9 · TERMS OF SERVICE 11 (three subroutines each); SMART LOCK 12 · PANIC ROOM 11 · DEADBOLT 12. MEMORY LANE is unchanged.
+- **SKELETON KEY** (new, in your starting deck, now 13 cards; also a RARE reward): the general Icepick. 1 BW, 2 RAM, STR 0 that can't be raised. Its CRT key: 2 BW to break up to 3 visible subroutines on one ICE of any type whose STR is 0, then it uninstalls (DONE ends early). Use PROBE to get an ICE to 0 first.
+
+**New in 15: screen.**
+- **CORTEX** shows beside VITAE (counters and the −DRAW they cause); incoming CORTEX shows beside incoming PULP.
+- **Icepick cards say what they break:** "ICEPICK (TUMBLER)", "(ANY)"…
+- **Fixes from Playtest 14:** the card-reward hover now shows above the reward panel; the Rustler select screen fits the window; the LETHAL lens sits under the ICE's name, off its face.
+
+Please note: how often did recharge give you a breather, and did you start to learn an ICE's rhythm? Did DEADLOCKs calling home change when you breached? Did SKELETON KEY earn its 2 RAM? Did the FORTRESSES feel too easy or too hard?
+
+---
+
+# Playtest 14 notes (still apply, except where 15 changed them)
 
 **Build:** HALCYON PLAYTEST 14, `0.14.0-playtest.14`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 14 · CORE LOOP · 0.14.0-playtest.14**.
 

@@ -43,3 +43,13 @@ Keep it quick: one row per encounter. Rules for this build: `REDLINE_CORE_LOOP.m
 6. The boss reveal (WARNING · HALCYON CORE INTELLIGENCE ACTIVATED · THE HEARTH) was readable and exciting, not too long.
 7. Reveal or map bugs, or anything hard to read: one line each.
 
+## Playtest 15: rules and screen (1–5, 5 = strongly yes)
+1. ICE recharges gave me a real chance to reset.
+2. After a few encounters I could predict when a familiar ICE would recharge.
+3. DEADLOCKs calling home made me breach sooner instead of draining every CRED.
+4. Lasting boosts made my Icepicks feel worth investing in.
+5. The revised FORTRESSES (high STR, few subroutines) felt right: not too easy, not too hard. Notes: ______
+6. SKELETON KEY was worth its 2 RAM and its 2 BW break.
+7. I always knew my CORTEX and what was coming (the readout beside VITAE and the forecast).
+8. Bugs or anything hard to read: one line each.
+

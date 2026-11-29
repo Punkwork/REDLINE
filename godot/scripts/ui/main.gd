@@ -1773,7 +1773,7 @@ func _overlay_safehouse() -> void:
 
 func _overlay_select() -> void:
 	var v := _dim_box("CHOOSE YOUR RUSTLER", "Same stats for all: 30 VITAE, 4 BW, DRAW 6, 4 RAM. They differ by deck and ORIGIN Ghostware.", 1360)
-	v.add_child(_lbl("HALCYON PLAYTEST 14 · CORE LOOP · " + str(ProjectSettings.get_setting("application/config/version", "")), 12, DIM))
+	v.add_child(_lbl("HALCYON PLAYTEST 15 · CORE LOOP · " + str(ProjectSettings.get_setting("application/config/version", "")), 12, DIM))
 	# PT14-FB-001 (2): settings (and the ad that knows you) in a column beside the Rustler portraits, not stacked
 	# above and below them: with an ad the stacked screen ran past the bottom of the window.
 	var body := HBoxContainer.new(); body.name = "SelectBody"
