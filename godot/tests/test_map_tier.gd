@@ -21,6 +21,9 @@ func check(ok: bool, what: String) -> void:
 		failed += 1
 		push_error("FAIL: " + what)
 
+## ICE-TYPE-002 (designer 2026-11-29): the Tier 2 FORTRESSES were revised (high STR, 2–3 subroutines, DEADLOCK counts):
+## [STR, subroutine count, [PULP values in order]]. They replace the doc-row comparison for these three.
+const REVISED := {"SMART_LOCK": [12, 2, [4]], "PANIC_ROOM": [11, 3, [5]], "DEADBOLT": [12, 2, [5]]}
 # The doc rows before adjustment: [type, STR, subroutines]. Each subroutine is a list of [effect, value].
 const DOC := {
 	"SMART_LOCK": ["FORTRESS", 6, [[["PULP", 3], ["DEADLOCK", 0]]]],
@@ -55,6 +58,16 @@ func roster() -> void:
 		var d: Dictionary = IceDB.def(id)
 		var doc: Array = DOC[id]
 		check(d.tier == "T2" and d.type == doc[0], "%s: Tier 2 %s" % [id, doc[0]])
+		if REVISED.has(id):
+			var rv: Array = REVISED[id]
+			check(int(d.str) == int(rv[0]), "%s: STR %d (ICE-TYPE-002)" % [id, rv[0]])
+			check(d.subs.size() == int(rv[1]) and d.subs.size() >= 2 and d.subs.size() <= 3, "%s: %d subroutines (ICE-TYPE-002: 2–3)" % [id, rv[1]])
+			var pulps := []
+			for sub in d.subs:
+				for e in sub:
+					if e.k == "PULP": pulps.append(int(e.v))
+			check(pulps == rv[2], "%s: PULP %s" % [id, rv[2]])
+			continue
 		check(int(d.str) == int(doc[1]) + 2, "%s: STR %d + 2 (STR-001)" % [id, doc[1]])
 		check(d.subs.size() == doc[2].size(), "%s: %d subroutines, none added" % [id, doc[2].size()])
 		for s in mini(d.subs.size(), doc[2].size()):
@@ -193,7 +206,7 @@ func effects() -> void:
 		var text := " | ".join(shown)
 		check(models.size() == 2 and not shown.is_empty() and not text.contains("_") and not text.contains(" 0 "), "%s: the V2 view names its subroutines in plain words (%s)" % [id, text])
 	check(VisibleStateAdapter.effect_word({"k": "PURGE_ALL"}) == "PURGE ALL", "PURGE ALL is named in plain words")
-	check(game_with(["SMART_LOCK"]).ice_str(0) == 8, "SMART LOCK enters at STR 8")
+	check(game_with(["SMART_LOCK"]).ice_str(0) == 12, "SMART LOCK enters at STR 12 (ICE-TYPE-002)")
 
 func _shown_text(v: Variant, out: Array) -> void:
 	## The words a player reads: every "title" and "text" in the view models (not internal keys such as "kind").

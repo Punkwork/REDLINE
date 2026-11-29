@@ -81,14 +81,9 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — CA
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — CSA-04i/j: engine parameters and rules-text templates (Claude Code).
 
-## 2026-11-28 — UI-PROTOCOL-001: Active Protocol display (ChatGPT)
-Designer approved unlimited active Protocols, paperclip panel and vertical overflow. Updated Core Rules, UI Design Bible, Master Design and HANDOFF; implementation/acceptance scope recorded in [issue #26](https://github.com/Punkwork/REDLINE/issues/26). Documentation only; no Godot changes, tests or release. Repository-wide dependency reconciliation and runtime validation remain open for Claude Code. Interpretations to confirm: animation, duplicate icon grouping and exact frame scrolling treatment not approved.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — UI-PROTOCOL-001: Active Protocol display (ChatGPT).
 
-## 2026-11-28 — STRATEGY-001: isolated Strategic Coverage Matrix (Codex)
-
-Added on-demand Markdown and JSON matrix generation and a JSON diagnostic to `tools/csa/validate_cards.py`. The canonical inventory contains 127 CARDS and five CAPS, all unreviewed for strategy. GHOSTWARE coverage is incomplete pending CSA-07. Diagnostic PASS covers source availability for the current catalog, metadata shape and matrix consistency. See [Issue #25](https://github.com/Punkwork/REDLINE/issues/25) for commands, commit and test evidence.
-
-Interpretations to confirm. A populated strategy without review evidence is provisional. An empty object without review evidence stays unreviewed. Synthetic tests supply typed record IDs to exercise reviewed and general-purpose states until revision-specific approvals are defined.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — STRATEGY-001: isolated Strategic Coverage Matrix (Codex).
 
 ## 2026-11-28 — UI-PROTOCOL-001: Protocol lifecycle, ten playtest cards, Active Protocol note (Claude Code)
 
@@ -341,3 +336,7 @@ Designer decisions (Master Design). Engine (`game.gd`): DEADLOCK-CALLS-HOME-001 
 ## 2026-11-29 — Rules batch tested (Claude Code)
 
 New `test_spec_rules_20261129` 60/0 (in CI): DEADLOCK calls 0,1,2,3,4 (one DEADLOCK) and 0,2,4,6 (two); a broken one stops; LETHAL doubles; the count restarts each layer; the forecast and key text show it; every ICE's recharge period is in its tier's range; COOKIE WALL fires on responses 1 and 3 and recharges on 2 and 4, still counting as responses; a recharging DEADLOCK neither calls nor counts; boosts survive the next turn and the next layer; Icepicks name their ICE type on the inspector and the card face; CORTEX readout and incoming CORTEX. Updated for the new rules or deck: `test_core_loop` (BOOST-002), `test_arch_v2_ice` and `shot_arch_v2_ice` (fetch the TUMBLER Icepick from the 13-card deck), `test_csa04_consumers` (SKELETON KEY may be sold), `test_csa_cards` and the Python register (13/16-card starters, SKELETON KEY a shared RARE). All CI suites 0 failed (test_game 455, also SIM=1; the Generalist bot now clears 5/30 slice runs, was 0/30); fixtures arch_v2_ice 42, memory_lane 4/0, halcyon_reveal 33/0, node_map 6, uplink_room 4, signal_barcodes 4, ui_protocol_001 6, cred_cost 4/0, UI-TYPO-002 32 PASS; canonical checks VALID, Python OK. No release.
+
+## 2026-11-29 — ICE-TYPE-002: FORTRESS revision built (Claude Code)
+
+Designer: "2-3 subroutines, deadlock counts, leave memory lane for now." `ice.gd`: COOKIE WALL STR 9 (TRACE 2 ▸ PULP 2 · PULP 3 · DEADLOCK); AUTO-RENEW STR 9 (HARDEN 1 · PULP 2 + −1 BW · DEADLOCK ×2); TERMS OF SERVICE STR 11 (INSERT SPAM + PULP 2 · RETALIATE 2 · DEADLOCK ×2); SMART LOCK STR 12 (PULP 4 · DEADLOCK, split from one compound subroutine: interpretation); PANIC ROOM STR 11; DEADBOLT STR 12; MEMORY LANE unchanged. Docs: Core Rules §5.1 and the 2026-11-29 table, ICE Corp 1 Later amendments, Master Design, HANDOFF. Tests updated for the new subroutine indices (test_arch_v2_ice, test_ui_protocol_001, test_spec_pivot uses MEMORY LANE as its five-subroutine FORTRESS, test_spec_skeleton_key) and the Tier 2 FORTRESS values (test_map_tier). All CI suites 0 failed; SIM=1 449/0 (fewer per-subroutine checks); the Generalist bot now clears 18/30 slice runs (5/30 before this revision, 0/30 before today's rules): a balance signal for the designer. Fixtures all pass; canonical checks VALID. No release.

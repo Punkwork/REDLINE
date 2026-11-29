@@ -125,7 +125,10 @@ func test_rules() -> void:
 		if v.is_empty(): break
 		h.choose_sub(0, v[0]); done += 1
 	check(done == 3 and h.phase != "CHOICE", "three breaks, then the choice ends (%d)" % done)
-	check(h.ice_definition(h.enc.ice[0]).subs.size() - h.enc.ice[0].broken.count(false) >= 3, "three subroutines broken")
+	var landed: int = h.enc.ice[0].broken.count(true)
+	for si in h.enc.ice[0].broken.size():
+		if not h.enc.ice[0].broken[si]: landed += int(h.enc.ice[0].break_progress[si])   # a DEADLOCK ×2 half-broken
+	check(landed >= 3, "three breaks landed (%d)" % landed)
 	# 2 RAM: it doesn't fit with 3 of 4 RAM used.
 	var r := Game.new(711); r.new_run("GENERALIST"); r.row = 0; r.available = [0]; r.enter_node(0)
 	if r.phase == "READY_RIG": r.skip_ready_rig()

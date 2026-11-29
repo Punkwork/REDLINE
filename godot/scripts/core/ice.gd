@@ -19,12 +19,15 @@ const DEFS := {
 		"subs": [[{"k": "PULP", "v": 3}], [{"k": "PULP", "v": 2}, {"k": "INSERT", "card": "SPAM", "to": "draw", "v": 1}], [{"k": "PULP", "v": 3}]]},
 	"REJECT_ALL": {"name": "REJECT ALL", "type": "TUMBLER", "str": 6, "tier": "OPENING", "recharge": 2, "slots": 1,
 		"subs": [[{"k": "PULP", "v": 2}, {"k": "TRACE", "v": 2, "then": [{"k": "DISCARD", "v": 1}]}], [{"k": "DEADLOCK"}], [{"k": "HARDEN", "v": 1}], [{"k": "PULP", "v": 3}]]},
-	"COOKIE_WALL": {"name": "COOKIE WALL", "type": "FORTRESS", "str": 7, "tier": "T1", "recharge": 2,
-		"subs": [[{"k": "PULP", "v": 2}], [{"k": "TRACE", "v": 2, "then": [{"k": "PULP", "v": 2}]}], [{"k": "SHIELD_BREAK"}], [{"k": "PULP", "v": 3}], [{"k": "DEADLOCK"}]]},
-	"TERMS_OF_SERVICE": {"name": "TERMS OF SERVICE", "type": "FORTRESS", "str": 9, "tier": "T1", "recharge": 3,
-		"subs": [[{"k": "PULP", "v": 3}], [{"k": "INSERT", "card": "SPAM", "to": "discard", "v": 1}, {"k": "PULP", "v": 2}], [{"k": "RETALIATE", "v": 2}], [{"k": "PULP", "v": 3}], [{"k": "DEADLOCK", "v": 2}]]},
-	"AUTO_RENEW": {"name": "AUTO-RENEW", "type": "FORTRESS", "str": 7, "tier": "T1", "recharge": 3,
-		"subs": [[{"k": "PULP", "v": 2}], [{"k": "HARDEN", "v": 1}], [{"k": "PULP", "v": 2}, {"k": "BW_DRAIN", "v": 1}], [{"k": "PULP", "v": 3}], [{"k": "DEADLOCK", "v": 2}]]},
+	# ICE-TYPE-002 (designer 2026-11-29): FORTRESSES have high STR and 2-3 subroutines, DEADLOCK included. Tier 1 ones
+	# kept 3 subroutines and gained 2 STR; Tier 2 ones moved above Tier 1 (SMART LOCK's PULP 4 + DEADLOCK split in two).
+	# Playtest values. MEMORY LANE is left as briefed (MEMORY-LANE-001).
+	"COOKIE_WALL": {"name": "COOKIE WALL", "type": "FORTRESS", "str": 9, "tier": "T1", "recharge": 2,
+		"subs": [[{"k": "TRACE", "v": 2, "then": [{"k": "PULP", "v": 2}]}], [{"k": "PULP", "v": 3}], [{"k": "DEADLOCK"}]]},
+	"TERMS_OF_SERVICE": {"name": "TERMS OF SERVICE", "type": "FORTRESS", "str": 11, "tier": "T1", "recharge": 3,
+		"subs": [[{"k": "INSERT", "card": "SPAM", "to": "discard", "v": 1}, {"k": "PULP", "v": 2}], [{"k": "RETALIATE", "v": 2}], [{"k": "DEADLOCK", "v": 2}]]},
+	"AUTO_RENEW": {"name": "AUTO-RENEW", "type": "FORTRESS", "str": 9, "tier": "T1", "recharge": 3,
+		"subs": [[{"k": "HARDEN", "v": 1}], [{"k": "PULP", "v": 2}, {"k": "BW_DRAIN", "v": 1}], [{"k": "DEADLOCK", "v": 2}]]},
 	# TUNE-002 (Playtest 11): AMEND 2 → 1 and TERMS OF SERVICE PULP 4 → 3.
 	# AMEND-001: CONSENT FORM supports TERMS OF SERVICE; its AMEND boosts the ICE to its right for that response.
 	"CONSENT_FORM": {"name": "CONSENT FORM", "type": "TUMBLER", "str": 6, "tier": "T1", "recharge": 2, "slots": 2,
@@ -42,9 +45,9 @@ const DEFS := {
 	# values plus STR-001 (+2 STR) and FORM-002 (TRACE +2, PULP +1); no SUB-001 subroutines invented. Reactive abilities
 	# held (designer 2026-11-28) except DEADBOLT's STR floor; SMART LOCK's +1 STR is ENTRENCH, reserved for THE GRID.
 	# PANIC BUTTON's TRACER goes into the draw pile (designer 2026-11-28; the doc said hand). FREE TRIAL is unchanged.
-	"SMART_LOCK": {"name": "SMART LOCK", "type": "FORTRESS", "str": 8, "tier": "T2", "recharge": 5,
-		"subs": [[{"k": "PULP", "v": 4}, {"k": "DEADLOCK"}]]},
-	"PANIC_ROOM": {"name": "PANIC ROOM", "type": "FORTRESS", "str": 6, "tier": "T2", "recharge": 4,
+	"SMART_LOCK": {"name": "SMART LOCK", "type": "FORTRESS", "str": 12, "tier": "T2", "recharge": 5,
+		"subs": [[{"k": "PULP", "v": 4}], [{"k": "DEADLOCK"}]]},
+	"PANIC_ROOM": {"name": "PANIC ROOM", "type": "FORTRESS", "str": 11, "tier": "T2", "recharge": 4,
 		"subs": [[{"k": "PULP", "v": 5}], [{"k": "DEADLOCK"}], [{"k": "DEADLOCK"}]]},
 	"LOYALTY_PROGRAM": {"name": "LOYALTY PROGRAM", "type": "TUMBLER", "str": 5, "tier": "T2", "recharge": 5,
 		"subs": [[{"k": "INSERT", "card": "SPAM", "to": "draw", "v": 1}], [{"k": "TRACE", "v": 4}, {"k": "DEADLOCK"}]]},
@@ -60,7 +63,7 @@ const DEFS := {
 		"subs": [[{"k": "TRACE", "v": 5}], [{"k": "DEADLOCK"}]]},
 	"MOTION_SENSOR": {"name": "MOTION SENSOR", "type": "VOID", "str": 5, "tier": "T2", "recharge": 5,
 		"subs": [[{"k": "PULP", "v": 4}, {"k": "DEADLOCK"}]]},
-	"DEADBOLT": {"name": "DEADBOLT", "type": "FORTRESS", "str": 8, "tier": "T2", "recharge": 4, "str_floor": 3,
+	"DEADBOLT": {"name": "DEADBOLT", "type": "FORTRESS", "str": 12, "tier": "T2", "recharge": 4, "str_floor": 3,
 		"ability_text": "Its STR can't be reduced below 3.",
 		"subs": [[{"k": "PULP", "v": 5}], [{"k": "DEADLOCK"}]]},
 	"PANIC_BUTTON": {"name": "PANIC BUTTON", "type": "TUMBLER", "str": 4, "tier": "T2", "recharge": 5,

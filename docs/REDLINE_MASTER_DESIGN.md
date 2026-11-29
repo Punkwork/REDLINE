@@ -4208,3 +4208,5 @@ Asked about details, the designer chose: recharge periods **fixed per ICE** (sam
 - **ICE-TYPE-002 APPROVED (type profiles):** Core Rules §5.1. **The FORTRESS revision is PROPOSED** (HANDOFF table), not built. Open point: the designer said "one or two subroutines" in the rule and "2-3" for the revision table; the table keeps 1–3 and the count is confirmed with its approval.
 - **ICEPICK-TYPE-001 APPROVED:** Icepick cards name the ICE type they break (PROGRAM · ICEPICK (TUMBLER); ANY for any-type picks) on the card face, the reward card and the inspector.
 
+**ICE-TYPE-002 FORTRESS revision APPROVED (designer 2026-11-29):** "2-3 subroutines, deadlock counts, leave memory lane for now." Built with the proposal's STR values as playtest values (HANDOFF; ICE Corp 1 Later amendments). SMART LOCK, which had one compound subroutine (PULP 4 + DEADLOCK), was split into two to meet the 2–3 rule (interpretation to confirm).
+

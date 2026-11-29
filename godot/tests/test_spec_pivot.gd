@@ -37,7 +37,8 @@ func _initialize() -> void:
 
 # --- fixtures ---------------------------------------------------------------------------------
 
-func game_with_wall(strength: int, ice_id: String = "COOKIE_WALL") -> Game:
+## ICE-TYPE-002: COOKIE WALL now has 3 subroutines; these checks need a five-subroutine FORTRESS, so MEMORY LANE stands in.
+func game_with_wall(strength: int, ice_id: String = "MEMORY_LANE") -> Game:
 	var g := Game.new(7)
 	g.new_run()
 	g.enter_node(0)
@@ -74,7 +75,7 @@ func costs_one_bw_and_reduces_one() -> void:
 	check(in_pile(g, c) == "discard", "PIVOT goes to discard")
 
 func reduction_lasts_the_encounter() -> void:
-	var g := game_with_wall(3)
+	var g := game_with_wall(3, "COOKIE_WALL")   # no HARDEN subroutine, so STR only moves by PIVOT
 	play_pivot(g)
 	g.end_turn()
 	if g.phase == "CHOICE": return   # a Corporation response needing a choice; the turn reset is covered below

@@ -225,10 +225,10 @@ func salvage_first_deadlock() -> void:
 	var s := deploy(g, "SALVAGE")
 	var kept := g._new_inst("BRUTE_FORCE")
 	g.discard.append(kept)
-	g._do_break(0, 4)
+	g._do_break(0, 2)   # ICE-TYPE-002: AUTO-RENEW S3 is the DEADLOCK ×2
 	g._flush_salvage()
 	check(g.pending.is_empty(), "half of a DEADLOCK 2 isn't a DEADLOCK broken")
-	g._do_break(0, 4)
+	g._do_break(0, 2)   # ICE-TYPE-002: AUTO-RENEW S3 is the DEADLOCK ×2
 	g._flush_salvage()
 	check(g.phase == "CHOICE" and g.pending.get("kind", "") == "retrieve" and String(g.pending.get("title", "")) == "SALVAGE", "SALVAGE: the first DEADLOCK broken opens a choice")
 	g.choose(kept.uid)
@@ -418,7 +418,7 @@ func early_exit() -> void:
 func fatal_parting_shot() -> void:
 	var g := node_game(2)
 	deploy(g, "REACTIVE_ARMOUR")
-	breach(g, [3])   # PULP 3 stays unbroken
+	breach(g, [1])   # PULP 3 stays unbroken (COOKIE WALL S2 since ICE-TYPE-002)
 	g.vitae = 1
 	g.shield = 0
 	g.end_turn()

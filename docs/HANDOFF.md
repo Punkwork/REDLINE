@@ -873,11 +873,11 @@ Designer decisions 2026-11-29 (records: Master Design; current rules: Core Rules
 | BOOST-002: Icepick boosts last until uninstalled or the Node ends (supersedes BOOST-001) | Claude Code | **BUILT** (no per-turn or per-layer reset; SHATTER's SLEDGE penalty still ends with its encounter) |
 | RECHARGE-001: every ICE recharges every N responses and fires none of its subroutines that response | Claude Code | **BUILT** (`recharge` on every ICE; `_begin_response`; RECHARGING plate on the ICE panel while it happens) |
 | ICEPICK-TYPE-001: Icepick cards name the ICE type they break | Claude Code | **BUILT** (`CardDB.icepick_type`; V2 card face, inspector and the reward screen's card) |
-| ICE-TYPE-002: FORTRESS revision | Designer | **WAITING**: proposal below |
+| ICE-TYPE-002: FORTRESS revision | Claude Code | **BUILT** (designer 2026-11-29: "2-3 subroutines, deadlock counts, leave memory lane for now"; commit in the development log). SMART LOCK split into PULP 4 · DEADLOCK to reach 2 subroutines (interpretation to confirm) |
 
 **RECHARGE-001 periods assigned (interpretation; tune in `ice.gd`):** Opening: ACCEPT ALL 3, REJECT ALL 2. Tier 1: COOKIE WALL 2, TERMS OF SERVICE 3, AUTO-RENEW 3, CONSENT FORM 2, CAPTCHA 2, DOORBELL CAM 3. Tier 2: FREE TRIAL 4, SMART LOCK 5, PANIC ROOM 4, LOYALTY PROGRAM 5, FIRMWARE UPDATE 4, NANNY CAM 5, HOME ASSISTANT 4, REPO DRONE 5, ALARM PANEL 4, MOTION SENSOR 5, DEADBOLT 4, PANIC BUTTON 5, RECURRING DREAM 4. Black ICE HOUSE CALL 5; Mini-Boss MEMORY LANE 5; experimental PATTERN ANALYSIS (on no map) 5. ICE that share a layer were given different periods where possible (AUTO-RENEW 3 / CAPTCHA 2; ACCEPT ALL 3 / REJECT ALL 2).
 
-**ICE-TYPE-002 FORTRESS revision — PROPOSED (not built).** Rule: high STR, few subroutines. Tier 1 FORTRESSES drop to 3 subroutines (DEADLOCK included) with +2 STR; Tier 2 ones keep their 1–3 subroutines and move above Tier 1 in STR.
+**ICE-TYPE-002 FORTRESS revision — APPROVED and BUILT 2026-11-29** (the table below is what was built, except SMART LOCK: split into two subroutines; MEMORY LANE unchanged). Rule: high STR, few subroutines. Tier 1 FORTRESSES drop to 3 subroutines (DEADLOCK included) with +2 STR; Tier 2 ones keep their 1–3 subroutines and move above Tier 1 in STR.
 
 | FORTRESS | Tier | Now | Proposed STR | Keeps | Drops |
 |---|---|---|---|---|---|

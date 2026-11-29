@@ -174,12 +174,12 @@ func test_adapter_hidden() -> void:
 	var ctrl := EncounterController.new(); ctrl.bind(g)
 	var models := VisibleStateAdapter.ice_models(g, ctrl)
 	check(models.size() == 2 and models[0].id == "AUTO_RENEW" and models[1].id == "CAPTCHA", "N2A ICE are AUTO-RENEW + CAPTCHA")
-	check(models[0].type == "FORTRESS" and models[0].keys.size() == 5, "FORTRESS shows all five keys")
+	check(models[0].type == "FORTRESS" and models[0].keys.size() == 3, "FORTRESS shows all its keys (three since ICE-TYPE-002)")
 	check(models[1].type == "TUMBLER" and models[1].keys.size() == 2, "TUMBLER shows its two slots")
 	check(int(models[1].hidden_pool) == g.hidden_count(1) and int(models[1].hidden_pool) > 0, "TUMBLER reel counts face-down subs")
 	check(models[1].pool.is_empty(), "unseen reel subs produce no key models")
-	check(models[0].keys[1].badge == "" and models[0].keys[2].extra == 1, "multi-effect key carries +1 (PULP 2 + BW drain)")
-	check(models[0].keys[4].kind == "DEADLOCK" and models[0].keys[4].value == "0/2", "DEADLOCK ×2 progress shows 0/2")
+	check(models[0].keys[0].badge == "" and models[0].keys[1].extra == 1, "multi-effect key carries +1 (PULP 2 + BW drain)")
+	check(models[0].keys[2].kind == "DEADLOCK" and models[0].keys[2].value == "0/2", "DEADLOCK ×2 progress shows 0/2")
 	# VOID ICE: face-down subroutines must carry nothing (fixture appends a DOORBELL CAM).
 	g.enc.ice.append(g._new_ice("DOORBELL_CAM"))
 	models = VisibleStateAdapter.ice_models(g, ctrl)
@@ -246,7 +246,8 @@ func test_parity_through_components() -> void:
 	await process_frame
 	var tp: int = a.installed.filter(func(p): return p.inst.id == "TUMBLER_ICEPICK")[0].inst.uid
 	# Scripted: click, Enter, drop, a refused drop, then a full Corporation Response, then more breaks.
-	var script := [["click", 0, 3], ["enter", 0, 0], ["drop", 1, -1, tp], ["drop", 0, 1, tp], ["click", 0, 4], ["end"], ["click", 0, 1], ["enter", 1, -1], ["end"]]
+	# ICE-TYPE-002: AUTO-RENEW is HARDEN 1 · PULP 2 + −1 BW · DEADLOCK ×2.
+	var script := [["click", 0, 1], ["enter", 0, 0], ["drop", 1, -1, tp], ["drop", 0, 1, tp], ["click", 0, 2], ["end"], ["click", 0, 2], ["enter", 1, -1], ["end"]]
 	var step := 0
 	for act in script:
 		step += 1
@@ -277,8 +278,9 @@ func test_parity_through_components() -> void:
 	var broken := 0
 	for x in a.enc.ice: broken += x.broken.count(true)
 	check(broken >= 3, "parity script broke subroutines (%d)" % broken)
-	check(int(a.enc.ice[0].break_progress[4]) >= 1, "parity script advanced DEADLOCK ×2")
-	check(a.vitae < Game.START_VITAE and int(a.enc.turn) >= 3, "parity script ran two responses (VITAE %d, turn %d)" % [a.vitae, a.enc.turn])
+	check(int(a.enc.ice[0].break_progress[2]) >= 1 or bool(a.enc.ice[0].broken[2]), "parity script advanced DEADLOCK ×2")
+	# ICE-TYPE-002 / RECHARGE-001: with AUTO-RENEW's PULP broken and CAPTCHA recharging every 2nd response, VITAE may be untouched.
+	check(int(a.enc.turn) >= 3 and int(a.enc.ice[0].corp_turns) >= 2, "parity script ran two responses (VITAE %d, turn %d)" % [a.vitae, a.enc.turn])
 	unmount(lane)
 
 func test_stale_refs() -> void:
@@ -347,8 +349,11 @@ func test_key_size_three_ice() -> void:
 	# ARCH-V2-003r: six subroutines in a three-ICE panel still fit, ≥ 44 px, inside the window.
 	var p6: IcePanel = lane.panels()[0]
 	var m6: Dictionary = p6.model.duplicate(true)
-	var extra_key: Dictionary = (m6.keys[0] as Dictionary).duplicate(true); extra_key.sub = 5
-	m6.keys.append(extra_key)
+	# ICE-TYPE-002: AUTO-RENEW has 3 keys now; add copies up to six.
+	var next_sub: int = m6.keys.size()
+	while m6.keys.size() < 6:
+		var extra_key: Dictionary = (m6.keys[0] as Dictionary).duplicate(true); extra_key.sub = next_sub; next_sub += 1
+		m6.keys.append(extra_key)
 	p6.set_model(m6)
 	await process_frame
 	var s6 := 999.0
@@ -457,7 +462,7 @@ func test_inspector_keyboard() -> void:
 	check(joined.contains("HIDDEN") and joined.contains(VisibleStateAdapter.HIDDEN_RULE), "hidden key: hidden wording only")
 	for e in g.ice_definition(g.enc.ice[2]).subs[int(hidden_key.model.sub)]:
 		check(not joined.contains(VisibleStateAdapter.effect_rule(g.effect_value(g.enc.ice[2], e))), "hidden effect wording not disclosed")
-	var visible_key: SubroutineKey = lane.panels()[0].key(1)
+	var visible_key: SubroutineKey = lane.panels()[0].key(0)   # ICE-TYPE-002: AUTO-RENEW S1 is HARDEN 1
 	visible_key.grab_focus()
 	await process_frame
 	joined = " ".join(ins.find_children("*", "Label", true, false).map(func(l): return l.text))

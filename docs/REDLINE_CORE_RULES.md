@@ -119,7 +119,7 @@ WHITE PICKET FENCE — FORTRESS — STR 3
 ```
 
 - **Types** *(ICEBIBLE-001; see the ICE Rules Bible)*:
-  - **FORTRESS** — **high STR and few subroutines** *(ICE-TYPE-002, designer 2026-11-29: "Fortresses should have one or two subroutines… high strength and few subroutines"; the FORTRESS revision proposal keeps 2–3 each and awaits approval, HANDOFF)*. Almost all PULP (the odd other effect; TRACE rare). Everything is visible and fires every response.
+  - **FORTRESS** — **high STR and 2–3 subroutines, a DEADLOCK counting as one** *(ICE-TYPE-002, designer 2026-11-29; the HALCYON FORTRESSES were revised to match: `REDLINE_ICE_CORP1.md` Later amendments)*. Almost all PULP (the odd other effect; TRACE rare). Everything is visible and fires every response.
   - **TUMBLER** — where the quirks and puzzles happen. Its subroutines rotate through a few slots (§5.4), which is what lets a TUMBLER carry **more than two subroutines**. *(Replaced SIGYL, ROT-001.)*
   - **VOID** — where the deadly happens: **more deadly, generally more than two subroutines, but lower STR than a FORTRESS** *(ICE-TYPE-002)*. Its subroutines start face-down (§5.6). VOID ICE are the main source of CORTEX damage, but any ICE can deal it.
   - *(WALL, CODE GATE and SENTRY were renamed by NAME-001.)*
@@ -633,5 +633,5 @@ REPRISE is the first approved application; its card-specific eligibility and tar
 | BOOST-002 | An Icepick boost lasts until that Icepick is uninstalled or the Node ends (§4.2). Supersedes BOOST-001 (end of turn) and FIX-002 (encounter). |
 | DEADLOCK-CALLS-HOME-001 | An unbroken DEADLOCK adds escalating TRACE each time it fires in a Corporation Response: none, then 1, 2, 3… per DEADLOCK per encounter (§5.2). Closes the "break all but the DEADLOCKs, then drain the reserve" stall. |
 | RECHARGE-001 | Every ICE recharges every N Corporation Responses (Tier 1: 2–3; Tier 2: 4–5); on that response none of its subroutines fire (§5.1). |
-| ICE-TYPE-002 | Type profiles: FORTRESS high STR, few subroutines; TUMBLER can carry more than two because they rotate; VOID more deadly, generally more than two, lower STR than a FORTRESS (§5.1). The FORTRESS roster is to be revised to match (proposal awaiting approval). |
+| ICE-TYPE-002 | Type profiles: FORTRESS high STR and 2–3 subroutines (DEADLOCK counts); TUMBLER can carry more than two because they rotate; VOID more deadly, generally more than two, lower STR than a FORTRESS (§5.1). HALCYON's FORTRESSES revised to match (MEMORY LANE excepted for now). |
 | SKELETON-KEY-001 | SKELETON KEY, the general Icepick, added to the Generalist (13 cards, §13) and RIOT (16) starters and kept as a shared RARE reward. |
