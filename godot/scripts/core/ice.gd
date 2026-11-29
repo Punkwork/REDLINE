@@ -65,8 +65,8 @@ const DEFS := {
 	# MEMORY-LANE-001 (designer brief 2026-11-28; MINIBOSS-002): HALCYON's row-9 mini-boss, one FORTRESS, printed values as
 	# approved (no tier-wide increase). S2 is one compound key: its SPAM goes in whether or not the TRACE lands. S5 needs
 	# two breaks. FOND MEMORIES is its signature attack (Game._fond_memories): not a subroutine, can't be broken or
-	# disabled. "art": the avatar borrowed from existing HALCYON art for the first playable pass.
-	"MEMORY_LANE": {"name": "MEMORY LANE", "type": "FORTRESS", "str": 8, "tier": "MINIBOSS", "art": "DOORBELL_CAM",
+	# disabled. Avatar: its own designer art (avatars/MEMORY_LANE_lethal.png, BOSS-AVATAR-001), found by its id.
+	"MEMORY_LANE": {"name": "MEMORY LANE", "type": "FORTRESS", "str": 8, "tier": "MINIBOSS",
 		"signature": "FOND_MEMORIES",
 		"subs": [[{"k": "PULP", "v": 3}], [{"k": "TRACE", "v": 2}, {"k": "INSERT", "card": "SPAM", "to": "draw", "v": 1}],
 			[{"k": "HARDEN", "v": 1}], [{"k": "PULP", "v": 4}], [{"k": "DEADLOCK", "v": 2}]]},

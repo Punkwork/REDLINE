@@ -6,3 +6,5 @@ Captured by `godot/tests/shot_memory_lane.gd` from the reproducible entry point 
 - `ml_02_encounter.jpg`: MEMORY LANE after entry and one response: one album lamp lit, FOND MEMORIES due next.
 - `ml_03_fond_memories.jpg`: the FOND MEMORIES inspector entry.
 - `ml_04_memory_forecast.jpg`: two MEMORY in hand with 5 SHIELD: −4 SHIELD pending beside incoming PULP (hovered).
+
+Recaptured 2026-11-29 (BOSS-AVATAR-001): MEMORY LANE now shows its own designer avatar instead of DOORBELL CAM's; otherwise the same frames.

@@ -84,6 +84,8 @@ func run() -> void:
 	await test_cancel()
 	print("- in the app: map commitment, then the reveal on the V2 screen")
 	await test_app()
+	print("- BOSS-AVATAR-001: the designer's boss avatars")
+	await test_avatars()
 	print("HALCYON REVEAL: %d passed, %d failed" % [passed, failed])
 	quit(int(failed > 0))
 
@@ -408,3 +410,25 @@ func test_app() -> void:
 	check(not app.v2.is_revealing() and app.v2.end_key.enabled, "the encounter is interactive after the reveal")
 	app.queue_free()
 	await frames()
+
+## BOSS-AVATAR-001 (designer 2026-11-29): MEMORY LANE, THE HEARTH, SMART SPEAKER and THERMOSTAT have their own art.
+func test_avatars() -> void:
+	for id in ["MEMORY_LANE", "THE_HEARTH", "SMART_SPEAKER", "THERMOSTAT"]:
+		# Bosses are always LETHAL (designer 2026-11-29): one image for cheery, wary and lethal.
+		var lethal := FileAccess.get_file_as_bytes("res://assets/architecture_v2/avatars/%s_lethal.png" % id)
+		for mood in ["cheery", "wary", "lethal"]:
+			var path := "res://assets/architecture_v2/avatars/%s_%s.png" % [id, mood]
+			check(ResourceLoader.exists(path), "%s %s avatar installed" % [id, mood])
+			var tex: Texture2D = load(path) if ResourceLoader.exists(path) else null
+			check(tex != null and tex.get_width() == 576 and tex.get_height() == 576, "%s %s avatar is 576 px square like the others" % [id, mood])
+			check(not lethal.is_empty() and FileAccess.get_file_as_bytes(path) == lethal, "%s %s is the same image as LETHAL" % [id, mood])
+	check(not IceDB.def("MEMORY_LANE").has("art"), "MEMORY LANE no longer borrows DOORBELL CAM's avatar")
+	var g := Fx.sentinel()
+	var sb := await sandbox(g)
+	sb.finish_reveal()
+	var panel: IcePanel = sb.lane.panels()[0]
+	for mood in ["cheery", "wary", "lethal"]:
+		panel._set_portrait("MEMORY_LANE", mood)
+		check(String(panel._art_key).ends_with("avatars/MEMORY_LANE_%s.png" % mood) and panel.portrait.texture != null,
+			"MEMORY LANE shows its own avatar when %s (%s)" % [mood, panel._art_key])
+	sb.queue_free(); await frames()

@@ -57,3 +57,14 @@ Conversation 1 (§6b) complete. Conversation 2 (§6c) complete (13 parts). Conve
 `avatars/<ICE_ID>_<cheery|wary|lethal>.png`: the designer's revised ChatGPT avatars (source folder on the designer's PC, `PANOPTICON art`), downscaled to 576 px with Lanczos, transparent backgrounds. The 11 HALCYON ICE in `ice.gd`; 30 files (TERMS_OF_SERVICE wary and HOUSE_CALL cheery/wary missing in the source). Older `assets/concept/mascots/` art is the fallback.
 
 `ice/V2_SPEECH_BUBBLE.png`: the source's "Blank cream comic speech bubble" (tail lower left), trimmed and downscaled to 640 px.
+
+## Boss avatars (BOSS-AVATAR-001, designer 2026-11-29)
+
+The designer's avatars for HALCYON's mini-boss and Central Node ICE, replacing the placeholders. "As these are bosses, they are all in LETHAL mode", so `cheery`, `wary` and `lethal` are the same image (byte-identical copies). Sources: four transparent WebP attachments in the Claude Code session of 2026-11-29 (1312 × 1199, THE HEARTH 1254 × 1254), padded to a square at the bottom-left like the other avatars and downscaled to 576 px with Lanczos. SMART SPEAKER, THERMOSTAT and THE HEARTH (ICE Corp 1 §7) are not in the engine yet; their avatars are found by ICE id once they are.
+
+| File | Size | ICE | Source | SHA-256 (12) | Status |
+|---|---|---|---|---|---|
+| `avatars/THERMOSTAT_{cheery,wary,lethal}.png` | 576 × 576 | THERMOSTAT | designer art, chat attachment 1, source SHA-256 396ad7ea09d0, padded bottom-left to square, Lanczos | 73ce6f5bc0c9 | PROVIDED BY THE DESIGNER |
+| `avatars/MEMORY_LANE_{cheery,wary,lethal}.png` | 576 × 576 | MEMORY LANE | designer art, chat attachment 2, source SHA-256 0a5273a194af, padded bottom-left to square, Lanczos | b7a30692f571 | PROVIDED BY THE DESIGNER |
+| `avatars/SMART_SPEAKER_{cheery,wary,lethal}.png` | 576 × 576 | SMART SPEAKER | designer art, chat attachment 3, source SHA-256 0568ddc15768, padded bottom-left to square, Lanczos | b3cb17cc82e6 | PROVIDED BY THE DESIGNER |
+| `avatars/THE_HEARTH_{cheery,wary,lethal}.png` | 576 × 576 | THE HEARTH | designer art, chat attachment 4, source SHA-256 317bc7993433, padded bottom-left to square, Lanczos | ccedec2832f8 | PROVIDED BY THE DESIGNER |

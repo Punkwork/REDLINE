@@ -19,3 +19,5 @@ Captured by `godot/tests/shot_halcyon_reveal.gd` (1600 × 1000, frozen frames fr
 - `hr_core_12_header.jpg`: after the reveal.
 
 **Reduced motion:** `hr_rm_ml_*` and `hr_rm_core_*`, the same stages as plain fades in place.
+
+Recaptured 2026-11-29 with MEMORY LANE's own avatar (BOSS-AVATAR-001).
