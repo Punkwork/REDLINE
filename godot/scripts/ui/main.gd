@@ -1869,7 +1869,8 @@ func _overlay_select() -> void:
 	row.add_theme_constant_override("separation", 14)
 	row.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	body.add_child(row)
-	for who in (["GENERALIST"] if Game.CORE_LOOP else ["GENERALIST", "ECHO", "RIOT", "VECTOR"]):   # STRIP-001: Generalist only
+	# STRIP-001: the core-loop build offered the Generalist only; RIOT-SELECT-001 (designer 2026-11-29) adds RIOT.
+	for who in (["GENERALIST", "RIOT"] if Game.CORE_LOOP else ["GENERALIST", "ECHO", "RIOT", "VECTOR"]):
 		var r: Dictionary = CardDB.RUSTLERS[who]
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(320, 300)

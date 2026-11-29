@@ -27,8 +27,13 @@ func run() -> void:
 	check(not app.v2.visible, "not shown before a run starts")
 	# RUSTLER-SELECT-001: the Generalist's portrait is the select button; its text shows on hover or focus.
 	var portraits: Array = app.overlay.find_children("Portrait", "TextureRect", true, false)
-	check(portraits.size() == 1 and (portraits[0] as TextureRect).texture != null, "Generalist portrait on the select screen")
-	if portraits.size() == 1:
+	# RIOT-SELECT-001 (designer 2026-11-29): RIOT's portrait beside the Generalist's.
+	check(portraits.size() == 2 and portraits.all(func(p): return (p as TextureRect).texture != null), "Generalist and RIOT portraits on the select screen")
+	if portraits.size() == 2:
+		var rb = portraits[1].get_parent()
+		var rtexts: Array = rb.get_node("RustlerInfo").find_children("*", "Label", true, false).map(func(l): return String(l.text))
+		check(String((portraits[1] as TextureRect).texture.resource_path).ends_with("RUSTLER_RIOT.png") and rtexts.any(func(t): return t.contains("RIOT")) and rtexts.any(func(t): return t.contains("REDLINER")), "RIOT's portrait; its hover text names RIOT and REDLINER")
+	if portraits.size() >= 1:
 		var pb = portraits[0].get_parent()
 		var info: Control = pb.get_node("RustlerInfo")
 		check(pb is Button and portraits[0].mouse_filter == Control.MOUSE_FILTER_IGNORE, "the portrait is the Rustler button")

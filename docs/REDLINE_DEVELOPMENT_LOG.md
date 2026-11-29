@@ -331,3 +331,9 @@ The designer's brief asked for the required checks, so the UPLINK-UI-001 / MAP-0
 
 Results: all 31 headless test scripts in the CI list pass with no script errors (e.g. `test_game` 449/0, parity 4531/0, `test_spec_hearth` 125/0, `test_spec_memory_lane` 247/0, `test_map_tier` 247/0, `test_uplink_map` 341/0); Python: card validation, generated docs, map export check, 88 unit tests OK; `shot_hearth` 4 written, 0 failures. Playtest (`playtest_hearth.gd`, fixture `hearth_fixture.gd`, seeds 9201–9206): RUSH clears in 4 turns taking one GUARD hit (−3 VITAE); SAFE in 5–6 with none; TRACE in 6–8, lowest VITAE before the heal (8–14); all 18 runs clear, +100 victory CRED each. Gaps and interpretations: HANDOFF (HEARTH-001).
 
+## 2026-11-29 — HEARTH-001 committed; RIOT-SELECT-001 (Claude Code)
+
+HEARTH-001 with the Playtest 15 Uplink and map work: `74f9add` (on the session branch `claude/dazzling-einstein-yrlx6h`). Screenshot fixtures in CI's list, run as CI runs them: all pass (`shot_hearth` 4 written, 0 failures; `shot_node_map` 6; `shot_uplink_room` 4; `shot_memory_lane` 4; `shot_halcyon_reveal` 33; `shot_arch_v2_ice` 42; UI-TYPO-002 fixture PASS). The legacy Build 12 fixtures are skipped by CI in the core-loop build (STRIP-001); run anyway, they fail the same way on the previous commit.
+
+RIOT-SELECT-001: designer: "i want to include riot in this next build. This is Riot's select image." RIOT is offered beside the Generalist (`main.gd`); portrait imported as `RUSTLER_RIOT.png` (561 × 701). Every RIOT starter card has art. Open: RIOT's reward cards aren't in `core_pool` (Master Design).
+
