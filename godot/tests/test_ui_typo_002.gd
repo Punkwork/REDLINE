@@ -296,9 +296,11 @@ func test_triggering() -> void:
 	if on.size() == 1:
 		var panel := (on[0] as Node).get_parent() as IcePanel
 		check(panel.ice_ref == ice, "the lens is on the affected ICE")
+		# PT14-FB-001 (3): the lens now sits under the name frame on the window's right side, inside the bank
+		# area but clear of every key (ADP-R1); its place settles once the key rows are laid out.
+		for n in 4: await process_frame
 		var lens_rect := Rect2((on[0] as Control).position, (on[0] as Control).size)
-		var bank_rect := Rect2(panel.band.position, panel.band.size)
-		check(not lens_rect.intersects(bank_rect), "the lens stays clear of the subroutine keys")
+		check(panel.key_rects().all(func(k): return not lens_rect.intersects(k)), "the lens stays clear of the subroutine keys")
 	sb.refresh()
 	check(sb.lane.find_children("LethalLens", "LethalLens", true, false).filter(func(l): return l.active).size() == 1, "the lens persists while LETHAL")
 	# Response phase: CORP COUNTERMEASURE; the sequencer holds while it plays (no reorder).

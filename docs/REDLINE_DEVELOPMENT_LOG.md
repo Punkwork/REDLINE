@@ -67,18 +67,9 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — PT
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — BURNED-001 interpretations and PROBE prompt approved (Claude Code).
 
-## 2026-11-28 — PIVOT-001: PIVOT breaks whenever the target is at 0 STR (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — PIVOT-001: PIVOT breaks whenever the target is at 0 STR (Claude Code).
 
-Designer decision 05:59 (Master Design PIVOT-001). Canonical record `PIVOT` text changed and decision ID added; engine (`game.gd` PIVOT) now checks the target's STR after the −1, not whether this play reduced it to 0. `test_spec_pivot.gd` 54/0: the new approved literal, an ICE already at 0 breaks (prompt, one break, 1 BW paid), and STR 2 → 1 doesn't break. `test_csa_cards` 507/0; test_game 433/0 (SIM=1 433/0); parity 3,949 actions / 4,029 checks unchanged; `validate_cards.py` VALID. Deck Synergy row updated; the Chain Mechanics historical note points to the record.
-
-## 2026-11-28 — CSA-04e–h: Inspector model, generated doc views, Uplink contract, decision backfill (Claude Code)
-
-- **04e** (`c9d7516`): `CardDB.inspector_model()`; the V2 card model and the inspector read it. `test_csa04_consumers` checks the PROBE-004a literal, propagation on a records copy, and every card.
-- **04f** (`169c28d`): `gen_card_docs.py` generates 11 Card Pools and 4 Rustlers tables; row notes became labelled history lines; KEYLOGGER, STASH, QUANTUM CORE, HOT SWAP and JACK OF ALL TRADES are recorded as `pending`. CI gained a CSA step (`validate_cards`, `gen --check`, Python tests), and the PR path filter now covers docs, tools and tests. Drift: rows whose text differs 25 → 14, cost differences 2 → 1.
-- **04g** (`85e415f`): `UplinkContract` and the `uplink` section of `cards.json`. `test_uplink_contract.py` fails if the contract and Core Rules §8.3 disagree. Stock check: only the GENERALIST can fill an Uplink in the current build (expected under STRIP-001).
-- **04h** (`3c53973`): decision IDs backfilled from evidence (48 → 120 of 127 records; method in CSA §8a). A guard test fails on any new record without a decision.
-- Tests: `test_csa04_consumers` 32/0; `test_csa_cards` 517/0; Python 67/0; all other suites unchanged (test_game 433/0; parity 4,029/0). The previous push's CI passed (run 46138750547).
-- Open for the designer: CSA-04 acceptance, and whether `param()` and `rules_text()` templates belong to CSA-04 or CSA-06.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — CSA-04e–h: Inspector model, generated doc views, Uplink contract, decision backfill (Claude Code).
 
 ## 2026-11-28 — CSA-04e–h accepted; PT13 audio confirmed; PULP Shield traced (Claude Code)
 
@@ -359,3 +350,7 @@ Designer: "cut a build". Step 1: `config/version` 0.14.0-playtest.14; the select
 ## 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 14 cut (Claude Code)
 
 CI passed on the prep commit `18692e2` ([run 748](https://github.com/Punkwork/REDLINE/actions/runs/46208483651)); `release` fast-forwarded a6f4476 → 18692e2; the release run passed ([run 749](https://github.com/Punkwork/REDLINE/actions/runs/46209349548)) and uploaded `PANOPTICON-HALCYON-PLAYTEST-14-0.14.0-playtest.14-Windows-x86_64` (6 files; [artifact](https://github.com/Punkwork/REDLINE/actions/runs/46209349548/artifacts/15289365994), expires 2026-12-13). Tag `playtest-14` created by the designer as a GitHub release; verified on `18692e2` (= `release`).
+
+## 2026-11-29 — PT14-FB-001: Playtest 14 interface fixes (Claude Code)
+
+Designer feedback on Playtest 14. (1) `card.gd`: the HOVER-001 view uses an absolute z (350) so it draws above the app's dialogs (overlay 300, pinned inspector 310); the reward cards drop their tooltip and show changed key-card estimates under the card (`main.gd`). (2) `main.gd` `_overlay_select`: settings and the ad in a 560 px column beside the Rustler portraits. (3) `ice_panel.gd`: the LETHAL lens starts right-aligned under the name plate and, once the key rows settle, slides left of any key or reel it would cross (`key_rects`, `_place_lens`). New `test_pt14_feedback` (in CI). CORTEX display (4) and the stall fix (6) recorded as proposals for the designer; SKELETON KEY (5) follows as SKELETON-KEY-001. No rules change.

@@ -100,6 +100,8 @@ jobs:
           "$GODOT" --headless --path godot --script res://tests/test_spec_memory_lane.gd 2>&1 | tee -a /tmp/rules.log
           # HALCYON-REVEAL-001: MEMORY LANE and THE HEARTH encounter reveals (one EncounterReveal).
           "$GODOT" --headless --path godot --script res://tests/test_halcyon_reveal.gd 2>&1 | tee -a /tmp/rules.log
+          # PT14-FB-001: card-reward hover, Rustler select fit, LETHAL lens placement.
+          "$GODOT" --headless --path godot --script res://tests/test_pt14_feedback.gd 2>&1 | tee -a /tmp/rules.log
           if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed' /tmp/import.log /tmp/rules.log; then exit 1; fi
       - name: Architecture V2 ICE encounter screenshots (ARCH-V2-003; runs under CORE_LOOP)
         shell: bash

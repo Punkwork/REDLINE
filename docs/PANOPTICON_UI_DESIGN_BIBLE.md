@@ -124,7 +124,7 @@ UI-INSPECTOR-001 and ICE inspectors use T1–T5 as applicable; node classificati
 **Constraints for every treatment**
 - Art Deco and Atomic Age geometry (paired rules, concentric frames, orbits) carries aggressive, modern virtual type. The physical console stays stable underneath.
 - Each run stays inside the UI-TYPO-001a flyout exception (1–2 s). Every filled area is translucent and type is outlined, so what's under it stays readable and nothing is removed. Flyouts never take input.
-- LETHAL's lens is not a flyout, so ADP-R1 applies in full: it sits in the portrait zone and never crosses keys, plates, numbers or rule text.
+- LETHAL's lens is not a flyout, so ADP-R1 applies in full: it never crosses keys, plates, numbers or rule text. **Position (PT14-FB-001, designer 2026-11-29):** on the right side of the ICE window, just below the name frame, so it no longer covers the ICE's face; where a key would be under it, it slides left to sit beside the keys.
 - One event at a time: arrivals queue (at most three, oldest first) and duplicates are dropped. The Corporation Response still waits for CORP COUNTERMEASURE, MASK OFF and LOCKDOWN. Presentation never changes gameplay, triggers, resolution order or resource calculations.
 - **Reduced motion:** a plain fade in place over the same duration, with the same information and no travel, scale, flicker or orbit. EXTRACTED shows fully gold. MASK OFF fades from its letters to the complete image. The LETHAL lens appears at once.
 - **No hazardous flashing:** at most three flashes in any second. CORP COUNTERMEASURE's signal acquisition steps between partial levels, never a full-contrast strobe.

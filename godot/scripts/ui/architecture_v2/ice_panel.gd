@@ -238,10 +238,12 @@ func set_model(m: Dictionary) -> void:
 	if String(m.mood) != _mood_now:
 		_mood_prev = _mood_now; _mood_now = String(m.mood); _mood_age = 0.0
 	portrait.modulate = Color(0.55, 0.55, 0.55) if m.breached else Color.WHITE
-	# LETHAL lens: under the type medallion, on the portrait's left edge, clear of the keys and plates.
+	# LETHAL lens (PT14-FB-001 (3), designer 2026-11-29): on the right side of the image frame, just below the
+	# name frame, so it no longer covers the ICE's face. Placed after the keys are laid out (containers settle a
+	# frame later) and slid left of any key it would cross (ADP-R1: nothing crosses keys).
 	lethal_lens.reduced_motion = reduced_motion
-	lethal_lens.position = Vector2(maxf(L.window_rim + 4.0, L.type_badge_center.x - lethal_lens.size.x / 2.0),
-		L.type_badge_center.y + L.type_badge_size / 2.0 + 10.0)
+	lethal_lens.position = lethal_lens_origin(compact)
+	_place_lens.call_deferred()
 	lethal_lens.set_active(bool(m.get("lethal", false)))
 	# Persistent status: power lamp, then the passive's icon (rule on hover/focus).
 	_power_on = not m.breached
@@ -287,6 +289,7 @@ func _build_bank(m: Dictionary) -> void:
 		row.alignment = BoxContainer.ALIGNMENT_END
 		row.add_theme_constant_override("separation", 0)
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.sort_children.connect(_place_lens)   # PT14-FB-001 (3): the lens follows the keys once they settle
 		bank.add_child(row)
 		for j in int(split[r]):
 			if j > 0: row.add_child(_chevron(unit))
@@ -371,6 +374,39 @@ func _chevron(unit: float) -> Control:
 			var w2 := c.size.x * 0.32
 			c.draw_colored_polygon(PackedVector2Array([mid + Vector2(-w2, -w2 * 1.2), mid + Vector2(w2, 0), mid + Vector2(-w2, w2 * 1.2)]), VasTokens.SEAFOAM_INK))
 	return c
+
+## Where the LETHAL lens starts: right-aligned under the name plate (the right side of the window, just below
+## the name frame). _place_lens() then slides it left of any key or reel it would cross.
+func lethal_lens_origin(compact: bool) -> Vector2:
+	var np := layout.nameplate_rect(compact)
+	return Vector2(np.end.x - lethal_lens.size.x, np.end.y + 6.0)
+
+## The keys' and reel's rectangles in this panel's coordinates (tests use them too).
+func key_rects() -> Array:
+	var inv := get_global_transform().affine_inverse()
+	var out := []
+	var nodes: Array = _keys.values().filter(func(k): return is_instance_valid(k))
+	var reel := bank.find_child("Reel", true, false)
+	if reel: nodes.append(reel)
+	for k in nodes:
+		var g: Rect2 = (k as Control).get_global_rect()
+		out.append(Rect2(inv * g.position, g.size * inv.get_scale()))
+	return out
+
+func _place_lens() -> void:
+	if not is_inside_tree(): return
+	var at := lethal_lens_origin(compact)
+	var sz := lethal_lens.size
+	var blocks := key_rects().map(func(r: Rect2): return r.grow(6.0))
+	for pass_n in 8:
+		var moved := false
+		for b in blocks:
+			if Rect2(at, sz).intersects(b):
+				at.x = b.position.x - sz.x
+				moved = true
+		if not moved: break
+	at.x = maxf(layout.window_rim + 4.0, at.x)
+	lethal_lens.position = at
 
 func key(sub: int) -> SubroutineKey:
 	return _keys.get(sub)

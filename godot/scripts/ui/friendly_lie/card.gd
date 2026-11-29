@@ -867,7 +867,9 @@ func build_concept_face(d: Dictionary, id: String, rule: String, corp: bool, rar
  full_rules.custom_minimum_size = full_rules.size   # keep the glow panel's built size inside the container
  rules_column.add_child(full_rules)
  full_rules = hover_box
- full_rules.top_level = true; full_rules.z_index = 200; full_rules.visible = false; add_child(full_rules)
+ # PT14-FB-001 (1): absolute z, above the app's dialogs (overlay 300, pinned inspector 310). A relative z left the
+ # hover under the card-reward dialog, so only its edge showed above the panel.
+ full_rules.top_level = true; full_rules.z_as_relative = false; full_rules.z_index = 350; full_rules.visible = false; add_child(full_rules)
  summary_rules = true
  tooltip_text = d.name + " · " + d.type + " · " + rarity
  var icon_legend := corner_legend(icons)

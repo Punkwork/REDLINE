@@ -1728,18 +1728,25 @@ func _overlay_reward() -> void:
 		offer.add_child(_lbl("Draw this encounter: %.0f%%" % g.draw_chance(id, 1, 1), 11, DIM))
 		friendly.game=g
 		var cv := FriendlyCard.new(); cv.setup(friendly,id,-1)
-		cv.tooltip_text = "Draw chance this encounter: %.0f%%" % g.draw_chance(id, 1, 1)
-		var key_note := ""
+		# PT14-FB-001 (1): no tooltip here: it opened over the cards and the hover view. Its key-card estimates
+		# now sit under the card, in the offer column.
+		cv.tooltip_text = ""
+		var key_note := []
 		for key in g.run_deck:
 			if CardDB.def(key.id).has("pick"):
-				key_note += "%s: %.0f%% → %.0f%%\n" % [CardDB.def(key.id).name, g.draw_chance(key.id), g.draw_chance(key.id, 1, 1 if key.id == id else 0)]
-		cv.tooltip_text += "\nTaking this adds one card. Key-card estimates:\n" + key_note
+				var before := g.draw_chance(key.id)
+				var after := g.draw_chance(key.id, 1, 1 if key.id == id else 0)
+				if roundi(before) != roundi(after): key_note.append("%s %.0f%% → %.0f%%" % [CardDB.def(key.id).name, before, after])
 		var cid: String = id
 		cv.gui_input.connect(func(ev):
 			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 				g.choose_reward(cid)
 				refresh())
 		var carrier := MarginContainer.new(); carrier.add_theme_constant_override("margin_top",14); carrier.add_theme_constant_override("margin_bottom",14); carrier.add_theme_constant_override("margin_left",12); carrier.add_theme_constant_override("margin_right",12); carrier.add_child(FriendlyCard.framed(cv)); offer.add_child(carrier)
+		if not key_note.is_empty():
+			var kn := _lbl("Key cards: " + "; ".join(key_note), 11, DIM)
+			kn.autowrap_mode = TextServer.AUTOWRAP_WORD; kn.custom_minimum_size = Vector2(190, 0)
+			offer.add_child(kn)
 	var pruning := Button.new()
 	pruning.text = "DECOMPILE · remove a deck card instead"
 	pruning.pressed.connect(func(): g.begin_decompile(); refresh())
@@ -1767,16 +1774,25 @@ func _overlay_safehouse() -> void:
 func _overlay_select() -> void:
 	var v := _dim_box("CHOOSE YOUR RUSTLER", "Same stats for all: 30 VITAE, 4 BW, DRAW 6, 4 RAM. They differ by deck and ORIGIN Ghostware.", 1360)
 	v.add_child(_lbl("HALCYON PLAYTEST 14 · CORE LOOP · " + str(ProjectSettings.get_setting("application/config/version", "")), 12, DIM))
+	# PT14-FB-001 (2): settings (and the ad that knows you) in a column beside the Rustler portraits, not stacked
+	# above and below them: with an ad the stacked screen ran past the bottom of the window.
+	var body := HBoxContainer.new(); body.name = "SelectBody"
+	body.add_theme_constant_override("separation", 24)
+	v.add_child(body)
+	var settings := VBoxContainer.new(); settings.name = "Settings"
+	settings.add_theme_constant_override("separation", 12)
+	settings.custom_minimum_size = Vector2(560, 0)
+	body.add_child(settings)
 	var option := CheckBox.new()
 	option.text = "Optional GHOST first-turn +1 DRAW (DSY-001b)"
 	option.button_pressed = g.ghost_draw_enabled
 	option.toggled.connect(func(on): g.ghost_draw_enabled = on)
-	v.add_child(option)
+	settings.add_child(option)
 	var motion_option := CheckBox.new()
 	motion_option.text = "Reduced motion"
 	motion_option.button_pressed = reduced_motion
 	motion_option.toggled.connect(set_reduced_motion)
-	v.add_child(motion_option)
+	settings.add_child(motion_option)
 	var ads := CheckBox.new()
 	ads.text = "Ads that know you"
 	ads.button_pressed = personalized_ads
@@ -1784,7 +1800,7 @@ func _overlay_select() -> void:
 		personalized_ads = on
 		profile.reset(g)
 		_save_flags())
-	v.add_child(ads)
+	settings.add_child(ads)
 	var reset_ads := Button.new()
 	reset_ads.text = "Clear ad history"
 	reset_ads.pressed.connect(func():
@@ -1800,7 +1816,7 @@ func _overlay_select() -> void:
 		if LocalRecord.erase(CarbonRecord.PATH):
 			clear_carbon.text = "Lost Rustler record cleared")
 	record_options.add_child(clear_carbon)
-	v.add_child(record_options)
+	settings.add_child(record_options)
 	var music_options := HBoxContainer.new()
 	music_options.add_child(_lbl("Music volume", 15, TEXT))
 	var volume_slider := HSlider.new()
@@ -1818,10 +1834,11 @@ func _overlay_select() -> void:
 	mute_option.button_pressed = music_muted
 	mute_option.toggled.connect(func(value): set_music(music_volume, value))
 	music_options.add_child(mute_option)
-	v.add_child(music_options)
+	settings.add_child(music_options)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
-	v.add_child(row)
+	row.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	body.add_child(row)
 	for who in (["GENERALIST"] if Game.CORE_LOOP else ["GENERALIST", "ECHO", "RIOT", "VECTOR"]):   # STRIP-001: Generalist only
 		var r: Dictionary = CardDB.RUSTLERS[who]
 		var b := Button.new()
@@ -1889,7 +1906,7 @@ func _overlay_select() -> void:
 		var w: String = who
 		b.pressed.connect(func(): _show_newsreel(w))
 		row.add_child(b)
-	_add_profile_ad(v)
+	_add_profile_ad(settings)
 
 func _carbon_button(prefix: String = "") -> Button:
 	var button := Button.new()

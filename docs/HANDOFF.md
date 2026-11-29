@@ -835,3 +835,17 @@ Designer brief 2026-11-29 (record: Master Design HALCYON-REVEAL-001; specificati
 |---|---|---|
 | Designer avatars for MEMORY LANE, THE HEARTH, SMART SPEAKER and THERMOSTAT; the same image for cheery, wary and lethal (bosses are always LETHAL); MEMORY LANE drops the borrowed DOORBELL CAM art | Claude Code | **BUILT** (commit in the development log); `test_halcyon_reveal` checks files, sizes, identical moods and MEMORY LANE's panel |
 | THE HEARTH, SMART SPEAKER, THERMOSTAT shown in play | Designer / Claude Code | **WAITING** on those ICE being built (rules change; see HALCYON-REVEAL-001 above). The art is in place under their ids |
+
+## PT14-FB-001 — Playtest 14 feedback (Claude Code, 2026-11-29)
+
+Designer notes 2026-11-29 (record: Master Design PT14-FB-001).
+
+| Item | Owner | Status |
+|---|---|---|
+| (1) Card reward: the hover view (large card + rules) opened under the reward dialog; a tooltip also covered the cards | Claude Code | **BUILT** (commit in the development log): the hover draws at absolute z 350, above the app dialogs; the reward cards have no tooltip; the key-card draw estimates moved under the card, shown only when taking it changes them |
+| (2) Rustler select ran off the bottom (the ad that knows you was stacked under the portrait) | Claude Code | **BUILT**: settings and the ad sit in a column beside the portraits; fits 1600 × 1000 with the ad |
+| (3) LETHAL lens covered the ICE's face | Claude Code | **BUILT**: right side of the ICE window, just below the name frame; slides left beside the keys where a key is under it (never crosses one). UI Bible §2b updated |
+| (4) CORTEX: designer found no Core Rules reference and no indicator | Designer | **WAITING**: Core Rules §6 defines CORTEX (CORTEX-001; §5: VOIDs are the main source). On screen it is only a small unlabelled stamp on the paperclipped note once you have counters, and incoming CORTEX isn't forecast. Proposed: a CORTEX readout always shown with the meters (counters and the −DRAW they cause, explained on hover) plus incoming CORTEX beside incoming PULP |
+| (6) Stall flaw: break all but the DEADLOCKs, drain the reserve, then breach | Designer | **WAITING**: proposed fixes (no rule changed). **Recommended: "DEADLOCK calls home"**: each unbroken DEADLOCK adds escalating TRACE in each Corporation Response (0, 1, 2, 3…, like ESCALATE ↑), so stalling costs only while you choose not to break it, through the existing TRACE → strikes → LOCKDOWN track. Alternatives: a dwell sweep (escalating TRACE every response after turn 3, whatever is broken); noisy extraction (TRACE per Extractor payout); a bleeding reserve (the layer's reserve shrinks each response after BOOTING) |
+
+Tests: `test_pt14_feedback` (in CI). Captures: `docs/visual/fixtures/pt14-fb-001/`.

@@ -4163,3 +4163,15 @@ Designer brief (Claude Code session, 2026-11-28): replace HALCYON's row-9 mini-b
 ## BOSS-AVATAR-001 — Boss avatars (designer, 2026-11-29)
 
 **Designer:** "Before cutting a build replace the placeholder boss avatars with these images for: Memory Lane, The Hearth, Smart Speaker, Thermostat", and "As these are bosses, they are all in LETHAL mode. So for cheery, wary and lethal avatar they are the same." Four designer-provided images; one image per ICE for all three moods. MEMORY LANE no longer borrows DOORBELL CAM's avatar. Files and provenance: `godot/assets/architecture_v2/MANIFEST.md` (Boss avatars). SMART SPEAKER, THERMOSTAT and THE HEARTH show once those ICE are in the engine (the Central Node is still the slice stand-in; HANDOFF HALCYON-REVEAL-001). **Status:** installed (commit in HANDOFF and the development log).
+
+## PT14-FB-001 — Playtest 14 feedback (designer, 2026-11-29)
+
+Designer notes from HALCYON PLAYTEST 14, as given (summarised):
+- (1) "the card reward screen overlaps the card hover view so that you cannot see what the card text actually is."
+- (2) "on the screen where the player selects their rustler, the text extends beyond the bottom of the screen."
+- (3) "the LETHAL image for each ice is positioned so that it actually covers the Ice's face - position it to the right side of the image frame, just below the name frame."
+- (4) VOID ICE deal CORTEX, but the designer found no CORTEX reference in Core Rules and no on-screen CORTEX indicator.
+- (5) A general ICEPICK for every Rustler: SKELETON-KEY-001 below.
+- (6) The stall flaw: break everything but the DEADLOCKs, extract the whole reserve, then breach. "what is an elegant way to fix that problem?"
+
+**Status:** (1)–(3) are interface fixes, built in the PT14-FB-001 commit (HANDOFF). (4): Core Rules §6 does define CORTEX damage (CORTEX-001) and §5 names VOIDs as its main source; the encounter screen shows CORTEX only as a small stamp on the paperclipped note once you have counters, with no incoming-CORTEX forecast. A clearer display is **PROPOSED**, awaiting the designer (HANDOFF). (6): fix options are **PROPOSED**, awaiting the designer (HANDOFF); no rule changed.
