@@ -28,7 +28,7 @@ Keep it quick: one row per encounter. Rules for this build: `REDLINE_CORE_LOOP.m
 1. I could tell at a glance what each ICE will do this turn (keys and the NEXT RESPONSE rail).
 2. Playing cards felt natural (click, drag above the tray, the PROBE arrow, PROGRAMs onto the CRT).
 3. Dimmed cards made it clear what I could still play.
-4. The eye, strike lamps and banners told me how much trouble I was in.
+4. The eye, strike lamps and banners told me how much trouble I was in. *(Playtest 16: no strike lamps.)*
 5. The room behind the ICE and the 16-bit drop added to the mood without getting in the way.
 6. Extracting CRED (the red ants) was easy to follow.
 7. I didn't miss anything from the old screen. If you did, what? ______
@@ -52,4 +52,19 @@ Keep it quick: one row per encounter. Rules for this build: `REDLINE_CORE_LOOP.m
 6. SKELETON KEY was worth its 2 RAM and its 2 BW break.
 7. I always knew my CORTEX and what was coming (the readout beside VITAE and the forecast).
 8. Bugs or anything hard to read: one line each.
+
+## Playtest 16: TRACE, CAPS, THE HEARTH, the map, Rustlers (1–5, 5 = strongly yes)
+Rustler played: Generalist / ECHO / RIOT (circle one per run).
+1. Without strikes, I always understood what reaching 40 TRACE did (the TRACER INSERTED banner and the card flying to DECK).
+2. A TRACER in my hand made me decide: discard it, or race to BREACH before Black ICE came.
+3. Black ICE setting up first (showing its first key, firing a turn later) gave me a fair chance to answer it.
+4. CAPS turned up often enough to matter, and I used them. Which ones? ______
+5. The CAP RACK FULL window was clear when my rack was full.
+6. THE HEARTH: the GUARD choice (rush the DEADLOCKs and take PULP 3, or break the GUARD first) was interesting.
+7. The full VITAE heal at THE HEARTH's BREACH, then the parting shot, felt right.
+8. The non-crossing map made my route choice matter.
+9. The EASTER EGG and the payload Ghostware felt like real rewards.
+10. In the Uplink, seeing my whole deck and my VITAE / TRACE / CORTEX helped me decide what to buy.
+11. ECHO / RIOT / Generalist: the one I played felt different from the others. Notes: ______
+12. Bugs or anything hard to read: one line each.
 

@@ -4275,3 +4275,5 @@ Asked about details, the designer chose: recharge periods **fixed per ICE** (sam
 
 **Designer confirmation (2026-11-29, same session):** "1-3 approved": CAPS-003's interpretations are **APPROVED**: (1) two CAPS offered at once are shown one after the other; (2) an offer still open at END TURN is left behind (the window blocks the console, so this only happens without the screen); (3) the gold "CAP: name" notice at the rack when a drop lands.
 
+**Designer confirmation (2026-11-29, same session):** "loyalty moods are correct": LOYALTY-AVATAR-001's mood assignment is **APPROVED** (coin-holder cheery, pointing wary, red-screen TV lethal).
+

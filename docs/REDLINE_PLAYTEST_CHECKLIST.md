@@ -88,11 +88,11 @@ Mark playable Central Node punch cards, LUCIDA record edits, PATCHWORK grafts an
 | ID | Check | Target / what good looks like | Result | Notes |
 |---|---|---|---|---|
 | E1 | VITAE left at the Central Node. | 30–60% in a winning run | | |
-| E2 | TRACE strikes this corporation. | 0–1 (RIOT 1–2) | | |
+| E2 | TRACERs added this corporation (TRACE-002: no strikes). | 0–1 (RIOT 1–2) | | |
 | E3 | CORTEX at the end of the corporation, and whether it felt scary but fair. | 0–2, fair | | |
 | E4 | FORGET (LUCIDA) was annoying but fair, and CACHE felt useful against it. | Yes | | |
 | E5 | Clearing Bloatware (SPAM, CITATION, INTRUSIVE THOUGHT, TRACER) was a real BW decision. | Yes | | |
-| E6 | A Black ICE (2nd strike) felt like an emergency, not a death sentence. | Survivable with effort | | |
+| E6 | A Black ICE (a TRACER held at end of turn, TRACE-002) felt like an emergency, not a death sentence. | Survivable with effort | | |
 
 ## Economy
 

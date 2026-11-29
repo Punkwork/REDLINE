@@ -97,9 +97,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — CS
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — REPRISE ruling (Claude Code).
 
-## 2026-11-28 — UI-PROTOCOL-001 answers (Claude Code)
-
-Designer, 09:36: SALVAGE triggers per copy and its pick is mandatory (as built); add at least one 2-layer and one 3-layer ICE Node to the HALCYON map (to build); on a fatal parting shot the Protocols stay and the run ends (as built).
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — UI-PROTOCOL-001 answers (Claude Code).
 
 ## 2026-11-28 — UI-PROTOCOL-001 answers complete (Claude Code)
 
@@ -348,4 +346,8 @@ Designer: "add loyalty program ICE images to the build". Three WebP attachments 
 ## 2026-11-29 — CAPS-003: the 20% CAP drop after BREACH (Claude Code)
 
 Designer: "add the 20% drop, use the CAP RACK FULL window, include HEARTH." `Game` rolls `BREACH_CAP_DROP` (0.2) at every BREACH and gives a random weighted CAP (`grant_random_cap`); a full rack makes it an offer, and further offers queue (`cap_offer_queue`); END TURN leaves an unresolved offer behind. The V2 encounter shows the Uplink's CAP RACK FULL window when an offer is waiting, and a gold "CAP: name" notice at the rack (`CAP_DROP` event). Spec: `test_spec_trace_caps` 73/0 (rate about 20% over 1000 BREACHes, full-rack offer, THE HEARTH's drop then its completion CAP, the queue). Docs: Core Rules §9.3, Uplink and CAPS §1, Master Design, HANDOFF.
+
+## 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 16 prepared (Claude Code)
+
+Designer: "loyalty moods are correct, prepare the next build". Step 1 of RELEASE-002: `config/version` 0.16.0-playtest.16; the selection screen reads HALCYON PLAYTEST 16; the bundled guide gains a Playtest 16 section (Rustlers ECHO and RIOT, TRACE-002, the twelve CAPS and CAP rewards and drops, THE HEARTH, the V6 map and EASTER EGG, the Uplink, RAM on cards, LOYALTY PROGRAM avatars) and its older strike / LOCKDOWN / stand-in lines are marked as changed; the core-loop checklist gains a Playtest 16 section; the full playtest checklist's strike rows read TRACERs. LOYALTY-AVATAR-001 moods confirmed by the designer. Checks: `test_arch_v2_app` 35/0, `test_pt14_feedback` 47/0, `test_game` 409/0, `test_halcyon_reveal` 419/0; card data VALID, generated docs in step, Node scan 0 findings. The full suite passed on the previous commit (`c88e3d1`). The prep commit is on the session branch `claude/dazzling-einstein-yrlx6h` (PR Punkwork/REDLINE#29); the cut follows once it is merged into `architecture-v2` and CI passes there.
 
