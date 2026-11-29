@@ -4273,3 +4273,5 @@ Asked about details, the designer chose: recharge periods **fixed per ICE** (sam
 
 **Designer:** "add the 20% drop, use the CAP RACK FULL window, include HEARTH." **APPROVED:** every BREACH has a 20% chance of a random CAP, rarity weighted (CAPS-002), THE HEARTH's included; with the rack full the CAP RACK FULL window opens mid-encounter (replace one, or LEAVE IT), amending UPL-001's "if you have a free slot". Current definition: Core Rules §9.3; `REDLINE_UPLINK_AND_CAPS.md` §1. *Interpretations to confirm (HANDOFF):* two offers at once (THE HEARTH's drop, then its completion CAP) are shown one after the other; an offer still open at END TURN is left behind (the window is modal, so this only happens without the screen); a short gold "CAP: name" notice rises at the CAP rack when a drop lands.
 
+**Designer confirmation (2026-11-29, same session):** "1-3 approved": CAPS-003's interpretations are **APPROVED**: (1) two CAPS offered at once are shown one after the other; (2) an offer still open at END TURN is left behind (the window blocks the console, so this only happens without the screen); (3) the gold "CAP: name" notice at the rack when a drop lands.
+
