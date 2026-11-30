@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhh612j0epui0"
-path="res://.godot/imported/TUMBLER_ICEPICK.png-1c08c594fe0984820a30513fbbfe9179.ctex"
+uid="uid://cfp7nc05uu77d"
+path="res://.godot/imported/TUMBLER_ICEPICK.jpg-e3df6004398a39553dc489157d360eec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/concept/cards/TUMBLER_ICEPICK.png"
-dest_files=["res://.godot/imported/TUMBLER_ICEPICK.png-1c08c594fe0984820a30513fbbfe9179.ctex"]
+source_file="res://assets/concept/cards/TUMBLER_ICEPICK.jpg"
+dest_files=["res://.godot/imported/TUMBLER_ICEPICK.jpg-e3df6004398a39553dc489157d360eec.ctex"]
 
 [params]
 

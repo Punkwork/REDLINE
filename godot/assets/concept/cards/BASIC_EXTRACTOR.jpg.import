@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddat1g0dqw3o1"
-path="res://.godot/imported/TRACER.png-22471b4dd812077d37596703d8c10324.ctex"
+uid="uid://c51odstk2n0uc"
+path="res://.godot/imported/BASIC_EXTRACTOR.jpg-2a4b490c85602b8460afb85f3ff3ac1d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/concept/cards/TRACER.png"
-dest_files=["res://.godot/imported/TRACER.png-22471b4dd812077d37596703d8c10324.ctex"]
+source_file="res://assets/concept/cards/BASIC_EXTRACTOR.jpg"
+dest_files=["res://.godot/imported/BASIC_EXTRACTOR.jpg-2a4b490c85602b8460afb85f3ff3ac1d.ctex"]
 
 [params]
 

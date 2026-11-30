@@ -34,7 +34,7 @@ func test_inspector_model() -> void:
 	var im := CardDB.inspector_model("PROBE")
 	check(im.rules == PROBE_004A, "T3: inspector_model(PROBE).rules is the approved PROBE-004a text")
 	check(im.name == "PROBE" and im.classification == "SCRIPT · EXPLOIT" and im.costs.bw == 0, "contract: name, classification, cost")
-	check(im.flavour == "The deeper you probe, the costlier it gets." and String(im.art).ends_with("PROBE.png"), "contract: flavour and art")
+	check(im.flavour == "The deeper you probe, the costlier it gets." and String(im.art).ends_with("PROBE.jpg"), "contract: flavour and art")
 	# Propagation (T1/T3): a change to the canonical record changes what the Inspector says.
 	# CSA T1: the number lives once, in the record; the text, the engine parameter and the Inspector follow it.
 	var copy: Dictionary = CardDB.RECORDS.duplicate(true)
@@ -133,7 +133,9 @@ func test_uplink_contract() -> void:
 
 ## CARD-ART-001: imported card art is JPEG 600x520; the lookup prefers it; every art file names a real card.
 func test_card_art() -> void:
-	check(CardDB.art_path("PROBE").ends_with("PROBE.png"), "PNG art is still found where no JPEG exists")
+	# CARD-ART-002 (designer 2026-11-30): the ten starter PNGs became JPEG; with no JPEG the lookup still falls back to PNG.
+	check(CardDB.art_path("PROBE").ends_with("PROBE.jpg"), "PROBE's art is JPEG (CARD-ART-002)")
+	check(CardDB.art_path("JAMMER").ends_with("JAMMER.png"), "with no JPEG the lookup falls back to <ID>.png")
 	check(CardDB.art_path("BRUTE_FORCE").ends_with("BRUTE_FORCE.jpg"), "JPEG art is preferred")
 	check(CardDB.inspector_model("HUSH").art == CardDB.art_path("HUSH"), "the inspector contract uses the art lookup")
 	var dir := "res://assets/concept/cards/"
@@ -148,7 +150,7 @@ func test_card_art() -> void:
 			var t: Texture2D = load(dir + f)
 			if t == null or t.get_size() != Vector2(600, 520): bad.append(f + " size")
 	check(bad.is_empty(), "every card art file names a card and JPEGs are 600x520 (%s)" % [bad])
-	check(jpgs == 83, "83 imported JPEG card images (got %d)" % jpgs)
+	check(jpgs == 93, "93 imported JPEG card images: 83 + the ten starters re-encoded by CARD-ART-002 (got %d)" % jpgs)
 	var with_art := 0
 	for id in CardDB.DEFS:
 		if ResourceLoader.exists(CardDB.art_path(id)): with_art += 1

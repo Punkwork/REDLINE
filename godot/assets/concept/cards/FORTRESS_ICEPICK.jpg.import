@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxukknmj4ahcr"
-path="res://.godot/imported/BASIC_EXTRACTOR.png-05ca4653657665aac9ea3aa2ba617c96.ctex"
+uid="uid://qf52ehj33efu"
+path="res://.godot/imported/FORTRESS_ICEPICK.jpg-19b6beeb68d96e9a386da97b3be8158c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/concept/cards/BASIC_EXTRACTOR.png"
-dest_files=["res://.godot/imported/BASIC_EXTRACTOR.png-05ca4653657665aac9ea3aa2ba617c96.ctex"]
+source_file="res://assets/concept/cards/FORTRESS_ICEPICK.jpg"
+dest_files=["res://.godot/imported/FORTRESS_ICEPICK.jpg-19b6beeb68d96e9a386da97b3be8158c.ctex"]
 
 [params]
 

@@ -111,9 +111,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MA
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — ESCAPE-ICE-001 and SIGNAL-002 (Claude).
 
-## 2026-11-28 — MAP-TIER-001a; escape lines retired; run and card estimates (Claude)
-
-Designer, 15:37: row 9's ordinary ICE Nodes are Tier 2 (MAP-TIER-001a; Master Design, Core Rules §10.1, ICE Corp 1 §2.2). Escape lines in Pacing and Uplink & CAPS labelled retired (ESCAPE-ICE-001). Core Rules §10.5 and §9.1 get estimates for the 16-row map, measured over all 132,659 routes of the 20 generated maps (average route: 3.2 Tier 1 and 2.8 Tier 2 ICE Nodes besides the Opening Node and row 9; Mini-Boss on 29% of routes): about 13 encounters per corporation and 39 per run; up to 9 card rewards per corporation, so 33–36 cards offered per run with purchases, above the deck targets (designer question in HANDOFF). Claude Code prompt for the build work given to the designer. Claude Project copies refreshed.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MAP-TIER-001a; escape lines retired; run and card estimates (Claude).
 
 ## 2026-11-28 — MAP-TIER-001 / ESCAPE-ICE-001 and SIGNAL-002 built (Claude Code)
 
@@ -315,4 +313,8 @@ Designer: "Change all of them to the new card template." `main.gd` gains `_app_c
 ## 2026-11-30 — TRACE-CHIP-001: TRACE chip on the card face (Claude Code)
 
 Designer approved a TRACE chip with the value in red. `CardView` draws a cream chip with the card's `trace` in #B3121B (6.4:1) and the HUD's TRACE icon tinted red, after BW and any CRED / RAM chip; the rules text is unchanged. Capture `docs/visual/fixtures/trace-chip-001/trace_chip_cards.png` (BORROWED CREDENTIALS 3, STIM PATCH 2, FLASHPOINT 5, HUSH with RAM only). Checks: see the commit message.
+
+## 2026-11-30 — CARD-ART-002: starter card art to JPEG (Claude Code)
+
+Designer approved converting the card-art PNGs. The ten starter images were re-encoded at the folder's standard (600×520, JPEG q92, 4:4:4; 6.0 → 1.9 MB); their PNG and `.png.import` files removed and Godot's `.jpg.import` files generated (same import settings as the other JPEGs). The four `CARD_FRAME_*` PNGs stay: they have transparency and the legacy card uses them. Tests: `test_csa04_consumers.gd` (93 JPEGs; PROBE's art is JPEG; the PNG fallback checked on a card without art), PROBE paths in `test_arch_v2_batch3.gd` and `test_ui_inspector_001.gd`, the CANONICAL_SOURCE_ARCHITECTURE example, the art README. Checks: see the commit message.
 

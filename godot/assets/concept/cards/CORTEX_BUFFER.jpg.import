@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdhas4j1xcgum"
-path="res://.godot/imported/FORTRESS_ICEPICK.png-52813c8cd2a0597c7786614138be4925.ctex"
+uid="uid://bnritkgjddpba"
+path="res://.godot/imported/CORTEX_BUFFER.jpg-4a529dca7e43a4b9c04ec17e2d9b9a31.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/concept/cards/FORTRESS_ICEPICK.png"
-dest_files=["res://.godot/imported/FORTRESS_ICEPICK.png-52813c8cd2a0597c7786614138be4925.ctex"]
+source_file="res://assets/concept/cards/CORTEX_BUFFER.jpg"
+dest_files=["res://.godot/imported/CORTEX_BUFFER.jpg-4a529dca7e43a4b9c04ec17e2d9b9a31.ctex"]
 
 [params]
 

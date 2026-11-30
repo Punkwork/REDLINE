@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1ti0hlp6hwmd"
-path="res://.godot/imported/GHOST_SIGNAL.png-3b72b1378b05ec108508b18be03b1413.ctex"
+uid="uid://b3nuru0fo7l51"
+path="res://.godot/imported/TRACER.jpg-17244dcd5caf7ea50a3bf573ac17c4da.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/concept/cards/GHOST_SIGNAL.png"
-dest_files=["res://.godot/imported/GHOST_SIGNAL.png-3b72b1378b05ec108508b18be03b1413.ctex"]
+source_file="res://assets/concept/cards/TRACER.jpg"
+dest_files=["res://.godot/imported/TRACER.jpg-17244dcd5caf7ea50a3bf573ac17c4da.ctex"]
 
 [params]
 

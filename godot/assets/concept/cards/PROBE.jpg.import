@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://df4dc3uclncrr"
-path="res://.godot/imported/VOID_ICEPICK.png-e72d39380a23aab78b006cbd9bbb73b6.ctex"
+uid="uid://cqpxadrl2ocf7"
+path="res://.godot/imported/PROBE.jpg-0a986eeac38d54b96f7bafa207d81bbf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/concept/cards/VOID_ICEPICK.png"
-dest_files=["res://.godot/imported/VOID_ICEPICK.png-e72d39380a23aab78b006cbd9bbb73b6.ctex"]
+source_file="res://assets/concept/cards/PROBE.jpg"
+dest_files=["res://.godot/imported/PROBE.jpg-0a986eeac38d54b96f7bafa207d81bbf.ctex"]
 
 [params]
 

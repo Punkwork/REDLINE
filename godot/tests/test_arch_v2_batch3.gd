@@ -464,7 +464,7 @@ func test_probe_modes() -> void:
 		for m in CardDB.def("PROBE").modes: if m.id == "weaken": card_label = String(m.label)
 		weaken.mouse_entered.emit(); sb.inspector.advance(0.2); await frames()
 		check(sb.inspector.visible and is_same(sb.inspector.subject, weaken), "hover opens the shared inspector (UI-INSPECTOR-001)")
-		var arts := sb.inspector.find_children("*", "TextureRect", true, false).filter(func(t): return t.texture == CardView.art_for("res://assets/concept/cards/PROBE.png"))
+		var arts := sb.inspector.find_children("*", "TextureRect", true, false).filter(func(t): return t.texture == CardView.art_for("res://assets/concept/cards/PROBE.jpg"))
 		check(arts.size() == 1, "the inspector shows PROBE's enlarged artwork")
 		var words := sb.inspector.find_children("*", "Label", true, false).map(func(l): return String(l.text))
 		check(words.has(card_label) and words.has("PROBE") and words.has("SCRIPT · EXPLOIT") and words.has("%d BW" % g.card_cost("PROBE", int(c.uid), 0)), "card contract: name, classification, cost now, this mode's effect in the card's own words")

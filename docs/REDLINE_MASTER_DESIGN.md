@@ -4311,3 +4311,7 @@ The designer's Windows console and `godot.log` repeat "Target object freed befor
 
 Answering CARD-TEMPLATE-001's open question: **"it is not a cost so its not necessary.... however it is a good visual to have as it is not on the card face.... Yes put the trace chip on the card face.... it should have the trace chip as well as a 3 inside it. preferably the trace value is in RED". APPROVED.** Every card with a TRACE value (`trace_cost`) shows a chip on the card face: cream, with the number in red and a small red TRACE icon, after the BW medallion and any CRED or RAM chip. It marks the TRACE the card adds when played; the rules text keeps "(+N TRACE)". Presentation only. UI Bible §2b. Capture: `docs/visual/fixtures/trace-chip-001/`.
 
+## CARD-ART-002 — Card art compression; format for the remaining 30 images (designer, 2026-11-30)
+
+**Designer:** "yes please covert the 14 existing png art files to jpg as well". **APPROVED.** The ten starter cards' PNG art (BASIC EXTRACTOR, CORTEX BUFFER, FORTRESS / TUMBLER / VOID ICEPICK, GHOST SIGNAL, PROBE, PULP SHIELD, SPAM, TRACER) is re-encoded as JPEG at the art folder's standard (600×520, quality 92, 4:4:4): 6.0 MB → 1.9 MB. The other four PNGs are the `CARD_FRAME_*` type frames: they have transparency (JPEG can't hold it) and the legacy card still draws them, so they stay PNG. **Incoming art (the 30 cards without art, list under CARD-TITLE-001):** one `.zip`, each file named `<CARD_ID>.png` or `.jpg`; each is centre-cropped and resized (Lanczos) to 600×520 and saved at the same standard.
+

@@ -140,7 +140,7 @@ func test_content_and_type() -> void:
 	check(VasTokens.JOST[300].resource_path.ends_with("Jost-300-Light.ttf") and VasTokens.JOST[500].resource_path.ends_with("Jost-500-Medium.ttf"), "approved weights present (300, 400, 500, 600)")
 	check(FileAccess.file_exists("res://assets/fonts/Jost-OFL.txt"), "Jost's SIL OFL licence ships beside the font")
 	# Artwork anchored left/top-left of the column.
-	var tex := CardView.art_for("res://assets/concept/cards/PROBE.png")
+	var tex := CardView.art_for("res://assets/concept/cards/PROBE.jpg")
 	k.show_object(a, tex, "PROBE", "SCRIPT · EXPLOIT", "1 BW", ["x"])
 	var img := k.find_child("Image", true, false) as Control
 	var words := k.find_child("Words", true, false) as Control

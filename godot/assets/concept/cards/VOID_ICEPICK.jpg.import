@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwv0v5n3nr82i"
-path="res://.godot/imported/CORTEX_BUFFER.png-5f042b694cc146f3be04c12dd4a20ad1.ctex"
+uid="uid://chf73ssi2hde4"
+path="res://.godot/imported/VOID_ICEPICK.jpg-0a4508e7fe2cb0b03048d028f426f89a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/concept/cards/CORTEX_BUFFER.png"
-dest_files=["res://.godot/imported/CORTEX_BUFFER.png-5f042b694cc146f3be04c12dd4a20ad1.ctex"]
+source_file="res://assets/concept/cards/VOID_ICEPICK.jpg"
+dest_files=["res://.godot/imported/VOID_ICEPICK.jpg-0a4508e7fe2cb0b03048d028f426f89a.ctex"]
 
 [params]
 

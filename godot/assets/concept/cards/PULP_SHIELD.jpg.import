@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6f5wxfpq1cqw"
-path="res://.godot/imported/SPAM.png-6d0a070361a151399de8e2b0041495fa.ctex"
+uid="uid://c3ye76d5q04we"
+path="res://.godot/imported/PULP_SHIELD.jpg-1512fad27d355a61a46eb928ea8aa674.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/concept/cards/SPAM.png"
-dest_files=["res://.godot/imported/SPAM.png-6d0a070361a151399de8e2b0041495fa.ctex"]
+source_file="res://assets/concept/cards/PULP_SHIELD.jpg"
+dest_files=["res://.godot/imported/PULP_SHIELD.jpg-1512fad27d355a61a46eb928ea8aa674.ctex"]
 
 [params]
 
