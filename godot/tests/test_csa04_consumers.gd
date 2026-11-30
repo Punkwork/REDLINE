@@ -135,7 +135,7 @@ func test_uplink_contract() -> void:
 func test_card_art() -> void:
 	# CARD-ART-002 (designer 2026-11-30): the ten starter PNGs became JPEG; with no JPEG the lookup still falls back to PNG.
 	check(CardDB.art_path("PROBE").ends_with("PROBE.jpg"), "PROBE's art is JPEG (CARD-ART-002)")
-	check(CardDB.art_path("JAMMER").ends_with("JAMMER.png"), "with no JPEG the lookup falls back to <ID>.png")
+	check(CardDB.art_path("NO_ART_PROBE_ID").ends_with("NO_ART_PROBE_ID.png"), "with no JPEG the lookup falls back to <ID>.png")   # an id that never has art
 	check(CardDB.art_path("BRUTE_FORCE").ends_with("BRUTE_FORCE.jpg"), "JPEG art is preferred")
 	check(CardDB.inspector_model("HUSH").art == CardDB.art_path("HUSH"), "the inspector contract uses the art lookup")
 	var dir := "res://assets/concept/cards/"
