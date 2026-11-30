@@ -91,6 +91,19 @@ func test_reward() -> void:
 		var hr := hover.get_global_rect()
 		check(hr.position.x >= 0 and hr.position.y >= 0 and hr.end.x <= 1600 and hr.end.y <= 1000, "the hover view is fully on screen: %s" % hr)
 		check(not hr.intersects(c.get_global_rect()), "the hover view doesn't cover the hovered card")
+	# CARD-TITLE-001 (designer 2026-11-30): a long one-word name (COUNTERINTELLIGENCE) shrinks to one line, never
+	# broken mid-word; every card name's longest word fits the title band.
+	g.reward_options = ["COUNTERINTELLIGENCE", "BORROWED_CREDENTIALS", "ADAPTIVE_DEFENCE"]
+	app.refresh()
+	await frames(4)
+	for c in app.overlay.find_children("*", "FriendlyCard", true, false):
+		var t: Label = c.find_child("ConceptTitle", true, false)
+		if t == null: continue
+		var px := t.get_theme_font_size("font_size")
+		var font := t.get_theme_font("font")
+		var longest := ""
+		for w in t.text.split(" "): if w.length() > longest.length(): longest = w
+		check(font.get_string_size(longest, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x <= t.size.x, "%s: '%s' fits on one line at %d px" % [t.text, longest, px])
 	app.queue_free()
 	await frames(2)
 

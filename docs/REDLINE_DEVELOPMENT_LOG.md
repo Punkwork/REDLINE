@@ -310,3 +310,7 @@ Designer: CMD keeps showing "Target object freed before starting, aborting Tween
 
 Designer: with no CRED (every run starts at 0), BORROWED CREDENTIALS can't be played, so ECHO's HUSH can't break FORTRESS or VOID subroutines. Offered four costs; the designer approved **Option A, 1 BW + 3 TRACE** (LOW PROFILE makes it +2), with **no simulation** (tested by hand in the next build). `cards.json`: `cred_cost` 8 removed, `trace_cost` 3, text ends "(+3 TRACE)", decision ECHO-006; generated ECHO table regenerated. Core Rules amendment row and ECHO-005 note; Rustlers, Card Pools, Deck Synergy and Pacing references; the CRED-COST-001 fixture now draws the chip on a sample model (no card has a CRED cost). Tests: new core-loop `test_borrowed_credentials_trace`, the legacy ECHO-005 checks rewritten for TRACE, `test_csa_cards.gd` lists the approved value, field and wording changes. The bundled playtest guide's "1 BW + 8 CRED" line changes at the next build's prep. Checks: see the commit message.
 
+## 2026-11-30 — CARD-TITLE-001: long card names; card art status (Claude Code)
+
+Designer: COUNTERINTELLIGENCE broke mid-word on the reward card. `FriendlyCard` now shrinks the title until its longest word fits on one line as well as the band's height (both title layouts). New check in `test_pt14_feedback.gd` (fails without the fix). Asked for the cards without art: 30 of 123 records, 12 of them reachable in this build (list in Master Design, CARD-TITLE-001). Checks: see the commit message.
+

@@ -613,7 +613,9 @@ func setup(owner_view, id: String, card_uid: int) -> void:
  var title := FriendlyLook.label(d.name.to_upper(), 10 if d.name.length() > 25 else (11 if d.name.length()>15 else 12), PCB_GLOW_INK, title_font)
  title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  var title_size:=int(title.get_theme_font_size("font_size"))
- while title_size>7 and title_font.get_multiline_string_size(title.text,HORIZONTAL_ALIGNMENT_LEFT,104,title_size).y>39: title_size-=1
+ var title_word := ""   # CARD-TITLE-001: the longest word must fit on one line too
+ for w in title.text.split(" "): if w.length() > title_word.length(): title_word = w
+ while title_size>7 and (title_font.get_multiline_string_size(title.text,HORIZONTAL_ALIGNMENT_LEFT,104,title_size).y>39 or title_font.get_string_size(title_word,HORIZONTAL_ALIGNMENT_LEFT,-1,title_size).x>104): title_size-=1
  title.add_theme_font_size_override("font_size",title_size); body.add_child(title)
  title.position = lay.title.position + Vector2(6, 0); title.size = lay.title.size - Vector2(12, 0)
  title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -829,7 +831,11 @@ func build_concept_face(d: Dictionary, id: String, rule: String, corp: bool, rar
  title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
  var title_rect := Rect2(CONCEPT_RECT.position + Vector2(24, 3), Vector2(CONCEPT_RECT.size.x - 32, 38))
  var px := 18
- while px > 10 and title_font.get_multiline_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, title_rect.size.x, px).y > title_rect.size.y: px -= 1
+ # CARD-TITLE-001 (designer 2026-11-30, COUNTERINTELLIGENCE): shrink until the text fits the band AND its longest word fits
+ # on one line, so a long single word is never broken mid-word.
+ var longest := ""
+ for w in title.text.split(" "): if w.length() > longest.length(): longest = w
+ while px > 10 and (title_font.get_multiline_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, title_rect.size.x, px).y > title_rect.size.y or title_font.get_string_size(longest, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > title_rect.size.x): px -= 1
  title.add_theme_font_size_override("font_size", px); title.position = title_rect.position; title.size = title_rect.size; body.add_child(title)
  # BW cost in the frame's corner circle (CARDS-004a: top left).
  var dial := Panel.new(); dial.name = "CostDial"; dial.mouse_filter = Control.MOUSE_FILTER_IGNORE
