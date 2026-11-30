@@ -4326,3 +4326,7 @@ Answering CARD-TEMPLATE-001's open question: **"it is not a cost so its not nece
 ## ICE-SUB-EXP-001 — Experimental subroutine selection (2026-11-30)
 
 The designer confirmed the three TRACE forms and selected all three PULP variants for playtesting. The Design Experimentation Bible owns the six experimental definitions and their cases. See [TRACE and PULP subroutine variants](PANOPTICON_DESIGN_EXPERIMENTATION_BIBLE.md#ice-sub-exp-001--trace-and-pulp-subroutine-variants).
+
+## ICE-SUB-EXP-001a — Subroutine timing (2026-11-30)
+
+The designer confirmed the order of subroutine effects and automatic game-rule consequences. The 37 + 4 TRACE case in ICE-SUB-EXP-001 is resolved. [Core Rules §7](REDLINE_CORE_RULES.md#7-trace-new-at-100) owns the rule. “Passive game effect” is provisional terminology. The decision concerns game-rule timing and leaves card-specific passive timing to the cards.

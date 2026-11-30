@@ -342,3 +342,7 @@ CI on PR Punkwork/REDLINE#31 failed: after `shot_hearth.gd` (4 shots, 0 failures
 ## 2026-11-30 — ICE-SUB-EXP-001 (Codex)
 
 Recorded the designer’s three TRACE forms and three PULP playtest candidates, with boundary examples and the open TRACE reset interaction. See [TRACE and PULP subroutine variants](PANOPTICON_DESIGN_EXPERIMENTATION_BIBLE.md#ice-sub-exp-001--trace-and-pulp-subroutine-variants).
+
+## 2026-11-30 — ICE-SUB-EXP-001a (Codex)
+
+Recorded the designer’s subroutine timing clarification in Core Rules §7, updated the 37 + 4 example in the Design Experimentation Bible and closed the timing question in HANDOFF.

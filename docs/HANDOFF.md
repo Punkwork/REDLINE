@@ -917,4 +917,4 @@ Questions with the table: (a) 1–2 or 2–3 subroutines (the rule said 1–2, t
 
 
 
-**ICE-SUB-EXP-001 · 2026-11-30.** Six experimental subroutines recorded. Playtest results and the interaction with the TRACE reset at 40 are pending. See [TRACE and PULP subroutine variants](PANOPTICON_DESIGN_EXPERIMENTATION_BIBLE.md#ice-sub-exp-001--trace-and-pulp-subroutine-variants).
+**ICE-SUB-EXP-001 · 2026-11-30.** Six experimental subroutines recorded. The designer settled the TRACE reset timing in ICE-SUB-EXP-001a (Core Rules §7). Playtest results are pending. See [TRACE and PULP subroutine variants](PANOPTICON_DESIGN_EXPERIMENTATION_BIBLE.md#ice-sub-exp-001--trace-and-pulp-subroutine-variants).

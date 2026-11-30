@@ -564,7 +564,7 @@ Designer session, 2026-11-30. The designer confirmed the three TRACE forms as th
 
 A TRACE 4 attempt costs 12 CRED to spoof and TRACE 5 costs 15. Reducing the gain leaves that price fixed. An effect that ignores the whole attempt skips both the gain and its consequence. Breaking the subroutine prevents it from firing.
 
-Try the threshold form on support ICE with one or two TRACE 4 or TRACE 5 subroutines. Each checks separately after its own gain. From 16, TRACE 4 lands at exactly 20 and adds no further effect. From 17, it lands at 21 and triggers the effect. Halving that gain leaves the Rustler at 19. At the upper boundary, [Core Rules, TRACE-002](REDLINE_CORE_RULES.md) awards a TRACER and resets the meter to 20 at 40 during an encounter. Record the ordering of that reset and the above-20 check as an open interaction for the 37 + 4 case.
+Try the threshold form on support ICE with one or two TRACE 4 or TRACE 5 subroutines. Each checks separately after its own gain. From 16, TRACE 4 lands at exactly 20 and adds no further effect. From 17, it lands at 21 and triggers the effect. Halving that gain leaves the Rustler at 19. Upper-boundary playtest case (ICE-SUB-EXP-001a, designer confirmed 2026-11-30): start at 37 and gain 4 TRACE. The meter reaches its cap of 40. Resolve the above-20 consequence, then put a TRACER in the draw pile and reset TRACE to 20. A following subroutine starts at 20. See [Core Rules §7](REDLINE_CORE_RULES.md#7-trace-new-at-100) for the timing rule.
 
 ### PULP
 
