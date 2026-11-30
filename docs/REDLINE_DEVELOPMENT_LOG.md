@@ -323,3 +323,7 @@ The designer pasted five images (file names don't survive pasting) and named the
 
 Designer's zip (named PNGs, 1354×1161): AFTERBURN, CLEAN BUILD, COUNTERINTELLIGENCE, FOLLOW THROUGH, GARBAGE COLLECT, PIVOT, TAIL CALL; converted the same way (220–285 KB) and checked on their cards (`docs/visual/fixtures/card-template-001/art_batch2.png`). `test_csa04_consumers.gd` expects 105 JPEGs. 18 cards still without art (HANDOFF).
 
+## 2026-11-30 — CARD-ART-002: batch 3 (Claude Code)
+
+Designer's zip: FORCE REBOOT, HARVEST, JAMMER, MINIMALIST, OVERCLOCK, REACTIVE ARMOUR, STACK SMASH; converted the same way (126–298 KB), checked on their cards (`art_batch3.png`). 112 JPEGs; 11 cards still without art (HANDOFF).
+
