@@ -7,8 +7,11 @@ extends SceneTree
 ##   which fires from the next Corporation turn. No LOCKDOWN: leaving a Node early is always allowed.
 ##   CAPS-002: the seven remaining CAPS (UPL-002): JACK OUT (UPL-003 limits minus LOCKDOWN), REFRESH, MEMORY SPIKE,
 ##   STABILIZER, ZERO-DAY, SYSTEM RESTORE, NEW IDENTITY (TRACE 0, every TRACER removed). A CAP given as a reward is random,
-##   rarity always weighted 60/30/10; a full ICE Node clear gives one (Core Rules §9.3); with the rack full the Rustler
-##   picks one to replace or leaves it. The Uplink CAP shelf rolls rarity 60/30/10 too.
+##   rarity always weighted 60/30/10; with the rack full the Rustler picks one to replace or leaves it. The Uplink CAP
+##   shelf rolls rarity 60/30/10 too.
+##   CAPS-004 (designer 2026-11-30, amends CAPS-002/CAPS-003): "it is supposed to be a random cap rewarded 20% of the
+##   encounters": an ordinary ICE Node's full clear has a 20% chance of a CAP; no CAP roll at BREACH; the SENTRY package
+##   and THE HEARTH's full clear still always give one (Core Rules §9.3).
 
 var passed := 0
 var failed := 0
@@ -217,19 +220,24 @@ func weighted() -> void:
 	check(shelf.RARE < shelf.UNCOMMON and shelf.UNCOMMON < shelf.COMMON, "the Uplink CAP shelf is rarity weighted (%s)" % [shelf])
 
 func completion_cap() -> void:
-	var g := fight()
-	g.caps.clear()
-	g._do_break(0, 2)
-	g.end_turn()
-	g.layer = g.node.layers.size() - 1
-	g.layers_cleared = g.node.layers.size()
-	g._finish_node(true)
-	check(g.caps.size() == 1 and g.reward_cap == String(g.caps[0].id), "a full clear gives one random CAP (%s)" % [g.caps])
-	check(g.phase == "REWARD", "then the card reward")
-	var e := fight()
-	e.caps.clear()
-	e._finish_node(false)
-	check(e.caps.is_empty(), "leaving early gives no CAP")
+	# CAPS-004: about one ordinary ICE Node full clear in five gives a CAP.
+	var given := 0
+	var trials := 1000
+	for k in trials:
+		var g := fight(3000 + k)
+		g.caps.clear()
+		g.layer = g.node.layers.size() - 1
+		g.layers_cleared = g.node.layers.size()
+		g._finish_node(true)
+		check(g.phase == "REWARD", "then the card reward")
+		check(g.caps.size() <= 1 and g.reward_cap == ("" if g.caps.is_empty() else String(g.caps[0].id)), "at most one random CAP (%s)" % [g.caps])
+		if not g.caps.is_empty(): given += 1
+	check(given > 160 and given < 240, "a full clear gives a CAP about 20%% of the time (%d of %d)" % [given, trials])
+	for k in 50:
+		var e := fight(4000 + k)
+		e.caps.clear()
+		e._finish_node(false)
+		check(e.caps.is_empty(), "leaving early gives no CAP")
 
 func full_rack() -> void:
 	var g := fight()
@@ -242,50 +250,24 @@ func full_rack() -> void:
 	var before := g.caps.duplicate(true)
 	check(g.take_cap_offer(-1) and g.caps == before and g.cap_offer == "", "leave it: the rack is unchanged (%s)" % id2)
 
-## CAPS-003 (designer 2026-11-29: "add the 20% drop, use the CAP RACK FULL window, include HEARTH").
+## CAPS-004 (designer 2026-11-30): no CAP roll at BREACH (CAPS-003's per-BREACH drop is superseded); THE HEARTH's
+## full clear still always gives a CAP.
 func breach_drop() -> void:
-	# The rate: about one BREACH in five gives a CAP.
-	var drops := 0
-	var trials := 1000
-	for k in trials:
+	for k in 300:
 		var g := fight(5000 + k)
 		g.caps.clear()
 		g._do_break(0, 2)   # COOKIE WALL's DEADLOCK: BREACH
-		if not g.caps.is_empty(): drops += 1
-	check(drops > 160 and drops < 240, "a BREACH drops a CAP about 20%% of the time (%d of %d)" % [drops, trials])
-	# A drop with the rack full waits in the window; END TURN leaves it behind.
-	var full := -1
-	for k in 300:
-		var g := fight(7000 + k)
-		g.caps.clear()
-		for id in ["BULWARK", "FLUSH", "BW_SPIKE"]: cap(g, id)
-		g._do_break(0, 2)
-		if g.cap_offer == "": continue
-		full = k
-		check(g.caps.size() == 3 and g.events.any(func(e): return e.t == "CAP_DROP" and e.offer), "full rack: the dropped CAP waits for the CAP RACK FULL window")
-		var before := g.caps.duplicate(true)
-		g.end_turn()
-		check(g.cap_offer == "" and g.caps == before, "END TURN with the offer unresolved leaves it behind")
-		break
-	check(full >= 0, "a full-rack drop happened in 300 tries")
-	# THE HEARTH's BREACH can drop one too; with the rack full its completion CAP waits behind it (one window at a time).
-	var seen := false
-	for k in 300:
+		check(g.caps.is_empty() and g.cap_offer == "", "a BREACH gives no CAP (seed %d)" % (5000 + k))
+	for k in 20:
 		var h := Game.new(9000 + k); h.new_run("RIOT"); h.use_generated_map(0)
 		h.row = 14; h.available = [0]; h.phase = "MAP"; h.enter_node(0)
 		h.vitae = 99; h.max_vitae = 99
-		for id in ["BULWARK", "FLUSH", "BW_SPIKE"]: cap(h, id)
+		h.caps.clear()
 		h._probe_reveal_all(2)
 		h._do_break(1, 1); h._do_break(2, 2); h._do_break(2, 3)
-		if h.cap_offer == "": continue
-		seen = true
-		var first := h.cap_offer
-		h.take_cap_offer(int(h.caps[0].uid))
-		check(h.caps.any(func(c): return c.id == first) and h.cap_offer == "", "THE HEARTH's BREACH drop: replaced into the rack")
+		check(h.caps.is_empty(), "THE HEARTH's BREACH gives no CAP (seed %d)" % (9000 + k))
 		h.end_turn()
-		check(h.phase == "PAYLOAD" and h.cap_offer != "", "then its completion CAP asks again (rack still full)")
-		break
-	check(seen, "THE HEARTH's BREACH dropped a CAP in 300 tries")
+		check(h.phase == "PAYLOAD" and h.caps.size() == 1 and h.reward_cap == String(h.caps[0].id), "THE HEARTH's full clear always gives one CAP (seed %d)" % (9000 + k))
 	# Two offers at once: the second waits for the first.
 	var q := fight()
 	q.caps.clear()

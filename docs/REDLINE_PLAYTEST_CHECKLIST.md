@@ -116,7 +116,7 @@ Mark playable Central Node punch cards, LUCIDA record edits, PATCHWORK grafts an
 | G1 | Cards added vs removed this corporation (rewards + bought; removals by Console Lab, DECOMPILE, data purge, FUSE). | About 8 added, about 2 removed (net +6 to +10) | | |
 | G2 | Reward choices were interesting; note how often you skipped. | At least 1 of 3 worth taking | | |
 | G3 | Going deeper gave noticeably better card choices. | Yes | | |
-| G4 | The full-clear completion CAP was worth going deeper for. | Sometimes | | |
+| G4 | The 1-in-5 chance of a CAP at a full clear (CAPS-004) was worth going deeper for. | Sometimes | | |
 | G5 | Deck size at the end of the corporation. | HALCYON 18–22 · IRONWATCH 24–29 · LUCIDA 30–35 | | |
 | G6 | Times you chose DECOMPILE over a card you liked *(after DSY-003)*. | At least once per corporation: a real choice | | |
 | G7 | REBOOTs per encounter *(after DSY-007)*. | About 1.5 on target; 2+ in the GHOST band | | |

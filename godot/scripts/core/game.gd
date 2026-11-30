@@ -75,7 +75,7 @@ var uplink: UplinkVisit = null   # UPLINK-SPEC-001: the open Black Market Uplink
 var reward_cap := ""          # the CAP added with the last Node reward ("" when none)
 var cap_offer := ""           # CAPS-002: a rewarded CAP waiting for a free slot (the rack was full): replace one or decline
 var cap_offer_queue: Array = []   # CAPS-003: further CAPS offered while one is already waiting (shown one at a time)
-const BREACH_CAP_DROP := 0.2   # CAPS-003 (UPL-001): the chance of a random CAP after each BREACH
+const NODE_CAP_CHANCE := 0.2   # CAPS-004 (designer 2026-11-30): the chance of a random CAP at an ordinary ICE Node's full clear
 var ram_bonus_node := 0       # CAPS-002: MEMORY SPIKE's +2 RAM until the end of the Node
 ## CAPS-002 (designer 2026-11-29): a CAP given as a reward is random, rarity always weighted (the Uplink shelf's 60/30/10).
 const CAP_WEIGHTS := {"COMMON": 60, "UNCOMMON": 30, "RARE": 10}
@@ -1928,11 +1928,7 @@ func _do_break(i: int, s: int) -> bool:
 			vitae = max_vitae
 			_say("THE HEARTH falls silent: VITAE restored to %d." % max_vitae)
 			_event("BREACH_HEAL", {"amount": healed, "vitae": vitae})
-		# CAPS-003 (UPL-001; designer 2026-11-29: "add the 20% drop, use the CAP RACK FULL window, include HEARTH"): every
-		# BREACH has a 20% chance of a random CAP (rarity weighted). With the rack full it waits in the CAP RACK FULL window.
-		if rng.randf() < BREACH_CAP_DROP:
-			var drop := grant_random_cap()
-			if drop != "": _event("CAP_DROP", {"cap": drop, "offer": cap_offer == drop or cap_offer_queue.has(drop)})
+		# CAPS-004 (designer 2026-11-30): no CAP roll at BREACH any more; the 20% chance is once per ICE Node (_finish_node).
 		_say("BREACH. Press END TURN: unbroken subroutines fire a parting shot." if CORE_LOOP else "BREACH. Press END TURN: the Corporation Response is skipped.")
 	if d.get("passive", "") == "TRIPWIRE":
 		add_trace(1, false)
@@ -2052,9 +2048,10 @@ func _finish_node(full: bool) -> void:
 		_miniboss_rewards()   # MEMORY-LANE-001: the mini-boss package (its CAP is this Node's completion CAP)
 	else:
 		reward_options = [] if ghostware.has("ONE_TRICK") and footprint() >= footprint_cap() - 4 else _roll_rewards(layers_cleared)
-		# CAPS-002 (Core Rules §9.3): a full clear of an ICE Node gives a random CAP, rarity weighted. It supersedes the
-		# CAPTCHA Node's test-only common CAP (CAPS-TEST-001). PATCHWORK waits for a later build.
-		grant_random_cap()
+		# CAPS-004 (Core Rules §9.3; designer 2026-11-30, amends CAPS-002/003): an ordinary ICE Node's full clear has a 20%
+		# chance of a random CAP (rarity weighted); THE HEARTH's full clear still always gives one. PATCHWORK waits.
+		if node.get("central", false) or rng.randf() < NODE_CAP_CHANCE:
+			grant_random_cap()
 	if node.get("central", false):
 		_central_rewards()   # HEARTH-001: victory CRED, Signal barcode, payload; then the card reward
 		return

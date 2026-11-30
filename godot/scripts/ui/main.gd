@@ -1747,7 +1747,7 @@ func _overlay_reward() -> void:
 		sub += "\n" + g.reward_note
 	var v := _dim_box("CARD REWARD", sub, 900)
 	if g.reward_cap != "":
-		# CAPS-002: the completion CAP (random, rarity weighted): the vial and its effect.
+		# CAPS-002/CAPS-004: the Node's CAP when one is given (random, rarity weighted): the vial and its effect.
 		var cap_row := HBoxContainer.new()
 		cap_row.name = "RewardCap"
 		cap_row.add_theme_constant_override("separation", 12)
