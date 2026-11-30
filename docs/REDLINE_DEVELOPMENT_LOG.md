@@ -113,14 +113,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — ES
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MAP-TIER-001a; escape lines retired; run and card estimates (Claude).
 
-## 2026-11-28 — MAP-TIER-001 / ESCAPE-ICE-001 and SIGNAL-002 built (Claude Code)
-
-Brief from the designer (Claude Code session, after `2dbbbef`). The designer answered four questions before the roster was built (Master Design MAP-TIER-001b).
-- **MAP-TIER-001 / 001a / ESCAPE-ICE-001** (`8385d4f`): HALCYON's Tier 2 roster in `IceDB` (SMART LOCK, PANIC ROOM, LOYALTY PROGRAM, FIRMWARE UPDATE, NANNY CAM, HOME ASSISTANT, REPO DRONE, FREE TRIAL, ALARM PANEL, MOTION SENSOR, DEADBOLT, PANIC BUTTON). Values are the doc rows plus STR-001 and FORM-002 ("quickest method"). Abilities are held except DEADBOLT's STR floor 3. PURGE ALL is a new effect; PANIC BUTTON's TRACER goes into the draw pile. `Game.use_generated_map`: rows 2–8 keep the slice's Tier 1 encounters; row 9's ordinary ICE Nodes (2 layers) and rows 10–15 (1–2 layers from the map seed, `_tier2_node`) draw Tier 2 mains, with a Tier 1 support in layer 2 and reserves 15 / 20. These Nodes are marked `tier: T2`, which gives them PACE-008's reward odds, and the encounter plate reads TIER 1 / TIER 2. The Mini-Boss and the BOSS still use slice stand-ins.
-- **SIGNAL-002** (`135d73a`): the V2 eye hover reads "Signal barcodes n / 3". `SignalCards` gives each corporation 4 bars between shared guard bars; none overlap, and all three overlaid fill every Signal bar. `PunchStock` draws barcodes, and the eye hover adds the overlaid strip once 2+ are held. Code names and the saved `punch_cards` key are unchanged, and an old save loads (tested). The art is PROPOSED: [#27](https://github.com/Punkwork/REDLINE/issues/27) has the captures and four questions. Coverage F08, ENCOUNTER_COVERAGE.md and ARCHITECTURE.md are updated.
-- **UPLINK-SPEC-001** HANDOFF interpretation (2) corrected (`0b32ce0`).
-- **Tests (all exit 0, no SCRIPT ERROR / Parse Error / Assertion failed):** new test_map_tier 242/0 (in CI; a deliberate wrong-row mutation failed 38 checks), test_uplink_map 291/0 (rows 10–15 may have 1–2 layers), test_signal_carbon 693/0, test_arch_v2_batch4 77/0, test_game 453/0 (also with SIM=1), test_adp 17/0, arch_v2_ice 210/0, coverage 511/0, batch3 125/0, app 33/0, parity 4,017/0 (3,937 actions), csa_cards 557/0, CSA-04 47/0, spec probe 32/0, burned 29/0, pivot 54/0, cortex 26/0, card review 16/0, UI-TYPO-002 172/0, inspector 59/0, UI-PROTOCOL-001 135/0, note 56/0, PT13 10/0, map_uplink_ui 17/0. Canonical data checks: validate_cards VALID, gen_card_docs `--check` and export_maps `--check` in step, `tests/python` 88 OK, AGENTS = CLAUDE. Fixtures: shot_signal_barcodes 4 (new, in CI), shot_node_map 5, shot_uplink_room 3, shot_arch_v2_ice 42, shot_ui_protocol_001 6, shot_cred_cost 4/0. shot_signal_carbon (legacy) stays skipped under CORE_LOOP.
-- LOG-001: five 2026-11-27 entries moved to the archive (note above). No release.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MAP-TIER-001 / ESCAPE-ICE-001 and SIGNAL-002 built (Claude Code).
 
 ## 2026-11-28 — MAP-TIER-001b follow-up answers recorded (Claude Code)
 
@@ -325,4 +318,8 @@ Designer chose the cheapest option shown in the mock. `CardView.TYPE_BORDER` (PR
 ## 2026-11-30 — CARD-ART-002: first five new card images (Claude Code)
 
 The designer pasted five images (file names don't survive pasting) and named them; matched by picture: CULL (shears), ADAPTIVE DEFENCE (armoured sphere), HANDOFF (chained terminals), SHORT LOOP (chip in an open ring), PORT SCAN (light on ports). Each centre-cropped from 1354×1161 to the 600:520 aspect, Lanczos to 600×520, JPEG q92 4:4:4 (153–240 KB). Checked on their cards (`docs/visual/fixtures/card-template-001/art_batch1.png`). `test_csa04_consumers.gd` now expects 98 JPEGs. 25 cards still have no art (HANDOFF lists them).
+
+## 2026-11-30 — CARD-ART-002: seven more card images (Claude Code)
+
+Designer's zip (named PNGs, 1354×1161): AFTERBURN, CLEAN BUILD, COUNTERINTELLIGENCE, FOLLOW THROUGH, GARBAGE COLLECT, PIVOT, TAIL CALL; converted the same way (220–285 KB) and checked on their cards (`docs/visual/fixtures/card-template-001/art_batch2.png`). `test_csa04_consumers.gd` expects 105 JPEGs. 18 cards still without art (HANDOFF).
 
