@@ -247,6 +247,7 @@ Hygiene, recorded and left alone under the no-refactor rule: the unused local `o
 
 | IDs | Change | Commit reference |
 |---|---|---|
+| RECHARGE-002 | "RECHARGING NEXT TURN" a turn before an ICE recharges, "RECHARGING" during; the forecast and rail leave its subroutines out; none after a BREACH. Guide line 60 ("no countdown") to update in the next build's prep. Not in Playtest 17. | **BUILT** — commit in the development log |
 | PT17-FB-002 | The hover panel closes as soon as its card leaves the screen (BURN NOTICE's stayed over the SAFEHOUSE after the reward). Not in Playtest 17; next build. | **BUILT** — commit in the development log |
 | PT17-FB-001 | Card reward: a long completion-CAP text (JACK OUT) wraps inside the dialog instead of pushing it off screen. Not in Playtest 17; next build. | **BUILT** — commit in the development log |
 | CARD-FRAME-001 | Card border by type on the card face: PROGRAM teal, SCRIPT terracotta, PROTOCOL gold, BLOATWARE grey-brown (`CardView.TYPE_BORDER`). Capture `docs/visual/fixtures/card-frame-001/`. | **BUILT** — commit in the development log |

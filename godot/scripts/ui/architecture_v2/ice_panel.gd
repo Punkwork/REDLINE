@@ -72,7 +72,7 @@ func _ready() -> void:
 	var rs := StyleBoxFlat.new(); rs.bg_color = Color(VasTokens.PLAQUE, 0.88); rs.border_color = VasTokens.FOCUS
 	rs.set_border_width_all(2); rs.set_corner_radius_all(8); rs.set_content_margin_all(6)
 	recharge_plate.add_theme_stylebox_override("panel", rs)
-	var rl := Label.new(); rl.text = "RECHARGING"; rl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var rl := Label.new(); rl.name = "Text"; rl.text = "RECHARGING"; rl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rl.add_theme_font_override("font", VasTokens.FONT_PLAQUE); rl.add_theme_font_size_override("font_size", 26)
 	rl.add_theme_color_override("font_color", VasTokens.FOCUS)
 	recharge_plate.add_child(rl)
@@ -257,8 +257,13 @@ func set_model(m: Dictionary) -> void:
 	lethal_lens.position = lethal_lens_origin(compact)
 	_place_lens.call_deferred()
 	lethal_lens.set_active(bool(m.get("lethal", false)))
-	recharge_plate.visible = bool(m.get("recharging", false))
+	# RECHARGE-002 (designer 2026-11-30): "RECHARGING NEXT TURN" on the Rustler's turn before, "RECHARGING" while it happens.
+	var now := bool(m.get("recharging", false))
+	recharge_plate.visible = now or bool(m.get("recharge_next", false))
 	if recharge_plate.visible:
+		var rt := recharge_plate.get_node("Text") as Label
+		rt.text = "RECHARGING" if now else "RECHARGING NEXT TURN"
+		rt.add_theme_font_size_override("font_size", 26 if now else 20)
 		recharge_plate.reset_size()
 		var sr := L.strip_rect(compact)
 		recharge_plate.position = Vector2(pr.get_center().x - recharge_plate.size.x / 2.0, sr.position.y - recharge_plate.size.y - 8.0)

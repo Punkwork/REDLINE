@@ -123,13 +123,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — SI
 
 LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — #27 questions 2–4 answered (Claude Code); 2026-11-28 — MAP-003a answers; HALCYON playtest guide updated (Claude Code).
 
-## 2026-11-28 — MAP-003a fully confirmed; SIGNAL-002a on hold (Claude Code)
-
-Designer confirmed that past rows stay drawn, so no MAP-003a interpretation remains open. SIGNAL-002a (Colonel Bogey Signal) is on hold until the notes are received. Recorded in Master Design and HANDOFF. Documentation only.
-
-## 2026-11-28 — CARD-COUNT-001: card count accepted (Claude Code)
-
-Designer: 33–36 cards offered per run "works"; no change to deck targets, rewards or prices. Recorded in Master Design and HANDOFF. Documentation only.
+LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — MAP-003a fully confirmed; SIGNAL-002a on hold (Claude Code); 2026-11-28 — CARD-COUNT-001: card count accepted (Claude Code).
 
 ## 2026-11-28 — GHOST-BUILD-001: ten Ghostware effects built (Claude Code)
 
@@ -338,4 +332,8 @@ Designer's Playtest 17 screenshot: the card reward dialog ran past the right edg
 ## 2026-11-30 — PT17-FB-002: hover panel stayed after its card was gone (Claude Code)
 
 Designer's Playtest 17 screenshot: BURN NOTICE's hover panel stayed over the SAFEHOUSE after the reward was taken. `KeyInspector._tick` dropped a freed source only while processing, and it stops processing once fully open, so a hover-opened panel survived its card. `_request` now connects the source's `tree_exiting` (one-shot) to close it. Scripted mouse clicks didn't reproduce the timing; the new check in `test_pt14_feedback.gd` (panel fully open by hover, card removed without `clear()`) fails without the fix and passes with it (54/0). Full headless suite 32/32 and every CI screenshot fixture pass locally with CI's counts.
+
+## 2026-11-30 — RECHARGE-002: a turn's warning before an ICE recharges (Claude Code)
+
+Designer asked for "recharging next turn", then "recharging". `Game.recharges_next_response(ice)` (read-only; `_begin_response` now uses it, same behaviour) decides; `VisibleStateAdapter.recharge_warning` shows it on the Rustler's turn (not after a BREACH); `IcePanel`'s plate reads RECHARGING NEXT TURN (20 px) or RECHARGING (26 px); `incoming`, `incoming_pulp`, `biggest_hit` and the response rail skip a warned ICE's steps. Tests: new `test_recharge_warning` in `test_spec_rules_20261129.gd` (72/0); the DEADLOCK forecast check steps around a recharge, as that test's responses already did. Capture `docs/visual/fixtures/recharge-002/recharge_next.png`. Checks: see the commit message.
 

@@ -26,6 +26,8 @@ func run() -> void:
 	test_deadlock()
 	print("- RECHARGE")
 	test_recharge()
+	print("- RECHARGE-002: a turn's warning")
+	await test_recharge_warning()
 	print("- BOOST-002 across layers")
 	test_boost_layers()
 	print("- Icepick type on the card")
@@ -72,7 +74,10 @@ func test_deadlock() -> void:
 	for r in 5:
 		seen.append(respond_no_recharge(g))
 	check(seen == [0, 1, 2, 3, 4], "one DEADLOCK: none, then 1, 2, 3, 4 TRACE (%s)" % [seen])
-	# The forecast shows the next call.
+	# The forecast shows the next call (on a response that isn't a recharge: RECHARGE-002 leaves a recharging ICE out).
+	for x in g.enc.ice:
+		var per := int(g.ice_definition(x).get("recharge", 0))
+		if per > 0 and (int(x.corp_turns) + 1) % per == 0: x.corp_turns = int(x.corp_turns) + 1
 	var inc := VisibleStateAdapter.incoming(g)
 	check(int(inc.trace) == 5, "incoming TRACE shows the next call (+5, got %d)" % int(inc.trace))
 	# Breaking it stops the calls.
@@ -162,6 +167,41 @@ func test_recharge() -> void:
 	m.bw = 0
 	m.end_turn()   # response 2: recharging, then finished
 	check(not m.enc.ice[0].get("recharging", false), "the flag clears after the response")
+
+## RECHARGE-002 (designer 2026-11-30): "RECHARGING NEXT TURN" on the Rustler's turn before the recharge, "RECHARGING"
+## while it happens; the forecast leaves out the recharging ICE; no warning after a BREACH (the parting shot isn't a response).
+func test_recharge_warning() -> void:
+	var g := fight(["COOKIE_WALL"], true)   # period 2: response 1 fires, response 2 recharges
+	var ice: Dictionary = g.enc.ice[0]
+	check(not VisibleStateAdapter.recharge_warning(g, ice), "turn 1: no warning (response 1 fires)")
+	var pulp1 := int(VisibleStateAdapter.incoming(g).pulp)
+	check(pulp1 > 0, "turn 1: its PULP is forecast (%d)" % pulp1)
+	respond(g)
+	check(g.phase == "PLAYER" and g.recharges_next_response(ice) and VisibleStateAdapter.recharge_warning(g, ice), "turn 2: RECHARGING NEXT TURN")
+	check(int(VisibleStateAdapter.incoming(g).pulp) == 0, "turn 2: the forecast leaves its subroutines out (they won't fire)")
+	var sb: IceEncounterSandbox = load("res://scenes/architecture_v2/IceEncounterSandbox.tscn").instantiate()
+	sb.instant = true; sb.embedded = true; sb.flags_path = "user://rules_flags.json"
+	root.add_child(sb); await frames(); sb.attach(g); sb.refresh(); await frames()
+	var plate: Control = sb.lane.panel_for(ice).recharge_plate
+	var label := plate.get_node("Text") as Label
+	check(plate.visible and label.text == "RECHARGING NEXT TURN", "the panel says RECHARGING NEXT TURN (%s, %s)" % [plate.visible, label.text])
+	var hits := []
+	var v0 := g.vitae
+	g.shield = 0
+	respond(g)   # response 2: it recharges and deals nothing, as warned
+	check(g.vitae == v0, "it recharged: no VITAE lost")
+	sb.refresh(); await frames()
+	check(not plate.visible and not VisibleStateAdapter.recharge_warning(g, ice), "turn 3: no warning (response 3 fires)")
+	# Mid-response the plate reads RECHARGING (the flag the response sets).
+	ice["recharging"] = true; g.phase = "RESPONSE"; sb.refresh(); await frames()
+	check(plate.visible and label.text == "RECHARGING", "during the response: RECHARGING (%s)" % label.text)
+	ice.erase("recharging"); g.phase = "PLAYER"
+	sb.queue_free(); await frames()
+	# After a BREACH: no warning, and the parting-shot forecast still counts it.
+	var b := fight(["COOKIE_WALL"], true)
+	respond(b)
+	b.enc["breached"] = true
+	check(b.recharges_next_response(b.enc.ice[0]) and not VisibleStateAdapter.recharge_warning(b, b.enc.ice[0]), "after a BREACH: no warning (the parting shot isn't a response)")
 
 func test_boost_layers() -> void:
 	var g := fight(["COOKIE_WALL"])

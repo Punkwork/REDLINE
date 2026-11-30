@@ -1416,6 +1416,12 @@ func _probe_reveal_all(i: int) -> void:
 # Corporation Response (Core Rules §4.4)
 # =====================================================================
 
+## RECHARGE-001: whether this ICE recharges on the next Corporation Response (fires none of its subroutines).
+## RECHARGE-002 (designer 2026-11-30): the screen reads it to warn "RECHARGING NEXT TURN" a turn ahead. Read-only.
+func recharges_next_response(ice: Dictionary) -> bool:
+	var per := int(ice_definition(ice).get("recharge", 0))
+	return per > 0 and (int(ice.get("corp_turns", 0)) + 1) % per == 0
+
 func response_preview() -> Array:
 	## Every unbroken subroutine resolves left to right, top to bottom (ICE Design doc: response preview).
 	var steps := []
@@ -1452,8 +1458,7 @@ func _begin_response() -> void:
 	# RECHARGE-001 (designer 2026-11-29): an ICE on its recharge response fires none of its subroutines. It is
 	# still a Corporation Response for everything else (rotation, VOID steps, curves, HARDENING, FOND MEMORIES).
 	for ice in enc.ice:
-		var per := int(ice_definition(ice).get("recharge", 0))
-		ice["recharging"] = per > 0 and (int(ice.corp_turns) + 1) % per == 0
+		ice["recharging"] = recharges_next_response(ice)
 		if ice.recharging:
 			_say("%s recharges: none of its subroutines fire this response." % ice_definition(ice).name)
 			_event("ICE_RECHARGE", {"ice": ice.id})
