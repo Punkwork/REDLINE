@@ -109,9 +109,7 @@ LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — 
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MAP-TIER-001: ICE tier by row (Claude).
 
-## 2026-11-28 — ESCAPE-ICE-001 and SIGNAL-002 (Claude)
-
-Designer, 15:27: the former escape ICE are regular Tier 2 ICE; the Signal barcode is an extra item from each boss, and the three barcodes overlaid form the Signal. Asked whether that is SIGNAL-001's punch card: "Same item, now a barcode." Recorded in Master Design and Core Rules (§10.2, §10.3, Later amendments). Escape sections in Upgrades/Events/Escape §4, ICE Corp 1 §8.2a, ICE Corp 2 §7 and ICE Corp 3 §8 labelled; payload §2.5 amended; UI Bible §8 notes the rename; copy-guard wording ("third Signal barcode") updated in AGENTS = CLAUDE, the NUL/REM dialogue architecture, Gameplay Interface, Archipelago and ADP Phase 2 copy. ZINE-001's general barcodes-and-punch-cards world-building is unchanged; history is untouched. Build work (on-screen text, barcode holder art, Tier 2 roster) handed to Claude Code in HANDOFF. Claude Project copies refreshed.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — ESCAPE-ICE-001 and SIGNAL-002 (Claude).
 
 ## 2026-11-28 — MAP-TIER-001a; escape lines retired; run and card estimates (Claude)
 
@@ -313,4 +311,8 @@ Designer: COUNTERINTELLIGENCE broke mid-word on the reward card. `FriendlyCard` 
 ## 2026-11-30 — CARD-TEMPLATE-001: one card template everywhere (Claude Code)
 
 Designer: "Change all of them to the new card template." `main.gd` gains `_app_card` (a CardView from `VisibleStateAdapter.card_model`) and an app-level `KeyInspector`; the reward screen, `_overlay_options` and `_show_inspect` use them, so `main.gd` no longer builds a FriendlyCard. A pinned card opens the inspector beside it with the full text. The shared inspector's T1 title now shrinks so its longest word fits on one line (COUNTERINTELLIGENCE wrapped mid-word there too). `test_pt14_feedback.gd` rewritten for the CardView reward (CardView cards, inspector above the dialog and beside the card, the long title on one line, clicking a card takes it). Captures in `docs/visual/fixtures/card-template-001/`. Checks: see the commit message.
+
+## 2026-11-30 — TRACE-CHIP-001: TRACE chip on the card face (Claude Code)
+
+Designer approved a TRACE chip with the value in red. `CardView` draws a cream chip with the card's `trace` in #B3121B (6.4:1) and the HUD's TRACE icon tinted red, after BW and any CRED / RAM chip; the rules text is unchanged. Capture `docs/visual/fixtures/trace-chip-001/trace_chip_cards.png` (BORROWED CREDENTIALS 3, STIM PATCH 2, FLASHPOINT 5, HUSH with RAM only). Checks: see the commit message.
 
