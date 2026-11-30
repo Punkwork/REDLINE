@@ -155,12 +155,13 @@ func test_card_art() -> void:
 	var distinct := {}
 	for b in borders: distinct[b] = true
 	check(distinct.size() == 4 and not borders.has(Color.BLACK.to_html()), "the four card types have four distinct border colours (%s)" % [borders])
-	check(jpgs == 119, "119 imported JPEG card images: 83 + the ten starters re-encoded + 26 new (CARD-ART-002) (got %d)" % jpgs)
+	check(jpgs == 123, "123 imported JPEG card images: 83 + the ten starters re-encoded + 30 new (CARD-ART-002) (got %d)" % jpgs)
 	var with_art := 0
 	for id in CardDB.DEFS:
 		if ResourceLoader.exists(CardDB.art_path(id)): with_art += 1
 	print("  card art coverage: %d of %d cards" % [with_art, CardDB.DEFS.size()])
-	check(with_art >= 93, "art coverage did not shrink (%d cards)" % with_art)
+	var no_art: Array = CardDB.DEFS.keys().filter(func(id): return not ResourceLoader.exists(CardDB.art_path(id)))
+	check(no_art.is_empty(), "CARD-ART-002: every card has art (missing: %s)" % [no_art])
 
 ## CSA-04i/j: templates render to finished text; engine parameters resolve; the gap is declared.
 func test_templates() -> void:

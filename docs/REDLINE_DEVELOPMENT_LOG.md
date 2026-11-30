@@ -331,3 +331,7 @@ Designer's zip: FORCE REBOOT, HARVEST, JAMMER, MINIMALIST, OVERCLOCK, REACTIVE A
 
 Designer's zip: COVER FIRE, ESCALATION, KILL CHAIN, REPRISE, ROLLING RESTART, SALVAGE, SCALPEL; converted the same way (217–276 KB), checked on their cards (`art_batch4.png`). 119 JPEGs; 4 cards still without art: WARM BOOT, ZERO FOOTPRINT, FEEDBACK LOOP, MEMORY.
 
+## 2026-11-30 — CARD-ART-002 complete: every card has art (Claude Code)
+
+Designer's last zip: FEEDBACK LOOP, MEMORY, WARM BOOT, ZERO FOOTPRINT (180–260 KB), checked on their cards (`art_batch5.png`). 123 of 123 cards have art. `test_csa04_consumers.gd` now expects 123 JPEGs and requires art for every card (it used to check only that coverage didn't shrink). Checks: see the commit message.
+
