@@ -115,13 +115,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MA
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MAP-TIER-001 / ESCAPE-ICE-001 and SIGNAL-002 built (Claude Code).
 
-## 2026-11-28 — MAP-TIER-001b follow-up answers recorded (Claude Code)
-
-Designer: Mini-Boss and boss stats "will be developed shortly. Use stand in encounters for now"; Tier 2 Node names after the layer-1 ICE, yes; 1 or 2 layers fixed per map, "sounds good". Recorded in Master Design (MAP-TIER-001b) and HANDOFF. Documentation only; no code change.
-
-## 2026-11-28 — MAP-003a map visibility built (Claude Code)
-
-Designer reminder: "the player can only see what the next layer of nodes looks like unless they extract every CRED from a node" (Core Rules §10.1, MAP-003a). The map board had drawn every Node and named its ICE on hover. Now `Game.map_visible` shows rows up to the next one, plus the BOSS; draining every layer's reserve in a Node reveals every Node within 3 steps of it (`revealed`, cleared on a new run or map). `NodeMapScreen` draws only visible Nodes and the links between them, and an unvisited Node's hover gives its type only (the Opening Node is named). Interpretations in HANDOFF. Tests: test_uplink_map 301/0 (new visibility checks: start, partial reserve, full reserve, 3-step limit, 2-layer Node, new run), test_map_uplink_ui 21/0 (hidden pins and links, type-only hover); every other suite unchanged and 0 failed (test_game 453/0, also SIM=1). Fixture shot_node_map now 6 (new `map_03_revealed`; CI count updated); shot_uplink_room 3, shot_signal_barcodes 4, shot_arch_v2_ice 42. `tests/python` OK; export_maps `--check` in step. No release.
+LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — MAP-TIER-001b follow-up answers recorded (Claude Code); 2026-11-28 — MAP-003a map visibility built (Claude Code).
 
 ## 2026-11-28 — MAP-003a answers: BOSS and Mini-Boss always shown (Claude Code)
 
@@ -338,4 +332,8 @@ Designer's last zip: FEEDBACK LOOP, MEMORY, WARM BOOT, ZERO FOOTPRINT (180–260
 ## 2026-11-30 — RELEASE-002: HALCYON PLAYTEST 17 prepared (Claude Code)
 
 Designer: "prepare the next build". Step 1 of RELEASE-002: `config/version` 0.17.0-playtest.17; the selection screen reads HALCYON PLAYTEST 17; the bundled guide gains a Playtest 17 section (card art complete, one card template, type borders, TRACE chip, long names, BORROWED CREDENTIALS 1 BW + 3 TRACE, the map's hidden SENTRY and EASTER EGG and type-only hover, the CACHE and Tweener fixes, a note on the unreproduced ECHO freeze) and its stale BORROWED CREDENTIALS and Mini-Boss lines are marked as changed; the core-loop checklist gains a Playtest 17 section. The cut follows once the pull request is merged into `architecture-v2` and CI passes there. Checks: see the commit message.
+
+## 2026-11-30 — CARD-TEMPLATE-001 fix: CI regression in shot_hearth (Claude Code)
+
+CI on PR Punkwork/REDLINE#31 failed: after `shot_hearth.gd` (4 shots, 0 failures) two script errors, `response_preview` on a null game in `FriendlyEncounter.incoming`, called from `main.gd` `_end_turn_label` after a BREACH. CARD-TEMPLATE-001 had removed the FriendlyCard builders that also set `friendly.game = g`; `_end_turn_label` now sets it itself. Reproduced locally and confirmed absent at `283ac8b`; after the fix every CI screenshot fixture passes locally with CI's expected counts (arch_v2_ice 42, cred_cost 4/0, ui_protocol_001 6, uplink_room 4, node_map 6, signal_barcodes 4, memory_lane 4, halcyon_reveal 33, hearth 4, UI-TYPO-002 32 PASS). I hadn't run the CI screenshot fixtures before opening the PR; they're now part of the pre-PR check.
 

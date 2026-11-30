@@ -528,6 +528,7 @@ func _end_turn_label() -> void:
 	end_btn.text = "END TURN"
 	end_btn.tooltip_text = ""
 	if g != null and not g.enc.is_empty() and g.enc.get("breached", false) and g.phase == "PLAYER":
+		friendly.game = g   # CARD-TEMPLATE-001 removed the card builders that used to set this as a side effect
 		var inc: Dictionary = friendly.incoming()
 		end_btn.tooltip_text = "Parting shot: PULP %d, TRACE %d" % [inc.pulp, inc.trace]
 		if inc.pulp + inc.trace == 0:
