@@ -92,7 +92,7 @@ func map() -> void:
 			check(n.kind == "ICE" and n.name == "MEMORY LANE" and n.layers.size() == 1 and n.layers[0].ice == ["MEMORY_LANE"], "map %d: the Mini-Boss is MEMORY LANE, one encounter, sole ICE" % k)
 			var r := int(n.layers[0].reserve)
 			check(r >= 42 and r <= 64, "map %d: reserve %d within 53 ± 20%%" % [k, r])
-			check(g.map_visible(8, i), "map %d: the Mini-Boss is always on the map" % k)
+			check(not g.map_visible(8, i), "map %d: the Mini-Boss is hidden at the start of a run (MAP-UI-004)" % k)
 	check(seen > 0, "MEMORY LANE appears on the generated maps (%d)" % seen)
 	# Entering: name and ICE revealed, the fight starts at once (mandatory), one layer.
 	var e := Game.new(7)

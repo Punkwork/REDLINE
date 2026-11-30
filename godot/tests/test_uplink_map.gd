@@ -255,16 +255,14 @@ func visibility() -> void:
 	g.use_generated_map(6)
 	var start := shown(g)
 	var always := {String(g.map_rows[0][0].id): true, String(g.map_rows[15][0].id): true}
-	for n in g.map_rows[8]:
-		if n.get("miniboss", false): always[String(n.id)] = true
-	always[String(g.map_rows[9][0].id)] = true   # EASTER-EGG-001: the row-10 EASTER EGG every route passes through
-	check(start == always, "a new run shows row 1, the BOSS, the Mini-Boss and the EASTER EGG only (designer 2026-11-28, 2026-11-29)")
+	check(start == always, "a new run shows row 1 and the BOSS only (MAP-UI-004, designer 2026-11-30)")
 	var mb := Game.new(4)
 	mb.new_run("ECHO")
 	for k in 20:
 		mb.use_generated_map(k)
 		for i in mb.map_rows[8].size():
-			if mb.map_rows[8][i].get("miniboss", false): check(mb.map_visible(8, i), "map %d: the Mini-Boss is always shown" % k)
+			if mb.map_rows[8][i].get("miniboss", false): check(not mb.map_visible(8, i), "map %d: the Mini-Boss is hidden until revealed (MAP-UI-004)" % k)
+		check(not mb.map_visible(9, 0), "map %d: the EASTER EGG is hidden until revealed (MAP-UI-004)" % k)
 		check(mb.map_visible(15, 0), "map %d: the BOSS is always shown" % k)
 	# Enter the Opening Node and leave its reserve: nothing ahead is revealed.
 	g.enter_node(0)
