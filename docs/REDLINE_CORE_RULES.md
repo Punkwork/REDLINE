@@ -535,7 +535,7 @@ This supersedes the **5-CRED amount only** in EXTRACT-001 and older starter tabl
 
 ## ECHO-005 — BORROWED CREDENTIALS targeted dual-cost SCRIPT (APPROVED, 2026-11-14)
 
-ECHO's BACKDOOR is replaced by **BORROWED CREDENTIALS**: **1 BW + 8 CRED**, SCRIPT — EXPLOIT. Select a FORTRESS or VOID when playing it; HUSH may break that selected ICE for this Rustler turn using normal Strength, boosts and break costs. The SCRIPT does not break anything by itself. Validate the target and availability of both resources before payment; a rejected play spends neither and leaves the card in hand. On success discard the SCRIPT normally. The target-specific compatibility expires at Rustler turn end. See `REDLINE_RUSTLERS.md` ECHO-005 for the complete card revision. This supersedes BACKDOOR's earlier direct-break profile only; other Icepicks and costs are unchanged.
+ECHO's BACKDOOR is replaced by **BORROWED CREDENTIALS**: **1 BW + 8 CRED** *(cost superseded by ECHO-006, 2026-11-30: 1 BW + 3 TRACE)*, SCRIPT — EXPLOIT. Select a FORTRESS or VOID when playing it; HUSH may break that selected ICE for this Rustler turn using normal Strength, boosts and break costs. The SCRIPT does not break anything by itself. Validate the target and availability of both resources before payment; a rejected play spends neither and leaves the card in hand. On success discard the SCRIPT normally. The target-specific compatibility expires at Rustler turn end. See `REDLINE_RUSTLERS.md` ECHO-005 for the complete card revision. This supersedes BACKDOOR's earlier direct-break profile only; other Icepicks and costs are unchanged.
 
 ### Later amendments (deck synergy and pacing, APPROVED 2026-11-15)
 
@@ -644,6 +644,7 @@ REPRISE is the first approved application; its card-specific eligibility and tar
 |---|---|
 | MAP-004 | Map paths built Slay the Spire style on a 7-column grid, never crossing; no Node leads to another of the same type except ICE → ICE; 1–2 Uplinks per route (was 2–3), at most 2 on the map before the Sentry and 5 in all (§10.1). |
 | EASTER-EGG-001 | New Node: **EASTER EGG**, one free random Ghostware, mandatory to take; at most twice per corporation map; mandatory at row 10 on HALCYON (§8.3, §10.1). |
+| ECHO-006 | BORROWED CREDENTIALS costs **1 BW + 3 TRACE** (was 1 BW + 8 CRED, ECHO-005 above); LOW PROFILE makes it +2. Current definition: `cards.json`. |
 | MAP-UI-004 | Map visibility: only the boss is shown from the start; the Mini-Boss (SENTRY) and the EASTER EGG wait for the next row or a reveal (§10.1). Replaces "boss and mini boss always shown" (MAP-003a, 2026-11-28). |
 | MAP-UI-002 | Player-facing names: the Mini-Boss is a **SENTRY**, the boss the **CENTRAL INTELLIGENCE**; the rules keep their terms (§8.3, §10.1). |
 | HEARTH-001 | THE HEARTH, HALCYON's Central Node: one layer of three ICE, reserve 80, BREACH heal, +100 CRED victory, rewards at survived completion (§10.2); **GUARD X** subroutine effect (§5.2). Replaces the 3-layer stand-in and ICE-007's THERMOSTAT boost and automatic HEARTH growth. |

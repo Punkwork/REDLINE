@@ -57,7 +57,7 @@ Two things to keep in mind:
 
 ## 3. Raising BREACH WORK fairly (PACE-002, PACE-003)
 
-Raising STR alone breaks the game: fallback cards have limits (BRUTE FORCE: STR 4 or less; BORROWED CREDENTIALS only lends HUSH to one ICE for one turn and costs 8 CRED; ZOMBIE needs CHARGE equal to the STR), so an off-type ICE becomes a wall. Use these levers, in this order:
+Raising STR alone breaks the game: fallback cards have limits (BRUTE FORCE: STR 4 or less; BORROWED CREDENTIALS only lends HUSH to one ICE for one turn and costs 3 TRACE (ECHO-006; was 8 CRED); ZOMBIE needs CHARGE equal to the STR), so an off-type ICE becomes a wall. Use these levers, in this order:
 
 0. **Reveal timing (already in the game).** Where a TUMBLER's DEADLOCKs sit in its pool, and how many slots it has, sets the earliest turn you can BREACH (ROT-001). A VOID's DEADLOCK can't be broken until it has fired (VOID-001). These set length **without adding damage**, so they're the first lever to reach for. *(TUMBLE-001, 2026-11-16: breaking a TUMBLER subroutine pulls the next one into a slot at once, so a TUMBLER's REVEAL FLOOR now drops with every break, not only with turns. Score TUMBLER layers counting breaks as reveals.)* Example: REJECT ALL (2 slots of 4: DEADLOCK · TRACE 3 · DEADLOCK · PULP 4) shows its second DEADLOCK on turn 2.
 
@@ -168,7 +168,7 @@ At 4–8 turns per encounter and the current ~16 encounters per corporation, a r
 | Rustler | Effect of longer encounters | Watch |
 |---|---|---|
 | **Generalist** | Neutral: covers every type, but each Icepick needs boosting. | COVERAGE is easy; DRILL is its weak point. |
-| **ECHO** | Good: more turns to extract; LOW PROFILE handles small TRACE each turn. | WATCHER ICE (DOORBELL CAM) trigger more often; BORROWED CREDENTIALS needs 8 CRED, which takes longer to earn at 3 CRED a turn. |
+| **ECHO** | Good: more turns to extract; LOW PROFILE handles small TRACE each turn. | WATCHER ICE (DOORBELL CAM) trigger more often; BORROWED CREDENTIALS costs +3 TRACE (ECHO-006; it needed 8 CRED before), so each use adds to a longer encounter's TRACE. |
 | **RIOT** | Risky: its loud cards add TRACE every turn. RIOT-004's profiling found RIOT dying from TRACE strikes (20 of 27 deaths at strike 2 or more), not from a lack of breaks. | Give RIOT more TRACE relief, or let FEEDBACK / NO WITNESSES / ZEROED pay off sooner. Track checklist E2. |
 | **VECTOR** | Strong: viruses grow every turn. | The corporation PURGE (PURGE-001) fires more often in long encounters; WORM breaks and cash-outs (DSY-010) matter more. |
 | **CRON** | Strong: PROCESSES RUN every turn and need time to fill. | Make sure its slow start still fits 4–5-turn early encounters. |

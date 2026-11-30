@@ -105,21 +105,7 @@ LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — 
 
 LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — CARD-REVIEW-001 engine items built (Claude Code); 2026-11-28 — CSA-06/07: Ghostware single source (Claude Code).
 
-## 2026-11-28 — GHOST-SCRAMBLED-001: SCRAMBLED ID text (Claude Code)
-
-Designer 12:04–12:06, text only. The `SCRAMBLED_ID` record in `cards.json` now reads "Ignore the first TRACE in each turn. You cannot reduce your TRACE."; price 100 CRED unchanged; decision added. The Upgrades/Events/Escape §2.2 table was regenerated. The effect isn't built (Ghostware effects held). Checks: validate_cards VALID; gen_card_docs `--check` and export_maps `--check` in step; `tests/python` OK; test_csa_cards 557/0, test_uplink_map 291/0, test_map_uplink_ui 17/0, test_game 453/0.
-
-## 2026-11-28 — CONSISTENCY-001 / MAP-003f: map docs reconciled with the 16-row map (Claude)
-
-Designer, 15:07–15:10: the docs still described the four-row slice and the escape, and the Claude Project copies were older still; "fix those to match map 003F and today's build. Then refresh the project copies." Documentation only; no rule decided, no code or data changed.
-- **Core Rules §10** rewritten from the approved MAP-003 / 003a / 003b / 003c / 003e / 003f records: 16 rows, 15 Nodes and the boss on every route, row 9 Mini-Boss, 8 encounters + 7 other Nodes (2–3 Uplinks, 1+ each of the rest), no escape (§10.3 retired), visibility rule. §1 and one §9.1 sentence no longer mention the escape. Closes D2 in `prototypes/map/MAP003F_V5_REPORT.md` §9.
-- **AGENTS.md / CLAUDE.md** (identical), **ARCHITECTURE.md** (Slice boundaries: Map and Central Node rows; `ice.gd` line) and **REDLINE_CURRENT_STATUS.md** (pointer: the page describes `main`) now say what `architecture-v2` plays.
-- **REDLINE_UPGRADES_EVENTS_ESCAPE.md** §2.5 and §4 marked amended / superseded by MAP-003.
-- **Claude Project copies** refreshed from this commit.
-- **Not changed:** `HALCYON_PLAYTEST_GUIDE.md` still matches the released Playtest 13 build (four rows); it updates with the next build (RELEASE-002 step 1).
-- **Checks:** `tests/python` and `tools/csa/scan_node_authority.py` (results below in HANDOFF).
-
-*Interpretations to confirm:* MAP-003's "barcode for the signal" read as the payload's First Signal fragment, revealed on leaving after the boss (Core Rules §10.2).
+LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — GHOST-SCRAMBLED-001: SCRAMBLED ID text (Claude Code); 2026-11-28 — CONSISTENCY-001 / MAP-003f: map docs reconciled with the 16-row map (Claude).
 
 ## 2026-11-28 — MAP-TIER-001: ICE tier by row (Claude)
 
@@ -319,4 +305,8 @@ Designer: the SENTRY and the EASTER EGG were visible on the first map screen; ch
 ## 2026-11-30 — HAND-TWEEN-001: the repeated Tweener warning (Claude Code)
 
 Designer: CMD keeps showing "Target object freed before starting, aborting Tweener". Cause: rebuilding the hand removes the hovered card, whose exit signal starts a lift tween on a card about to be freed. `HandFan.clear()` now kills the fan's tweens and disconnects the card's hover/focus signals first. A hover-and-rebuild check went from 5 warnings to 0. Harmless before; not the ECHO crash. Checks: see the commit message.
+
+## 2026-11-30 — ECHO-006: BORROWED CREDENTIALS costs 1 BW + 3 TRACE (Claude Code)
+
+Designer: with no CRED (every run starts at 0), BORROWED CREDENTIALS can't be played, so ECHO's HUSH can't break FORTRESS or VOID subroutines. Offered four costs; the designer approved **Option A, 1 BW + 3 TRACE** (LOW PROFILE makes it +2), with **no simulation** (tested by hand in the next build). `cards.json`: `cred_cost` 8 removed, `trace_cost` 3, text ends "(+3 TRACE)", decision ECHO-006; generated ECHO table regenerated. Core Rules amendment row and ECHO-005 note; Rustlers, Card Pools, Deck Synergy and Pacing references; the CRED-COST-001 fixture now draws the chip on a sample model (no card has a CRED cost). Tests: new core-loop `test_borrowed_credentials_trace`, the legacy ECHO-005 checks rewritten for TRACE, `test_csa_cards.gd` lists the approved value, field and wording changes. The bundled playtest guide's "1 BW + 8 CRED" line changes at the next build's prep. Checks: see the commit message.
 

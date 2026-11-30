@@ -26,21 +26,22 @@ const APPROVED_TEXT := {
 	"GARBAGE_COLLECT": "BURN 1 other card in your hand. Draw 1.",   # CSA-04c, BURNED-001
 	"SPAM": "Can't be played normally. Pay 1 BW to clear it: it disappears for good.",   # CSA-04c, BURNED-001b
 	"PIVOT": "Target ICE −1 STR this encounter. If target ICE STR is 0, break one of the target ICE subroutines for no cost.",   # CSA-04d, CHAIN-PARK-001; PIVOT-001 wording
-	"BORROWED_CREDENTIALS": "Choose a FORTRESS or VOID. This turn, HUSH can break its subroutines using normal Strength requirements, boosts and break costs.",   # CRED-COST-001: the 8 CRED is on the card face
+	"BORROWED_CREDENTIALS": "Choose a FORTRESS or VOID. This turn, HUSH can break its subroutines using normal Strength requirements, boosts and break costs. (+3 TRACE)",   # CRED-COST-001; ECHO-006 (designer 2026-11-30): the TRACE cost in the text, as on other TRACE-cost cards
 	"TRACER": "DEAD CODE. PERSISTENT. If TRACER is in your hand at the end of your turn: +3 TRACE, and Black ICE joins the encounter if there is none.",   # TRACE-002 (designer 2026-11-29)
 }
 ## Approved value changes on single cards since the snapshot: id -> {field: new value}. A compiled
 ## card's BW is the sum of its parts' BW, so it follows its parts.
 const APPROVED_VALUES := {"NULL_POINTER": {"bw": 1},   # NULL-POINTER-001 (designer 2026-11-24): 2 BW -> 1 BW
-	"GHOST_SIGNAL": {"bw": 1}}   # CARD-REVIEW-001 Generalist review (designer 2026-11-28): 2 BW -> 1 BW
+	"GHOST_SIGNAL": {"bw": 1},   # CARD-REVIEW-001 Generalist review (designer 2026-11-28): 2 BW -> 1 BW
+	"BORROWED_CREDENTIALS": {"trace_cost": 3}}   # ECHO-006 (designer 2026-11-30): +3 TRACE instead of 8 CRED
 ## CAPS-002 (designer 2026-11-29): CAPS added after the snapshot, in record order.
 const CAPS_ADDED := ["JACK_OUT", "REFRESH", "MEMORY_SPIKE", "STABILIZER", "ZERO_DAY", "SYSTEM_RESTORE", "NEW_IDENTITY"]
 ## Fields CSA-03 C2 adds to records. Every other field must equal the snapshot.
 const METADATA := ["status", "decisions", "divergence", "approved_text", "unresolved", "params", "params_in_code", "text_template", "strategy", "flavor"]   # CARD-REVIEW-001: flavour and strategy metadata are content, not rules   # CSA-04i: params carry the numbers the text and engine used
 ## Approved new fields on single cards since the snapshot: id -> [fields].
-const APPROVED_FIELDS := {"PROBE": ["modes"], "PIVOT": ["zeroed_reduction"], "TRACER": ["persistent"]}   # TRACE-002: PERSISTENT   # CSA-04b PROBE-004a; CSA-04d PIVOT
+const APPROVED_FIELDS := {"PROBE": ["modes"], "PIVOT": ["zeroed_reduction"], "TRACER": ["persistent"], "BORROWED CREDENTIALS": ["trace_cost"]}   # ECHO-006: 1 BW + 3 TRACE   # TRACE-002: PERSISTENT   # CSA-04b PROBE-004a; CSA-04d PIVOT
 ## Approved field removals since the snapshot: id -> [fields].
-const APPROVED_REMOVED := {"PIVOT": ["chain"], "STACK_SMASH": ["target"]}   # CARD-REVIEW-001: STACK SMASH hits every ICE   # CSA-04d, CHAIN-PARK-001: CHAIN removed from all current cards
+const APPROVED_REMOVED := {"PIVOT": ["chain"], "STACK_SMASH": ["target"], "BORROWED_CREDENTIALS": ["cred_cost"]}   # ECHO-006: no CRED cost   # CARD-REVIEW-001: STACK SMASH hits every ICE   # CSA-04d, CHAIN-PARK-001: CHAIN removed from all current cards
 ## RIOT-006, then SKELETON-KEY-001 (designer 2026-11-29, revised): SKELETON KEY added (16 cards).
 const RIOT_STARTER := ["SLEDGE", "SKELETON_KEY", "BRUTE_FORCE", "SHATTER", "OVERLOAD", "PROBE", "PROBE", "PROBE", "PROBE", "FEEDBACK",
 	"ADRENAL_SPIKE", "PULP_SHIELD", "PULP_SHIELD", "PULP_SHIELD", "LAY_LOW", "BASIC_EXTRACTOR"]

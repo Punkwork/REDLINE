@@ -182,7 +182,7 @@ func _draw() -> void:
 	var bw_ico: Texture2D = IceKey.art("ICON_BW")
 	if bw_ico: draw_texture_rect(bw_ico, Rect2(mc + Vector2(7, 5) * k, Vector2(10, 10) * k), false)
 	# CRED-COST-001 (designer 2026-11-27 20:20): a gold CRED chip with the number inside, beside the BW
-	# medallion, only on cards with a CRED cost (e.g. BORROWED CREDENTIALS: 1 BW + 8 CRED).
+	# medallion, only on cards with a CRED cost (none since ECHO-006 moved BORROWED CREDENTIALS to TRACE; kept for future cards).
 	var cred := int(model.get("cred", 0))
 	if cred > 0:
 		var gc := mc + Vector2(30, 0) * k

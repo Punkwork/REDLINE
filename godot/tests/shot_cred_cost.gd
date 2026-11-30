@@ -1,7 +1,8 @@
 extends SceneTree
 ## CRED-COST-001 (designer 2026-11-27): the V2 card face shows a CRED chip beside the BW medallion on
-## cards with a CRED cost. Writes cred_cost_cards.png to SHOT_DIR (BORROWED CREDENTIALS beside PROBE,
-## 2x, through the real VisibleStateAdapter) and checks the models.
+## cards with a CRED cost. Writes cred_cost_cards.png to SHOT_DIR, 2x, through the real VisibleStateAdapter.
+## ECHO-006 (designer 2026-11-30): BORROWED CREDENTIALS now costs 1 BW + 3 TRACE, so no card has a CRED cost;
+## the left card is BORROWED CREDENTIALS (no chip), the right one a PROBE model given 8 CRED to keep the chip drawn.
 
 var passed := 0
 var failed := 0
@@ -24,8 +25,12 @@ func run() -> void:
 	for id in ["BORROWED_CREDENTIALS", "PROBE"]:
 		var inst: Dictionary = g._new_inst(id)
 		var m: Dictionary = VisibleStateAdapter.card_model(g, inst, "pick")
-		check(int(m.cred) == (8 if id == "BORROWED_CREDENTIALS" else 0), "%s model CRED cost %d" % [id, int(m.cred)])
-		check(not String(m.text).contains("CRED"), "%s text does not repeat a CRED cost" % id)
+		if id == "BORROWED_CREDENTIALS":
+			check(int(m.cred) == 0 and int(m.trace) == 3 and String(m.text).contains("(+3 TRACE)"), "ECHO-006: BORROWED CREDENTIALS costs 1 BW + 3 TRACE, no CRED (%d CRED, %d TRACE)" % [int(m.cred), int(m.trace)])
+		else:
+			check(int(m.cred) == 0, "%s model CRED cost %d" % [id, int(m.cred)])
+			m.cred = 8   # sample: the chip on a CRED-cost card
+		check(not String(m.text).contains("CRED"), "%s text does not mention CRED" % id)
 		var cv := CardView.new()
 		cv.position = Vector2(x, 30)
 		root.add_child(cv)

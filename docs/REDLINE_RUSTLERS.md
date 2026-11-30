@@ -111,7 +111,7 @@ It doesn't come from your hand, so your first hand stays full.
 | Qty | Card | Type / tags | Cost | Effect |
 |---:|---|---|---|---|
 | 1 | **HUSH** | PROGRAM — ICEPICK (TUMBLER) | 1 BW, 1 RAM | STR 0. Boost: 2 BW → +1 STR. Break: 1 BW. |
-| 1 | **BORROWED CREDENTIALS** | SCRIPT — EXPLOIT | 1 BW, 8 CRED | Choose a FORTRESS or VOID. This turn, HUSH can break its subroutines using normal Strength requirements, boosts and break costs. |
+| 1 | **BORROWED CREDENTIALS** | SCRIPT — EXPLOIT | 1 BW, +3 TRACE | Choose a FORTRESS or VOID. This turn, HUSH can break its subroutines using normal Strength requirements, boosts and break costs. (+3 TRACE) |
 | 1 | **Basic Extractor** | PROGRAM — EXTRACTOR | 1 BW, 1 RAM | End of your turn: extract 3 CRED. |
 | 3 | **PROBE** | SCRIPT — EXPLOIT | 0 BW | Choose one: Target ICE: −2 STR this encounter. OR Target VOID: Reveal all hidden subroutines. Costs 1 additional BW for each PROBE already played on the target ICE this turn. |
 | 3 | **PULP Shield** | SCRIPT — CLOAK | 1 BW | +3 SHIELD. |
@@ -276,7 +276,7 @@ The activated ability needs an installed source, 1 BW, and a hand target. If the
 
 ## ECHO-005 — BACKDOOR replaced by BORROWED CREDENTIALS (APPROVED, 2026-11-14)
 
-Designer selected the BORROWED CREDENTIALS proposal and explicitly confirmed **1 BW + 8 CRED** (the 8 is CRED, not TRACE). It is a **SCRIPT — EXPLOIT**, replacing ECHO's single BACKDOOR starter copy; the deck stays at 12 cards. It requires selecting a **FORTRESS or VOID ICE** when played. For the current Rustler turn only, **HUSH can break subroutines on that chosen ICE** using its ordinary Strength checks, boost costs and break costs. No subroutine is broken merely by playing the SCRIPT; hidden-subroutine, BOOTING, TOLL and other normal restrictions remain in force. HUSH retains its normal TUMBLER compatibility.
+Designer selected the BORROWED CREDENTIALS proposal and explicitly confirmed **1 BW + 8 CRED** (the 8 is CRED, not TRACE). *(Cost superseded by ECHO-006, designer 2026-11-30: **1 BW + 3 TRACE**, so ECHO can play it with no CRED; current cost in the generated ECHO table above.)* It is a **SCRIPT — EXPLOIT**, replacing ECHO's single BACKDOOR starter copy; the deck stays at 12 cards. It requires selecting a **FORTRESS or VOID ICE** when played. For the current Rustler turn only, **HUSH can break subroutines on that chosen ICE** using its ordinary Strength checks, boost costs and break costs. No subroutine is broken merely by playing the SCRIPT; hidden-subroutine, BOOTING, TOLL and other normal restrictions remain in force. HUSH retains its normal TUMBLER compatibility.
 
 Both resources must be available, and target validation occurs before paying them or removing the card from hand. Missing/invalid targets or insufficient BW/CRED leave costs and the card untouched. A valid play pays **exactly 1 BW and 8 CRED**, puts the SCRIPT in discard, and does not add TRACE. The grant expires at this Rustler turn's end and does not persist between layers. It refers to the selected ICE object, so index changes do not redirect it. Separate successful copies can cover separate targets during that same turn. It can be played before installing HUSH, but the Rustler still needs HUSH installed and sufficient Strength/BW to actually break.
 
