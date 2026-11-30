@@ -149,8 +149,9 @@ class Pin extends HudWidgets.Explained:
 	func refresh_title() -> void:
 		var kind := String(node.get("kind", ""))
 		# MAP-003a / MINIBOSS-003: before you enter, a Node shows its type only (the Mini-Boss its category);
-		# its name and ICE show once visited. The Opening Node (row 1) is the same every run (§10.1a), so it's known.
-		var known := visited or row == 0
+		# its name and ICE show once visited. MAP-UI-003 (designer 2026-11-30): the Opening Node too, though it is
+		# the same every run (it was named before).
+		var known := visited
 		# MAP-UI-002: the player reads SENTRY (Mini-Boss) and CENTRAL INTELLIGENCE (boss), and one Uplink name.
 		var shown := String(NodeMapScreen.KIND_NAME.get(kind, kind))
 		var category := "CENTRAL INTELLIGENCE" if node.get("central", false) else ("SENTRY" if node.get("miniboss", false) else shown)

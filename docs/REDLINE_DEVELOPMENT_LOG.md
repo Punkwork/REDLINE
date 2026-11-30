@@ -101,17 +101,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — UI
 
 LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — UI-PROTOCOL-001 answers complete (Claude Code); 2026-11-28 — UPLINK-SPEC-001 visual recovery (ChatGPT); 2026-11-28 — UPLINK-SPEC-001 / MAP-003f: map board and Black Market Uplink (Claude Code); 2026-11-28 — CARD-REVIEW-001 Generalist starter review (ChatGPT); 2026-11-28 — REPRISE, multi-layer Nodes, Ghostware records, Node rooms (Claude Code).
 
-## 2026-11-28 — CARD-REVIEW-001 Generalist review: generated docs and tests aligned (Claude Code)
-
-`f02206d` (Generalist starter review) changed `cards.json` (GHOST SIGNAL 2 → 1 BW; VOID ICEPICK declared divergent) without regenerating the Rustlers doc block or updating the tests, so the CSA checks failed. Regenerated `REDLINE_RUSTLERS.md` with `gen_card_docs.py`; the tests now expect GHOST SIGNAL at 1 BW and STACK SMASH + VOID ICEPICK as the divergent records. All suites pass (parity 4,017/0 over 3,937 actions with the cheaper GHOST SIGNAL). **Open (Claude Code):** VOID ICEPICK reveal-on-break and STACK SMASH every-ICE engine changes.
-
-## 2026-11-28 — CARD-REVIEW-001 TASER (ChatGPT)
-
-Approved PARTING SHOT suppression recorded in canonical CardDB, Master and HANDOFF. Runtime divergent; flavor pending. No engine changes or tests run.
-
-## 2026-11-28 — CI fix for 08ce1eb; canonical data checks in AGENTS/CLAUDE (Claude Code)
-
-`08ce1eb` (CARD-REVIEW-001 TASER) made TASER divergent without updating the test that lists divergent cards, so CI failed (as `f02206d` did, fixed in `460680a`). The test now lists STACK SMASH, TASER and VOID ICEPICK. AGENTS.md and CLAUDE.md (identical) now require the canonical data checks before any commit that touches card data, maps or generated blocks; an agent that can't run them hands the data change to Claude Code (designer request, 11:27).
+LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — CARD-REVIEW-001 Generalist review: generated docs and tests aligned (Claude Code); 2026-11-28 — CARD-REVIEW-001 TASER (ChatGPT); 2026-11-28 — CI fix for 08ce1eb; canonical data checks in AGENTS/CLAUDE (Claude Code).
 
 ## 2026-11-28 — CARD-REVIEW-001 engine items built (Claude Code)
 
@@ -327,3 +317,7 @@ Designer: "loyalty moods are correct, prepare the next build". Step 1 of RELEASE
 ## 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 16 cut (Claude Code)
 
 Designer: "Merge pull request #29 into architecture-v2", then "Cut the build". PR Punkwork/REDLINE#29 merged as `283ac8b`; CI passed there ([run 788](https://github.com/Punkwork/REDLINE/actions/runs/46289879357)); `release` fast-forwarded 76bc545 → 283ac8b; the release run passed ([run 789](https://github.com/Punkwork/REDLINE/actions/runs/46290854418)) and uploaded `PANOPTICON-HALCYON-PLAYTEST-16-0.16.0-playtest.16-Windows-x86_64` ([artifact](https://github.com/Punkwork/REDLINE/actions/runs/46290854418/artifacts/15322212510), 255 MB, expires 2026-12-13) with the guide, both checklists, BUILD_COMMIT.txt and SHA256SUMS.txt written by the workflow. Tag `playtest-16` is the designer's (optional). Route replay in THE HEARTH stays a to-do (issue Punkwork/REDLINE#30).
+
+## 2026-11-30 — PT16 ECHO crash investigation; MAP-UI-003; CACHE-002 (Claude Code)
+
+Designer, playtesting HALCYON PLAYTEST 16 with ECHO: the game freezes and then closes when, after an earlier DEAD AIR, a second or third DEAD AIR (dragged up out of the hand) has its card picked in the CACHE window; on the Opening Node. **Not reproduced:** scripted runs through the real app in the Linux editor with rendering (Xvfb), mouse drag of DEAD AIR, hover over the CACHE window's cards and a click with a small move, picking the first, last and middle options (another DEAD AIR included), a CACHE held over a turn, and playing a CACHED DEAD AIR all passed, with no frame slower than about 65 ms. Open in HANDOFF; the designer's Windows `godot.log` from a crashed run is needed. **CACHE-002** (found on the way): a played ∞-CACHED card kept its CACHED flag and came back CACHED when redrawn; now any card leaving the hand loses its CACHE (Core Rules §3, "stays until played"). **MAP-UI-003** (designer): the unvisited Opening Node's map hover shows its type only (ICE Node), not COOKIE BANNER or its ICE. Checks: see the commit message.

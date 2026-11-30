@@ -4277,3 +4277,11 @@ Asked about details, the designer chose: recharge periods **fixed per ICE** (sam
 
 **Designer confirmation (2026-11-29, same session):** "loyalty moods are correct": LOYALTY-AVATAR-001's mood assignment is **APPROVED** (coin-holder cheery, pointing wary, red-screen TV lethal).
 
+## MAP-UI-003 — The Opening Node's hover shows its type only (designer, 2026-11-30)
+
+Designer, playtesting HALCYON PLAYTEST 16: "we should not be displaying the node ice on the Hover/rollover. Just display that it is an Ice node." Before it is visited, the Opening Node (row 1, COOKIE BANNER for HALCYON) now shows on hover exactly what every other unvisited ICE Node shows: its type (ICE) and the ICE Node line, with no Node name and no ICE names. A visited Node still shows its name and ICE. **Supersedes** the exception in the MAP-003a follow-up (2026-11-28: "the Opening Node excepted"); the rest of MAP-003a stands. Presentation only. Built in `NodeMapScreen.Pin.refresh_title`; test `test_map_uplink_ui.gd`.
+
+## CACHE-002 — A played CACHED card keeps no CACHE (implementation fix, 2026-11-30)
+
+Core Rules §3 already says a CACHED card "stays until played or until the Node ends". The engine cleared only a timed CACHE (SMASH & GRAB) when a card left the hand; a card CACHED for the encounter (DEAD AIR, ∞) kept its CACHED flag after it was played, so it came back already CACHED when it was drawn again. Now any card leaving the hand (played, discarded, BURNED, FORGET) loses its CACHE. No rules change; found while investigating the designer's report that ECHO's game freezes and closes when DEAD AIR CACHES a second or third card. That crash is **not yet reproduced** (see HANDOFF); this fix is not claimed to cure it. Test: `test_game.gd` `test_cache_ends_when_played`.
+

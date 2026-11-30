@@ -56,7 +56,8 @@ func map_board() -> void:
 	m.inspector.advance(0.5)
 	await frames()
 	var words := m.inspector.find_children("*", "Label", true, false).map(func(l): return String(l.text))
-	check(words.has("COOKIE BANNER"), "hover/focus names the Opening Node (the same every run)")
+	# MAP-UI-003: before it is visited the Opening Node shows its type only, not its name or ICE.
+	check(words.has("ICE") and not words.has("COOKIE BANNER") and not words.any(func(w): return w.begins_with("ICE: ")), "hover/focus shows the Opening Node as an ICE Node only (%s)" % [words])
 	# MAP-003a: a new run shows row 1, the Mini-Boss, the EASTER EGG (EASTER-EGG-001, row 10) and the BOSS; nothing else.
 	var shown := []
 	for r in m.pins.size():
