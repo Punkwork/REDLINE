@@ -98,6 +98,16 @@ func test_reward() -> void:
 		check(words.has(String(c.model.name)), "the inspector names the card (%s)" % String(c.model.name))
 		c.release_focus()
 		app.card_inspector.clear()
+	# PT17-FB-001 (designer 2026-11-30): with the longest CAP text (JACK OUT) the reward dialog stays inside the window.
+	g.reward_cap = "JACK_OUT"
+	app.refresh()
+	await frames(4)
+	var box: Control = null
+	for ch in app.overlay.get_children():
+		if ch is PanelContainer: box = ch
+	var br: Rect2 = box.get_global_rect() if box else Rect2()
+	check(box != null and br.position.x >= 0 and br.end.x <= 1600, "the reward dialog with JACK OUT stays on screen: %s" % br)
+	g.reward_cap = ""
 	# CARD-TITLE-001: in the shared inspector, a long one-word title (COUNTERINTELLIGENCE) stays on one line.
 	g.reward_options = ["COUNTERINTELLIGENCE", "DEFRAG", "HARDENED_SHELL"]
 	app.refresh()

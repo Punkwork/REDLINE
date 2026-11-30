@@ -4502,3 +4502,7 @@ All 24 HALCYON ICE now have their three moods: the Tier 1 and Tier 2 rosters, ME
 1. RECURRING DREAM uses the underscore-named files. The space-named set in the same folder is older and taken to be an earlier draft.
 2. PANIC BUTTON `wary` had a faint white haze (about 20% opaque) across its cut-out background. It was cleared (alpha below 70 → 0, the rest rescaled); the robot and its glow are unchanged.
 3. The existing avatars were not re-pulled from the folder.
+
+## PT17-FB-001 — Playtest 17 feedback: the reward dialog's CAP line (designer, 2026-11-30)
+
+**Designer** (screenshot, Playtest 17): "the card reward screen window doesn't wrap the card reward overlay." With JACK OUT as the completion CAP, its one-line effect text widened the reward dialog past the right edge of the screen (1729 px on 1600). The CAP effect now wraps inside the 900 px dialog. Presentation fix. Test: `test_pt14_feedback.gd`; capture `docs/visual/fixtures/pt17-fb-001/`. *Built 2026-11-30 on the session branch `claude/dazzling-einstein-yrlx6h` (`1aba2bd6`), which was never merged; brought into `architecture-v2` on 2026-12-01 for Playtest 21. Its companion PT17-FB-002 (hover closes when its card leaves) is covered by HOVER-STUCK-001, and that branch's first RECHARGE-002 by the later one, so neither was brought over.*
