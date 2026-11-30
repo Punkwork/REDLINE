@@ -210,3 +210,19 @@ OPS-001 — Designer explicitly confirms the November 29 proposed agenda above, 
 6. Repository governance and documentation
 
 Retain the proposed agenda's owners, dependencies, blockers, decision gates and existing holds. This confirmation establishes priority order only; it does not authorize new implementation, card changes, merges, branches, releases, settings changes or issue closures beyond existing authorization. Approved designs remain closed unless explicitly reopened or new playtest evidence warrants designer review. UI-BIBLE-001 completed batch and standing DOCS-MIG-001 gate remain as recorded in the explicit November 28 agenda amendment. All agents use this shared record on architecture-v2 (ARCH-V2-002).
+
+
+## 2026-11-30 — Proposed next working day agenda (review 2026-11-29)
+
+Pending designer confirmation. [Review](reports/2026-11-29-ChatGPT.md); observed head/release 283ac8b, merged [#29](https://github.com/Punkwork/REDLINE/pull/29), PT16 [release CI](https://github.com/Punkwork/REDLINE/actions/runs/46290854418). Preserve six ranks; no reopening approved designs.
+
+| Rank | Canonical work | Proposed owner | Dependencies / blockers / decisions |
+|---|---|---|---|
+| 1 | #21 / RELEASE-002 / HEARTH-001 / TRACE-002 | Designer + Claude Code | Verify PT16 artifact checksum, launch and designer tag; human playtest HEARTH, MEMORY LANE, stall mitigation, TRACER/Black ICE, Generalist/ECHO/RIOT; confirm payload Ghostware gap priority. #30 route replay deferred. |
+| 2 | #25 / CSA-05/06/07 | Claude Code + designer | Investigate shot_rustlers exit 1 versus CI success, enforce exit codes and canonical checks, reconcile remaining consumers and duplicate decision ID; designer decides required-check protection. Card changes Claude Code only. |
+| 3 | #24 / M06 | Designer + Claude Code | Validate built inspector, RAM display, TRACER notice, CAP notice, boss reveal and resource feedback in PT16; no typography redesign. |
+| 4 | #26 / SYNERGY-PLAYTEST-002 | Designer + Claude Code | Validate Protocol/Script acquisition, expiry, replay safety and interactions with new TRACE/CAP mechanics; CHAIN parked; Rustler-specific reward expansion held. |
+| 5 | #28/#27 / MAP-004 / CAPS-002/003 | Designer + Claude Code | Validate V6 routes, Easter Egg, Uplink ledger/deck viewer, weighted CAP rewards and full-rack queued offers; Signal puzzle held; no reopening confirmed map rules. |
+| 6 | OPS-001 / #13–20/#22/#23 | ChatGPT review + designer/Claude Code | Resolve tag evidence, secondary branch ancestry and missing reports; reconcile issue evidence, no closure without authorization; preserve validated UI-BIBLE-001 batch and standing DOCS-MIG-001 gate. |
+
+No new approvals or execution authorized. Native issues remain authoritative. No new final milestone acceptance evidenced.
