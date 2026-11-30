@@ -226,3 +226,17 @@ Pending designer confirmation. [Review](reports/2026-11-29-ChatGPT.md); observed
 | 6 | OPS-001 / #13–20/#22/#23 | ChatGPT review + designer/Claude Code | Resolve tag evidence, secondary branch ancestry and missing reports; reconcile issue evidence, no closure without authorization; preserve validated UI-BIBLE-001 batch and standing DOCS-MIG-001 gate. |
 
 No new approvals or execution authorized. Native issues remain authoritative. No new final milestone acceptance evidenced.
+
+
+## 2026-11-30 — Designer-confirmed agenda (2026-11-29, 22:48 Toronto)
+
+OPS-001 — Designer explicitly confirms the November 30 proposed agenda above in its proposed order:
+
+1. Representative ICE Encounter
+2. Canonical Source Architecture
+3. Typography and Motion Design System
+4. Protocol and Script playtest development
+5. Uplink and map integration
+6. Repository governance and documentation
+
+Retain all proposed owners, dependencies, blockers, decision gates and existing holds. Approved designs remain closed unless explicitly reopened or new playtest evidence warrants designer review. Card changes remain Claude Code only. Preserve the validated UI-BIBLE-001 batch and standing DOCS-MIG-001 gate. This confirmation establishes priority order only; no new implementation, merge, branch, release, settings change or issue closure is authorized. All agents use this shared record on architecture-v2 (ARCH-V2-002).
