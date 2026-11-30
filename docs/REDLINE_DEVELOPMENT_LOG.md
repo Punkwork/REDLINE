@@ -107,11 +107,7 @@ LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — 
 
 LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — GHOST-SCRAMBLED-001: SCRAMBLED ID text (Claude Code); 2026-11-28 — CONSISTENCY-001 / MAP-003f: map docs reconciled with the 16-row map (Claude).
 
-## 2026-11-28 — MAP-TIER-001: ICE tier by row (Claude)
-
-Designer, 15:24: Tier 1 before the Mini-Boss, Tier 2 after. Recorded in Master Design; Core Rules §10.1 row table gains an ICE tier column and a Later amendment row; ICE Corp 1–3 and Pacing now point to §10.1 instead of the old rows 2–5 / 6–9. Documentation only; the build still uses Tier 1 stand-ins everywhere (HANDOFF: Claude Code TO DO). Checks: `tests/python`, `scan_node_authority.py`. Claude Project copies refreshed.
-
-*Interpretation to confirm:* row 9's ordinary ICE Nodes are Tier 1.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MAP-TIER-001: ICE tier by row (Claude).
 
 ## 2026-11-28 — ESCAPE-ICE-001 and SIGNAL-002 (Claude)
 
@@ -313,4 +309,8 @@ Designer: with no CRED (every run starts at 0), BORROWED CREDENTIALS can't be pl
 ## 2026-11-30 — CARD-TITLE-001: long card names; card art status (Claude Code)
 
 Designer: COUNTERINTELLIGENCE broke mid-word on the reward card. `FriendlyCard` now shrinks the title until its longest word fits on one line as well as the band's height (both title layouts). New check in `test_pt14_feedback.gd` (fails without the fix). Asked for the cards without art: 30 of 123 records, 12 of them reachable in this build (list in Master Design, CARD-TITLE-001). Checks: see the commit message.
+
+## 2026-11-30 — CARD-TEMPLATE-001: one card template everywhere (Claude Code)
+
+Designer: "Change all of them to the new card template." `main.gd` gains `_app_card` (a CardView from `VisibleStateAdapter.card_model`) and an app-level `KeyInspector`; the reward screen, `_overlay_options` and `_show_inspect` use them, so `main.gd` no longer builds a FriendlyCard. A pinned card opens the inspector beside it with the full text. The shared inspector's T1 title now shrinks so its longest word fits on one line (COUNTERINTELLIGENCE wrapped mid-word there too). `test_pt14_feedback.gd` rewritten for the CardView reward (CardView cards, inspector above the dialog and beside the card, the long title on one line, clicking a card takes it). Captures in `docs/visual/fixtures/card-template-001/`. Checks: see the commit message.
 
