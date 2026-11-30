@@ -42,6 +42,7 @@ func _init() -> void:
 		load("res://tests/test_core_loop.gd").new().run(self)
 		test_full_slice_path()
 		test_hand_max()
+		test_cache_ends_when_played()   # CACHE-002
 		test_reward_pools_every_rustler()   # CORE-LOOP-REWARD-GAP
 		test_caps()   # CAPS-TEST-001
 		test_null_pointer_cost()   # NULL-POINTER-001
@@ -703,6 +704,26 @@ func test_go_deeper_keeps_programs() -> void:
 	g.go_deeper()
 	check(g.layer == 1 and g.installed.size() == 1 and g.installed[0].boost == 0, "programs stay, boosts reset")
 	check(g.enc.ice[0].id == "CONSENT_FORM", "layer 2 ICE")
+
+## CACHE-002 (Core Rules §3, "stays until played"): ECHO plays DEAD AIR three times; each CACHE is chosen
+## while others are already CACHED; a played CACHED card (∞) leaves its CACHE behind in the hand.
+func test_cache_ends_when_played() -> void:
+	var g := Game.new(4242)
+	g.new_run("ECHO")
+	g.enter_node(0)
+	g.hand.clear()
+	var ids := ["DEAD_AIR", "DEAD_AIR", "DEAD_AIR", "PULP_SHIELD", "PROBE", "HUSH"]
+	var uids := ids.map(func(id): return put_in_hand(g, id))
+	for k in 3:
+		var da: int = uids[k]
+		check(g.play_card(da) and g.phase == "CHOICE" and g.pending.get("kind", "") == "cache", "DEAD AIR %d opens the CACHE choice" % (k + 1))
+		var pick: int = g.pending.options.filter(func(u): return String(g._find(g.hand, u).id) != "DEAD_AIR")[0]
+		g.choose(pick)
+		check(g.phase == "PLAYER" and g._find(g.hand, pick).cached, "DEAD AIR %d: the pick is CACHED, with %d already CACHED" % [k + 1, k])
+	check(g.hand.filter(func(c): return c.cached).size() == 3, "three CACHED cards in hand")
+	var shield: Dictionary = g.hand.filter(func(c): return c.id == "PULP_SHIELD")[0]
+	check(shield.cached and g.play_card(shield.uid), "an ∞ CACHED card is playable")
+	check(not g._find(g.discard, shield.uid).is_empty() and not g._find(g.discard, shield.uid).cached, "playing it ends its CACHE: it won't come back CACHED")
 
 func smash_fixture() -> Game:
 	var g := legacy_game(105)

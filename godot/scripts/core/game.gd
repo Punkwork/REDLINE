@@ -2598,9 +2598,9 @@ func _take_from(a: Array, uid: int) -> Dictionary:
 		if a[i].uid == uid:
 			var c: Dictionary = a[i]
 			a.remove_at(i)
-			if is_same(a, hand) and c.has("cache_turns"):
-				# The duration applies only while retained in this hand, not to
-				# later redraws of the same physical card after play/discard.
+			if is_same(a, hand):
+				# CACHE-002 (Core Rules §3: a CACHED card "stays until played"): CACHE, ∞ or timed, lasts only while
+				# the card stays in this hand, never into later redraws of the same card after play or discard.
 				c.cached = false
 				c.erase("cache_turns")
 			return c
