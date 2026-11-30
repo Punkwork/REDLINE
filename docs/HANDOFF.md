@@ -247,6 +247,7 @@ Hygiene, recorded and left alone under the no-refactor rule: the unused local `o
 
 | IDs | Change | Commit reference |
 |---|---|---|
+| CARD-FRAME-001 | Card border by type on the card face: PROGRAM teal, SCRIPT terracotta, PROTOCOL gold, BLOATWARE grey-brown (`CardView.TYPE_BORDER`). Capture `docs/visual/fixtures/card-frame-001/`. | **BUILT** — commit in the development log |
 | CARD-ART-002 | The ten starter PNG card images re-encoded as JPEG (600×520, q92, 4:4:4): 6.0 → 1.9 MB; the four `CARD_FRAME_*` PNGs stay (transparency). Next: the designer's zip of the 30 missing images, converted the same way. | **BUILT** — commit in the development log |
 | TRACE-CHIP-001 | Card face: a cream chip with the card's TRACE in red (BORROWED CREDENTIALS 3, STIM PATCH 2, FLASHPOINT 5), after BW and any CRED/RAM chip. Capture `docs/visual/fixtures/trace-chip-001/`. | **BUILT** — commit in the development log |
 | CARD-TEMPLATE-001 | Reward screen, the app's choice windows and the pinned card inspection use the encounter's CardView with the shared hover inspector (prototype FriendlyCard kept only in the legacy encounter). Inspector titles keep long one-word names on one line. Captures `docs/visual/fixtures/card-template-001/`. *Answered by TRACE-CHIP-001:* a red TRACE chip on the card face. | **BUILT** — commit in the development log |

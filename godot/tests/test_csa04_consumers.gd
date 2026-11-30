@@ -150,6 +150,11 @@ func test_card_art() -> void:
 			var t: Texture2D = load(dir + f)
 			if t == null or t.get_size() != Vector2(600, 520): bad.append(f + " size")
 	check(bad.is_empty(), "every card art file names a card and JPEGs are 600x520 (%s)" % [bad])
+	# CARD-FRAME-001 (designer 2026-11-30): each card type has its own card border colour, all four distinct.
+	var borders: Array = ["PROGRAM", "SCRIPT", "PROTOCOL", "BLOATWARE"].map(func(t): return CardView.TYPE_BORDER.get(t, Color.BLACK).to_html())
+	var distinct := {}
+	for b in borders: distinct[b] = true
+	check(distinct.size() == 4 and not borders.has(Color.BLACK.to_html()), "the four card types have four distinct border colours (%s)" % [borders])
 	check(jpgs == 93, "93 imported JPEG card images: 83 + the ten starters re-encoded by CARD-ART-002 (got %d)" % jpgs)
 	var with_art := 0
 	for id in CardDB.DEFS:

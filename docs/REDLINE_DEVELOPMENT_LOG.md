@@ -318,3 +318,7 @@ Designer approved a TRACE chip with the value in red. `CardView` draws a cream c
 
 Designer approved converting the card-art PNGs. The ten starter images were re-encoded at the folder's standard (600×520, JPEG q92, 4:4:4; 6.0 → 1.9 MB); their PNG and `.png.import` files removed and Godot's `.jpg.import` files generated (same import settings as the other JPEGs). The four `CARD_FRAME_*` PNGs stay: they have transparency and the legacy card uses them. Tests: `test_csa04_consumers.gd` (93 JPEGs; PROBE's art is JPEG; the PNG fallback checked on a card without art), PROBE paths in `test_arch_v2_batch3.gd` and `test_ui_inspector_001.gd`, the CANONICAL_SOURCE_ARCHITECTURE example, the art README. Checks: see the commit message.
 
+## 2026-11-30 — CARD-FRAME-001: card border by type (Claude Code)
+
+Designer chose the cheapest option shown in the mock. `CardView.TYPE_BORDER` (PROGRAM #2E8C8A, SCRIPT #C2604E, PROTOCOL #B8921E, BLOATWARE #5C564C) colours the card face's border, 5 px at base size; untyped models keep the thin cream edge. Test: four distinct border colours (`test_csa04_consumers.gd`). Capture `docs/visual/fixtures/card-frame-001/card_frames_by_type.png`. Checks: see the commit message.
+
