@@ -4321,3 +4321,8 @@ Answering CARD-TEMPLATE-001's open question: **"it is not a cost so its not nece
 
 **CARD-ART-002 complete (2026-11-30):** the designer supplied all 30 missing images (one pasted batch of five, then four zips of named PNGs at 1354×1161). Each was centre-cropped to 600×520 and saved at the art folder's standard. **Every one of the 123 cards now has art**; `test_csa04_consumers.gd` now fails if a card has none. This supersedes the art-status list under CARD-TITLE-001. Captures: `docs/visual/fixtures/card-template-001/art_batch1.png` … `art_batch5.png`.
 
+
+
+## ICE-SUB-EXP-001 — Experimental subroutine selection (2026-11-30)
+
+The designer confirmed the three TRACE forms and selected all three PULP variants for playtesting. The Design Experimentation Bible owns the six experimental definitions and their cases. See [TRACE and PULP subroutine variants](PANOPTICON_DESIGN_EXPERIMENTATION_BIBLE.md#ice-sub-exp-001--trace-and-pulp-subroutine-variants).
