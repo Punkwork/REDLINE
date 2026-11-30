@@ -338,3 +338,7 @@ CI on PR Punkwork/REDLINE#31 failed: after `shot_hearth.gd` (4 shots, 0 failures
 ## 2026-11-30 — CAPS-004: a CAP from 20% of ICE Nodes (Claude Code)
 
 Designer: "the caps seems to be rewarded after every ice encounter, it is supposed to be a random cap rewarded 20% of the encounters"; then chose one 20% roll per ICE Node, the SENTRY and THE HEARTH keeping a guaranteed CAP. `Game._finish_node` now rolls `NODE_CAP_CHANCE` (0.2) at an ordinary ICE Node's full clear; the BREACH roll (CAPS-003) and the sandbox's "CAP: name" notice are removed. Core Rules §9.3 (and its amendments table), Uplink and CAPS §1, checklist G4 and the encounter coverage note updated; Master Design records CAPS-004. Tests rewritten for the rate and for THE HEARTH. Checks: see the commit message.
+
+## 2026-11-30 — AVATAR-FOOT-001: three-ICE avatars on the strip (Claude Code)
+
+Designer's Playtest 17 screenshot: with HOUSE CALL joined (three ICE) each avatar's painted counter floated above the status strip. Compact avatar 392 → 448 px (top unchanged at y 76, bottom 524 inside the strip, as with two ICE). Captures `docs/visual/fixtures/avatar-foot-001/`. The same report's HOUSE CALL point was reproduced headlessly: it sets up, the player BREACHes, and its revealed S1 (PULP 5) fires in the PARTING SHOT; the designer confirmed it fired, so no rules change. Checks: see the commit message.

@@ -22,7 +22,9 @@ extends Resource
 
 @export_group("Virtual expression (avatar)")
 @export var avatar_rect_normal := Rect2(16, 6, 320, 320)
-@export var avatar_rect_compact := Rect2(8, 76, 392, 392)
+## AVATAR-FOOT-001 (designer 2026-11-30, Playtest 17: "the bottom of each avatar is showing as a floating table"):
+## the avatar's painted counter ends inside the status strip, as with two ICE (bottom 524 = strip top 508 + 16).
+@export var avatar_rect_compact := Rect2(8, 76, 448, 448)
 @export var portrait_inset := 0.0
 @export var portrait_radius := 0.0
 
