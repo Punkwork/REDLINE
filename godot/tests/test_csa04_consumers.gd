@@ -155,7 +155,7 @@ func test_card_art() -> void:
 	var distinct := {}
 	for b in borders: distinct[b] = true
 	check(distinct.size() == 4 and not borders.has(Color.BLACK.to_html()), "the four card types have four distinct border colours (%s)" % [borders])
-	check(jpgs == 93, "93 imported JPEG card images: 83 + the ten starters re-encoded by CARD-ART-002 (got %d)" % jpgs)
+	check(jpgs == 98, "98 imported JPEG card images: 83 + the ten starters re-encoded + 5 new (CARD-ART-002) (got %d)" % jpgs)
 	var with_art := 0
 	for id in CardDB.DEFS:
 		if ResourceLoader.exists(CardDB.art_path(id)): with_art += 1
