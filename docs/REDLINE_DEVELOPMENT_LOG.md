@@ -117,9 +117,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MA
 
 LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — MAP-TIER-001b follow-up answers recorded (Claude Code); 2026-11-28 — MAP-003a map visibility built (Claude Code).
 
-## 2026-11-28 — MAP-003a answers: BOSS and Mini-Boss always shown (Claude Code)
-
-Designer: "Boss and mini boss always shown"; full-drain on every layer and reveal timing confirmed. `Game.map_visible` now also always shows the Mini-Boss (category only). Recorded in Master Design and HANDOFF. Tests: test_uplink_map 341/0 (BOSS and Mini-Boss shown on all 20 maps), test_map_uplink_ui 21/0, test_map_tier 242/0, test_game 453/0, app 33/0; shot_node_map 6.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MAP-003a answers: BOSS and Mini-Boss always shown (Claude Code).
 
 ## 2026-11-28 — SIGNAL-002a recorded: the Signal plays Colonel Bogey (Claude Code)
 
@@ -336,4 +334,8 @@ Designer: "prepare the next build". Step 1 of RELEASE-002: `config/version` 0.17
 ## 2026-11-30 — CARD-TEMPLATE-001 fix: CI regression in shot_hearth (Claude Code)
 
 CI on PR Punkwork/REDLINE#31 failed: after `shot_hearth.gd` (4 shots, 0 failures) two script errors, `response_preview` on a null game in `FriendlyEncounter.incoming`, called from `main.gd` `_end_turn_label` after a BREACH. CARD-TEMPLATE-001 had removed the FriendlyCard builders that also set `friendly.game = g`; `_end_turn_label` now sets it itself. Reproduced locally and confirmed absent at `283ac8b`; after the fix every CI screenshot fixture passes locally with CI's expected counts (arch_v2_ice 42, cred_cost 4/0, ui_protocol_001 6, uplink_room 4, node_map 6, signal_barcodes 4, memory_lane 4, halcyon_reveal 33, hearth 4, UI-TYPO-002 32 PASS). I hadn't run the CI screenshot fixtures before opening the PR; they're now part of the pre-PR check.
+
+## 2026-11-30 — RELEASE-002: HALCYON PLAYTEST 17 cut (Claude Code)
+
+Designer: "cut the build". PR Punkwork/REDLINE#31's CI first failed (`shot_hearth.gd` exit errors from CARD-TEMPLATE-001; fixed in `2cc2136` and every CI screenshot fixture rerun locally), then passed; merged as `73f886e` (with OPS-001's `5c40de7`); CI passed there ([run 814](https://github.com/Punkwork/REDLINE/actions/runs/46350864133)); `release` fast-forwarded 283ac8b → 73f886e; the release run passed ([run 815](https://github.com/Punkwork/REDLINE/actions/runs/46351849101)) and uploaded `PANOPTICON-HALCYON-PLAYTEST-17-0.17.0-playtest.17-Windows-x86_64` ([artifact](https://github.com/Punkwork/REDLINE/actions/runs/46351849101/artifacts/15346768246), 274 MB, expires 2026-12-14). `main` unchanged at `prototype-baseline` (`21922ad`). Tag `playtest-17` is the designer's (optional).
 
