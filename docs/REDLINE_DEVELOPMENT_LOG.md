@@ -335,3 +335,7 @@ Designer's zip: COVER FIRE, ESCALATION, KILL CHAIN, REPRISE, ROLLING RESTART, SA
 
 Designer's last zip: FEEDBACK LOOP, MEMORY, WARM BOOT, ZERO FOOTPRINT (180–260 KB), checked on their cards (`art_batch5.png`). 123 of 123 cards have art. `test_csa04_consumers.gd` now expects 123 JPEGs and requires art for every card (it used to check only that coverage didn't shrink). Checks: see the commit message.
 
+## 2026-11-30 — RELEASE-002: HALCYON PLAYTEST 17 prepared (Claude Code)
+
+Designer: "prepare the next build". Step 1 of RELEASE-002: `config/version` 0.17.0-playtest.17; the selection screen reads HALCYON PLAYTEST 17; the bundled guide gains a Playtest 17 section (card art complete, one card template, type borders, TRACE chip, long names, BORROWED CREDENTIALS 1 BW + 3 TRACE, the map's hidden SENTRY and EASTER EGG and type-only hover, the CACHE and Tweener fixes, a note on the unreproduced ECHO freeze) and its stale BORROWED CREDENTIALS and Mini-Boss lines are marked as changed; the core-loop checklist gains a Playtest 17 section. The cut follows once the pull request is merged into `architecture-v2` and CI passes there. Checks: see the commit message.
+
