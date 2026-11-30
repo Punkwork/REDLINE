@@ -1761,8 +1761,14 @@ func _overlay_reward() -> void:
 			cap_row.add_child(vial)
 		var cap_text := VBoxContainer.new()
 		cap_text.alignment = BoxContainer.ALIGNMENT_CENTER
+		cap_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cap_text.add_child(_lbl(("CAP OFFERED (rack full): " if g.cap_offer != "" else "CAP ADDED: ") + String(CardDB.CAPS[g.reward_cap].name), 18, Color("#ffd27a")))
-		cap_text.add_child(_lbl(String(CardDB.CAPS[g.reward_cap].text) + "  Single use, 0 BW, any time in your turn.", 13, TEXT))
+		# PT17-FB-001 (designer 2026-11-30): a long CAP effect (JACK OUT) wraps inside the dialog instead of widening it
+		# past the screen edge.
+		var cap_effect := _lbl(String(CardDB.CAPS[g.reward_cap].text) + "  Single use, 0 BW, any time in your turn.", 13, TEXT)
+		cap_effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		cap_effect.custom_minimum_size = Vector2(780, 0)
+		cap_text.add_child(cap_effect)
 		cap_row.add_child(cap_text)
 		v.add_child(cap_row)
 	var row := HBoxContainer.new()

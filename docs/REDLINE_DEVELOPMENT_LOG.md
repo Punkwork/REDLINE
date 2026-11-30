@@ -119,9 +119,7 @@ LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — 
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MAP-003a answers: BOSS and Mini-Boss always shown (Claude Code).
 
-## 2026-11-28 — SIGNAL-002a recorded: the Signal plays Colonel Bogey (Claude Code)
-
-Designer answered #27 question 1: the overlaid Signal is a hidden 1950s program that prints a song's notes; Colonel Bogey March; medium puzzle; each barcode alone decodes to one title word. Recorded in Master Design (SIGNAL-002a) and HANDOFF. Not built: reading the melody from a public-domain score was blocked in this session (a personal REDLINE environment allowing en.wikipedia.org, abcnotation.com and www.mutopiaproject.org was created and approved, but the fetch itself was denied by the session's permission check). The melody will not be transcribed from memory. Documentation only.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — SIGNAL-002a recorded: the Signal plays Colonel Bogey (Claude Code).
 
 ## 2026-11-28 — #27 questions 2–4 answered (Claude Code)
 
@@ -338,4 +336,8 @@ CI on PR Punkwork/REDLINE#31 failed: after `shot_hearth.gd` (4 shots, 0 failures
 ## 2026-11-30 — RELEASE-002: HALCYON PLAYTEST 17 cut (Claude Code)
 
 Designer: "cut the build". PR Punkwork/REDLINE#31's CI first failed (`shot_hearth.gd` exit errors from CARD-TEMPLATE-001; fixed in `2cc2136` and every CI screenshot fixture rerun locally), then passed; merged as `73f886e` (with OPS-001's `5c40de7`); CI passed there ([run 814](https://github.com/Punkwork/REDLINE/actions/runs/46350864133)); `release` fast-forwarded 283ac8b → 73f886e; the release run passed ([run 815](https://github.com/Punkwork/REDLINE/actions/runs/46351849101)) and uploaded `PANOPTICON-HALCYON-PLAYTEST-17-0.17.0-playtest.17-Windows-x86_64` ([artifact](https://github.com/Punkwork/REDLINE/actions/runs/46351849101/artifacts/15346768246), 274 MB, expires 2026-12-14). `main` unchanged at `prototype-baseline` (`21922ad`). Tag `playtest-17` is the designer's (optional).
+
+## 2026-11-30 — PT17-FB-001: reward dialog off screen with JACK OUT (Claude Code)
+
+Designer's Playtest 17 screenshot: the card reward dialog ran past the right edge. The completion CAP's effect label didn't wrap, so JACK OUT's text widened the dialog to 1729 px. It now wraps (780 px column) inside the 900 px dialog. New check in `test_pt14_feedback.gd` (fails without the fix, 52/0 with it); capture `docs/visual/fixtures/pt17-fb-001/reward_jack_out.png`. Checks: see the commit message.
 

@@ -4321,3 +4321,7 @@ Answering CARD-TEMPLATE-001's open question: **"it is not a cost so its not nece
 
 **CARD-ART-002 complete (2026-11-30):** the designer supplied all 30 missing images (one pasted batch of five, then four zips of named PNGs at 1354×1161). Each was centre-cropped to 600×520 and saved at the art folder's standard. **Every one of the 123 cards now has art**; `test_csa04_consumers.gd` now fails if a card has none. This supersedes the art-status list under CARD-TITLE-001. Captures: `docs/visual/fixtures/card-template-001/art_batch1.png` … `art_batch5.png`.
 
+## PT17-FB-001 — Playtest 17 feedback: the reward dialog's CAP line (designer, 2026-11-30)
+
+**Designer** (screenshot, Playtest 17): "the card reward screen window doesn't wrap the card reward overlay." With JACK OUT as the completion CAP, its one-line effect text widened the reward dialog past the right edge of the screen (1729 px on 1600). The CAP effect now wraps inside the 900 px dialog. Presentation fix. Test: `test_pt14_feedback.gd`; capture `docs/visual/fixtures/pt17-fb-001/`.
+
