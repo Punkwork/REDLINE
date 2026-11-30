@@ -327,3 +327,7 @@ Designer's zip (named PNGs, 1354×1161): AFTERBURN, CLEAN BUILD, COUNTERINTELLIG
 
 Designer's zip: FORCE REBOOT, HARVEST, JAMMER, MINIMALIST, OVERCLOCK, REACTIVE ARMOUR, STACK SMASH; converted the same way (126–298 KB), checked on their cards (`art_batch3.png`). 112 JPEGs; 11 cards still without art (HANDOFF).
 
+## 2026-11-30 — CARD-ART-002: batch 4 (Claude Code)
+
+Designer's zip: COVER FIRE, ESCALATION, KILL CHAIN, REPRISE, ROLLING RESTART, SALVAGE, SCALPEL; converted the same way (217–276 KB), checked on their cards (`art_batch4.png`). 119 JPEGs; 4 cards still without art: WARM BOOT, ZERO FOOTPRINT, FEEDBACK LOOP, MEMORY.
+
