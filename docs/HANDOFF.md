@@ -247,6 +247,7 @@ Hygiene, recorded and left alone under the no-refactor rule: the unused local `o
 
 | IDs | Change | Commit reference |
 |---|---|---|
+| HAND-TWEEN-001 | `HandFan.clear()` stops the "Target object freed before starting, aborting Tweener" warning (a lift tween started on a hovered card being removed). Harmless; not the ECHO crash. | **BUILT** — commit in the development log |
 | MAP-UI-004 | Map: only the boss shows from the start; the SENTRY and the EASTER EGG appear when the next row or a reveal reaches them (designer 2026-11-30). The bundled playtest guide's MAP-003a line still says the Mini-Boss is always shown: update it in the next build's prep. | **BUILT** — commit in the development log |
 | MAP-UI-003 | Map hover: the unvisited Opening Node shows its type only (ICE Node), not COOKIE BANNER or its ICE; supersedes the MAP-003a Opening-Node exception. | **BUILT** — commit in the development log |
 | CACHE-002 | A played (or otherwise removed) CACHED card loses its CACHE, as Core Rules §3 says ("stays until played"); before, an ∞ CACHE stayed on the card into later redraws. Implementation fix, no rules change. | **BUILT** — commit in the development log |

@@ -4289,3 +4289,7 @@ Core Rules §3 already says a CACHED card "stays until played or until the Node 
 
 Designer, playtesting HALCYON PLAYTEST 16, on the first map screen: "the sentry node and the easter egg node are visible on the first node screen", then chose **"Hide both until revealed"**. **APPROVED:** at the start of a run the map shows the Opening Node's row and the **boss** only. The Mini-Boss (SENTRY) and the EASTER EGG appear like any other Node, when they are in the next row or a full extraction reveals them (3 Nodes ahead). **Supersedes** "Boss and mini boss always shown" (MAP-003a build answers, 2026-11-28) for the Mini-Boss, and the EASTER EGG's always-shown behaviour, which was an unrecorded build choice of EASTER-EGG-001 (2026-11-29). Current definition: Core Rules §10.1 (Map visibility). Built in `Game.map_visible`; tests `test_uplink_map.gd`, `test_map_uplink_ui.gd`, `test_spec_memory_lane.gd`.
 
+## HAND-TWEEN-001 — No hover tween on a card being removed (implementation fix, 2026-11-30)
+
+The designer's Windows console and `godot.log` repeat "Target object freed before starting, aborting Tweener": rebuilding the hand removed the hovered card, its exit signal started a lift tween on it, and the card was freed first. `HandFan.clear()` now kills the fan's tweens and disconnects each card's hover and focus signals before removing it. Harmless before (no effect on play); fixed so the log shows real problems. Not the ECHO crash. Presentation only.
+
