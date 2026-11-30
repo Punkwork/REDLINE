@@ -150,7 +150,7 @@ Docs card tables ◄── nobody (no generator)
  "modes": [{"id": "weaken", "target": "ICE", "params": {"amount": 2, "duration": "encounter"}},
            {"id": "reveal", "target": "ICE", "requires": {"ice_type": "VOID", "hidden_min": 1}, "params": {"scope": "all"}}],
  "rules_text": "Choose one: Target ICE: −{modes.weaken.amount} STR this encounter. OR Target VOID: Reveal all hidden subroutines. Costs {cost.escalation.amount} additional BW for each PROBE already played on the target ICE this turn.",
- "flavour": "The deeper you probe, the costlier it gets.", "art": "res://assets/concept/cards/PROBE.png",
+ "flavour": "The deeper you probe, the costlier it gets.", "art": "res://assets/concept/cards/PROBE.jpg",
  "decisions": ["PROBE-001", "PROBE-003", "PROBE-004", "PROBE-004a"],
  "status": {"design": "approved", "implementation": "divergent"}, "variants": {}}
 ```

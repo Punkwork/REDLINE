@@ -99,105 +99,23 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — RE
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — UI-PROTOCOL-001 answers (Claude Code).
 
-## 2026-11-28 — UI-PROTOCOL-001 answers complete (Claude Code)
+LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — UI-PROTOCOL-001 answers complete (Claude Code); 2026-11-28 — UPLINK-SPEC-001 visual recovery (ChatGPT); 2026-11-28 — UPLINK-SPEC-001 / MAP-003f: map board and Black Market Uplink (Claude Code); 2026-11-28 — CARD-REVIEW-001 Generalist starter review (ChatGPT); 2026-11-28 — REPRISE, multi-layer Nodes, Ghostware records, Node rooms (Claude Code).
 
-Designer, 09:39: SPAM clearing is not a card play; ROT reaching 0 STR counts for FEEDBACK LOOP; the paperclip note choices are confirmed. The REPRISE change and the 2- and 3-layer HALCYON Nodes are queued for the next build (not started); the Node map and Uplink room come first.
+LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — CARD-REVIEW-001 Generalist review: generated docs and tests aligned (Claude Code); 2026-11-28 — CARD-REVIEW-001 TASER (ChatGPT); 2026-11-28 — CI fix for 08ce1eb; canonical data checks in AGENTS/CLAUDE (Claude Code).
 
-## 2026-11-28 — UPLINK-SPEC-001 visual recovery (ChatGPT)
+LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — CARD-REVIEW-001 engine items built (Claude Code); 2026-11-28 — CSA-06/07: Ghostware single source (Claude Code).
 
-Designer reconfirmed the three upright CAP vials side by side in a wall-mounted fuse-bank and authorized repository handoff. Recovered visual placement summary recorded in UI Design Bible; Master Design records provenance; HANDOFF directs Claude Code to existing map and Uplink contracts. Original chat URL, annotated mockup, exact coordinates and asset path remain unverified; no invented pixel coordinates. Existing V5 validation reused. Documentation only; no engine/assets changed, no gameplay tests run, no release.
+LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — GHOST-SCRAMBLED-001: SCRAMBLED ID text (Claude Code); 2026-11-28 — CONSISTENCY-001 / MAP-003f: map docs reconciled with the 16-row map (Claude).
 
-## 2026-11-28 — UPLINK-SPEC-001 / MAP-003f: map board and Black Market Uplink (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MAP-TIER-001: ICE tier by row (Claude).
 
-Brief from the designer (09:51); handoff in `67099c1`.
-- **Map.** `tools/map/export_maps.py` runs the validated V5 generator unchanged (no re-investigation) and writes 20 maps to `godot/data/maps/map003_v5.json`; CI checks the file for drift. `Game.use_generated_map` builds `map_rows` from it, and the slice `IceDB.MAP` stays the default for tests. New runs in the app use a generated map. `NodeMapScreen` draws it on BG_MAP_HALCYON: one column per row, inked links, open Nodes glowing, the inspector on hover/focus, and `enter_node` on click.
-- **Uplink.** `UplinkVisit` builds a seeded shelf on entry (8 unique cards, 5/2/1, 6 shared + 2 Rustler, one at half price) and 3 CAPS. Purchases are atomic: cards go to the compiled deck and CAPS to the rack, with replacement when the rack is full. The Clinic removes CORTEX only. A developer override exists for playtest stock. `UplinkRoom` places these on BG_NODE_UPLINK_UNDERWORLD (4×2 cards, three-vial fuse bank, three Ghostware medallions, the register, the Clinic grille); `main.gd` shows the map and the room in place of the legacy map overlay.
-- **Tests:** new `test_uplink_map` 257/0, `test_map_uplink_ui` 17/0 and Python `test_map_export` (86 passed in all). Unchanged: test_game 453/0, app 33/0, parity 3,997/0, csa_cards 548/0, coverage 511/0, CSA-04 47/0, and every other suite 0 failed. Fixtures: `shot_uplink_room` 3, `shot_node_map` 2, `shot_arch_v2_ice` 42, `shot_ui_protocol_001` 6. `shot_arch_v2_app` (not in CI) now pins the slice route.
-- **Blocker:** Ghostware has no canonical records (CSA-07), so it isn't stocked. Interpretations are listed in HANDOFF. The queued REPRISE change and multi-layer Nodes are untouched. No release.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — ESCAPE-ICE-001 and SIGNAL-002 (Claude).
 
-## 2026-11-28 — CARD-REVIEW-001 Generalist starter review (ChatGPT)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MAP-TIER-001a; escape lines retired; run and card estimates (Claude).
 
-Eight unique starter cards approved; canonical flavor/strategy recorded, GHOST SIGNAL 1 BW, VOID ICEPICK approved reveal recorded as divergent. Core Rules cost reconciled. HANDOFF queues engine reconciliation and existing acceptance checks. No runtime tests run by ChatGPT; no release.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MAP-TIER-001 / ESCAPE-ICE-001 and SIGNAL-002 built (Claude Code).
 
-## 2026-11-28 — REPRISE, multi-layer Nodes, Ghostware records, Node rooms (Claude Code)
-
-Designer, 10:13: REPRISE change approved, 2- and 3-layer Nodes approved as is, a canonical database for Ghostware, and DEAD DROP / Console Lab / SIGNAL as rooms with backgrounds only. The backgrounds were already in the repo.
-- **REPRISE.** `Game.play_def` gives REPRISE its previous SCRIPT's targeting and modes, chosen fresh. A BURNED previous SCRIPT blocks it (`last_script.burned`). The SCRIPT's +TRACE applies again, and a repeated PROBE adds to the PROBE count. The V2 card model and the mode keys read `play_def`. REPRISE's `cards.json` record is aligned (text "ECHO the previous SCRIPT played this turn.", implemented).
-- **Ghostware.** `cards.json` `ghostware` has 41 records (general 24 incl. the four Deck Synergy ones, reserve 4, HALCYON / IRONWATCH / LUCIDA 3 each, 4 ORIGINs) with set, effect, drawback, price (P5-008) and status/decisions. `validate_cards.py` checks them. `CardDB.GHOSTWARE` and `ghostware_for_sale()` read them, and `UplinkVisit` stocks and sells them. Only HEARTBEAT, MINIMAL INSTALL, ONE-TRICK and the ORIGINs have engine effects, so only those three are for sale.
-- **Map.** Row 9's ICE Nodes have 2 layers and the BOSS 3. Unbuilt Nodes enter `NODE_ROOM` (`NodeRoomScreen`: painted room, name, LEAVE).
-- **Tests:** test_uplink_map 291/0 (layers, rooms, Ghostware stock and purchase), test_ui_protocol_001 135/0 (REPRISE: fresh target, penalties, BURNED source, PROBE modes and count, conservation), test_map_uplink_ui 17/0, Python 86. Unchanged: test_game 453/0, app 33/0, parity 3,997/0, csa_cards 548/0, CORTEX 26/0, every other suite 0 failed. Fixtures: shot_node_map 5 (3 rooms added), shot_uplink_room 3, shot_arch_v2_ice 42, shot_ui_protocol_001 6.
-- **Missing art:** HEARTBEAT, MINIMAL INSTALL, ONE-TRICK have no GW_ icons (initials shown). No release.
-
-## 2026-11-28 — CARD-REVIEW-001 Generalist review: generated docs and tests aligned (Claude Code)
-
-`f02206d` (Generalist starter review) changed `cards.json` (GHOST SIGNAL 2 → 1 BW; VOID ICEPICK declared divergent) without regenerating the Rustlers doc block or updating the tests, so the CSA checks failed. Regenerated `REDLINE_RUSTLERS.md` with `gen_card_docs.py`; the tests now expect GHOST SIGNAL at 1 BW and STACK SMASH + VOID ICEPICK as the divergent records. All suites pass (parity 4,017/0 over 3,937 actions with the cheaper GHOST SIGNAL). **Open (Claude Code):** VOID ICEPICK reveal-on-break and STACK SMASH every-ICE engine changes.
-
-## 2026-11-28 — CARD-REVIEW-001 TASER (ChatGPT)
-
-Approved PARTING SHOT suppression recorded in canonical CardDB, Master and HANDOFF. Runtime divergent; flavor pending. No engine changes or tests run.
-
-## 2026-11-28 — CI fix for 08ce1eb; canonical data checks in AGENTS/CLAUDE (Claude Code)
-
-`08ce1eb` (CARD-REVIEW-001 TASER) made TASER divergent without updating the test that lists divergent cards, so CI failed (as `f02206d` did, fixed in `460680a`). The test now lists STACK SMASH, TASER and VOID ICEPICK. AGENTS.md and CLAUDE.md (identical) now require the canonical data checks before any commit that touches card data, maps or generated blocks; an agent that can't run them hands the data change to Claude Code (designer request, 11:27).
-
-## 2026-11-28 — CARD-REVIEW-001 engine items built (Claude Code)
-
-Designer, 11:48: the card-review items are approved. VOID ICEPICK reveals the next concealed subroutine after each of its breaks (`_reveal_next`). A TASER break sets the ICE's `no_parting_shot` flag for the encounter. STACK SMASH lowers every ICE by its EXPLOIT count (record: no target, `params.str_per`). Records are aligned and the generated doc blocks regenerated; no divergent cards remain. Tests: new `test_spec_card_review` 16/0 (in CI); test_csa_cards 553/0; Python 86; parity 4,017/0; every other suite 0 failed. Ghostware engine effects are held (11:49).
-
-## 2026-11-28 — CSA-06/07: Ghostware single source (Claude Code)
-
-Designer 11:48: "make Ghostware have a single source of truth, just like was done for cards … CSA 06 and CSA 07 … the first two steps"; 11:49: Ghostware effects held.
-- **Step 1 (generated tables):** the hand Ghostware tables in Upgrades/Events/Escape §2.2–2.4, Deck Synergy §9.3, ICE Corp 2 §8 and ICE Corp 3 §9, and the four Rustler ORIGIN lines, are now `GENERATED:ghostware` blocks rendered from `cards.json` by `tools/csa/gen_card_docs.py`; `--check` (already in CI) catches drift. Design notes moved into each record's `note` field.
-- **Step 2 (ORIGIN text):** the four ORIGIN records carry their text; `CardDB.RUSTLERS[*].origin_text` reads it through `_origin_text()`.
-- **Tests:** `test_gen_card_docs.py` gains two tests (each of the 41 records shown in exactly one block; a hand edit or a record change fails `--check` until regenerated); `test_csa_cards.gd` checks each Rustler's ORIGIN text equals its record.
-- **Results:** validate_cards VALID (127 cards); gen_card_docs `--check` in step (6 docs); export_maps `--check` in step; `tests/python` 88 OK; test_game 453/0; test_csa_cards 557/0; parity 4,017/0 (3,937 actions); every other suite 0 failed.
-
-## 2026-11-28 — GHOST-SCRAMBLED-001: SCRAMBLED ID text (Claude Code)
-
-Designer 12:04–12:06, text only. The `SCRAMBLED_ID` record in `cards.json` now reads "Ignore the first TRACE in each turn. You cannot reduce your TRACE."; price 100 CRED unchanged; decision added. The Upgrades/Events/Escape §2.2 table was regenerated. The effect isn't built (Ghostware effects held). Checks: validate_cards VALID; gen_card_docs `--check` and export_maps `--check` in step; `tests/python` OK; test_csa_cards 557/0, test_uplink_map 291/0, test_map_uplink_ui 17/0, test_game 453/0.
-
-## 2026-11-28 — CONSISTENCY-001 / MAP-003f: map docs reconciled with the 16-row map (Claude)
-
-Designer, 15:07–15:10: the docs still described the four-row slice and the escape, and the Claude Project copies were older still; "fix those to match map 003F and today's build. Then refresh the project copies." Documentation only; no rule decided, no code or data changed.
-- **Core Rules §10** rewritten from the approved MAP-003 / 003a / 003b / 003c / 003e / 003f records: 16 rows, 15 Nodes and the boss on every route, row 9 Mini-Boss, 8 encounters + 7 other Nodes (2–3 Uplinks, 1+ each of the rest), no escape (§10.3 retired), visibility rule. §1 and one §9.1 sentence no longer mention the escape. Closes D2 in `prototypes/map/MAP003F_V5_REPORT.md` §9.
-- **AGENTS.md / CLAUDE.md** (identical), **ARCHITECTURE.md** (Slice boundaries: Map and Central Node rows; `ice.gd` line) and **REDLINE_CURRENT_STATUS.md** (pointer: the page describes `main`) now say what `architecture-v2` plays.
-- **REDLINE_UPGRADES_EVENTS_ESCAPE.md** §2.5 and §4 marked amended / superseded by MAP-003.
-- **Claude Project copies** refreshed from this commit.
-- **Not changed:** `HALCYON_PLAYTEST_GUIDE.md` still matches the released Playtest 13 build (four rows); it updates with the next build (RELEASE-002 step 1).
-- **Checks:** `tests/python` and `tools/csa/scan_node_authority.py` (results below in HANDOFF).
-
-*Interpretations to confirm:* MAP-003's "barcode for the signal" read as the payload's First Signal fragment, revealed on leaving after the boss (Core Rules §10.2).
-
-## 2026-11-28 — MAP-TIER-001: ICE tier by row (Claude)
-
-Designer, 15:24: Tier 1 before the Mini-Boss, Tier 2 after. Recorded in Master Design; Core Rules §10.1 row table gains an ICE tier column and a Later amendment row; ICE Corp 1–3 and Pacing now point to §10.1 instead of the old rows 2–5 / 6–9. Documentation only; the build still uses Tier 1 stand-ins everywhere (HANDOFF: Claude Code TO DO). Checks: `tests/python`, `scan_node_authority.py`. Claude Project copies refreshed.
-
-*Interpretation to confirm:* row 9's ordinary ICE Nodes are Tier 1.
-
-## 2026-11-28 — ESCAPE-ICE-001 and SIGNAL-002 (Claude)
-
-Designer, 15:27: the former escape ICE are regular Tier 2 ICE; the Signal barcode is an extra item from each boss, and the three barcodes overlaid form the Signal. Asked whether that is SIGNAL-001's punch card: "Same item, now a barcode." Recorded in Master Design and Core Rules (§10.2, §10.3, Later amendments). Escape sections in Upgrades/Events/Escape §4, ICE Corp 1 §8.2a, ICE Corp 2 §7 and ICE Corp 3 §8 labelled; payload §2.5 amended; UI Bible §8 notes the rename; copy-guard wording ("third Signal barcode") updated in AGENTS = CLAUDE, the NUL/REM dialogue architecture, Gameplay Interface, Archipelago and ADP Phase 2 copy. ZINE-001's general barcodes-and-punch-cards world-building is unchanged; history is untouched. Build work (on-screen text, barcode holder art, Tier 2 roster) handed to Claude Code in HANDOFF. Claude Project copies refreshed.
-
-## 2026-11-28 — MAP-TIER-001a; escape lines retired; run and card estimates (Claude)
-
-Designer, 15:37: row 9's ordinary ICE Nodes are Tier 2 (MAP-TIER-001a; Master Design, Core Rules §10.1, ICE Corp 1 §2.2). Escape lines in Pacing and Uplink & CAPS labelled retired (ESCAPE-ICE-001). Core Rules §10.5 and §9.1 get estimates for the 16-row map, measured over all 132,659 routes of the 20 generated maps (average route: 3.2 Tier 1 and 2.8 Tier 2 ICE Nodes besides the Opening Node and row 9; Mini-Boss on 29% of routes): about 13 encounters per corporation and 39 per run; up to 9 card rewards per corporation, so 33–36 cards offered per run with purchases, above the deck targets (designer question in HANDOFF). Claude Code prompt for the build work given to the designer. Claude Project copies refreshed.
-
-## 2026-11-28 — MAP-TIER-001 / ESCAPE-ICE-001 and SIGNAL-002 built (Claude Code)
-
-Brief from the designer (Claude Code session, after `2dbbbef`). The designer answered four questions before the roster was built (Master Design MAP-TIER-001b).
-- **MAP-TIER-001 / 001a / ESCAPE-ICE-001** (`8385d4f`): HALCYON's Tier 2 roster in `IceDB` (SMART LOCK, PANIC ROOM, LOYALTY PROGRAM, FIRMWARE UPDATE, NANNY CAM, HOME ASSISTANT, REPO DRONE, FREE TRIAL, ALARM PANEL, MOTION SENSOR, DEADBOLT, PANIC BUTTON). Values are the doc rows plus STR-001 and FORM-002 ("quickest method"). Abilities are held except DEADBOLT's STR floor 3. PURGE ALL is a new effect; PANIC BUTTON's TRACER goes into the draw pile. `Game.use_generated_map`: rows 2–8 keep the slice's Tier 1 encounters; row 9's ordinary ICE Nodes (2 layers) and rows 10–15 (1–2 layers from the map seed, `_tier2_node`) draw Tier 2 mains, with a Tier 1 support in layer 2 and reserves 15 / 20. These Nodes are marked `tier: T2`, which gives them PACE-008's reward odds, and the encounter plate reads TIER 1 / TIER 2. The Mini-Boss and the BOSS still use slice stand-ins.
-- **SIGNAL-002** (`135d73a`): the V2 eye hover reads "Signal barcodes n / 3". `SignalCards` gives each corporation 4 bars between shared guard bars; none overlap, and all three overlaid fill every Signal bar. `PunchStock` draws barcodes, and the eye hover adds the overlaid strip once 2+ are held. Code names and the saved `punch_cards` key are unchanged, and an old save loads (tested). The art is PROPOSED: [#27](https://github.com/Punkwork/REDLINE/issues/27) has the captures and four questions. Coverage F08, ENCOUNTER_COVERAGE.md and ARCHITECTURE.md are updated.
-- **UPLINK-SPEC-001** HANDOFF interpretation (2) corrected (`0b32ce0`).
-- **Tests (all exit 0, no SCRIPT ERROR / Parse Error / Assertion failed):** new test_map_tier 242/0 (in CI; a deliberate wrong-row mutation failed 38 checks), test_uplink_map 291/0 (rows 10–15 may have 1–2 layers), test_signal_carbon 693/0, test_arch_v2_batch4 77/0, test_game 453/0 (also with SIM=1), test_adp 17/0, arch_v2_ice 210/0, coverage 511/0, batch3 125/0, app 33/0, parity 4,017/0 (3,937 actions), csa_cards 557/0, CSA-04 47/0, spec probe 32/0, burned 29/0, pivot 54/0, cortex 26/0, card review 16/0, UI-TYPO-002 172/0, inspector 59/0, UI-PROTOCOL-001 135/0, note 56/0, PT13 10/0, map_uplink_ui 17/0. Canonical data checks: validate_cards VALID, gen_card_docs `--check` and export_maps `--check` in step, `tests/python` 88 OK, AGENTS = CLAUDE. Fixtures: shot_signal_barcodes 4 (new, in CI), shot_node_map 5, shot_uplink_room 3, shot_arch_v2_ice 42, shot_ui_protocol_001 6, shot_cred_cost 4/0. shot_signal_carbon (legacy) stays skipped under CORE_LOOP.
-- LOG-001: five 2026-11-27 entries moved to the archive (note above). No release.
-
-## 2026-11-28 — MAP-TIER-001b follow-up answers recorded (Claude Code)
-
-Designer: Mini-Boss and boss stats "will be developed shortly. Use stand in encounters for now"; Tier 2 Node names after the layer-1 ICE, yes; 1 or 2 layers fixed per map, "sounds good". Recorded in Master Design (MAP-TIER-001b) and HANDOFF. Documentation only; no code change.
-
-## 2026-11-28 — MAP-003a map visibility built (Claude Code)
-
-Designer reminder: "the player can only see what the next layer of nodes looks like unless they extract every CRED from a node" (Core Rules §10.1, MAP-003a). The map board had drawn every Node and named its ICE on hover. Now `Game.map_visible` shows rows up to the next one, plus the BOSS; draining every layer's reserve in a Node reveals every Node within 3 steps of it (`revealed`, cleared on a new run or map). `NodeMapScreen` draws only visible Nodes and the links between them, and an unvisited Node's hover gives its type only (the Opening Node is named). Interpretations in HANDOFF. Tests: test_uplink_map 301/0 (new visibility checks: start, partial reserve, full reserve, 3-step limit, 2-layer Node, new run), test_map_uplink_ui 21/0 (hidden pins and links, type-only hover); every other suite unchanged and 0 failed (test_game 453/0, also SIM=1). Fixture shot_node_map now 6 (new `map_03_revealed`; CI count updated); shot_uplink_room 3, shot_signal_barcodes 4, shot_arch_v2_ice 42. `tests/python` OK; export_maps `--check` in step. No release.
+LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — MAP-TIER-001b follow-up answers recorded (Claude Code); 2026-11-28 — MAP-003a map visibility built (Claude Code).
 
 ## 2026-11-28 — MAP-003a answers: BOSS and Mini-Boss always shown (Claude Code)
 
@@ -350,4 +268,72 @@ Designer: "add the 20% drop, use the CAP RACK FULL window, include HEARTH." `Gam
 ## 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 16 prepared (Claude Code)
 
 Designer: "loyalty moods are correct, prepare the next build". Step 1 of RELEASE-002: `config/version` 0.16.0-playtest.16; the selection screen reads HALCYON PLAYTEST 16; the bundled guide gains a Playtest 16 section (Rustlers ECHO and RIOT, TRACE-002, the twelve CAPS and CAP rewards and drops, THE HEARTH, the V6 map and EASTER EGG, the Uplink, RAM on cards, LOYALTY PROGRAM avatars) and its older strike / LOCKDOWN / stand-in lines are marked as changed; the core-loop checklist gains a Playtest 16 section; the full playtest checklist's strike rows read TRACERs. LOYALTY-AVATAR-001 moods confirmed by the designer. Checks: `test_arch_v2_app` 35/0, `test_pt14_feedback` 47/0, `test_game` 409/0, `test_halcyon_reveal` 419/0; card data VALID, generated docs in step, Node scan 0 findings. The full suite passed on the previous commit (`c88e3d1`). The prep commit is on the session branch `claude/dazzling-einstein-yrlx6h` (PR Punkwork/REDLINE#29); the cut follows once it is merged into `architecture-v2` and CI passes there.
+
+## 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 16 cut (Claude Code)
+
+Designer: "Merge pull request #29 into architecture-v2", then "Cut the build". PR Punkwork/REDLINE#29 merged as `283ac8b`; CI passed there ([run 788](https://github.com/Punkwork/REDLINE/actions/runs/46289879357)); `release` fast-forwarded 76bc545 → 283ac8b; the release run passed ([run 789](https://github.com/Punkwork/REDLINE/actions/runs/46290854418)) and uploaded `PANOPTICON-HALCYON-PLAYTEST-16-0.16.0-playtest.16-Windows-x86_64` ([artifact](https://github.com/Punkwork/REDLINE/actions/runs/46290854418/artifacts/15322212510), 255 MB, expires 2026-12-13) with the guide, both checklists, BUILD_COMMIT.txt and SHA256SUMS.txt written by the workflow. Tag `playtest-16` is the designer's (optional). Route replay in THE HEARTH stays a to-do (issue Punkwork/REDLINE#30).
+
+## 2026-11-30 — PT16 ECHO crash investigation; MAP-UI-003; CACHE-002 (Claude Code)
+
+Designer, playtesting HALCYON PLAYTEST 16 with ECHO: the game freezes and then closes when, after an earlier DEAD AIR, a second or third DEAD AIR (dragged up out of the hand) has its card picked in the CACHE window; on the Opening Node. **Not reproduced:** scripted runs through the real app in the Linux editor with rendering (Xvfb), mouse drag of DEAD AIR, hover over the CACHE window's cards and a click with a small move, picking the first, last and middle options (another DEAD AIR included), a CACHE held over a turn, and playing a CACHED DEAD AIR all passed, with no frame slower than about 65 ms. Open in HANDOFF; the designer's Windows `godot.log` from a crashed run is needed. **CACHE-002** (found on the way): a played ∞-CACHED card kept its CACHED flag and came back CACHED when redrawn; now any card leaving the hand loses its CACHE (Core Rules §3, "stays until played"). **MAP-UI-003** (designer): the unvisited Opening Node's map hover shows its type only (ICE Node), not COOKIE BANNER or its ICE. Checks: see the commit message.
+
+## 2026-11-30 — MAP-UI-004: SENTRY and EASTER EGG hidden until revealed; ECHO crash log (Claude Code)
+
+Designer: the SENTRY and the EASTER EGG were visible on the first map screen; chose "Hide both until revealed". `Game.map_visible` now always shows only the boss (the SENTRY had been always shown under MAP-003a; the EASTER EGG by an unrecorded EASTER-EGG-001 build choice). Core Rules §10.1 and its amendments table, ARCHITECTURE, Master Design, HANDOFF. The ECHO crash's `godot.log` (Windows, Intel Iris Xe, OpenGL 3.3) holds no script error, only "Target object freed before starting, aborting Tweener" warnings, so the cause is below GDScript (driver, engine, or a hang); natural ECHO runs with the one DEAD AIR on three shuffles did not reproduce it. Asked the designer to try `--rendering-driver opengl3_angle` and `--verbose`. Checks: see the commit message.
+
+## 2026-11-30 — HAND-TWEEN-001: the repeated Tweener warning (Claude Code)
+
+Designer: CMD keeps showing "Target object freed before starting, aborting Tweener". Cause: rebuilding the hand removes the hovered card, whose exit signal starts a lift tween on a card about to be freed. `HandFan.clear()` now kills the fan's tweens and disconnects the card's hover/focus signals first. A hover-and-rebuild check went from 5 warnings to 0. Harmless before; not the ECHO crash. Checks: see the commit message.
+
+## 2026-11-30 — ECHO-006: BORROWED CREDENTIALS costs 1 BW + 3 TRACE (Claude Code)
+
+Designer: with no CRED (every run starts at 0), BORROWED CREDENTIALS can't be played, so ECHO's HUSH can't break FORTRESS or VOID subroutines. Offered four costs; the designer approved **Option A, 1 BW + 3 TRACE** (LOW PROFILE makes it +2), with **no simulation** (tested by hand in the next build). `cards.json`: `cred_cost` 8 removed, `trace_cost` 3, text ends "(+3 TRACE)", decision ECHO-006; generated ECHO table regenerated. Core Rules amendment row and ECHO-005 note; Rustlers, Card Pools, Deck Synergy and Pacing references; the CRED-COST-001 fixture now draws the chip on a sample model (no card has a CRED cost). Tests: new core-loop `test_borrowed_credentials_trace`, the legacy ECHO-005 checks rewritten for TRACE, `test_csa_cards.gd` lists the approved value, field and wording changes. The bundled playtest guide's "1 BW + 8 CRED" line changes at the next build's prep. Checks: see the commit message.
+
+## 2026-11-30 — CARD-TITLE-001: long card names; card art status (Claude Code)
+
+Designer: COUNTERINTELLIGENCE broke mid-word on the reward card. `FriendlyCard` now shrinks the title until its longest word fits on one line as well as the band's height (both title layouts). New check in `test_pt14_feedback.gd` (fails without the fix). Asked for the cards without art: 30 of 123 records, 12 of them reachable in this build (list in Master Design, CARD-TITLE-001). Checks: see the commit message.
+
+## 2026-11-30 — CARD-TEMPLATE-001: one card template everywhere (Claude Code)
+
+Designer: "Change all of them to the new card template." `main.gd` gains `_app_card` (a CardView from `VisibleStateAdapter.card_model`) and an app-level `KeyInspector`; the reward screen, `_overlay_options` and `_show_inspect` use them, so `main.gd` no longer builds a FriendlyCard. A pinned card opens the inspector beside it with the full text. The shared inspector's T1 title now shrinks so its longest word fits on one line (COUNTERINTELLIGENCE wrapped mid-word there too). `test_pt14_feedback.gd` rewritten for the CardView reward (CardView cards, inspector above the dialog and beside the card, the long title on one line, clicking a card takes it). Captures in `docs/visual/fixtures/card-template-001/`. Checks: see the commit message.
+
+## 2026-11-30 — TRACE-CHIP-001: TRACE chip on the card face (Claude Code)
+
+Designer approved a TRACE chip with the value in red. `CardView` draws a cream chip with the card's `trace` in #B3121B (6.4:1) and the HUD's TRACE icon tinted red, after BW and any CRED / RAM chip; the rules text is unchanged. Capture `docs/visual/fixtures/trace-chip-001/trace_chip_cards.png` (BORROWED CREDENTIALS 3, STIM PATCH 2, FLASHPOINT 5, HUSH with RAM only). Checks: see the commit message.
+
+## 2026-11-30 — CARD-ART-002: starter card art to JPEG (Claude Code)
+
+Designer approved converting the card-art PNGs. The ten starter images were re-encoded at the folder's standard (600×520, JPEG q92, 4:4:4; 6.0 → 1.9 MB); their PNG and `.png.import` files removed and Godot's `.jpg.import` files generated (same import settings as the other JPEGs). The four `CARD_FRAME_*` PNGs stay: they have transparency and the legacy card uses them. Tests: `test_csa04_consumers.gd` (93 JPEGs; PROBE's art is JPEG; the PNG fallback checked on a card without art), PROBE paths in `test_arch_v2_batch3.gd` and `test_ui_inspector_001.gd`, the CANONICAL_SOURCE_ARCHITECTURE example, the art README. Checks: see the commit message.
+
+## 2026-11-30 — CARD-FRAME-001: card border by type (Claude Code)
+
+Designer chose the cheapest option shown in the mock. `CardView.TYPE_BORDER` (PROGRAM #2E8C8A, SCRIPT #C2604E, PROTOCOL #B8921E, BLOATWARE #5C564C) colours the card face's border, 5 px at base size; untyped models keep the thin cream edge. Test: four distinct border colours (`test_csa04_consumers.gd`). Capture `docs/visual/fixtures/card-frame-001/card_frames_by_type.png`. Checks: see the commit message.
+
+## 2026-11-30 — CARD-ART-002: first five new card images (Claude Code)
+
+The designer pasted five images (file names don't survive pasting) and named them; matched by picture: CULL (shears), ADAPTIVE DEFENCE (armoured sphere), HANDOFF (chained terminals), SHORT LOOP (chip in an open ring), PORT SCAN (light on ports). Each centre-cropped from 1354×1161 to the 600:520 aspect, Lanczos to 600×520, JPEG q92 4:4:4 (153–240 KB). Checked on their cards (`docs/visual/fixtures/card-template-001/art_batch1.png`). `test_csa04_consumers.gd` now expects 98 JPEGs. 25 cards still have no art (HANDOFF lists them).
+
+## 2026-11-30 — CARD-ART-002: seven more card images (Claude Code)
+
+Designer's zip (named PNGs, 1354×1161): AFTERBURN, CLEAN BUILD, COUNTERINTELLIGENCE, FOLLOW THROUGH, GARBAGE COLLECT, PIVOT, TAIL CALL; converted the same way (220–285 KB) and checked on their cards (`docs/visual/fixtures/card-template-001/art_batch2.png`). `test_csa04_consumers.gd` expects 105 JPEGs. 18 cards still without art (HANDOFF).
+
+## 2026-11-30 — CARD-ART-002: batch 3 (Claude Code)
+
+Designer's zip: FORCE REBOOT, HARVEST, JAMMER, MINIMALIST, OVERCLOCK, REACTIVE ARMOUR, STACK SMASH; converted the same way (126–298 KB), checked on their cards (`art_batch3.png`). 112 JPEGs; 11 cards still without art (HANDOFF).
+
+## 2026-11-30 — CARD-ART-002: batch 4 (Claude Code)
+
+Designer's zip: COVER FIRE, ESCALATION, KILL CHAIN, REPRISE, ROLLING RESTART, SALVAGE, SCALPEL; converted the same way (217–276 KB), checked on their cards (`art_batch4.png`). 119 JPEGs; 4 cards still without art: WARM BOOT, ZERO FOOTPRINT, FEEDBACK LOOP, MEMORY.
+
+## 2026-11-30 — CARD-ART-002 complete: every card has art (Claude Code)
+
+Designer's last zip: FEEDBACK LOOP, MEMORY, WARM BOOT, ZERO FOOTPRINT (180–260 KB), checked on their cards (`art_batch5.png`). 123 of 123 cards have art. `test_csa04_consumers.gd` now expects 123 JPEGs and requires art for every card (it used to check only that coverage didn't shrink). Checks: see the commit message.
+
+## 2026-11-30 — RELEASE-002: HALCYON PLAYTEST 17 prepared (Claude Code)
+
+Designer: "prepare the next build". Step 1 of RELEASE-002: `config/version` 0.17.0-playtest.17; the selection screen reads HALCYON PLAYTEST 17; the bundled guide gains a Playtest 17 section (card art complete, one card template, type borders, TRACE chip, long names, BORROWED CREDENTIALS 1 BW + 3 TRACE, the map's hidden SENTRY and EASTER EGG and type-only hover, the CACHE and Tweener fixes, a note on the unreproduced ECHO freeze) and its stale BORROWED CREDENTIALS and Mini-Boss lines are marked as changed; the core-loop checklist gains a Playtest 17 section. The cut follows once the pull request is merged into `architecture-v2` and CI passes there. Checks: see the commit message.
+
+## 2026-11-30 — CARD-TEMPLATE-001 fix: CI regression in shot_hearth (Claude Code)
+
+CI on PR Punkwork/REDLINE#31 failed: after `shot_hearth.gd` (4 shots, 0 failures) two script errors, `response_preview` on a null game in `FriendlyEncounter.incoming`, called from `main.gd` `_end_turn_label` after a BREACH. CARD-TEMPLATE-001 had removed the FriendlyCard builders that also set `friendly.game = g`; `_end_turn_label` now sets it itself. Reproduced locally and confirmed absent at `283ac8b`; after the fix every CI screenshot fixture passes locally with CI's expected counts (arch_v2_ice 42, cred_cost 4/0, ui_protocol_001 6, uplink_room 4, node_map 6, signal_barcodes 4, memory_lane 4, halcyon_reveal 33, hearth 4, UI-TYPO-002 32 PASS). I hadn't run the CI screenshot fixtures before opening the PR; they're now part of the pre-PR check.
 

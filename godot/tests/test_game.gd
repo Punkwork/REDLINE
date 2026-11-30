@@ -42,6 +42,8 @@ func _init() -> void:
 		load("res://tests/test_core_loop.gd").new().run(self)
 		test_full_slice_path()
 		test_hand_max()
+		test_cache_ends_when_played()   # CACHE-002
+		test_borrowed_credentials_trace()   # ECHO-006
 		test_reward_pools_every_rustler()   # CORE-LOOP-REWARD-GAP
 		test_caps()   # CAPS-TEST-001
 		test_null_pointer_cost()   # NULL-POINTER-001
@@ -196,17 +198,16 @@ func test_borrowed_credentials() -> void:
 	start_node(g, 1, 1, "")
 	install(g, "HUSH")
 	var card := put_in_hand(g, "BORROWED_CREDENTIALS")
-	g.bw = 4
-	g.cred = 7
-	check(not g.can_play(card).ok and not g.play_card(card, 0) and g.bw == 4 and g.cred == 7, "8 CRED is mandatory; failed payment spends nothing")
-	g.cred = 8
+	# ECHO-006 (designer 2026-11-30): 1 BW + 3 TRACE (LOW PROFILE: +2); playable with no CRED.
+	g.cred = 0
 	g.bw = 0
-	check(not g.play_card(card, 0) and g.cred == 8, "1 BW is also mandatory")
+	g.trace = 0
+	check(not g.play_card(card, 0) and g.trace == 0, "1 BW is mandatory")
 	g.bw = 4
-	check(not g.play_card(card) and not g.play_card(card, 99) and g.bw == 4 and g.cred == 8 and not g._find(g.hand, card).is_empty(), "ICE selection is mandatory and invalid targets cost nothing")
+	check(not g.play_card(card) and not g.play_card(card, 99) and g.bw == 4 and g.trace == 0 and not g._find(g.hand, card).is_empty(), "ICE selection is mandatory and invalid targets cost nothing")
 	# Distinct ICE references ensure compatibility is target-specific.
 	g.enc.ice.append(g._new_ice("AUTO_RENEW"))
-	check(g.play_card(card, 0) and g.bw == 3 and g.cred == 0, "successful targeted play pays exactly 1 BW and 8 CRED")
+	check(g.play_card(card, 0) and g.bw == 3 and g.cred == 0 and g.trace == 2, "ECHO-006: with 0 CRED, a targeted play pays 1 BW and +3 TRACE (LOW PROFILE: +2)")
 	check(g._find(g.hand, card).is_empty() and not g._find(g.discard, card).is_empty() and g.phase == "PLAYER", "SCRIPT resolves to discard; no automatic break choice")
 	check(not g.break_info(0, 0).ok and g.break_info(0, 0).cost == 12, "normal HUSH Strength/boost/break and TOLL costs still apply")
 	g.installed[0].boost = 5
@@ -220,15 +221,14 @@ func test_borrowed_credentials() -> void:
 	opening.new_run("ECHO")
 	opening.enter_node(0)
 	var wrong := put_in_hand(opening, "BORROWED_CREDENTIALS")
-	opening.cred = 8
-	check(not opening.play_card(wrong, 0) and opening.bw == 4 and opening.cred == 8, "TUMBLER is not a valid off-type target")
+	var t0 := opening.trace
+	check(not opening.play_card(wrong, 0) and opening.bw == 4 and opening.trace == t0, "TUMBLER is not a valid off-type target")
 	var v := legacy_game(112)
 	v.new_run("ECHO")
 	v.entered_corp = true
 	start_node(v, 2, 1, "")
 	install(v, "HUSH")
 	v.installed[0].boost = 10
-	v.cred = 8
 	v.bw = 4
 	var vc := put_in_hand(v, "BORROWED_CREDENTIALS")
 	check(v.play_card(vc, 0), "VOID can be selected")
@@ -236,8 +236,7 @@ func test_borrowed_credentials() -> void:
 	v.enc.ice[0].responses = 2
 	v.enc.ice[0].seen.fill(true)
 	check(v.break_info(0, 2).ok and v.break_sub(0, 2), "revealed VOID subroutine can be broken by HUSH")
-	var after_trace := v.trace
-	check(after_trace == 0, "the extra cost is CRED, not TRACE")
+	check(v.trace == 2 and v.cred == 0, "ECHO-006: the extra cost is TRACE (+3, LOW PROFILE +2), not CRED")
 	v.end_turn()
 	check(v.phase == "DEEPER", "normal voluntary END TURN still completes a breached layer")
 	v.go_deeper()
@@ -402,9 +401,9 @@ func test_rustlers() -> void:
 	g.installed[0].boost = 3
 	var bd := put_in_hand(g, "BORROWED_CREDENTIALS")
 	g.bw = 4
-	g.cred = 8
+	var tr0 := g.trace
 	check(g.play_card(bd, 0) and g.phase == "PLAYER", "BORROWED CREDENTIALS requires an ICE and enables HUSH")
-	check(g.break_info(0, 3).ok and g.bw == 3 and g.cred == 0, "HUSH can break the chosen ICE after 1 BW + 8 CRED payment")
+	check(g.break_info(0, 3).ok and g.bw == 3 and g.trace == tr0 + 2, "HUSH can break the chosen ICE after 1 BW + 3 TRACE (LOW PROFILE +2) (ECHO-006)")
 	g.break_sub(0, 3)
 	check(g.enc.breached and g.phase == "PLAYER", "HUSH breaks the DEADLOCK: BREACH")
 	# RIOT: REDLINER, SLEDGE adds TRACE
@@ -703,6 +702,52 @@ func test_go_deeper_keeps_programs() -> void:
 	g.go_deeper()
 	check(g.layer == 1 and g.installed.size() == 1 and g.installed[0].boost == 0, "programs stay, boosts reset")
 	check(g.enc.ice[0].id == "CONSENT_FORM", "layer 2 ICE")
+
+## CACHE-002 (Core Rules §3, "stays until played"): ECHO plays DEAD AIR three times; each CACHE is chosen
+## while others are already CACHED; a played CACHED card (∞) leaves its CACHE behind in the hand.
+func test_cache_ends_when_played() -> void:
+	var g := Game.new(4242)
+	g.new_run("ECHO")
+	g.enter_node(0)
+	g.hand.clear()
+	var ids := ["DEAD_AIR", "DEAD_AIR", "DEAD_AIR", "PULP_SHIELD", "PROBE", "HUSH"]
+	var uids := ids.map(func(id): return put_in_hand(g, id))
+	for k in 3:
+		var da: int = uids[k]
+		check(g.play_card(da) and g.phase == "CHOICE" and g.pending.get("kind", "") == "cache", "DEAD AIR %d opens the CACHE choice" % (k + 1))
+		var pick: int = g.pending.options.filter(func(u): return String(g._find(g.hand, u).id) != "DEAD_AIR")[0]
+		g.choose(pick)
+		check(g.phase == "PLAYER" and g._find(g.hand, pick).cached, "DEAD AIR %d: the pick is CACHED, with %d already CACHED" % [k + 1, k])
+	check(g.hand.filter(func(c): return c.cached).size() == 3, "three CACHED cards in hand")
+	var shield: Dictionary = g.hand.filter(func(c): return c.id == "PULP_SHIELD")[0]
+	check(shield.cached and g.play_card(shield.uid), "an ∞ CACHED card is playable")
+	check(not g._find(g.discard, shield.uid).is_empty() and not g._find(g.discard, shield.uid).cached, "playing it ends its CACHE: it won't come back CACHED")
+
+## ECHO-006 (designer 2026-11-30): BORROWED CREDENTIALS costs 1 BW + 3 TRACE (was 8 CRED), so ECHO can play it
+## with no CRED, on the Opening Node of a fresh run. LOW PROFILE makes the TRACE +2.
+func test_borrowed_credentials_trace() -> void:
+	var d := CardDB.def("BORROWED_CREDENTIALS")
+	check(int(d.bw) == 1 and int(d.get("trace_cost", 0)) == 3 and int(d.get("cred_cost", 0)) == 0, "ECHO-006: 1 BW + 3 TRACE, no CRED cost")
+	var g := Game.new(606)
+	g.new_run("ECHO")
+	g.use_generated_map(0)
+	g.enter_node(0)
+	g.enc.ice.append(g._new_ice("COOKIE_WALL"))   # a FORTRESS beside the Opening Node's ICE
+	var f: int = g.enc.ice.size() - 1
+	var card := put_in_hand(g, "BORROWED_CREDENTIALS")
+	g.cred = 0; g.trace = 0; g.bw = 4
+	check(g.can_play(card).ok, "playable with 0 CRED")
+	check(g.play_card(card, f) and g.bw == 3 and g.cred == 0 and g.trace == 2, "pays 1 BW and +3 TRACE, LOW PROFILE −1 (BW %d, TRACE %d)" % [g.bw, g.trace])
+	check(g.enc.get("borrowed_ice", []).any(func(x): return is_same(x, g.enc.ice[f])), "HUSH may break the chosen FORTRESS this turn")
+	var gen := Game.new(607)
+	gen.new_run("GENERALIST")
+	gen.use_generated_map(0)
+	gen.enter_node(0)
+	if gen.phase == "READY_RIG": gen.skip_ready_rig()
+	gen.enc.ice.append(gen._new_ice("COOKIE_WALL"))
+	var c2 := put_in_hand(gen, "BORROWED_CREDENTIALS")
+	gen.trace = 0; gen.bw = 4
+	check(gen.play_card(c2, gen.enc.ice.size() - 1) and gen.trace == 3, "without LOW PROFILE it is the full +3 TRACE (%d)" % gen.trace)
 
 func smash_fixture() -> Game:
 	var g := legacy_game(105)

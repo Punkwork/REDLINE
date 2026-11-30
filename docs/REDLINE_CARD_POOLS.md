@@ -62,7 +62,7 @@ Rule: every starter card is the weakest version of its role, with at least one c
 | VOID Icepick | Generalist | TASER, STUN BATON | — |
 | CORTEX BUFFER | Generalist | FAILSAFE | — |
 | HUSH | ECHO | PASSKEY, RAINBOW TABLE | **HUSH weakened:** STR 4 → 3, boost 1 → 2 BW (it was better than PASSKEY) |
-| BORROWED CREDENTIALS | ECHO | SIDE CHANNEL, SKELETON KEY *(redesigned by SKELETON-KEY-001)*, ADAPTER | ECHO-005: replaces BACKDOOR; 1 BW + 8 CRED for chosen-ICE HUSH compatibility this turn |
+| BORROWED CREDENTIALS | ECHO | SIDE CHANNEL, SKELETON KEY *(redesigned by SKELETON-KEY-001)*, ADAPTER | ECHO-005: replaces BACKDOOR; 1 BW + 3 TRACE (ECHO-006; was 8 CRED) for chosen-ICE HUSH compatibility this turn |
 | SLOW DRIP | ECHO | DATA SIPHON, SILENT PARTNER, LONG GAME | — |
 | SMOKESCREEN | ECHO | MIRROR, PATIENCE, PROXY CHAIN | — |
 | DEAD AIR | ECHO | STASH (CACHE 2) | — |

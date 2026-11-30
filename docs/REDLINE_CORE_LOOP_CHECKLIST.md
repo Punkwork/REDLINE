@@ -68,3 +68,15 @@ Rustler played: Generalist / ECHO / RIOT (circle one per run).
 11. ECHO / RIOT / Generalist: the one I played felt different from the others. Notes: ______
 12. Bugs or anything hard to read: one line each.
 
+## Playtest 17: cards, BORROWED CREDENTIALS, the map (1–5, 5 = strongly yes)
+Rustler played: Generalist / ECHO / RIOT (circle one per run).
+1. I could tell PROGRAM, SCRIPT, PROTOCOL and BLOATWARE cards apart by their border alone.
+2. The red TRACE chip told me, before playing, how much TRACE a card would add.
+3. The card reward looked like the cards in my hand, and hovering showed what I needed.
+4. The new card art matched what each card does. Any that didn't? ______
+5. (ECHO) BORROWED CREDENTIALS at 1 BW + 3 TRACE was worth playing, and fair.
+6. Not seeing the SENTRY and EASTER EGG from the start made the map more interesting to explore.
+7. Hovering the Opening Node (type only, no ICE names) told me enough.
+8. (ECHO) The game didn't freeze when I picked a card to CACHE. If it did: which card, and what was already CACHED? ______
+9. Bugs or anything hard to read: one line each.
+

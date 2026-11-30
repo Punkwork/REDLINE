@@ -76,21 +76,51 @@ func test_reward() -> void:
 	g.phase = "REWARD"
 	app.refresh()
 	await frames(4)
-	var cards: Array = app.overlay.find_children("*", "FriendlyCard", true, false)
-	check(cards.size() == 3, "three reward cards")
+	# CARD-TEMPLATE-001 (designer 2026-11-30): reward cards use the encounter's CardView; hover opens the shared
+	# inspector (it replaced PT14-FB-001's own hover view), above the dialog and beside the card, never over it.
+	var cards: Array = app.overlay.find_children("RewardCard_*", "CardView", true, false)
+	check(cards.size() == 3, "three reward cards, all CardView (%d)" % cards.size())
+	check(app.overlay.find_children("*", "FriendlyCard", true, false).is_empty(), "no prototype card on the reward screen")
 	for c in cards:
 		check(String((c as Control).tooltip_text) == "", "no tooltip over a reward card")
 	if cards.size() > 1:
-		var c: FriendlyCard = cards[1]
-		c.mouse_entered.emit()
+		var c: CardView = cards[1]
+		c.grab_focus()   # focus opens the inspector at once (UI-INSPECTOR-001)
+		app.card_inspector.advance(0.5)
 		await frames(3)
-		var hover: Control = c.full_rules
-		check(hover.visible, "the hover view opens")
-		check(not hover.z_as_relative and hover.z_index > app.overlay.z_index and hover.z_index > app.inspect.z_index,
-			"the hover view draws above the app dialogs (z %d > %d)" % [hover.z_index, app.overlay.z_index])
+		var hover: Control = app.card_inspector
+		check(hover.visible, "the hover inspector opens")
+		check(hover.z_index > app.overlay.z_index, "the inspector draws above the app dialogs (z %d > %d)" % [hover.z_index, app.overlay.z_index])
 		var hr := hover.get_global_rect()
-		check(hr.position.x >= 0 and hr.position.y >= 0 and hr.end.x <= 1600 and hr.end.y <= 1000, "the hover view is fully on screen: %s" % hr)
-		check(not hr.intersects(c.get_global_rect()), "the hover view doesn't cover the hovered card")
+		check(hr.position.x >= 0 and hr.position.y >= 0 and hr.end.x <= 1600 and hr.end.y <= 1000, "the inspector is fully on screen: %s" % hr)
+		check(not hr.intersects(c.get_global_rect()), "the inspector doesn't cover the hovered card")
+		var words := hover.find_children("*", "Label", true, false).map(func(l): return String(l.text))
+		check(words.has(String(c.model.name)), "the inspector names the card (%s)" % String(c.model.name))
+		c.release_focus()
+		app.card_inspector.clear()
+	# CARD-TITLE-001: in the shared inspector, a long one-word title (COUNTERINTELLIGENCE) stays on one line.
+	g.reward_options = ["COUNTERINTELLIGENCE", "DEFRAG", "HARDENED_SHELL"]
+	app.refresh()
+	await frames(4)
+	var long_card: CardView = app.overlay.find_child("RewardCard_COUNTERINTELLIGENCE", true, false)
+	if long_card:
+		long_card.grab_focus(); app.card_inspector.advance(0.5)
+		await frames(3)
+		var title: Label = null
+		for l in app.card_inspector.find_children("*", "Label", true, false):
+			if String(l.text).to_upper() == "COUNTERINTELLIGENCE": title = l
+		check(title != null and title.get_line_count() == 1, "the inspector shows COUNTERINTELLIGENCE on one line (%d lines)" % (title.get_line_count() if title else -1))
+		long_card.release_focus(); app.card_inspector.clear()
+	g.reward_options = ["BATTERING_RAM", "DEFRAG", "HARDENED_SHELL"]
+	app.refresh()
+	await frames(4)
+	cards = app.overlay.find_children("RewardCard_*", "CardView", true, false)
+	# Choosing works through the CardView's press: DEFRAG joins the run deck. (The staged reward needs a Node behind it.)
+	g.node = g.map_rows[0][0]; g.row = 0
+	var deck0 := g.run_deck.size()
+	(cards[1] as CardView).pressed.emit(-1)
+	await frames(2)
+	check(g.run_deck.size() == deck0 + 1 and String(g.run_deck[-1].id) == "DEFRAG" and g.phase != "REWARD", "clicking a reward card takes it")
 	app.queue_free()
 	await frames(2)
 

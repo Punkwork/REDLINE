@@ -220,7 +220,7 @@ HAND-CLEANUP-001 removes the free HOLD choice: remaining non-CACHED cards are di
 | Rustler | Main loop | Lean-deck hook | The tension |
 |---|---|---|---|
 | **Generalist** | COMPILE and CHAIN: alternate EXPLOIT and CLOAK; compiled cards bridge both | READY RIG plus a deck at or below the cap makes setup reliable | COVERAGE: it needs all three types, and every cut tests that |
-| **ECHO** | REBOOT plus CLOAK CHAIN: small deck, every REBOOT sheds TRACE, long extraction stays | The deck most likely to live in the GHOST band | WATCHER ICE (DOORBELL CAM) punish CLOAK chains; BORROWED CREDENTIALS costs CRED |
+| **ECHO** | REBOOT plus CLOAK CHAIN: small deck, every REBOOT sheds TRACE, long extraction stays | The deck most likely to live in the GHOST band | WATCHER ICE (DOORBELL CAM) punish CLOAK chains; BORROWED CREDENTIALS costs TRACE (ECHO-006; it cost CRED before) |
 | **RIOT** | ZEROED plus EXPLOIT CHAIN: weaken one ICE with OVERLOAD and PROBE, finish it with a ZEROED card for the bonus, then break it cheaply (§5.3a) | Starts at 15 cards, so pruning matters early | TRACE from loud cards **and** the bloat tax; EMPATHY ENGINE, ROADBLOCK |
 | **VECTOR** | Virus counters → ROT takes ICE to 0 → cash out the surplus (WORM, CULL, HARVEST, HOST TAKEOVER) | REPLICATOR and OUTBREAK come up every encounter | The corporation PURGE: cash out before it hits |
 | **CRON** | AMP via REBOOT (ROLLING RESTART), KILL as the cash-out | REBOOTs pump AMP into every PROCESS | Slow start; THREAD count |

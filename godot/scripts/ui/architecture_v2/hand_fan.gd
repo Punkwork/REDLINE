@@ -21,8 +21,16 @@ var _tweens: Dictionary = {}
 
 func clear() -> void:
 	hovered = null
+	# Removing a hovered or focused card fires its exit signal; disconnect first so no lift tween is started on a
+	# card that is about to be freed ("Target object freed before starting, aborting Tweener", PT16 log).
+	for tw in _tweens.values():
+		if is_instance_valid(tw): (tw as Tween).kill()
 	for c in _cards:
-		if is_instance_valid(c): remove_child(c); c.queue_free()
+		if is_instance_valid(c):
+			for sig in ["mouse_entered", "mouse_exited", "focus_entered", "focus_exited"]:
+				for conn in c.get_signal_connection_list(sig):
+					if conn.callable.get_object() == self: c.disconnect(sig, conn.callable)
+			remove_child(c); c.queue_free()
 	_cards.clear(); _base.clear(); _tweens.clear()
 
 func add_card(c: Control) -> void:

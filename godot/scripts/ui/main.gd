@@ -67,6 +67,7 @@ var nr_text: Label
 var nr_mode: Label
 var overlay: Control
 var inspect: Control
+var card_inspector: KeyInspector   # CARD-TEMPLATE-001: the hover inspector for app-level cards (reward, choices, deck)
 var inspected_id := ""
 var inspected_uid := -1
 var inspection_pinned := false
@@ -311,6 +312,10 @@ func _build_layout() -> void:
 	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay.z_index = 300   # ARCH-V2-008b: app dialogs above the V2 screen's raised layers (hand 100, log 150, inspector 200)
 	add_child(overlay)
+	# CARD-TEMPLATE-001: the shared hover inspector (UI-INSPECTOR-001) for the app's own cards, above its dialogs.
+	card_inspector = KeyInspector.new(); card_inspector.name = "CardInspector"
+	card_inspector.z_index = 320
+	add_child(card_inspector)
 
 func _new_run() -> void:
 	carbon_open = false
@@ -523,6 +528,7 @@ func _end_turn_label() -> void:
 	end_btn.text = "END TURN"
 	end_btn.tooltip_text = ""
 	if g != null and not g.enc.is_empty() and g.enc.get("breached", false) and g.phase == "PLAYER":
+		friendly.game = g   # CARD-TEMPLATE-001 removed the card builders that used to set this as a side effect
 		var inc: Dictionary = friendly.incoming()
 		end_btn.tooltip_text = "Parting shot: PULP %d, TRACE %d" % [inc.pulp, inc.trace]
 		if inc.pulp + inc.trace == 0:
@@ -876,6 +882,7 @@ func leave_program() -> void:
 
 func _show_inspect(id: String, pinned: bool = true, uid: int = -1) -> void:
 	_clear(inspect)
+	if is_instance_valid(card_inspector): card_inspector.clear()
 	inspected_id = id
 	inspected_uid = uid
 	inspection_pinned = pinned and id != ""
@@ -883,17 +890,36 @@ func _show_inspect(id: String, pinned: bool = true, uid: int = -1) -> void:
 	inspect.visible = id != ""
 	if id == "": return
 
-	friendly.game = g
-	var paper := FriendlyCard.new()
-	paper.setup(friendly, id, -1)
-	var zoom := (1.5 if pinned else 1.0) * FriendlyCard.DISPLAY_SCALE
-	inspect.size = FriendlyCard.PHYSICAL_RECT.size * zoom
+	# CARD-TEMPLATE-001 (designer 2026-11-30): the encounter's card template (CardView), not the prototype card.
+	var zoom := 2.2 if pinned else 1.5
+	var paper := _app_card(id, uid, zoom)
+	paper.name = "InspectCard"
+	inspect.size = paper.custom_minimum_size
 	inspect.position = (size - inspect.size) * 0.5 if pinned else Vector2(252, 157)
 	inspect.mouse_filter = Control.MOUSE_FILTER_STOP if pinned else Control.MOUSE_FILTER_IGNORE
-	paper.scale = Vector2.ONE * zoom
-	paper.position = -FriendlyCard.PHYSICAL_RECT.position * zoom
 	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inspect.add_child(paper)
+	# The card face shows three lines of rules; a pinned card also opens the inspector beside it with the full text.
+	if pinned: card_inspector.show_card(paper)
+
+## CARD-TEMPLATE-001 (designer 2026-11-30, "Change all of them to the new card template"): one card face for every
+## app-level card (reward, choice windows, deck inspection): the encounter's CardView, built from the same visible
+## model (VisibleStateAdapter.card_model), with the shared hover inspector. Presentation only.
+func _app_card(id: String, uid: int = -1, k: float = 1.0) -> CardView:
+	var cv := CardView.new()
+	cv.inspector = card_inspector
+	var inst: Dictionary = {"uid": uid, "id": id}
+	if g != null and uid >= 0:
+		for pile in [g.hand, g.draw_pile, g.discard, g.run_deck]:
+			var found: Dictionary = g._find(pile, uid)
+			if not found.is_empty(): inst = found; break
+	var m: Dictionary = VisibleStateAdapter.card_model(g, inst, "pick")
+	m.playable = true
+	cv.custom_minimum_size = CardView.BASE * k
+	cv.size = cv.custom_minimum_size
+	cv.set_model(m)
+	cv.draggable = false
+	return cv
 
 func _build_ice() -> void:
 	_clear(ice_row)
@@ -1657,13 +1683,11 @@ func _overlay_options(title: String, sub: String, uids: Array, source: Array, on
 				c = x
 		if c.is_empty():
 			continue
-		friendly.game = g
-		var cv := FriendlyCard.new()
-		cv.setup(friendly, c.id, -1)
-		cv.gui_input.connect(func(ev):
-			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
-				on_pick.call(u))
-		row.add_child(FriendlyCard.framed(cv))
+		var cv := _app_card(String(c.id), int(u), 1.2)   # CARD-TEMPLATE-001
+		cv.name = "ChoiceCard_%d" % int(u)
+		var pick_uid: int = u
+		cv.pressed.connect(func(_u): card_inspector.clear(); on_pick.call(pick_uid))
+		row.add_child(cv)
 	if alt_text != "":
 		var b := Button.new()
 		b.text = alt_text
@@ -1759,11 +1783,10 @@ func _overlay_reward() -> void:
 		row.add_child(offer)
 		offer.add_child(_lbl(" · ".join(CardDB.roles(id)), 12, TEXT))
 		offer.add_child(_lbl("Draw this encounter: %.0f%%" % g.draw_chance(id, 1, 1), 11, DIM))
-		friendly.game=g
-		var cv := FriendlyCard.new(); cv.setup(friendly,id,-1)
-		# PT14-FB-001 (1): no tooltip here: it opened over the cards and the hover view. Its key-card estimates
-		# now sit under the card, in the offer column.
-		cv.tooltip_text = ""
+		# CARD-TEMPLATE-001: the encounter's card template; hover opens the shared inspector beside the card.
+		# PT14-FB-001 (1): no tooltip; the key-card estimates sit under the card, in the offer column.
+		var cv := _app_card(id, -1, 1.3)
+		cv.name = "RewardCard_" + String(id)
 		var key_note := []
 		for key in g.run_deck:
 			if CardDB.def(key.id).has("pick"):
@@ -1771,11 +1794,11 @@ func _overlay_reward() -> void:
 				var after := g.draw_chance(key.id, 1, 1 if key.id == id else 0)
 				if roundi(before) != roundi(after): key_note.append("%s %.0f%% → %.0f%%" % [CardDB.def(key.id).name, before, after])
 		var cid: String = id
-		cv.gui_input.connect(func(ev):
-			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
-				g.choose_reward(cid)
-				refresh())
-		var carrier := MarginContainer.new(); carrier.add_theme_constant_override("margin_top",14); carrier.add_theme_constant_override("margin_bottom",14); carrier.add_theme_constant_override("margin_left",12); carrier.add_theme_constant_override("margin_right",12); carrier.add_child(FriendlyCard.framed(cv)); offer.add_child(carrier)
+		cv.pressed.connect(func(_u):
+			card_inspector.clear()
+			g.choose_reward(cid)
+			refresh())
+		var carrier := MarginContainer.new(); carrier.add_theme_constant_override("margin_top",14); carrier.add_theme_constant_override("margin_bottom",14); carrier.add_theme_constant_override("margin_left",12); carrier.add_theme_constant_override("margin_right",12); carrier.add_child(cv); offer.add_child(carrier)
 		if not key_note.is_empty():
 			var kn := _lbl("Key cards: " + "; ".join(key_note), 11, DIM)
 			kn.autowrap_mode = TextServer.AUTOWRAP_WORD; kn.custom_minimum_size = Vector2(190, 0)
@@ -1810,7 +1833,7 @@ func _overlay_select() -> void:
 	# ECHO-SELECT-001: three or more portraits beside the settings column need a wider dialog and narrower cards.
 	var card_w := 320 if roster.size() <= 2 else 280
 	var v := _dim_box("CHOOSE YOUR RUSTLER", "Same stats for all: 30 VITAE, 4 BW, DRAW 6, 4 RAM. They differ by deck and ORIGIN Ghostware.", 1360 if roster.size() <= 2 else 1500)
-	v.add_child(_lbl("HALCYON PLAYTEST 16 · CORE LOOP · " + str(ProjectSettings.get_setting("application/config/version", "")), 12, DIM))
+	v.add_child(_lbl("HALCYON PLAYTEST 17 · CORE LOOP · " + str(ProjectSettings.get_setting("application/config/version", "")), 12, DIM))
 	# PT14-FB-001 (2): settings (and the ad that knows you) in a column beside the Rustler portraits, not stacked
 	# above and below them: with an ad the stacked screen ran past the bottom of the window.
 	var body := HBoxContainer.new(); body.name = "SelectBody"

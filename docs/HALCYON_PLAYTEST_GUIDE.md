@@ -1,8 +1,31 @@
-# PANOPTICON — HALCYON PLAYTEST 16
+# PANOPTICON — HALCYON PLAYTEST 17
 
-**Build:** HALCYON PLAYTEST 16, `0.16.0-playtest.16`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 16 · CORE LOOP · 0.16.0-playtest.16**.
+**Build:** HALCYON PLAYTEST 17, `0.17.0-playtest.17`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 17 · CORE LOOP · 0.17.0-playtest.17**.
 
-Still the **core-loop test** on the 16-row HALCYON map, now with three Rustlers and the real boss. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`, including its new *Playtest 16* section. The Playtest 15 and earlier notes follow; where 16 changed something, 16 wins.
+Still the **core-loop test** on the 16-row HALCYON map with the Generalist, ECHO and RIOT. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`, including its new *Playtest 17* section. The Playtest 16 and earlier notes follow; where 17 changed something, 17 wins.
+
+**New in 17: the cards.**
+- **Every card has art** (all 123), and the starter art is lighter (JPEG).
+- **One card look everywhere:** the card reward, choice windows and a pinned card now use the same card as your hand. Hover any of them for the full text; a pinned card shows it beside the card.
+- **A border colour per card type:** PROGRAM teal, SCRIPT terracotta, PROTOCOL gold, BLOATWARE grey-brown.
+- **A red TRACE chip** on cards that add TRACE when played (e.g. 3 on BORROWED CREDENTIALS, 2 on STIM PATCH), next to the BW cost.
+- Long names (COUNTERINTELLIGENCE) fit on one line, on the card and in the hover.
+
+**New in 17: ECHO's BORROWED CREDENTIALS costs 1 BW + 3 TRACE** (was 1 BW + 8 CRED), so you can play it with no CRED, even on the Opening Node. LOW PROFILE makes it +2 TRACE.
+
+**New in 17: the map.** At the start of a run you see the Opening Node's row and the **CENTRAL INTELLIGENCE** only. The **SENTRY** and the **EASTER EGG** appear like any other Node, when they're in the next row or a full extraction reveals them. Hovering an unvisited Node, the Opening Node included, shows only its type ("ICE Node"), not its name or ICE.
+
+**Fixes in 17:** a CACHED card you play no longer comes back CACHED when you draw it again; the "Target object freed before starting, aborting Tweener" console warning is gone.
+
+**If the game freezes and closes** (seen once with ECHO, when picking a card to CACHE): it didn't happen again with the `--rendering-driver opengl3_angle` launch option, which points at the Intel graphics driver. If it happens, note the card you picked and copy `%APPDATA%\Godot\app_userdata\PANOPTICON\logs\godot.log` before you start the game again.
+
+Please note: does BORROWED CREDENTIALS at +3 TRACE feel fair for ECHO? Can you tell the card types apart at a glance by their border? Did hiding the SENTRY change how you planned your route?
+
+---
+
+# Playtest 16 notes (still apply, except where 17 changed them)
+
+Notes written for Playtest 16. Changed in 17: BORROWED CREDENTIALS's cost, and the SENTRY and EASTER EGG are no longer shown from the start.
 
 **New in 16: Rustlers.** Choose **the Generalist, ECHO or RIOT** (each with its portrait; hover for its deck style and ORIGIN). ECHO: quiet, low TRACE (**LOW PROFILE**: every TRACE gain is 1 less). RIOT: loud, strong above 20 TRACE (**REDLINER**: +1 BW a turn while TRACE is 20 or more). Their own reward cards aren't in this build yet, so their Rustler reward slot offers a shared card.
 
@@ -56,7 +79,7 @@ This build is still the **core-loop test** (STRIP-001: the Generalist only; brea
 
 **New in 14: the HALCYON map (MAP-003f).**
 - **16 rows on every route:** the Opening Node (COOKIE BANNER), 14 more Nodes, then the boss. Each run uses one of 20 pre-generated maps. There is no escape: beating the boss ends the run.
-- **What you can see (MAP-003a):** the map shows only the **next row's** Node icons, plus the **boss** and the **Mini-Boss** (category only), which are always shown. **Extract every CRED from an ICE Node** (every layer's reserve) and the map reveals every Node up to **3 Nodes ahead** of it, for the rest of the corporation. Leaving a Node early reveals nothing. Hover a Node for its type; a Node you haven't entered doesn't show its ICE.
+- **What you can see (MAP-003a):** the map shows only the **next row's** Node icons, plus the **boss**, which is always shown. *(Changed in 17, MAP-UI-004: the Mini-Boss is no longer shown from the start; it appears when the next row or a reveal reaches it.)* **Extract every CRED from an ICE Node** (every layer's reserve) and the map reveals every Node up to **3 Nodes ahead** of it, for the rest of the corporation. Leaving a Node early reveals nothing. Hover a Node for its type; a Node you haven't entered doesn't show its ICE.
 - **Node types:** ICE, **Black Market Uplink**, SAFEHOUSE (heal 10 VITAE), DEAD DROP, Console Lab and SIGNAL UNCLEAR. Every route has 2–3 Uplinks and at least one of each of the others. DEAD DROP, Console Lab and SIGNAL UNCLEAR open their painted room with a LEAVE button only; their services aren't built yet.
 - **Black Market Uplink (UPLINK-SPEC-001):** 8 cards (5 common, 2 uncommon, 1 rare; one at half price), 3 CAPS and up to 3 Ghostware from the 13 now for sale (HEARTBEAT, MINIMAL INSTALL, ONE-TRICK, and new in 14: EXPANDED MEMORY, OVERCLOCKED BUS, BLEEDING EDGE, NEURAL BUFFER, COLD STORAGE, LONG MEMORY, FIRST CONTACT, CHAOS ENGINE, BLACK MIRROR, BURNOUT CHIP; 100 CRED, or 75 for those with a drawback). Hover a medallion for its effect. HEARTBEAT, MINIMAL INSTALL and ONE-TRICK show initials (no icon yet); the rest show their painted icons. Ghostware lasts the run and works at once. BLACK MIRROR's 10-TRACE drawback waits for the next corporation, which this build doesn't reach. Click an offer you can afford to buy it; cards join your deck. The **Clinic** removes CORTEX (30 CRED per counter, 25% off for 2 or more). Stock is set when you arrive and doesn't refresh.
 - **CAPS are in:** buy them at the Uplink (and CAPTCHA's bonus CAP). They sit in the CAPS slots at the top of the encounter screen: click to inject (0 BW, your turn); CRACKER is aimed like PROBE. Buying a CAP with a full rack asks which one to replace (CAPTCHA's bonus gives none when the rack is full).
@@ -187,7 +210,7 @@ and an explicitly controlled DEADLOCK ×2 / ESCALATE fixture.
 
 ## Existing mechanics and scope
 
-BASIC EXTRACTOR remains 3 CRED/turn. BORROWED CREDENTIALS remains 1 BW + 8 CRED,
+BASIC EXTRACTOR remains 3 CRED/turn. BORROWED CREDENTIALS costs 1 BW + 3 TRACE (ECHO-006, Playtest 17; it was 1 BW + 8 CRED),
 selecting a FORTRESS or VOID for HUSH this turn. SMASH & GRAB's paid uninstall
 still CACHES another hand card until the end of the next Rustler turn; ordinary
 free unload does not. Early exits in any future multilayer Node give no card or

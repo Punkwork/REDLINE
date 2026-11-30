@@ -56,20 +56,15 @@ func map_board() -> void:
 	m.inspector.advance(0.5)
 	await frames()
 	var words := m.inspector.find_children("*", "Label", true, false).map(func(l): return String(l.text))
-	check(words.has("COOKIE BANNER"), "hover/focus names the Opening Node (the same every run)")
-	# MAP-003a: a new run shows row 1, the Mini-Boss, the EASTER EGG (EASTER-EGG-001, row 10) and the BOSS; nothing else.
+	# MAP-UI-003: before it is visited the Opening Node shows its type only, not its name or ICE.
+	check(words.has("ICE") and not words.has("COOKIE BANNER") and not words.any(func(w): return w.begins_with("ICE: ")), "hover/focus shows the Opening Node as an ICE Node only (%s)" % [words])
+	# MAP-UI-004: a new run shows row 1 and the BOSS only; the SENTRY and the EASTER EGG wait for a reveal.
 	var shown := []
 	for r in m.pins.size():
 		for p in m.pins[r]:
 			if p.visible: shown.append(r)
-	var want := [0]
-	for p in m.pins[8]:
-		if p.node.get("miniboss", false): want.append(8)
-	want.append(9)
-	want.append(15)
-	check(shown == want, "a new run draws row 1, the Mini-Boss, the EASTER EGG and the BOSS only (%s)" % [shown])
-	# Links show only between drawn Nodes: the Mini-Boss → EASTER EGG link is the only one possible.
-	check(m.board.links.size() <= 1, "no links to hidden Nodes (%d)" % m.board.links.size())
+	check(shown == [0, 15], "a new run draws row 1 and the BOSS only (%s)" % [shown])
+	check(m.board.links.size() == 0, "no links to hidden Nodes (%d)" % m.board.links.size())
 	# After the Opening Node: row 2 is drawn; its hover gives the type, not the Node's name or ICE.
 	g.row = 0; g.available = g.map_rows[0][0].next.duplicate(); m.refresh()
 	check(m.pins[1].all(func(p): return p.visible) and m.pins[2].all(func(p): return not p.visible), "the next row is drawn, the one after is not")

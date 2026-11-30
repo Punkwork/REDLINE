@@ -307,7 +307,16 @@ func _text(level: String, text: String, col: Color = Color(0, 0, 0, 0), italic :
 	var l := Label.new()
 	l.text = VasTokens.type_case(level, text)
 	var px := VasTokens.type_px(level, get_viewport_rect().size.y if is_inside_tree() else VasTokens.TYPE_BASE_HEIGHT)
-	l.add_theme_font_override("font", VasTokens.type_font(level, italic))
+	var font: Font = VasTokens.type_font(level, italic)
+	l.add_theme_font_override("font", font)
+	if level == "T1":
+		# CARD-TITLE-001 (designer 2026-11-30): a title's longest word fits on one line (COUNTERINTELLIGENCE was
+		# broken mid-word); the title shrinks, never below 60% of its size.
+		var longest := ""
+		for w in l.text.split(" "): if w.length() > longest.length(): longest = w
+		var col_w := COLUMN_W * _scale()
+		var floor_px := int(px * 0.6)
+		while px > floor_px and font.get_string_size(longest, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > col_w: px -= 1
 	l.add_theme_font_size_override("font_size", px)
 	var ink := col if col.a > 0.0 else (INK_TITLE if level == "T1" else (INK_SOFT if level == "T2" else INK))
 	l.add_theme_color_override("font_color", ink)

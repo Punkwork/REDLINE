@@ -1081,14 +1081,14 @@
 				"EXPLOIT"
 			],
 			"bw": 1,
-			"cred_cost": 8,
+			"trace_cost": 3,
 			"rarity": "STARTER",
 			"target": true,
 			"target_types": [
 				"FORTRESS",
 				"VOID"
 			],
-			"text": "Choose a FORTRESS or VOID. This turn, HUSH can break its subroutines using normal Strength requirements, boosts and break costs.",
+			"text": "Choose a FORTRESS or VOID. This turn, HUSH can break its subroutines using normal Strength requirements, boosts and break costs. (+{trace_cost} TRACE)",
 			"status": {
 				"design": "approved",
 				"implementation": "implemented"
@@ -1096,7 +1096,8 @@
 			"decisions": [
 				"ECHO-005",
 				"CONSISTENCY-001a",
-				"CRED-COST-001"
+				"CRED-COST-001",
+				"ECHO-006"
 			]
 		},
 		"SLOW_DRIP": {

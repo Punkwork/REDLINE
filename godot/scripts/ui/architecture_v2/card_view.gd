@@ -28,9 +28,14 @@ const SUB_INK := Color("#5E4B35")
 const RULES_BG := Color("#FBF3DC")
 const CRED_FACE := Color("#FFD34D")   ## CRED-COST-001: the game's CRED gold (RIcon.COL.CRED)
 const RAM_FACE := Color("#7FE0D0")   ## RAM-UI-001: the HUD RAM meter's teal
+const TRACE_FACE := Color("#FFF4E0")  ## TRACE-CHIP-001: a cream chip ...
+const TRACE_INK := Color("#B3121B")   ## ... with the TRACE number in red (6.4:1 on the cream)
 const DIM := 0.55   ## how dark an unplayable card gets (ARCH-V2-006l)
 const TAG_COLORS := {"EXPLOIT": Color("#C8452F"), "CLOAK": Color("#7C4BA0"), "ICEPICK": Color("#3E8E5A"),
 	"EXTRACTOR": Color("#C9861E"), "VIRUS": Color("#7A9A2A"), "HARDWARE": Color("#5E6E7A"), "DEFENSE": Color("#D89A2A")}
+## CARD-FRAME-001 (designer 2026-11-30, "the cheapest way ... card frames by type"): a thick card border in the
+## card type's colour, so the four types differ by frame, not by art. BLOATWARE is grey-brown, apart from SCRIPT.
+const TYPE_BORDER := {"PROGRAM": Color("#2E8C8A"), "SCRIPT": Color("#C2604E"), "PROTOCOL": Color("#B8921E"), "BLOATWARE": Color("#5C564C")}
 const TYPE_COLORS := {"PROGRAM": Color("#2E8C8A"), "SCRIPT": Color("#C2604E"), "PROTOCOL": Color("#B8921E"), "BLOATWARE": Color("#8E3A2A")}
 
 var model: Dictionary = {}
@@ -152,7 +157,8 @@ func _draw() -> void:
 		draw_style_box(g, body)
 	# HuCard body: darker-white edge on the right and bottom, then the face.
 	_rr(Rect2(Vector2(edge, edge), body.size), EDGE, 11 * k)
-	_rr(body, FACE, 11 * k, Color("#D8CFBC"), 1.0 * k)
+	var border: Color = TYPE_BORDER.get(String(model.get("type", "")), Color("#D8CFBC"))
+	_rr(body, FACE, 11 * k, border, (5.0 if TYPE_BORDER.has(String(model.get("type", ""))) else 1.0) * k)   # CARD-FRAME-001
 	# Type-coloured frame around the art window.
 	var frame := Rect2(Vector2(6, 6) * k, Vector2(body.size.x - 12 * k, 110 * k))
 	var fc := frame_color()
@@ -182,7 +188,7 @@ func _draw() -> void:
 	var bw_ico: Texture2D = IceKey.art("ICON_BW")
 	if bw_ico: draw_texture_rect(bw_ico, Rect2(mc + Vector2(7, 5) * k, Vector2(10, 10) * k), false)
 	# CRED-COST-001 (designer 2026-11-27 20:20): a gold CRED chip with the number inside, beside the BW
-	# medallion, only on cards with a CRED cost (e.g. BORROWED CREDENTIALS: 1 BW + 8 CRED).
+	# medallion, only on cards with a CRED cost (none since ECHO-006 moved BORROWED CREDENTIALS to TRACE; kept for future cards).
 	var cred := int(model.get("cred", 0))
 	if cred > 0:
 		var gc := mc + Vector2(30, 0) * k
@@ -204,6 +210,20 @@ func _draw() -> void:
 		var rt := str(ram)
 		draw_string(cf, rc + Vector2(-cf.get_string_size(rt, HORIZONTAL_ALIGNMENT_LEFT, -1, cpx).x / 2.0, cpx * 0.36), rt, HORIZONTAL_ALIGNMENT_LEFT, -1, cpx, INK)
 		_ram_glyph(rc + Vector2(12, 10) * k, 3.2 * k)
+	# TRACE-CHIP-001 (designer 2026-11-30): "put the trace chip on the card face ... a 3 inside it ... the trace value is
+	# in RED". A cream chip with the TRACE a card adds when played, in red, after the BW medallion and any CRED / RAM
+	# chips. It is the TRACE the card adds, not a cost; the rules text still says "(+N TRACE)".
+	var trace := int(model.get("trace", 0))
+	if trace > 0:
+		var n_before := int(cred > 0) + int(ram > 0)
+		var tc := mc + Vector2(30 + 30 * n_before, 0) * k
+		draw_circle(tc + Vector2(0, 1.5) * k, 14 * k, Color(0, 0, 0, 0.35))
+		draw_circle(tc, 14 * k, Color("#151515"))
+		draw_circle(tc, 11.5 * k, TRACE_FACE)
+		var tt := str(trace)
+		draw_string(cf, tc + Vector2(-cf.get_string_size(tt, HORIZONTAL_ALIGNMENT_LEFT, -1, cpx).x / 2.0, cpx * 0.36), tt, HORIZONTAL_ALIGNMENT_LEFT, -1, cpx, TRACE_INK)
+		var trace_ico: Texture2D = IceKey.art("ICON_TRACE_LIGHT")
+		if trace_ico: draw_texture_rect(trace_ico, Rect2(tc + Vector2(7, 5) * k, Vector2(10, 10) * k), false, TRACE_INK)
 	# Name and type line, left-aligned.
 	var nf := VasTokens.FONT_PLAQUE
 	var name := String(model.get("name", "")).to_upper()

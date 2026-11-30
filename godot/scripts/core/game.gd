@@ -2522,13 +2522,12 @@ func _reveal_ahead() -> void:
 	_say("Every CRED extracted: the route is revealed %d Nodes ahead." % REVEAL_AHEAD)
 
 ## MAP-003a: whether the map shows Node i of row r. Rows up to the next one are always shown; later Nodes only
-## once revealed. The BOSS and the Mini-Boss are always shown (designer 2026-11-28), the Mini-Boss as its
-## category only (MINIBOSS-003).
+## once revealed. MAP-UI-004 (designer 2026-11-30): only the BOSS is always shown; the Mini-Boss (SENTRY) and the
+## EASTER EGG appear like any other Node, when the next row or a reveal reaches them (was: always shown).
 func map_visible(r: int, i: int) -> bool:
 	if r <= row + 1: return true
 	var n: Dictionary = map_rows[r][i]
-	# EASTER-EGG-001: the EASTER EGG, which every route passes through, shows from the start like the Sentry and the boss.
-	return revealed.has(String(n.id)) or n.get("central", false) or n.get("miniboss", false) or n.kind == "EASTER EGG"
+	return revealed.has(String(n.id)) or n.get("central", false)
 
 # =====================================================================
 # helpers
@@ -2598,9 +2597,9 @@ func _take_from(a: Array, uid: int) -> Dictionary:
 		if a[i].uid == uid:
 			var c: Dictionary = a[i]
 			a.remove_at(i)
-			if is_same(a, hand) and c.has("cache_turns"):
-				# The duration applies only while retained in this hand, not to
-				# later redraws of the same physical card after play/discard.
+			if is_same(a, hand):
+				# CACHE-002 (Core Rules §3: a CACHED card "stays until played"): CACHE, ∞ or timed, lasts only while
+				# the card stays in this hand, never into later redraws of the same card after play or discard.
 				c.cached = false
 				c.erase("cache_turns")
 			return c
