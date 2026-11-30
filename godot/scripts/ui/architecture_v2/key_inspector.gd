@@ -160,6 +160,11 @@ func _request(who: Variant, build: Callable, at := Rect2()) -> void:
 	var live: bool = who != null and is_instance_valid(who) and who is Control
 	if src.size == Vector2.ZERO and live: src = (who as Control).get_global_rect()
 	var focused: bool = live and (who as Control).has_focus()
+	# PT17-FB-002 (designer 2026-11-30): close as soon as the source leaves the tree. _tick checked for a freed source
+	# only while animating, so a fully open panel outlived its card (BURN NOTICE's stayed over the SAFEHOUSE).
+	if live:
+		var gone := _on_subject_left.bind(who)
+		if not (who as Control).tree_exiting.is_connected(gone): (who as Control).tree_exiting.connect(gone, CONNECT_ONE_SHOT)
 	subject = who
 	anchor = src
 	if state in ["open", "grace", "exiting"] or focused:
@@ -172,6 +177,9 @@ func _request(who: Variant, build: Callable, at := Rect2()) -> void:
 	state = "pending"
 	_timer = OPEN_DELAY
 	set_process(true)
+
+func _on_subject_left(who: Variant) -> void:
+	if is_same(who, subject): _hide_now()
 
 func _build(build: Callable) -> void:
 	_clear_content()

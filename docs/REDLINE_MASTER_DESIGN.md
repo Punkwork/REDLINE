@@ -4325,3 +4325,7 @@ Answering CARD-TEMPLATE-001's open question: **"it is not a cost so its not nece
 
 **Designer** (screenshot, Playtest 17): "the card reward screen window doesn't wrap the card reward overlay." With JACK OUT as the completion CAP, its one-line effect text widened the reward dialog past the right edge of the screen (1729 px on 1600). The CAP effect now wraps inside the 900 px dialog. Presentation fix. Test: `test_pt14_feedback.gd`; capture `docs/visual/fixtures/pt17-fb-001/`.
 
+## PT17-FB-002 — Playtest 17 feedback: a hover panel outlived its card (designer, 2026-11-30)
+
+**Designer** (screenshot, Playtest 17): "I selected burn notice as my card reward and on the subsequent node which was safehouse the burn notice hover window did not disappear." The shared inspector (UI-INSPECTOR-001) checked for a removed source only while animating; once fully open it stopped updating, so a panel opened by mouse hover stayed when its card was removed. It now closes the moment its source leaves the screen, in every state. Presentation fix, everywhere the inspector is used. Test: `test_pt14_feedback.gd`.
+

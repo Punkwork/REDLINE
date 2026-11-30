@@ -125,6 +125,18 @@ func test_reward() -> void:
 	app.refresh()
 	await frames(4)
 	cards = app.overlay.find_children("RewardCard_*", "CardView", true, false)
+	# PT17-FB-002 (designer 2026-11-30): a fully open inspector closes when its card leaves the screen, even when
+	# nothing calls clear() (the reward screen moving on); it used to stay over the next screen.
+	var held: CardView = app.overlay.find_children("RewardCard_*", "CardView", true, false)[0]
+	app.card_inspector.show_card(held); app.card_inspector.advance(1.0); app.card_inspector.advance(1.0)   # as a mouse hover does
+	await frames(3)   # fully open: the inspector stops processing
+	check(app.card_inspector.visible and app.card_inspector.state == "open", "the inspector is fully open on a reward card")
+	held.get_parent().remove_child(held); held.queue_free()
+	await frames(2)
+	check(not app.card_inspector.visible, "it closes when the card leaves the screen")
+	app.refresh()
+	await frames(4)
+	cards = app.overlay.find_children("RewardCard_*", "CardView", true, false)
 	# Choosing works through the CardView's press: DEFRAG joins the run deck. (The staged reward needs a Node behind it.)
 	g.node = g.map_rows[0][0]; g.row = 0
 	var deck0 := g.run_deck.size()
