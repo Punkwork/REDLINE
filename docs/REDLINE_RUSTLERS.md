@@ -3,6 +3,8 @@
 **Date:** 2026-11-12
 **Status:** **APPROVED 2026-11-12.** All eight Phase 2 decisions (RUSTLER-001 to RUSTLER-008) were approved by the designer (§9). Builds on `REDLINE_CORE_RULES.md` v0.2 (approved).
 
+**Current authority (CSA-ENFORCE-001b, designer 2026-12-01):** [cards.json](../godot/data/cards.json) owns starter membership, quantities, individual card rules, card parameters and Ghostware records. The generated tables below are read-only views. Strategy prose explains playstyle without independently defining mutable parameters or deck counts. [Core Rules](REDLINE_CORE_RULES.md) owns shared gameplay rules; historical decisions at the end of this document are provenance, not current specifications. Approved design and implemented behavior are distinct; consult canonical record status and the selected build for runtime claims.
+
 **Goal of this phase:** four Rustlers who feel different from their first hand, each with a clear way to win and a clear weakness.
 
 ---
@@ -16,9 +18,9 @@
 | **RIOT** | Loud. Gets stronger at high TRACE, flirts with TRACERs | **SLEDGE** (FORTRESS) | TUMBLER, VOID | **REDLINER** | ★★★ |
 | **VECTOR** | Viruses. Weakens every ICE over time | **STINGER** (VOID) | FORTRESS, TUMBLER (until infected) | **PATIENT ZERO** | ★★☆ |
 
-**Shared starting stats:** 30 VITAE (Max 30), 4 BW, DRAW 6 (DRAW-001), 4 RAM, TRACE 0 of 40. Rustlers differ through their decks and ORIGIN Ghostware, not their base stats, so the core numbers stay easy to learn.
+**Shared starting stats:** see [Core Rules — Resources and turn lifecycle](REDLINE_CORE_RULES.md#2-resources) and its approved turn rules. Rustlers differ through their decks and ORIGIN Ghostware rather than separate base-stat definitions. Resource authority reconciliation remains part of CSA A13.
 
-**Fallback rule (from Core Rules §12):** every Rustler except the Generalist has one **fallback** card that can break a subroutine on **any** ICE type, at a cost that fits their style: BW for ECHO, TRACE for RIOT, virus setup for VECTOR.
+**Fallback design:** each specialized Rustler has a way to address off-type ICE. Consult the generated starter tables for the specific cards, costs, compatibility and restrictions; see [Core Rules §12](REDLINE_CORE_RULES.md#12-rustlers-new-structure) for the general design.
 
 ---
 
@@ -52,7 +54,7 @@ Viruses were an OPEN subtype (TAX-001). This general rule lets different viruses
 
 VECTOR's starter deck uses only **ROT**. The other strains appear as card rewards (Phase 3), so VECTOR players can build toward defence (SCRAMBLE, BLIND), CRED (LEECH) or free breaks (WORM).
 
-> PROBE's −2 STR and ROT counters stack. The difference: PROBE is instant and fixed; ROT starts small and grows.
+> For PROBE's current effect and costs, consult its canonical card record and generated starter tables; the virus rules govern ROT.
 
 ---
 
@@ -62,7 +64,7 @@ VECTOR's starter deck uses only **ROT**. The other strains appear as card reward
 
 **Playstyle:** the tutorial Rustler. Has an Icepick for every ICE type, so no encounter is a dead end, but each Icepick needs boosting to handle stronger ICE. Good at learning the game; outgrown once you know it.
 
-### Starter deck (13) — Core Rules §13 (SKELETON-KEY-001: SKELETON KEY added, designer 2026-11-29)
+### Starter deck
 
 <!-- GENERATED:starter rustler=GENERALIST -->
 *Generated from `godot/data/cards.json` by `tools/csa/gen_card_docs.py`. Edit the card records, not this table.*
@@ -91,7 +93,7 @@ VECTOR's starter deck uses only **ROT**. The other strains appear as card reward
 
 It doesn't come from your hand, so your first hand stays full.
 
-**Why:** the Generalist's weakness is setup time; five Programs compete for 4 RAM and 4 BW a turn. READY RIG makes the first turn of every Node feel smooth, which is exactly what a tutorial Rustler needs.
+**Why:** the Generalist's weakness is setup time; installing Programs competes for RAM and BW. READY RIG is designed to make the initial setup smoother. See its generated ORIGIN record and the Core Rules for exact conditions and resources.
 
 ---
 
@@ -103,7 +105,7 @@ It doesn't come from your hand, so your first hand stays full.
 
 **Built-in tension:** most of ECHO's protection is CLOAK cards, and some VOID ICE (like WATCHDOG) get stronger every time a CLOAK card is played. Choosing when *not* to hide is ECHO's skill test.
 
-### Starter deck (12)
+### Starter deck
 
 <!-- GENERATED:starter rustler=ECHO -->
 *Generated from `godot/data/cards.json` by `tools/csa/gen_card_docs.py`. Edit the card records, not this table.*
@@ -136,9 +138,9 @@ It doesn't come from your hand, so your first hand stays full.
 <!-- /GENERATED -->
 
 
-**Why:** it turns every small TRACE subroutine (TRACE 1–3) into nearly nothing, so ECHO can stay in an encounter turn after turn to fill both Extractors. It rewards ECHO's plan without making TRACE irrelevant: big TRACE hits still land.
+**Why:** LOW PROFILE supports a quieter approach, giving ECHO more opportunity to extract CRED. Larger TRACE threats can still matter; consult the generated ORIGIN record for the exact effect.
 
-**How ECHO wins an encounter:** install HUSH and both Extractors early, Shield and Smokescreen through the Corporation Responses, and weigh the risk of staying to empty the CRED reserve before BREACH. Extraction pays only the reserve's CRED; there is **no full-extraction bonus** (CORE-012). Against a FORTRESS or VOID, use PROBE and HUSH boosts to meet its Strength, then play **BORROWED CREDENTIALS (1 BW + 8 CRED)** on the chosen ICE. HUSH gains compatibility with that ICE for this turn, not free breaks or automatic success. DEAD AIR can retain the SCRIPT until it is needed.
+**How ECHO wins an encounter:** prioritize HUSH and Basic Extractor when useful, use PULP Shield and SMOKESCREEN to manage incoming threats, and weigh extraction against a timely BREACH. Against FORTRESS or VOID, plan PROBE, HUSH boosts and BORROWED CREDENTIALS together; DEAD AIR can help prepare the required hand. Use the generated starter table for exact quantities, costs and card effects, and [Core Rules](REDLINE_CORE_RULES.md) for extraction and encounter timing. ECHO-006 supersedes the historical BORROWED CREDENTIALS cost.
 
 ---
 
@@ -146,9 +148,9 @@ It doesn't come from your hand, so your first hand stays full.
 
 > *"Subtle is for people with time."*
 
-**Playstyle:** loud. Most of RIOT's cards are cheap but add TRACE. Above 20 TRACE, RIOT gets an extra BW every turn, and the game becomes managing how close to 40 TRACE you dare to get. Fast encounters, low CRED, high risk.
+**Playstyle:** loud. RIOT trades surveillance risk for tempo. REDLINER rewards operating at elevated TRACE; the challenge is balancing that advantage against surveillance consequences. Fast encounters, low CRED, high risk. See the generated ORIGIN and Core Rules §7 for exact thresholds and effects.
 
-### Starter deck (16 — RIOT-002/004; SKELETON-KEY-001 added SKELETON KEY)
+### Starter deck
 
 <!-- GENERATED:starter rustler=RIOT -->
 *Generated from `godot/data/cards.json` by `tools/csa/gen_card_docs.py`. Edit the card records, not this table.*
@@ -182,9 +184,9 @@ It doesn't come from your hand, so your first hand stays full.
 <!-- /GENERATED -->
 
 
-**Why:** RIOT's sweet spot is TRACE 20–39: 5 BW a turn, cheap loud cards, no TRACER yet (TRACE-002). Every decision becomes "how much louder can I afford to be?" The Ghostware is named after the game, and it's the Rustler who lives closest to the red line.
+**Why:** REDLINER rewards managing elevated TRACE without triggering surveillance consequences. Every decision becomes "how much louder can I afford to be?" Consult the generated ORIGIN and [Core Rules §7](REDLINE_CORE_RULES.md#7-trace-new-at-100) rather than a separate BW or TRACE calculation.
 
-**Balance watch:** a RIOT turn can add 4–8 TRACE. Without LAY LOW, GHOST SIGNAL-style cards or DEAD DROP visits, RIOT will reach 40 TRACE (its first TRACER) within 2–3 encounters. That's intended, but the Training Node playtest should confirm the pace isn't punishing.
+**Balance watch (hypothesis):** measure RIOT's TRACE accumulation, TRACER frequency and encounter length with the actual starter deck. Compare the value of TRACE management through cards and DEAD DROP visits; do not assume a fixed pace.
 
 ---
 
@@ -194,7 +196,7 @@ It doesn't come from your hand, so your first hand stays full.
 
 **Playstyle:** infects ICE with viruses that lower STR over time, so off-type ICE eventually becomes weak enough to beat. Slow start, strong finish. Long encounters suit VECTOR, but PURGE ICE are its natural enemy.
 
-### Starter deck (12)
+### Starter deck
 
 <!-- GENERATED:starter rustler=VECTOR -->
 *Generated from `godot/data/cards.json` by `tools/csa/gen_card_docs.py`. Edit the card records, not this table.*
@@ -226,11 +228,11 @@ It doesn't come from your hand, so your first hand stays full.
 <!-- /GENERATED -->
 
 
-**Why:** every ICE starts at −1 STR and is already a valid target for REPLICATOR, so VECTOR's engine starts on turn 1 instead of turn 2–3. It's especially strong against multi-ICE encounters, which is where VECTOR should shine.
+**Why:** PATIENT ZERO provides a targeted early infection, not a blanket infection of every ICE. VECTOR can build on that setup using its virus tools. See the generated ORIGIN for the precise effect.
 
-**VECTOR-001:** VECTOR now picks where the infection starts (usually the main ICE, or a support ICE it wants to WORM rightward from), so PATIENT ZERO is a decision rather than a blanket effect, and the encounter's virus count grows more slowly (fewer corporation PURGES).
+**Design intent (VECTOR-001):** choosing the initial infection creates a tactical decision about which ICE to weaken first. The generated ORIGIN record owns the current behavior.
 
-**How VECTOR wins an encounter:** turn 1, INJECT the most dangerous ICE and install REPLICATOR. Each turn, counters grow by 1 per infected ICE. Once an ICE has 2+ counters, RUNTIME ERROR breaks any of its subroutines; once its STR is low enough, even STINGER can be boosted cheaply. OUTBREAK turns a slow infection into a sudden collapse.
+**How VECTOR wins an encounter:** establish infection with INJECT and REPLICATOR when available, choose where to use RUNTIME ERROR, and exploit weakened ICE with STINGER. OUTBREAK can accelerate the infection plan. Consult the generated starter table for exact costs, counter requirements and effects; the Core Rules govern virus and break legality.
 
 ---
 
@@ -251,7 +253,9 @@ It doesn't come from your hand, so your first hand stays full.
 
 ---
 
-## 9. Phase 2 decision record (all APPROVED, 2026-11-12)
+## 9. Historical Phase 2 decision record (approved 2026-11-12)
+
+**Historical only:** the following original decisions and subsequent records preserve approval provenance. Their old values, deck sizes, timing and costs are not current definitions. Refer to the canonical sources at the top of this document for current data.
 
 1. **The four Rustlers** and their identities: Generalist (balanced), ECHO (quiet), RIOT (loud), VECTOR (viruses) (§1). — **APPROVED 2026-11-12 (RUSTLER-001)**
 2. **Virus rules:** named strains (ROT, SCRAMBLE, BLIND, LEECH, WORM), three timings, all strains count as virus counters, PURGE removes them (§2). — **APPROVED 2026-11-12 (RUSTLER-002)**
@@ -265,7 +269,9 @@ It doesn't come from your hand, so your first hand stays full.
 **Next phase:** Phase 3 — Cards and ICE: the shared and Rustler card pools, the ICE roster for the first corporation (including PURGE ICE, Black ICE and the Tracer Bloatware), and the first Central Node.
 
 
-## RIOT-005 — SMASH & GRAB extraction and paid uninstall/CACHE (APPROVED, 2026-11-14)
+## RIOT-005 — SMASH & GRAB extraction and paid uninstall/CACHE (historical approval, 2026-11-14)
+
+**Historical only:** consult the canonical card record and current Core Rules for current card availability, parameters and timing.
 
 Designer instruction: installation stays **1 BW / 1 RAM**. At each eligible Rustler end turn, extract **3 CRED**, subject to the existing reserve rules, and add **1 TRACE if current TRACE is below 20**. This replaces the former 8-CRED extraction.
 
@@ -274,7 +280,9 @@ During the Rustler turn, pay **1 BW** and uninstall SMASH & GRAB to the discard 
 The activated ability needs an installed source, 1 BW, and a hand target. If these are unavailable it does not spend BW or uninstall. The standard **0-BW unload without CACHE** remains available; it is distinct from this paid ability. An already indefinite CACHE effect is not shortened by the temporary effect. Other cards' existing CACHE behavior is unchanged.
 
 
-## ECHO-005 — BACKDOOR replaced by BORROWED CREDENTIALS (APPROVED, 2026-11-14)
+## ECHO-005 — BACKDOOR replaced by BORROWED CREDENTIALS (historical approval, 2026-11-14)
+
+**Historical only:** ECHO-006 supersedes the original payment and TRACE instructions below. Do not use the old payment, resource-availability or no-TRACE clauses as active rules. Current card text and parameters are in [cards.json](../godot/data/cards.json); current generated view is in §4.
 
 Designer selected the BORROWED CREDENTIALS proposal and explicitly confirmed **1 BW + 8 CRED** (the 8 is CRED, not TRACE). *(Cost superseded by ECHO-006, designer 2026-11-30: **1 BW + 3 TRACE**, so ECHO can play it with no CRED; current cost in the generated ECHO table above.)* It is a **SCRIPT — EXPLOIT**, replacing ECHO's single BACKDOOR starter copy; the deck stays at 12 cards. It requires selecting a **FORTRESS or VOID ICE** when played. For the current Rustler turn only, **HUSH can break subroutines on that chosen ICE** using its ordinary Strength checks, boost costs and break costs. No subroutine is broken merely by playing the SCRIPT; hidden-subroutine, BOOTING, TOLL and other normal restrictions remain in force. HUSH retains its normal TUMBLER compatibility.
 
@@ -294,5 +302,7 @@ The designer approved `REDLINE_DECK_SYNERGY.md` (DSY-001 to DSY-014) and `REDLIN
 | ZEROED-001 | ICE STR can't go below 0; **ZEROED** keyword (once per ICE per encounter) joins RIOT's Phase 7 pool (`REDLINE_DECK_SYNERGY.md` §5.3a). — **APPROVED 2026-11-16** |
 
 
-## PROBE-004a — Canonical PROBE wording and scope (APPROVED, 2026-11-27)
+## PROBE-004a — Historical approval and implementation handoff (2026-11-27)
+
+**Historical only:** the following is the approval-era record, including the then-pending reconciliation status. Current card data is in [cards.json](../godot/data/cards.json); consult current CSA evidence and HANDOFF for implementation status.
 Confirms PROBE-004 and extends its authoritative wording across Architecture V2, not only the Core Loop build. PROBE is a STARTER SCRIPT — EXPLOIT, base cost 0 BW. Printed rules: **Choose one: Target ICE: −2 STR this encounter. OR Target VOID: Reveal all hidden subroutines. Costs 1 additional BW for each PROBE already played on the target ICE this turn.** Both modes share the same per-target, per-turn count across copies (0, 1, 2… BW); reset each turn. Reveal is available only on VOID with hidden subroutines; STR reduction does not reveal anything. Flavour: “The deeper you probe, the costlier it gets.” Supersedes conflicting older PROBE costs, automatic/top-only reveal and effect descriptions. Historical decisions remain historical. Claude Code follow-up: audit existing mode selection, engine, CardDB text, both UI paths and tests; reconcile discrepancies, verify both modes, shared cost, reset, invalid targets, cancellation and insufficient BW; run required Godot validation before committing code. Until validated, the existing CardDB description is known stale; no claim of runtime correction. Use approved wording in UI mockups.

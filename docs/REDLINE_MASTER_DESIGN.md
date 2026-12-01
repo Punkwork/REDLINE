@@ -4358,3 +4358,7 @@ Designer directed suspension of ICE Puzzle Matrix development and requested a ga
 ## CSA-ENFORCE-001a — Starter deck source references only (designer, 2026-12-01)
 
 **APPROVED:** remove the independently maintained starter deck table from Core Rules entirely and link to the source authority. Core Rules §12–13 now refer to `godot/data/cards.json` (`starters` and `cards`) and the generated Rustlers view. The designer explicitly endorsed linking to the source authority as the general practice; this follows CSA-ENFORCE-001 and CONSISTENCY-001. No card data, balance or behavior changed. Historical decisions remain provenance. A02 enforcement acceptance remains pending.
+
+## CSA-ENFORCE-001b — Rustlers active starter prose reconciliation (designer, 2026-12-01)
+
+Designer requested correction of REDLINE_RUSTLERS.md against canonical data. Removed manually maintained deck-size headings and duplicate mutable strategy values; corrected ECHO extractor and BORROWED CREDENTIALS strategy and other directly observed stale resource/ORIGIN strategy prose by referencing owners and generated views. Explicitly classified approval-era records as historical, preserving provenance. All generated blocks unchanged. No card, Ghostware, game rule or engine change. Scope is targeted starter-related documentation; wider authority reconciliation and enforcement remain open.

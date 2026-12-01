@@ -139,11 +139,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — CR
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — UPLINK-CAPS-001: CAPS in the painted vials (Claude Code).
 
-## 2026-11-28 — MEMORY-LANE-001: MEMORY LANE built for the first mini-boss playtest (Claude Code)
-
-Designer brief: HALCYON's row-9 Mini-Boss stand-in becomes MEMORY LANE (MINIBOSS-002). Engine (`ice.gd`, `game.gd`): `MEMORY_LANE` (FORTRESS 8; S2 compound TRACE 2 + SPAM; S5 DEADLOCK ×2; signature FOND MEMORIES), `IceDB.MINIBOSS`, the map's Mini-Boss Node as one encounter; FOND MEMORIES counted once per completed response in `response_finish` (`resp_open` guard; skipped turns and the PARTING SHOT excluded), inserting 2 MEMORY through the ordinary INSERT; MEMORY's −2 SHIELD per copy in hand in `_end_turn_effects`; `_miniboss_rewards` (3 rare cards, Ghostware, CAP; CRED amount undefined, 0); `new_run` clears temporary zones. Data: `MEMORY` Bloatware record (unplayable, MINIBOSS-002 / MEMORY-LANE-001). V2 screen: album lamps on the ICE panel's status strip, a MEMORY SHIELD forecast beside the SHIELD meter, borrowed DOORBELL CAM avatar; `VisibleStateAdapter.incoming` now adds BURNOUT CHIP's +2 (missed in GHOST-BUILD-001). Records: Master Design, MINIBOSSES build note, ARCHITECTURE, HANDOFF (results, gap, interpretations), playtest guide.
-
-Tests: new `test_spec_memory_lane` 245/0 (in CI; mutations of the cadence and the SHIELD floor failed 9 and 2 checks); new `shot_memory_lane` 4 shots, 0 failures (in CI); `test_csa_cards` 577/0 and Python 88 OK (MEMORY added to the snapshot exceptions and the record count); `test_uplink_map` 341/0 (the Mini-Boss is one layer). Unchanged and 0 failed: test_game 453 (also SIM=1), adp 17, signal_carbon 695, arch_v2_ice 210, coverage 511, batch3 125, batch4 77, app 33, parity 4,017, CSA-04 47, PROBE 32, BURNED 29, PIVOT 54, CORTEX 26, card review 16, UI-TYPO-002 172, inspector 59, UI-PROTOCOL-001 135, note 56, PT13 10, map_uplink_ui 21, map_tier 266, ghostware 73. Canonical checks VALID / in step. Fixtures: node_map 6, uplink_room 4, arch_v2_ice 42, signal_barcodes 4, ui_protocol_001 6, cred_cost 4/0. Scripted playtest (`playtest_memory_lane.gd`): rush 7/8 cleared, stay 0/8 survived; details in HANDOFF. No release.
+LOG-001 moved oldest dated entry to archive unchanged: 2026-11-28 — MEMORY-LANE-001: MEMORY LANE built for the first mini-boss playtest (Claude Code).
 
 ## 2026-11-28 — UPLINK-CAPS-001 approved (Claude Code)
 
@@ -369,3 +365,7 @@ Designer suspended ICE Puzzle Matrix development and requested explicit authorit
 ## 2026-12-01 — CSA-ENFORCE-001a: remove duplicate starter deck table (ChatGPT)
 
 Designer explicitly approved replacing the independent Core Rules starter table with canonical source references. Removed §13's manual table and §12's blanket deck-size claim, retained the former section anchor and historical decision references. No card data, generated blocks, engine, workflows or release changed. Verified targeted text replacement and preserved generated blocks; full-checkout dependency scan and automated tests not run. A02 enforcement remains unverified.
+
+## 2026-12-01 — CSA-ENFORCE-001b: reconcile Rustlers starter prose (ChatGPT)
+
+Designer requested correction of Rustlers documentation against canonical records. Removed hand-maintained deck sizes, stale active ECHO costs and extractor quantity, and directly observed related strategy duplicates; linked source owners and explicitly scoped historical records. Verified generated blocks unchanged and targeted stale patterns absent before commit. No data, gameplay or CI changes. Full-checkout tests and automated enforcement not run; A02 remains open.
