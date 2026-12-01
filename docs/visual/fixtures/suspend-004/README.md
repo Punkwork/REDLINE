@@ -1,6 +1,6 @@
 # SUSPEND-004 — suspended and deferred key states
 
-Captured by `godot/tests/shot_suspend.gd` through the app's V2 encounter screen (ECHO; CAPTCHA + COOKIE WALL). Claude Code, 2026-12-01. Recaptured 2026-12-01 with the first seven SUSPEND card images (CARD-ART-003); cards still without art show the placeholder bolt.
+Captured by `godot/tests/shot_suspend.gd` through the app's V2 encounter screen (ECHO; CAPTCHA + COOKIE WALL). Claude Code, 2026-12-01. Recaptured 2026-12-01 with all fourteen SUSPEND card images (CARD-ART-003).
 
 - `suspend_01_hand.jpg`: SUSPEND cards in hand. CROSS SIGNAL is greyed because nothing has been broken this turn.
 - `suspend_02_choose.jpg`: OVERRIDE played. The plaque asks for a subroutine to SUSPEND, eligible keys show a PAUSE chip, and the DEADLOCK shows "—".

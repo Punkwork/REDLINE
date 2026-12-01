@@ -110,3 +110,7 @@ Designer: "2-3 subroutines, deadlock counts, leave memory lane for now." `ice.gd
 ## 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 15 prepared (Claude Code)
 
 Designer: "cut a build". Step 1: `config/version` 0.15.0-playtest.15; the selection screen reads HALCYON PLAYTEST 15; the guide gains a Playtest 15 section (boosts, recharge, DEADLOCK calls home, FORTRESS revision, SKELETON KEY, CORTEX readout, Icepick type, PT14 fixes); the core-loop checklist gains a Playtest 15 section. The cut follows once CI passes.
+
+## 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 15 cut (Claude Code)
+
+CI passed on the prep commit `76bc545` ([run 766](https://github.com/Punkwork/REDLINE/actions/runs/46227710705)); `release` fast-forwarded 18692e2 → 76bc545; the release run passed ([run 767](https://github.com/Punkwork/REDLINE/actions/runs/46228564316)) and uploaded `PANOPTICON-HALCYON-PLAYTEST-15-0.15.0-playtest.15-Windows-x86_64` ([artifact](https://github.com/Punkwork/REDLINE/actions/runs/46228564316/artifacts/15297167848), expires 2026-12-13). Tag `playtest-15` is the designer's (optional).

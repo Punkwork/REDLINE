@@ -155,14 +155,12 @@ func test_card_art() -> void:
 	var distinct := {}
 	for b in borders: distinct[b] = true
 	check(distinct.size() == 4 and not borders.has(Color.BLACK.to_html()), "the four card types have four distinct border colours (%s)" % [borders])
-	check(jpgs == 130, "130 imported JPEG card images: 83 + the ten starters re-encoded + 30 new (CARD-ART-002) + 7 SUSPEND (CARD-ART-003) (got %d)" % jpgs)
+	check(jpgs == 137, "137 imported JPEG card images: 83 + the ten starters re-encoded + 30 new (CARD-ART-002) + 14 SUSPEND (CARD-ART-003) (got %d)" % jpgs)
 	var with_art := 0
 	for id in CardDB.DEFS:
 		if ResourceLoader.exists(CardDB.art_path(id)): with_art += 1
 	print("  card art coverage: %d of %d cards" % [with_art, CardDB.DEFS.size()])
 	var no_art: Array = CardDB.DEFS.keys().filter(func(id): return not ResourceLoader.exists(CardDB.art_path(id)))
-	# SUSPEND-003 / CARD-ART-003 (2026-12-01): 7 SUSPEND cards still await designer art (the second batch); every other card has art.
-	var art_pending := ["PROCESS_INTERRUPT", "ZERO_SIGNAL", "SILENT_FREQUENCY", "STASIS", "SIGNAL_LOOP", "SYSTEM_LAG", "TOTAL_OUTAGE"]
 	# CARD-ART-003 (designer 2026-12-01, all card art): a small JPEG (quality 40) imported lossy (WebP 0.5), so the build
 	# copy stays small (about 50 KB a card, not about 470 KB lossless).
 	var heavy := []
@@ -171,7 +169,7 @@ func test_card_art() -> void:
 		var imp := FileAccess.get_file_as_string(dir + f + ".import")
 		if not (imp.contains("compress/mode=1") and imp.contains("compress/lossy_quality=0.5")) or FileAccess.get_file_as_bytes(dir + f).size() >= 90000: heavy.append(f)
 	check(heavy.is_empty(), "every card art JPEG is under 90 KB and imported lossy (CARD-ART-003) (not: %s)" % [heavy])
-	check(no_art.filter(func(id): return not art_pending.has(id)).is_empty(), "CARD-ART-002: every card has art apart from the SUSPEND cards awaiting art (missing: %s)" % [no_art])
+	check(no_art.is_empty(), "CARD-ART-002/003: every card has art (missing: %s)" % [no_art])
 
 ## CSA-04i/j: templates render to finished text; engine parameters resolve; the gap is declared.
 func test_templates() -> void:
