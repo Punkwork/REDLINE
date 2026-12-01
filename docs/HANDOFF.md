@@ -929,3 +929,7 @@ Tier 2 attack mix and response choices are implemented. Validate the Godot suite
 ICE-SUB-EXP-001c records post-reduction spoof pricing, the charge cadence across recharge, and both STR PULP balance options. The Tier 2 allocation is in HALCYON ICE §5. Escalating PULP is deferred.
 
 HALCYON Playtest 18 was packaged from 775b30d. Architecture-v2 CI passed in run 46555402921. Release CI passed in [run 46556314609](https://github.com/Punkwork/REDLINE/actions/runs/46556314609), and the [Windows ZIP](https://github.com/Punkwork/REDLINE/actions/runs/46556314609/artifacts/15443772614) was verified against the archive checksum, build commit and executable checksum. Guide and both checklists are present. Designer launch and tag are pending.
+
+## AMPLIFY-001 — Continuous ICE relationship playtest (2026-12-01)
+
+**TO DO — Claude Code:** designer approved the mechanic for playtesting; see Core Rules §5.2 and Master Design AMPLIFY-001. Confirm unresolved targeting, rotation, recharge and multi-source behaviour with the designer before implementation. Then prepare controlled ICE combinations and test each Rustler against the same encounter. No BYPASS dependency. Card and ICE data changes remain Claude's responsibility; no build or release requested.

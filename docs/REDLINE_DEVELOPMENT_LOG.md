@@ -131,9 +131,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — CA
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — GHOST-BUILD-001: ten Ghostware effects built (Claude Code).
 
-## 2026-11-28 — GHOST-BUILD-001 interpretations confirmed; icon status corrected (Claude Code)
-
-Designer confirmed the three GHOST-BUILD-001 interpretations (Master Design). Correction: the earlier note that all 13 Ghostware for sale show initials was wrong. The designer's 30 icons were imported on 2026-11-27 (`15b281b`, `godot/assets/concept/ghostware/`), and all ten new Ghostware have one; an Uplink capture shows BURNOUT CHIP and LONG MEMORY painted. Only HEARTBEAT, MINIMAL INSTALL and ONE-TRICK lack an icon among those for sale (also missing: DEDUPLICATOR, AD BLOCKER and the IRONWATCH and LUCIDA sets). HANDOFF and the playtest guide corrected. Documentation only.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — GHOST-BUILD-001 interpretations confirmed; icon status corrected (Claude Code).
 
 ## 2026-11-28 — BLACK MIRROR stays for sale (Claude Code)
 
@@ -365,3 +363,7 @@ Build commit `54b40be` (0.19.0-playtest.19). `architecture-v2` CI passed ([run 4
 
 The designer created the tag `playtest-19` with the GitHub pre-release [HALCYON PLAYTEST 19](https://github.com/Punkwork/REDLINE/releases/tag/playtest-19) (agent sessions can't create tags: the API refused it and the tag push was cut off). Verified: `playtest-19` → `54b40be11dd561d99807530103a51f5527d53ad5`, equal to `release` and the build commit; pre-release, not draft.
 
+
+## 2026-12-01 — AMPLIFY-001: continuous ICE relationship subroutine (ChatGPT)
+
+Designer approved AMPLIFY for playtesting and requested a Core Rules entry. Added the definition in §5.2 and recorded the decision and handoff. No card data, engine code, or releases changed. Interpretation questions are explicitly deferred in §5.2. Documentation only; gameplay tests not run.
