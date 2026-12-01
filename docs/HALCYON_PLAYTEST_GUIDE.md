@@ -1,8 +1,12 @@
-# PANOPTICON — HALCYON PLAYTEST 17
+# PANOPTICON — HALCYON PLAYTEST 18
 
-**Build:** HALCYON PLAYTEST 17, `0.17.0-playtest.17`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 17 · CORE LOOP · 0.17.0-playtest.17**.
+**Build:** HALCYON PLAYTEST 18, `0.18.0-playtest.18`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 18 · CORE LOOP · 0.18.0-playtest.18**.
 
-Still the **core-loop test** on the 16-row HALCYON map with the Generalist, ECHO and RIOT. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`, including its new *Playtest 17* section. The Playtest 16 and earlier notes follow; where 17 changed something, 17 wins.
+Still the **core-loop test** on the 16-row HALCYON map with the Generalist, ECHO and RIOT. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`, including the Tier 2 attack checks. The earlier playtest notes follow.
+
+**New in 18: fewer CAPS (CAPS-004).** An ICE Node's full clear now gives a random CAP only **1 time in 5** (it was every clear), and there is **no CAP after a BREACH** any more. The SENTRY's package and THE HEARTH still always give one. *(This replaces the Playtest 16 CAPS line below.)*
+
+**Fix in 18:** with three ICE on screen (for example after HOUSE CALL joins), each avatar now stands on the status strip instead of floating above it.
 
 **New in 17: the cards.**
 - **Every card has art** (all 123), and the starter art is lighter (JPEG).
@@ -265,3 +269,7 @@ BW is printed on a raised rating tab at the upper-right chassis edge, largely ou
 Card titles now print directly on each light face instead of a black strip: ivory instruction stock (SCRIPT), cool pearl instrument plate (PROGRAM), pale celadon enamel (PROTOCOL). The frames, external BW tabs and rarity details are unchanged.
 
 The selected board palette supersedes the pale label studies: SCRIPT uses A-family tobacco/khaki brown, PROGRAM C-family earthy olive, PROTOCOL D-family muted blue-green. BLOATWARE now uses the Whirlwind reference's handle/paired tubes/cage/plug-in board construction, with a distinct oxide-red phenolic face selected by the designer (“Perfect”). All text prints directly on board material; no card has a white text panel. Bloatware's authored type, unplayability and clear/TRACE rules are unchanged.
+
+## Tier 2 PULP and TRACE playtest
+
+Compare STR PULP before and after lowering STR, follow a charge key through two resolutions, break a DEADLOCK before its linked PULP fires, and try both choices when offered a program uninstall. Test Threshold TRACE landing at 20, above 20 and at the 40 cap. Check that Spoofable TRACE prices the whole reduced amount and cancels the printed rider when paid.

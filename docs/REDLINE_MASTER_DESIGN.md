@@ -4321,6 +4321,24 @@ Answering CARD-TEMPLATE-001's open question: **"it is not a cost so its not nece
 
 **CARD-ART-002 complete (2026-11-30):** the designer supplied all 30 missing images (one pasted batch of five, then four zips of named PNGs at 1354×1161). Each was centre-cropped to 600×520 and saved at the art folder's standard. **Every one of the 123 cards now has art**; `test_csa04_consumers.gd` now fails if a card has none. This supersedes the art-status list under CARD-TITLE-001. Captures: `docs/visual/fixtures/card-template-001/art_batch1.png` … `art_batch5.png`.
 
+
+
+## ICE-SUB-EXP-001 — Experimental subroutine selection (2026-11-30)
+
+The designer confirmed the three TRACE forms and selected all three PULP variants for playtesting. The Design Experimentation Bible owns the six experimental definitions and their cases. See [TRACE and PULP subroutine variants](PANOPTICON_DESIGN_EXPERIMENTATION_BIBLE.md#ice-sub-exp-001--trace-and-pulp-subroutine-variants).
+
+## ICE-SUB-EXP-001a — Subroutine timing (2026-11-30)
+
+The designer confirmed the order of subroutine effects and automatic game-rule consequences. The 37 + 4 TRACE case in ICE-SUB-EXP-001 is resolved. [Core Rules §7](REDLINE_CORE_RULES.md#7-trace-new-at-100) owns the rule. “Passive game effect” is provisional terminology. The decision concerns game-rule timing and leaves card-specific passive timing to the cards.
+
+## ICE-SUB-EXP-001b — Tier 2 PULP and TRACE playtest (2026-11-30)
+
+Designer requested the four PULP and three TRACE variants in the next build. [HALCYON ICE §5](REDLINE_ICE_CORP1.md#5-halcyon-ice-roster) owns the roster. [Core Rules §7](REDLINE_CORE_RULES.md#7-trace-new-at-100) owns TRACE cancellation and timing. Interpretations to confirm in playtest are full STR before existing damage modifiers, the DEADLOCK bonus when any key remains unbroken, and charge counters advancing when their key resolves.
+
+## ICE-SUB-EXP-001c — Tier 2 pricing and cadence revision (2026-11-30)
+
+The designer explicitly superseded printed-value spoof pricing with post-reduction pricing, including a free cancellation at zero. Charge advances on actual firings and persists across recharge. Tier 2 keeps full current STR for the build and supports rounded-up half STR for balance testing. Escalating PULP is deferred.
+
 ## CAPS-004 — A CAP from 20% of ICE Nodes (designer, 2026-11-30)
 
 **Designer:** "SO the caps seems to be rewarded after every ice encounter, it is supposed to be a random cap rewarded 20% of the encounters." Asked how to apply it, the designer chose **one 20% roll per ICE Node** (replacing both CAPS-002's guaranteed completion CAP and CAPS-003's 20% roll after each BREACH) and that **the SENTRY package and THE HEARTH both keep a guaranteed CAP**. **APPROVED:** an ordinary ICE Node's full clear has a 20% chance of one random CAP (rarity weighted 60/30/10, CAPS-002); no CAP roll at BREACH; the SENTRY (Mini-Boss) package keeps its CAP; THE HEARTH's full clear still always gives one; a full rack uses the CAP RACK FULL window (CAPS-002). **Supersedes** CAPS-002's "a full ICE Node clear gives one" and CAPS-003. Current definition: Core Rules §9.3; `REDLINE_UPLINK_AND_CAPS.md` §1. *Interpretations to confirm (HANDOFF):* the roll is made at the full clear only (leaving early gives no CAP, like the card reward, CORE-011); the gold "CAP: name" notice at the rack (CAPS-003 interpretation 3) is removed with the BREACH drop, since a Node's CAP shows on the reward screen.

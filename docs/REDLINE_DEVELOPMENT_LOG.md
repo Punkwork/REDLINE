@@ -119,9 +119,7 @@ LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — 
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MAP-003a answers: BOSS and Mini-Boss always shown (Claude Code).
 
-## 2026-11-28 — SIGNAL-002a recorded: the Signal plays Colonel Bogey (Claude Code)
-
-Designer answered #27 question 1: the overlaid Signal is a hidden 1950s program that prints a song's notes; Colonel Bogey March; medium puzzle; each barcode alone decodes to one title word. Recorded in Master Design (SIGNAL-002a) and HANDOFF. Not built: reading the melody from a public-domain score was blocked in this session (a personal REDLINE environment allowing en.wikipedia.org, abcnotation.com and www.mutopiaproject.org was created and approved, but the fetch itself was denied by the session's permission check). The melody will not be transcribed from memory. Documentation only.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — SIGNAL-002a recorded: the Signal plays Colonel Bogey (Claude Code).
 
 ## 2026-11-28 — #27 questions 2–4 answered (Claude Code)
 
@@ -334,6 +332,28 @@ Designer: "prepare the next build". Step 1 of RELEASE-002: `config/version` 0.17
 ## 2026-11-30 — CARD-TEMPLATE-001 fix: CI regression in shot_hearth (Claude Code)
 
 CI on PR Punkwork/REDLINE#31 failed: after `shot_hearth.gd` (4 shots, 0 failures) two script errors, `response_preview` on a null game in `FriendlyEncounter.incoming`, called from `main.gd` `_end_turn_label` after a BREACH. CARD-TEMPLATE-001 had removed the FriendlyCard builders that also set `friendly.game = g`; `_end_turn_label` now sets it itself. Reproduced locally and confirmed absent at `283ac8b`; after the fix every CI screenshot fixture passes locally with CI's expected counts (arch_v2_ice 42, cred_cost 4/0, ui_protocol_001 6, uplink_room 4, node_map 6, signal_barcodes 4, memory_lane 4, halcyon_reveal 33, hearth 4, UI-TYPO-002 32 PASS). I hadn't run the CI screenshot fixtures before opening the PR; they're now part of the pre-PR check.
+
+
+
+## 2026-11-30 — ICE-SUB-EXP-001 (Codex)
+
+Recorded the designer’s three TRACE forms and three PULP playtest candidates, with boundary examples and the open TRACE reset interaction. See [TRACE and PULP subroutine variants](PANOPTICON_DESIGN_EXPERIMENTATION_BIBLE.md#ice-sub-exp-001--trace-and-pulp-subroutine-variants).
+
+## 2026-11-30 — ICE-SUB-EXP-001a (Codex)
+
+Recorded the designer’s subroutine timing clarification in Core Rules §7, updated the 37 + 4 example in the Design Experimentation Bible and closed the timing question in HANDOFF.
+
+## 2026-11-30 — ICE-SUB-EXP-001b (Codex)
+
+Implemented four Tier 2 PULP variants and three TRACE modes, including all-or-nothing spoof payment and post-subroutine TRACE rollover. Added headless coverage for the rules and encounter prompts for the two response choices.
+
+Godot 4.3 headless checks: test_game 437/0, test_adp 17/0 and test_signal_carbon 698/0.
+
+## 2026-11-30 — ICE-SUB-EXP-001c (Codex)
+
+Recorded the pricing revision and deferred escalating PULP. Added tests for free spoofing, charge persistence across recharge, and full versus rounded-up half STR with SCRAMBLE and SHIELD.
+Godot 4.3 gameplay suite: 445 passed, 0 failed.
+The first architecture-v2 CI run (46554782432) found stale flat-value expectations in the Tier 2 roster spec test. Updated the fixture to assert the approved subroutine modes, values and riders. Local map-tier test: 195 passed, 0 failed.
 
 ## 2026-11-30 — CAPS-004: a CAP from 20% of ICE Nodes (Claude Code)
 

@@ -917,3 +917,12 @@ Questions with the table: (a) 1–2 or 2–3 subroutines (the rule said 1–2, t
 
 *Interpretations to confirm:* (1) DEADLOCK calls home is per DEADLOCK effect, restarts each layer, doubles on a LETHAL ICE, isn't cancelled by JAMMER; (2) the recharge plate sits over the portrait above the status strip; the NEXT RESPONSE rail and incoming forecasts still show a recharging ICE's subroutines (no warning, as chosen); (3) incoming CORTEX counts a TRACE rider's CORTEX ("up to"); (4) the old CORTEX stamp on the paperclipped note stays as well.
 
+
+
+**ICE-SUB-EXP-001 · 2026-11-30.** Six experimental subroutines recorded. The designer settled the TRACE reset timing in ICE-SUB-EXP-001a (Core Rules §7). Playtest results are pending. See [TRACE and PULP subroutine variants](PANOPTICON_DESIGN_EXPERIMENTATION_BIBLE.md#ice-sub-exp-001--trace-and-pulp-subroutine-variants).
+
+## ICE-SUB-EXP-001b — Tier 2 attack playtest
+
+Tier 2 attack mix and response choices are implemented. Validate the Godot suites and release CI before cutting the playtest.
+
+ICE-SUB-EXP-001c records post-reduction spoof pricing, the charge cadence across recharge, and both STR PULP balance options. The Tier 2 allocation is in HALCYON ICE §5. Escalating PULP is deferred.

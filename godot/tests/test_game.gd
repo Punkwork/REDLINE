@@ -46,6 +46,8 @@ func _init() -> void:
 		test_borrowed_credentials_trace()   # ECHO-006
 		test_reward_pools_every_rustler()   # CORE-LOOP-REWARD-GAP
 		test_caps()   # CAPS-TEST-001
+		test_tier2_attacks()
+		test_tier2_attack_edges()
 		test_null_pointer_cost()   # NULL-POINTER-001
 		if OS.get_environment("SIM") != "":
 			sim_rustler("GENERALIST")
@@ -1280,3 +1282,112 @@ func test_caps() -> void:
 	g.enc.breached = true
 	g.end_turn()
 	check(g.phase != "DEEPER" or g.caps.is_empty(), "a layer that isn't the last: no CAP yet")
+
+## ICE-SUB-EXP-001b: run the authored keys through the response resolver.
+func test_tier2_attacks() -> void:
+	var g := Game.new(42)
+	g.new_run()
+	g.enc = {"ice": [], "trace_gained_enc": 0, "pending_discard": 0}
+	g.animate = true
+	g.vitae = 40
+	g.shield = 0
+	var fire := func(id: String, sub: int):
+		var ice: Dictionary = g.enc.ice[0] if not g.enc.ice.is_empty() and g.enc.ice[0].id == id else g._new_ice(id)
+		g.enc.ice = [ice]
+		g.phase = "RESPONSE"
+		g.response_queue = [{"ref": ice, "sub": sub, "effects": IceDB.def(id).subs[sub]}]
+		g.response_step()
+	fire.call("ALARM_PANEL", 0)
+	check(g.trace == 4 and g.vitae == 40, "Threshold TRACE below 20")
+	g.trace = 16
+	fire.call("ALARM_PANEL", 0)
+	check(g.trace == 20 and g.vitae == 40, "Threshold TRACE excludes exactly 20")
+	g.trace = 37
+	fire.call("ALARM_PANEL", 0)
+	check(g.trace == 20 and g.vitae == 37 and uid_of(g, g.draw_pile, "TRACER") >= 0, "Threshold PULP resolves before TRACE rollover")
+	g.trace = 0
+	g.cred = 6
+	g.enc.smoke = 1
+	fire.call("LOYALTY_PROGRAM", 1)
+	check(g.phase == "CHOICE" and g.pending.get("cost", -1) == 6, "Spoof price uses reduced TRACE")
+	g.choose(1)
+	check(g.phase == "CHOICE" and g.cred == 6, "Partial spoof payment is rejected")
+	var cortex_before := g.cortex
+	g.choose(0)
+	check(g.trace == 0 and g.cred == 0 and g.cortex == cortex_before, "Spoof cancels TRACE and its CORTEX rider")
+	fire.call("LOYALTY_PROGRAM", 1)
+	check(g.phase == "RESPONSE" and g.trace >= 3 and g.cortex == cortex_before + 1, "Unaffordable spoof resolves the printed attempt")
+	g.vitae = 40
+	fire.call("PANIC_ROOM", 0)
+	check(g.vitae == 40 and g.enc.ice[0].charge_counters == 1, "Charge key charges on its first resolution")
+	fire.call("PANIC_ROOM", 0)
+	check(g.vitae == 37 and g.enc.ice[0].charge_counters == 0, "Charge key discharges on its next resolution")
+	g.vitae = 40
+	fire.call("DEADBOLT", 0)
+	g.enc.ice[0].broken[1] = true
+	fire.call("DEADBOLT", 0)
+	check(g.vitae == 34, "DEADLOCK PULP deals 4 while linked and 2 after break")
+	g.vitae = 40
+	fire.call("NANNY_CAM", 0)
+	g.reduce_ice_str(0, 2)
+	fire.call("NANNY_CAM", 0)
+	check(g.vitae == 32, "STR PULP follows current ICE strength")
+	g.vitae = 40
+	var program := g._new_inst("BASIC_EXTRACTOR")
+	g.installed = [{"inst": program}]
+	fire.call("FIRMWARE_UPDATE", 1)
+	check(g.phase == "CHOICE" and g.pending.options.has(program.uid), "PULP offers an installed PROGRAM")
+	g.choose(program.uid)
+	check(g.vitae == 40 and g.installed.is_empty() and uid_of(g, g.discard, program.id) == program.uid, "Uninstall prevents the PULP and discards the chosen PROGRAM")
+	fire.call("FIRMWARE_UPDATE", 1)
+	check(g.vitae == 36, "Without an installed PROGRAM the PULP lands")
+
+## ICE-SUB-EXP-001c: free spoof, recharge cadence, and both STR balance settings.
+func test_tier2_attack_edges() -> void:
+	var g := _cap_game(42)
+	g.animate = true
+	var loyalty := g._new_ice("LOYALTY_PROGRAM")
+	g.enc.ice = [loyalty]
+	g.cred = 0
+	g.trace = 0
+	g.enc.smoke = 3
+	var cortex_before := g.cortex
+	g.phase = "RESPONSE"
+	g.response_queue = [{"ref": loyalty, "sub": 1, "effects": IceDB.def("LOYALTY_PROGRAM").subs[1]}]
+	g.response_step()
+	check(g.phase == "CHOICE" and g.pending.get("cost", -1) == 0, "Fully reduced TRACE can be spoofed for free at 0 CRED")
+	g.choose(0)
+	check(g.cred == 0 and g.trace == 0 and g.cortex == cortex_before, "Free spoof skips the CORTEX rider")
+
+	var charged := g._new_ice("PANIC_ROOM")
+	var fresh := g._new_ice("PANIC_ROOM")
+	g.enc.ice = [charged, fresh]
+	g.vitae = 40
+	g.shield = 0
+	charged.corp_turns = 2
+	g._begin_response()
+	g.response_step()
+	check(charged.get("charge_counters", 0) == 1 and fresh.get("charge_counters", 0) == 0, "Charge state belongs to one ICE instance")
+	charged.corp_turns = 3
+	g._begin_response()
+	check(charged.recharging and not g.response_queue.any(func(step): return is_same(step.ref, charged)), "Recharging ICE queues no charge attack")
+	check(charged.get("charge_counters", 0) == 1 and g.vitae == 40, "A skipped response preserves the charged counter")
+	charged.corp_turns = 4
+	g._begin_response()
+	g.response_step()
+	check(charged.get("charge_counters", 0) == 0 and g.vitae == 37, "First actual firing after recharge discharges")
+
+	var definition := IceDB.def("NANNY_CAM").duplicate(true)
+	for half_str in [false, true]:
+		definition.subs[0][0]["half_str"] = half_str
+		var ice := g._new_ice("NANNY_CAM", definition)
+		g.enc.ice = [ice]
+		g.reduce_ice_str(0, 2)
+		ice.virus["SCRAMBLE"] = 1
+		g.vitae = 40
+		g.shield = 1
+		g.phase = "RESPONSE"
+		g.response_queue = [{"ref": ice, "sub": 0, "effects": definition.subs[0]}]
+		g.response_step()
+		var expected_vitae := 40 if half_str else 39
+		check(g.vitae == expected_vitae and g.shield == 0, "STR 3 uses %s, then SCRAMBLE and SHIELD" % ("rounded-up half" if half_str else "full STR"))

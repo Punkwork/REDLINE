@@ -124,15 +124,22 @@ These supersede the Tier 1 table below and the Opening Node ICE (§8.4) **for th
 
 ### Tier 2 (after the Mini-Boss, Core Rules §10.1)
 
-| ICE | Type | STR | Subroutines | Reactive ability | Threat | Tests |
-|---|---|---|---|---|---|---|
-| **SMART LOCK** | FORTRESS | 6 | [S1] PULP 3 + DEADLOCK | At the end of each Corporation Response: +1 STR. | 3, rising | Long stays; extracting too long |
-| **PANIC ROOM** | FORTRESS | 4 | [S1] PULP 4 · [S2] DEADLOCK · [S3] DEADLOCK | — | 4 | Two DEADLOCKs; FORTRESS Icepick's free break |
-| **LOYALTY PROGRAM** | TUMBLER | 3 | [S1] INSERT 1 SPAM into your draw pile · [S2] TRACE 2 + DEADLOCK | — | 5 | Bloatware pressure across layers |
-| **FIRMWARE UPDATE** | TUMBLER | 4 | [S1] PURGE ALL · [S2] PULP 3 · [S3] DEADLOCK | — | 3 + anti-virus | VECTOR (break [S1] first or lose your counters) |
-| **NANNY CAM** | VOID | 3 | [S1] PULP 3 · [S2] TRACE 2 + DEADLOCK | Whenever you install a PROGRAM: +1 STR. | 5 | Installing everything at once (Generalist) |
-| **HOME ASSISTANT** | VOID | 4 | [S1] CORTEX 1 · [S2] PULP 2 + DEADLOCK | — | 6 | First CORTEX: break [S1] or lose a card per draw |
-| **REPO DRONE** | VOID | 3 | [S1] PULP 4 · [S2] PULP 4 + DEADLOCK | While your TRACE is 20 or more, its PULP subroutines deal +2. | 8 | High TRACE (RIOT) |
+ICE-SUB-EXP-001b sets the playtest attack mix. Standard, Threshold and Spoofable TRACE follow Core Rules §7. STR PULP uses current STR at firing. The roster uses full STR. Rounded-up half STR is a supported balance option. Each ICE keeps its own Charge Counters. Each actual firing adds one counter if empty, or removes all counters and deals 3 PULP per counter. Recharge and other skipped firings leave the counters alone. Escalating PULP is deferred. DEADLOCK PULP deals 2 plus 2 if at least one DEADLOCK on that ICE is unbroken. Program-choice PULP deals 4 unless the Rustler uninstalls an installed PROGRAM to the discard pile.
+
+| ICE | Type | STR | Subroutines |
+|---|---|---:|---|
+| SMART LOCK | FORTRESS | 12 | STR PULP · DEADLOCK |
+| PANIC ROOM | FORTRESS | 11 | Charge PULP · DEADLOCK · DEADLOCK |
+| LOYALTY PROGRAM | TUMBLER | 5 | INSERT 1 SPAM into draw · SPOOF TRACE 3 with CORTEX 1 + DEADLOCK |
+| FIRMWARE UPDATE | TUMBLER | 6 | PURGE ALL · Program-choice PULP · DEADLOCK |
+| NANNY CAM | VOID | 5 | STR PULP · THRESHOLD TRACE 4 with PULP 3 + DEADLOCK |
+| HOME ASSISTANT | VOID | 6 | CORTEX 1 · DEADLOCK PULP + DEADLOCK |
+| REPO DRONE | VOID | 5 | Program-choice PULP · DEADLOCK PULP + DEADLOCK |
+| FREE TRIAL | TUMBLER | 4 | TRACE 2 · DEADLOCK · Charge PULP · DEADLOCK |
+| ALARM PANEL | TUMBLER | 5 | THRESHOLD TRACE 4 with PULP 3 · DEADLOCK |
+| MOTION SENSOR | VOID | 5 | Program-choice PULP + DEADLOCK |
+| DEADBOLT | FORTRESS | 12 | DEADLOCK PULP · DEADLOCK. STR floor 3. |
+| PANIC BUTTON | TUMBLER | 4 | INSERT 1 TRACER into draw · DEADLOCK |
 
 ---
 

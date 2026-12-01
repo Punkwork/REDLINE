@@ -278,6 +278,8 @@ func _build() -> void:
 			_mode_prompt = {}
 		match intent:
 			"skip_ready_rig": ctrl.request_skip_ready_rig()
+			"response_decline": ctrl.request_choice(-1)
+			"response_spoof": ctrl.request_choice(0)
 			"finish_scan": ctrl.request_finish_scan()
 			"finish_cull": ctrl.request_cull("")
 		refresh())
@@ -1176,6 +1178,16 @@ func _choice_spec() -> Dictionary:
 	var p: Dictionary = game.pending
 	var hand_uids: Array = game.hand.map(func(c): return int(c.uid))
 	match String(p.get("kind", "")):
+		"response_spoof":
+			return {"kind": "response_spoof", "title": "SPOOF TRACE",
+				"text": "Cancel the entire TRACE attempt or let its printed effects resolve.",
+				"options": [{"label": "Pay %d CRED" % int(p.cost), "intent": "response_spoof"}],
+				"secondary": {"label": "Let it resolve", "intent": "response_decline"}}
+		"response_program":
+			return {"kind": "response_program", "title": "PULP OR UNINSTALL",
+				"text": "Choose an installed PROGRAM to uninstall and avoid the PULP damage.",
+				"cards": cards_of.call(p.options, game.installed.map(func(program): return program.inst)),
+				"secondary": {"label": "Take %d PULP" % int(p.effect.v), "intent": "response_decline"}}
 		"discard": return {"kind": "discard", "title": "DISCARD %d" % int(p.get("n", 1)), "text": "CAPTCHA: choose a card in your hand to discard.", "cards": cards_of.call(hand_uids, game.hand)}
 		"burn_hand": return {"kind": "burn_hand", "title": "GARBAGE COLLECT", "text": "BURN another hand card for this encounter, then draw 1.", "cards": cards_of.call(p.options, game.hand)}
 		"retrieve": return {"kind": "retrieve", "title": String(p.get("title", "TAIL CALL")), "text": String(p.get("text", "Choose a SCRIPT from discard.")), "cards": cards_of.call(p.options, game.discard)}

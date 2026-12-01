@@ -548,3 +548,32 @@ The layers are independent, each with its own economic rationale, and may intera
 
 ## COMPILE — deferred card combination experiment (NODE-PURPOSE-001, 2026-11-27)
 COMPILE combines different eligible cards into one containing their effects. Designer moved this from active design to experimentation because of combinatorial complexity. Preserve existing prototype work; exclude from active gameplay/development pending explicit reapproval and dependency audit. PATCHWORK and FUSE remain active design concepts pending dedicated rules review. See Master Design NODE-PURPOSE-001.
+
+
+## ICE-SUB-EXP-001 — TRACE and PULP subroutine variants
+
+Designer session, 2026-11-30. The designer confirmed the three TRACE forms as the complete set for this experiment and selected all three PULP variants for playtesting. Gameplay results are pending. X is the printed TRACE value. Each ICE specifies its own additional effect.
+
+### TRACE
+
+| ID | Form | Resolution |
+|---|---|---|
+| EXP-M020 | Standard | Gain X TRACE, then resolve the printed effect. |
+| EXP-M021 | Above 20 | Gain X TRACE, applying any reduction to the gain. Then check the Rustler’s TRACE. If it is above 20, resolve the printed effect, which should be more dangerous than a standard effect. |
+| EXP-M022 | Spoofable | Show the spoof price and severe printed consequence when the subroutine is exposed. When it would resolve, the Rustler may pay 3 CRED per point of TRACE after reductions to cancel the entire attempt. If it goes through, gain X TRACE and resolve the severe printed effect. |
+
+**Explicit spoof pricing revision (ICE-SUB-EXP-001c, designer 2026-11-30).** The original printed-value pricing is superseded. Pay 3 CRED per point remaining after all TRACE reductions, all at once. TRACE 4 reduced to 2 costs 6 CRED. TRACE reduced to 0 may be canceled for 0 CRED, including its printed rider. An effect that ignores the whole attempt skips both the gain and its consequence. Breaking the subroutine prevents it from firing.
+
+Try the threshold form on support ICE with one or two TRACE 4 or TRACE 5 subroutines. Each checks separately after its own gain. From 16, TRACE 4 lands at exactly 20 and adds no further effect. From 17, it lands at 21 and triggers the effect. Halving that gain leaves the Rustler at 19. Upper-boundary playtest case (ICE-SUB-EXP-001a, designer confirmed 2026-11-30): start at 37 and gain 4 TRACE. The meter reaches its cap of 40. Resolve the above-20 consequence, then put a TRACER in the draw pile and reset TRACE to 20. A following subroutine starts at 20. See [Core Rules §7](REDLINE_CORE_RULES.md#7-trace-new-at-100) for the timing rule.
+
+### PULP
+
+All PULP variants use normal PULP absorption. SHIELD absorbs damage first and the remainder reduces VITAE.
+
+| ID | Variant | Resolution | Playtest situation |
+|---|---|---|---|
+| EXP-M023 | DEADLOCK-linked PULP | Deal 2 PULP. Deal 2 more if this ICE’s DEADLOCK is unbroken. | Leave a DEADLOCK on another ICE. With one break and 2 SHIELD, compare breaking the PULP subroutine with breaking its own ICE’s DEADLOCK. |
+| EXP-M024 | Escalating PULP (deferred from Tier 2) | Deal 1 PULP the first time this subroutine fires. Increase its damage by 1 each time it fires for the rest of this encounter. A fully shielded hit advances it. A break that prevents it from firing leaves its value unchanged. | Show the current damage. Observe which hit the Rustler first chooses to break and whether SHIELD changes that decision. |
+| EXP-M025 | PULP or program loss | Deal 4 PULP unless the Rustler unloads one installed program of their choice. If they keep their programs or have none installed, resolve the damage normally. | Compare the decision with a spare program installed and with only a valuable Icepick. SHIELD can absorb the hit in either case. |
+
+**Tier 2 playtest roster (ICE-SUB-EXP-001b).** The four PULP variants selected for the build are current STR, alternating charge and discharge, DEADLOCK-linked, and PULP or program loss. See the [HALCYON Tier 2 roster](REDLINE_ICE_CORP1.md#tier-2-after-the-mini-boss-core-rules-101).
