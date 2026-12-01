@@ -369,3 +369,7 @@ Designer explicitly approved replacing the independent Core Rules starter table 
 ## 2026-12-01 — CSA-ENFORCE-001b: reconcile Rustlers starter prose (ChatGPT)
 
 Designer requested correction of Rustlers documentation against canonical records. Removed hand-maintained deck sizes, stale active ECHO costs and extractor quantity, and directly observed related strategy duplicates; linked source owners and explicitly scoped historical records. Verified generated blocks unchanged and targeted stale patterns absent before commit. No data, gameplay or CI changes. Full-checkout tests and automated enforcement not run; A02 remains open.
+
+## 2026-12-01 — CSA-ENFORCE-001c: remove identified active starter duplicates (ChatGPT)
+
+Designer directed link-only starter authority. Inspected targeted Markdown design/guide files; removed Card Pools independent starter audit table with immutable historical reference, replaced obsolete starter size/membership declarations with canonical links in Deck Synergy, Core Rules, Rustlers and guide. Preserved generated blocks byte-for-byte and approval history. Full repository scan attempted but tool call budget prevented exhaustive coverage; targeted scan and source read-back only. No card data, engine or CI changes. A02 enforcement remains unverified.

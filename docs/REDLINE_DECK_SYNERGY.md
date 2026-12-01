@@ -31,7 +31,7 @@ Without changes, the current design pushes decks **toward about 40 cards or more
 
 ## 1. Diagnosis: why the current design grows decks
 
-1. **The card-count target is about 40.** CORE-010 / UPL-008 aim for about 30 cards added to a 12-card starter (RIOT starts at 15), with only 3–5 removed: about 37–40 at the end of a run, above the 30–35 target.
+1. **Historical diagnosis (2026-11-15):** CORE-010 / UPL-008 projected deck growth beyond the DSY-006 target. Recalculate from each Rustler's current starter membership in [cards.json](../godot/data/cards.json) rather than treating the old starting counts as live values.
 2. **Removal is scarce and gets more expensive.** *(Historical diagnosis, 2026-11-15; current removal rules: Core Rules §8.3.)* Wipe costs 50, then 75, then 100 CRED; the Console Lab competes with PATCHWORK; data purge is a random event.
 3. **Skipping a reward gives nothing.** On the reward screen, the only way to keep the deck lean is to give the reward up, so players take cards.
 4. **Deck size is invisible.** Nothing on screen shows how often a card comes up, and deck size decides whether a key card shows up in an encounter:
@@ -109,7 +109,7 @@ The ICE Node card reward becomes: **take 1 of 3 cards**, **or DECOMPILE** (remov
 **Once per visit: apply 1 PATCHWORK, FUSE or COMPILE for 50 CRED.** It gives CRED somewhere to go that improves the deck without adding to it. **Economy watch:** EXTRACT-002 and CORE-012 lowered CRED income, so 50 CRED may be too expensive; price it from playtest 2's CRED totals.
 
 ### 3.4 Deck-size targets (DSY-006) [CHANGED: replaces CORE-010's "about 30 cards added"]
-**End-of-run target set by the designer: 30–35 cards.** The stage targets below are proposed to reach it, from a 12-card starter deck (RIOT: 15).
+**End-of-run target set by the designer: 30–35 cards.** The stage targets below are proposed to reach it; use the current starter size derived from [cards.json](../godot/data/cards.json) when evaluating net growth.
 
 | End of… | Target deck size | FOOTPRINT cap | What a typical corporation looks like |
 |---|---|---|---|

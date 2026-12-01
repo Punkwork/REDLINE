@@ -93,3 +93,7 @@ ICE Puzzle Matrix design and implementation are SUSPENDED by the designer. AMPLI
 
 ## 8. Approval questions for execution
 Confirm property-level assignments marked U/P in the course of each domain review; confirm structured manifest/schema and location, CI required-check names, human reviewer roles, and branch ruleset/bypass policy before implementation. Claude Code must provide a full-checkout inventory, migration/verification plan and evidence for the first A02 gate. This specification is not a claim that enforcement has been built, a new rules authority, or permission to alter the live game.
+
+### A02 editorial cleanup evidence (CSA-ENFORCE-001c)
+
+Removed additional identified independent starter definitions in Card Pools, Deck Synergy, Core Rules, Rustlers and Playtest Guide; historical source retained via immutable link. Generated blocks unchanged. Targeted Markdown scan only, not full-checkout proof; all-domain active-document agreement and automated negative/branch tests remain unverified.

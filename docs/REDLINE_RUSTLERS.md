@@ -52,7 +52,7 @@ Viruses were an OPEN subtype (TAX-001). This general rule lets different viruses
 | **LEECH** | Your turn | Extract 1 CRED |
 | **WORM** | Your turn (any time) | Remove 2 WORM from this ICE: break 1 of its subroutines, your choice (VIRUS-001) |
 
-VECTOR's starter deck uses only **ROT**. The other strains appear as card rewards (Phase 3), so VECTOR players can build toward defence (SCRAMBLE, BLIND), CRED (LEECH) or free breaks (WORM).
+VECTOR's available starter and reward cards are defined in [cards.json](../godot/data/cards.json). The strain design supports defence, CRED generation and alternative breaks; availability must be checked against current card records.
 
 > For PROBE's current effect and costs, consult its canonical card record and generated starter tables; the virus rules govern ROT.
 
@@ -126,7 +126,7 @@ It doesn't come from your hand, so your first hand stays full.
 
 *History (decision records in Master Design):* HUSH: BASIC-001 was STR 4 with a 1 BW boost; ECHO-002 STR 3 → 1; ECHO-004 → 0; ROT-001 SIGYL → TUMBLER. ECHO-001: PROBE and PULP Shield were 2 copies each. ECHO-003: SMOKESCREEN was 2 copies.
 
-> **ECHO-001 / ECHO-003 (2026-11-14):** SLOW DRIP left the starter deck for ECHO's reward pool (Common), making room for a 3rd PROBE and a 3rd PULP Shield. GHOST SIGNAL stays in the starter deck because it's a shared basic (BASIC-001); one SMOKESCREEN was removed instead.
+> **Historical decision record — ECHO-001 / ECHO-003 (2026-11-14):** SLOW DRIP left the starter deck for ECHO's reward pool (Common), making room for a 3rd PROBE and a 3rd PULP Shield. GHOST SIGNAL stays in the starter deck because it's a shared basic (BASIC-001); one SMOKESCREEN was removed instead.
 
 ### ORIGIN Ghostware — LOW PROFILE
 <!-- GENERATED:ghostware ids=LOW_PROFILE -->
@@ -238,8 +238,7 @@ It doesn't come from your hand, so your first hand stays full.
 
 ## 7. Starter cards and the card pool
 
-- **Starter cards are Rustler-specific:** HUSH, BORROWED CREDENTIALS, SLEDGE, BRUTE FORCE, STINGER and the others never appear for other Rustlers.
-- **Shared basics:** PROBE, PULP Shield, GHOST SIGNAL and Basic Extractor appear in several starter decks. They are never sold or offered as rewards (BASIC-001).
+- **Starter membership and availability:** consult [cards.json](../godot/data/cards.json) for Rustler-specific and shared cards, starter membership and reward eligibility. The generated tables above are the readable starter views. General eligibility policy is in [Core Rules §3.1a](REDLINE_CORE_RULES.md).
 - **Starter cards are the weakest cards** (Core Rules §3.1a, BASIC-001): every starter card has a clear upgrade in the reward pools, and Rustlers aim to stop drawing their original cards by the end of a run.
 - **Card rewards (1 of 3; once per ICE Node since CORE-010):** proposed mix of **2 cards from the shared pool + 1 from the Rustler's own pool**, so every Rustler can branch out while staying recognizable. The pools themselves are Phase 3.
 

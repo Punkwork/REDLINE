@@ -945,3 +945,7 @@ HALCYON Playtest 18 was packaged from 775b30d. Architecture-v2 CI passed in run 
 ## CSA-ENFORCE-001b — Rustlers starter prose reconciled (2026-12-01)
 
 **Targeted documentation edit complete; A02 NOT ACCEPTED.** REDLINE_RUSTLERS.md uses canonical source links and generated views for starter deck counts, membership, card parameters and ORIGIN details; stale ECHO/Generalist/RIOT/VECTOR strategy prose corrected and historical approval text explicitly scoped. Generated blocks preserved byte-for-byte. Claude Code must run full-checkout generated-view/dependency validation, scan all active docs, and demonstrate negative tests/required CI protection. Resource/virus and other domain authority conflicts outside this cleanup remain open. ICE Puzzle Matrix remains suspended.
+
+## CSA-ENFORCE-001c — Remaining identified active starter duplicates removed (2026-12-01)
+
+**Targeted cleanup complete; A02 NOT ACCEPTED.** Card Pools no longer owns a separate starter-card audit table; current starter data links to cards.json and generated Rustler views. Historical upgrade rationale is retained by immutable revision link. Deck Synergy, Core Rules, Rustlers and Playtest Guide starter prose now reference owners. Claude Code must scan full tracked checkout (including non-Markdown consumers and linked assets), verify generated drift and runtime tests, implement negative cases and prove required checks block integration. ICE Puzzle Matrix remains suspended.

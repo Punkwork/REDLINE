@@ -4362,3 +4362,7 @@ Designer directed suspension of ICE Puzzle Matrix development and requested a ga
 ## CSA-ENFORCE-001b — Rustlers active starter prose reconciliation (designer, 2026-12-01)
 
 Designer requested correction of REDLINE_RUSTLERS.md against canonical data. Removed manually maintained deck-size headings and duplicate mutable strategy values; corrected ECHO extractor and BORROWED CREDENTIALS strategy and other directly observed stale resource/ORIGIN strategy prose by referencing owners and generated views. Explicitly classified approval-era records as historical, preserving provenance. All generated blocks unchanged. No card, Ghostware, game rule or engine change. Scope is targeted starter-related documentation; wider authority reconciliation and enforcement remain open.
+
+## CSA-ENFORCE-001c — Link-only active starter documentation (designer, 2026-12-01)
+
+Designer directed elimination of independently maintained starter deck definitions in active documentation, retaining links to the sole canonical source and generated consumer views. Targeted cleanup: Card Pools starter audit (original preserved in immutable revision), Deck Synergy starting-size assumptions, Core Rules pacing reference, Rustlers starter membership prose and Playtest Guide starter copy. Historical approvals and explicitly historical/proposed examples are not live definitions. No game/card data or behavior changed. Full-checkout verification and A02 enforcement acceptance remain open.

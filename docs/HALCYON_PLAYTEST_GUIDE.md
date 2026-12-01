@@ -74,7 +74,7 @@ Still the **core-loop test** (the Generalist only) on the 16-row HALCYON map fro
 - **ICE recharge:** every ICE recharges on its own fixed schedule (Tier 1 every 2 or 3 Corporation Responses; Tier 2, the Black ICE and MEMORY LANE every 4 or 5). On that response none of its subroutines fire and it shows **RECHARGING**. There's no countdown: the same ICE always keeps the same rhythm, so you can learn it.
 - **DEADLOCKs call home:** an unbroken DEADLOCK adds TRACE each response it fires in: nothing the first time, then 1, 2, 3… Leaving only the DEADLOCKs to drain the reserve now costs TRACE. The incoming TRACE forecast includes it.
 - **FORTRESSES revised:** high STR, 2–3 subroutines each (DEADLOCK counts). COOKIE WALL STR 9 · AUTO-RENEW 9 · TERMS OF SERVICE 11 (three subroutines each); SMART LOCK 12 · PANIC ROOM 11 · DEADBOLT 12. MEMORY LANE is unchanged.
-- **SKELETON KEY** (new, in your starting deck, now 13 cards; also a RARE reward): the general Icepick. 1 BW, 2 RAM, STR 0 that can't be raised. Its CRT key: 2 BW to break up to 3 visible subroutines on one ICE of any type whose STR is 0, then it uninstalls (DONE ends early). Use PROBE to get an ICE to 0 first.
+- **SKELETON KEY** was introduced in Playtest 15. For current starter membership and card rules, consult the canonical [card database](../godot/data/cards.json) and generated [Rustler decks](REDLINE_RUSTLERS.md). Historical Playtest 15 details remain available in [the tagged guide](https://github.com/Punkwork/REDLINE/blob/playtest-15/docs/HALCYON_PLAYTEST_GUIDE.md). Test its usefulness after weakening ICE.
 
 **New in 15: screen.**
 - **CORTEX** shows beside VITAE (counters and the −DRAW they cause); incoming CORTEX shows beside incoming PULP.
