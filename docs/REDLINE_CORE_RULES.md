@@ -382,26 +382,19 @@ Keep your deck, PATCHWORK and Ghostware (including the payload). Restore VITAE t
 
 ## 12. Rustlers [NEW structure]
 
-- Each Rustler has a **12-card starter deck**, a signature Ghostware, and a playstyle.
+- Each Rustler has a starter deck, a signature Ghostware, and a playstyle. For current starter deck contents and quantities, see the canonical source reference in §13.
 - **The Generalist** keeps one Icepick of each type. It covers everything, but specializes in nothing.
 - **Other Rustlers** start with **one strong signature Icepick** plus a **fallback card** that can break any ICE type at a high cost. Their weak ICE types are covered by cards found during the run.
 - Rustlers are designed in Phase 2.
 
 ---
 
-## 13. The Generalist starter deck (current, adjusted)
+<a id="13-the-generalist-starter-deck-current-adjusted"></a>
+## 13. Starter decks — canonical source reference
 
-| Qty | Card | Type | Cost | Effect |
-|---:|---|---|---|---|
-| 1 | FORTRESS Icepick | PROGRAM — ICEPICK (FORTRESS) | 1 BW, 1 RAM | STR 1. Boost: 1 BW +1 STR. First break each turn free, then 1 BW per break. |
-| 1 | TUMBLER Icepick | PROGRAM — ICEPICK (TUMBLER) | 1 BW, 1 RAM | STR 3. Boost: 2 BW +1 STR. Break: 1 BW. *(Was the SIGYL Icepick; ROT-001.)* |
-| 1 | VOID Icepick | PROGRAM — ICEPICK (VOID) | 1 BW, 1 RAM | STR 0. Boost: 1 BW +1 STR. Break: 1 BW. |
-| 1 | Basic Extractor | PROGRAM — EXTRACTOR | 1 BW, 1 RAM | End of your turn: extract 3 CRED. |
-| 1 | **CORTEX BUFFER** **[CHANGED]** | PROGRAM | 1 BW, 1 RAM | Once per encounter, prevent 1 CORTEX. *(Replaces SYN BUFFER, since SyN is removed. Deliberately not tagged CLOAK, so installing it doesn't power up WATCHDOG.)* |
-| 3 | PULP Shield | SCRIPT — CLOAK | 1 BW | +3 SHIELD. |
-| 3 | PROBE | SCRIPT — EXPLOIT | 0 BW base | Choose one: Target ICE: −2 STR this encounter. OR Target VOID: Reveal all hidden subroutines. Costs 1 additional BW for each PROBE already played on the target ICE this turn. |
-| 1 | GHOST SIGNAL | SCRIPT — CLOAK | 1 BW | The first TRACE added during the next Corporation Response is reduced to 0. BURNED for the rest of the Node. |
-| 1 | **SKELETON KEY** **[SKELETON-KEY-001]** | PROGRAM — ICEPICK (any type) | 1 BW, 2 RAM | STR 0; its STR can't be raised. 2 BW: choose one ICE of any type whose STR is 0. Break up to 3 of its visible subroutines, then uninstall this. *(Added to this deck, which is now 13 cards, designer 2026-11-29; current card data: `godot/data/cards.json`.)* |
+**CSA-ENFORCE-001a (designer, 2026-12-01):** the sole authority for starter deck membership, quantities and derived deck sizes is the `starters` object in [godot/data/cards.json](../godot/data/cards.json). The same file's `cards` records own individual card definitions and parameters. The [Rustlers document](REDLINE_RUSTLERS.md) contains automatically generated starter deck tables for human-readable inspection; it is a consumer, not a competing authority.
+
+Core Rules must link to these sources, not independently maintain a starter deck list, count, card cost, STR or card effect table. Historical decision references to this section are retained as provenance, not current definitions. Update the canonical owner and regenerate its dependent views when an approved change is made.
 
 ---
 

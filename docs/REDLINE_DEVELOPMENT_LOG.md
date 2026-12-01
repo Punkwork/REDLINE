@@ -135,13 +135,9 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — GH
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — BLACK MIRROR stays for sale (Claude Code).
 
-## 2026-11-28 — CRED-RESERVE-001: reserves rolled per run (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — CRED-RESERVE-001: reserves rolled per run (Claude Code).
 
-Designer approved a reserve formula: round(base × 0.8–1.2) per layer, rolled once per run when the map is built (`IceDB.RESERVE`, `Game._roll_reserves`, seeded by the run seed and map, not the gameplay RNG). Bases from ICE Corp 1 §8.2 with PACE-008: Opening 23 fixed, Tier 1 15 / 23, Tier 2 23 / 30 (corrects the 15 / 20 built earlier today, which missed PACE-008's +50%), Mini-Boss and boss stand-ins 53 shared across their layers. Measured over all routes of the 20 maps (10 seeds each): average route reserves about 285 CRED per corporation (249–342), up from about 220. Tests: test_map_tier 266/0 (reserves in range on every layer of all 20 maps; same seed same reserves; different seeds differ; slice map fixed; a ±50% mutation failed 21 checks). Docs: Master Design, ICE Corp 1 amendment row, ARCHITECTURE, HANDOFF, playtest guide.
-
-## 2026-11-28 — UPLINK-CAPS-001: CAPS in the painted vials (Claude Code)
-
-Designer direction: put the three CAPS over the Uplink's three painted vials. `UplinkRoom` (`uplink_room.gd`): the drawn fuse bank is removed; each CAP offer is a hotspot over a painted vial whose liquid is recoloured from the CAP art (colour sampled from the art, its cream symbol cut out of it), with a two-line price tag on the shelf lip; sold CAPS drain their vial and the tag reads SOLD; purchase, replacement dialog and hover are unchanged. Fixture `shot_uplink_room` gains `uplink_04_cap_vials` (bought and hovered; CI count 3 → 4). Captures for review in `docs/visual/fixtures/uplink-caps-001/`. Master Design, UI Bible note and HANDOFF record the change as PROPOSED pending the designer's review. Tests: test_map_uplink_ui 21/0; every suite 0 failed; shot_node_map 6, shot_arch_v2_ice 42.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — UPLINK-CAPS-001: CAPS in the painted vials (Claude Code).
 
 ## 2026-11-28 — MEMORY-LANE-001: MEMORY LANE built for the first mini-boss playtest (Claude Code)
 
@@ -369,3 +365,7 @@ Designer approved AMPLIFY for playtesting and requested a Core Rules entry. Adde
 ## 2026-12-01 — CSA-ENFORCE-001: game authority and enforcement specification (ChatGPT)
 
 Designer suspended ICE Puzzle Matrix development and requested explicit authority and enforcement for each game element. Created the linked architecture specification, recorded the approved hold and handoff, and established proposed domain review and positive/negative acceptance requirements. Repository structure, canonical starter data, runtime loading and CI workflow inspected; no full checkout audit or automated tests run. No gameplay, card, CI or repository settings changed. Proposed owner migrations and settings require review; enforcement remains unverified.
+
+## 2026-12-01 — CSA-ENFORCE-001a: remove duplicate starter deck table (ChatGPT)
+
+Designer explicitly approved replacing the independent Core Rules starter table with canonical source references. Removed §13's manual table and §12's blanket deck-size claim, retained the former section anchor and historical decision references. No card data, generated blocks, engine, workflows or release changed. Verified targeted text replacement and preserved generated blocks; full-checkout dependency scan and automated tests not run. A02 enforcement remains unverified.

@@ -937,3 +937,7 @@ HALCYON Playtest 18 was packaged from 775b30d. Architecture-v2 CI passed in run 
 ## CSA-ENFORCE-001 — Blocking canonical authority/enforcement gate (2026-12-01)
 
 **TO DO — Claude Code + designer:** use [Game Authority & Enforcement](architecture-v2/GAME_AUTHORITY_AND_ENFORCEMENT.md) to review property owners and build enforceable positive/negative acceptance tests, beginning with starter decks A02. Existing CSA infrastructure must be reused. Designer approves unresolved owner assignments and technical migration/settings before implementation. ICE Puzzle Matrix development **SUSPENDED** until verified enforcement and explicit designer resumption; AMPLIFY-001 remains approved for testing but implementation pending. No code or card data changes authorized by this document. Card changes Claude Code only. Evidence and exact commit required per domain.
+
+## CSA-ENFORCE-001a — Starter deck duplicate removed from Core Rules (2026-12-01)
+
+**Documentation edit completed; A02 NOT ACCEPTED.** Core Rules §12–13 reference the canonical starter arrays and generated Rustler tables instead of maintaining a second list or blanket size. The old §13 anchor is retained. Claude Code still owns remaining active-prose reconciliation, repository-wide dependency validation and automated negative tests/required-check enforcement under CSA-ENFORCE-001. ICE Puzzle Matrix remains suspended.

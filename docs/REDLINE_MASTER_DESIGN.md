@@ -4354,3 +4354,7 @@ Designer, Playtest 17: "the ice avatars did not scale properly when house call w
 ## CSA-ENFORCE-001 — Authority registry and enforcement gate (designer, 2026-12-01)
 
 Designer directed suspension of ICE Puzzle Matrix development and requested a game authority document and enforcement policy for each element. **APPROVED direction:** establish per-property single authority and enforce it before resuming puzzle work; resumption requires verified enforcement and explicit designer approval. [Authority & Enforcement specification](architecture-v2/GAME_AUTHORITY_AND_ENFORCEMENT.md) records existing owners, proposed assignments, required checks and negative acceptance cases. Specific unapproved schemas, owner migrations and branch settings remain proposed; no mechanics/card changes. Start with starter deck composition (A02).
+
+## CSA-ENFORCE-001a — Starter deck source references only (designer, 2026-12-01)
+
+**APPROVED:** remove the independently maintained starter deck table from Core Rules entirely and link to the source authority. Core Rules §12–13 now refer to `godot/data/cards.json` (`starters` and `cards`) and the generated Rustlers view. The designer explicitly endorsed linking to the source authority as the general practice; this follows CSA-ENFORCE-001 and CONSISTENCY-001. No card data, balance or behavior changed. Historical decisions remain provenance. A02 enforcement acceptance remains pending.
