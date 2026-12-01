@@ -355,6 +355,8 @@ Recorded the pricing revision and deferred escalating PULP. Added tests for free
 Godot 4.3 gameplay suite: 445 passed, 0 failed.
 The first architecture-v2 CI run (46554782432) found stale flat-value expectations in the Tier 2 roster spec test. Updated the fixture to assert the approved subroutine modes, values and riders. Local map-tier test: 195 passed, 0 failed.
 
+HALCYON Playtest 18 was packaged from 775b30d. Architecture-v2 CI passed in run 46555402921. Release CI passed in [run 46556314609](https://github.com/Punkwork/REDLINE/actions/runs/46556314609), and the [Windows ZIP](https://github.com/Punkwork/REDLINE/actions/runs/46556314609/artifacts/15443772614) was verified against the archive checksum, build commit and executable checksum. Guide and both checklists are present. Designer launch and tag are pending.
+
 ## 2026-11-30 — CAPS-004: a CAP from 20% of ICE Nodes (Claude Code)
 
 Designer: "the caps seems to be rewarded after every ice encounter, it is supposed to be a random cap rewarded 20% of the encounters"; then chose one 20% roll per ICE Node, the SENTRY and THE HEARTH keeping a guaranteed CAP. `Game._finish_node` now rolls `NODE_CAP_CHANCE` (0.2) at an ordinary ICE Node's full clear; the BREACH roll (CAPS-003) and the sandbox's "CAP: name" notice are removed. Core Rules §9.3 (and its amendments table), Uplink and CAPS §1, checklist G4 and the encounter coverage note updated; Master Design records CAPS-004. Tests rewritten for the rate and for THE HEARTH. Checks: see the commit message.

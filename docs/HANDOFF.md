@@ -926,3 +926,5 @@ Questions with the table: (a) 1–2 or 2–3 subroutines (the rule said 1–2, t
 Tier 2 attack mix and response choices are implemented. Validate the Godot suites and release CI before cutting the playtest.
 
 ICE-SUB-EXP-001c records post-reduction spoof pricing, the charge cadence across recharge, and both STR PULP balance options. The Tier 2 allocation is in HALCYON ICE §5. Escalating PULP is deferred.
+
+HALCYON Playtest 18 was packaged from 775b30d. Architecture-v2 CI passed in run 46555402921. Release CI passed in [run 46556314609](https://github.com/Punkwork/REDLINE/actions/runs/46556314609), and the [Windows ZIP](https://github.com/Punkwork/REDLINE/actions/runs/46556314609/artifacts/15443772614) was verified against the archive checksum, build commit and executable checksum. Guide and both checklists are present. Designer launch and tag are pending.
