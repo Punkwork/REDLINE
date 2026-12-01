@@ -129,7 +129,8 @@ func placement() -> void:
 				if row < 9 and ids.any(func(id): return tier_of(id) == "T2"): early_t2.append("%d %s" % [row, n.id])
 		check(early_t2.is_empty(), "map %d: no Tier 2 ICE before row 9 %s" % [k, early_t2])
 		check(wrong.is_empty(), "map %d: tier by row %s" % [k, wrong])
-	check(row9 > 0, "row 9 has ordinary ICE Nodes on the generated maps (%d)" % row9)
+	# MAP-005 (designer 2026-12-01: "ensure that all paths route through the sentry"): row 9 is the Sentry alone.
+	check(row9 == 0, "MAP-005: row 9 has no ordinary ICE Node, only the Sentry (%d found)" % row9)
 	check(one > 0 and two > 0, "rows 10–15 have both 1- and 2-layer Tier 2 Nodes (%d / %d)" % [one, two])
 
 ## The map without CRED reserves (CRED-RESERVE-001 rolls those per run).

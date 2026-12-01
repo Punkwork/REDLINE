@@ -180,7 +180,7 @@ func generated_map() -> void:
 			if n.next.is_empty(): bad.append(n.id + " (dead end)")
 	check(bad.is_empty(), "every Node links forward (%s)" % [bad])
 	check(g.map_rows.all(func(row): return row.all(func(n): return n.kind != "ICE" or not n.layers.is_empty())), "every ICE Node has an encounter")
-	# Layers (designer 2026-11-28): row 9's ICE Nodes have 2 layers, the BOSS 1 (HEARTH-001), rows 1–8 one;
+	# Layers (designer 2026-11-28): row 9's ICE Nodes have 2 layers (none since MAP-005: row 9 is the Sentry alone), the BOSS 1 (HEARTH-001), rows 1–8 one;
 	# rows 10–15 are Tier 2 Nodes with 1–2 layers (PACE-008, MAP-TIER-001).
 	var two := 0
 	var wrong := []
@@ -276,22 +276,27 @@ func visibility() -> void:
 	for r in range(4, 15):
 		for n in g.map_rows[r]: far = far or g.revealed.has(String(n.id))
 	check(not far, "nothing more than 3 Nodes ahead is revealed")
-	# A 2-layer Node: draining one layer is not every CRED.
+	# A 2-layer Node: draining one layer is not every CRED. MAP-005: row 9 is the Sentry alone, so the 2-layer Node is
+	# a Tier 2 Node in rows 11–15 (was row 9's ordinary ICE Nodes).
 	var h := Game.new(4)
 	h.new_run("ECHO")
-	h.use_generated_map(6)
 	var at := -1
-	for i in h.map_rows[8].size():
-		if h.map_rows[8][i].kind == "ICE" and h.map_rows[8][i].layers.size() == 2 and not h.map_rows[8][i].get("miniboss", false): at = i
+	var at_row := -1
+	for k in 20:
+		if at >= 0: break
+		h.use_generated_map(k)
+		for ri in range(10, 15):
+			for i in h.map_rows[ri].size():
+				if at < 0 and h.map_rows[ri][i].kind == "ICE" and h.map_rows[ri][i].layers.size() == 2: at = i; at_row = ri
 	if at >= 0:
-		h.row = 7; h.available = [at]; h.enter_node(at)
-		check(not h.enc.is_empty(), "in the row-9 encounter")
+		h.row = at_row - 1; h.available = [at]; h.enter_node(at)
+		check(not h.enc.is_empty(), "in the 2-layer encounter (row %d)" % (at_row + 1))
 		h.extract(999)
 		check(h.revealed.is_empty(), "a 2-layer Node: one drained layer reveals nothing")
 		h.enc.reserve = 20; h.extract(999)
-		check(h.revealed == ahead(h, 8, at, 3), "both layers drained: the route is revealed 3 Nodes ahead")
+		check(h.revealed == ahead(h, at_row, at, 3), "both layers drained: the route is revealed 3 Nodes ahead")
 	else:
-		check(false, "map 6 has a 2-layer ICE Node on row 9")
+		check(false, "a generated map has a 2-layer ICE Node in rows 11–15")
 	# Revealed Nodes stay revealed on the map; a new run clears them.
 	check(want.keys().all(func(id): return shown(g).has(id)), "revealed Nodes are shown on the map")
 	g.new_run("ECHO")

@@ -321,15 +321,15 @@ Complete a Node without gaining any TRACE during it: **+5 CRED** (working value)
 |---|---|---|
 | 1 | The **Opening Node** only (§10.1a), the first of the route's ICE Nodes | Opening |
 | 2–8 | 3–4 Nodes per row: ICE, or one of the five other Node types (§8.3) | **Tier 1** |
-| 9 | The **Mini-Boss** Node (the **SENTRY** to the player, MAP-UI-002; not on every route; MINIBOSS-001, `REDLINE_MINIBOSSES.md`); the other row-9 Nodes are ICE | Mini-Boss; the other ICE Nodes **Tier 2** (MAP-TIER-001a) |
+| 9 | The **Mini-Boss** Node **alone**, so **every route passes through it** (the **SENTRY** to the player, MAP-UI-002; MINIBOSS-001, `REDLINE_MINIBOSSES.md`) **[CHANGED by MAP-005, designer 2026-12-01; was: not on every route, beside ordinary Tier 2 ICE Nodes]** | Mini-Boss |
 | 10 | **[MAP-004, HALCYON]** The **EASTER EGG** only (§8.3), which every route passes through | — |
 | 11–15 | 3–4 Nodes per row: ICE, or one of the five other Node types (§8.3) | **Tier 2** |
 | 16 | The corporation's **boss** (the Central Node, §10.2) | Boss |
 
-**ICE tiers by row [MAP-TIER-001, MAP-TIER-001a, designer 2026-11-28]:** before the Mini-Boss (rows 2–8), ICE Nodes draw Tier 1 ICE; from the Mini-Boss row on (row 9's ordinary ICE Nodes and rows 10–15), Tier 2. The rule is by row, so it holds whatever the generated map puts in each row. What each tier means (STR, threat, layers, rosters): `REDLINE_ICE_CORP1.md`–`3.md` §2 and `REDLINE_PACING.md`.
+**ICE tiers by row [MAP-TIER-001, MAP-TIER-001a, designer 2026-11-28]:** before the Mini-Boss (rows 2–8), ICE Nodes draw Tier 1 ICE; from the Mini-Boss row on (rows 10–15; row 9 is the Mini-Boss alone since MAP-005), Tier 2. The rule is by row, so it holds whatever the generated map puts in each row. What each tier means (STR, threat, layers, rosters): `REDLINE_ICE_CORP1.md`–`3.md` §2 and `REDLINE_PACING.md`.
 
 **Every route [MAP-003b, MAP-003c, MAP-003f; CHANGED by MAP-004, designer 2026-11-29]:**
-- **8 encounters before the boss:** the Opening Node, 6 more ICE Nodes, and row 9 (the Mini-Boss or an ICE Node).
+- **8 encounters before the boss:** the Opening Node, 6 more ICE Nodes, and row 9, the Mini-Boss (on every route since MAP-005; it was the Mini-Boss or an ICE Node).
 - **7 other Nodes:** the **EASTER EGG** (row 10) and 6 more: **1–2 Uplinks** and **at least 1 each** of SAFEHOUSE, DEAD DROP, Console Lab and SIGNAL UNCLEAR. The valid mixes of those 6 (Uplink, SAFEHOUSE, DEAD DROP, Console Lab, SIGNAL UNCLEAR) are (2,1,1,1,1), (1,2,1,1,1), (1,1,2,1,1), (1,1,1,2,1) and (1,1,1,1,2). Every Uplink has a Clinic (§8.3, MAP-003e). *(MAP-003f's 2–3 Uplinks per route is superseded.)*
 - **Uplinks map-wide [MAP-004]:** at most **2 Uplinks** on the whole map in rows 2–8 (before the Sentry), at most 5 in all.
 - **No repeats [MAP-004]:** a Node never leads straight to another Node of the same type, except ICE → ICE. (What a SIGNAL UNCLEAR event turns out to be doesn't count.)
@@ -659,3 +659,4 @@ REPRISE is the first approved application; its card-specific eligibility and tar
 | VOID-002 | **A VOID starts each encounter with its first subroutine revealed** (and breakable before it fires); the rest start face-down and reveal as they fire, or by PROBE or VOID ICEPICK. Black ICE joining mid-encounter keeps its TRACE-002 setup (§5.6, §7). *(designer 2026-12-01)* |
 | CRED-START-001 | **The Rustler starts the game with 50 CRED** (was 0). Shared starting stats: `REDLINE_RUSTLERS.md`. *(designer 2026-12-01)* |
 | RECHARGE-002 | **RECHARGING is shown one turn ahead:** on the Rustler's turn before an ICE's recharge response, the ICE already shows RECHARGING and its subroutines are left out of the incoming forecast (§5.1). Not after a BREACH, and not with BLACKOUT played; a PURGE can still delay it (the PURGE limit stays hidden). *(designer 2026-12-01)* |
+| MAP-005 | **Every route passes through the Mini-Boss (SENTRY):** row 9 is the Mini-Boss alone, like row 10's EASTER EGG; rows 2–8 all lead to it. Row 9 has no ordinary Tier 2 ICE Node any more. Every route keeps 8 encounters and the same 7 other Nodes (§10.1). Maps: V7, `tools/map/export_maps.py`. *(designer 2026-12-01)* |

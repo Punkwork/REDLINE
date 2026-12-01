@@ -93,7 +93,8 @@ func map() -> void:
 			var r := int(n.layers[0].reserve)
 			check(r >= 42 and r <= 64, "map %d: reserve %d within 53 ± 20%%" % [k, r])
 			check(not g.map_visible(8, i), "map %d: the Mini-Boss is hidden at the start of a run (MAP-UI-004)" % k)
-	check(seen > 0, "MEMORY LANE appears on the generated maps (%d)" % seen)
+	# MAP-005 (designer 2026-12-01): row 9 is the Mini-Boss alone on every map, so every route meets MEMORY LANE.
+	check(seen == 20, "MAP-005: MEMORY LANE is row 9 on all 20 maps (%d)" % seen)
 	# Entering: name and ICE revealed, the fight starts at once (mandatory), one layer.
 	var e := Game.new(7)
 	e.new_run("RIOT")
