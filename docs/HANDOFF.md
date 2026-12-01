@@ -922,3 +922,5 @@ Questions with the table: (a) 1–2 or 2–3 subroutines (the rule said 1–2, t
 ## ICE-SUB-EXP-001b — Tier 2 attack playtest
 
 Tier 2 attack mix and response choices are implemented. Validate the Godot suites and release CI before cutting the playtest.
+
+ICE-SUB-EXP-001c records post-reduction spoof pricing, the charge cadence across recharge, and both STR PULP balance options. The Tier 2 allocation is in HALCYON ICE §5. Escalating PULP is deferred.

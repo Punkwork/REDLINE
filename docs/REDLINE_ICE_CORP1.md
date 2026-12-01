@@ -124,7 +124,7 @@ These supersede the Tier 1 table below and the Opening Node ICE (§8.4) **for th
 
 ### Tier 2 (after the Mini-Boss, Core Rules §10.1)
 
-ICE-SUB-EXP-001b sets the playtest attack mix. Standard, Threshold and Spoofable TRACE follow Core Rules §7. STR PULP uses current STR. A charge key adds one counter if empty, or removes all counters and deals 3 PULP per counter. DEADLOCK PULP deals 2 plus 2 if at least one DEADLOCK on that ICE is unbroken. Program-choice PULP deals 4 unless the Rustler uninstalls an installed PROGRAM to the discard pile.
+ICE-SUB-EXP-001b sets the playtest attack mix. Standard, Threshold and Spoofable TRACE follow Core Rules §7. STR PULP uses current STR at firing. The roster uses full STR. Rounded-up half STR is a supported balance option. Each ICE keeps its own Charge Counters. Each actual firing adds one counter if empty, or removes all counters and deals 3 PULP per counter. Recharge and other skipped firings leave the counters alone. Escalating PULP is deferred. DEADLOCK PULP deals 2 plus 2 if at least one DEADLOCK on that ICE is unbroken. Program-choice PULP deals 4 unless the Rustler uninstalls an installed PROGRAM to the discard pile.
 
 | ICE | Type | STR | Subroutines |
 |---|---|---:|---|

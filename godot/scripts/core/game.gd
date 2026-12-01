@@ -2980,6 +2980,8 @@ func _effect_value_base(ice: Dictionary, e: Dictionary) -> Dictionary:
 			"STR":
 				var index: int = enc.get("ice", []).find(ice)
 				e.v = ice_str(index) if index >= 0 else int(ice_definition(ice).str)
+				if e.get("half_str", false):
+					e.v = ceili(int(e.v) / 2.0)
 			"CHARGE":
 				e["charges"] = int(ice.get("charge_counters", 0))
 				e.v = int(e.v) * int(e.charges)

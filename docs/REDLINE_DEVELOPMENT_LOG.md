@@ -352,3 +352,8 @@ Recorded the designer’s subroutine timing clarification in Core Rules §7, upd
 Implemented four Tier 2 PULP variants and three TRACE modes, including all-or-nothing spoof payment and post-subroutine TRACE rollover. Added headless coverage for the rules and encounter prompts for the two response choices.
 
 Godot 4.3 headless checks: test_game 437/0, test_adp 17/0 and test_signal_carbon 698/0.
+
+## 2026-11-30 — ICE-SUB-EXP-001c (Codex)
+
+Recorded the pricing revision and deferred escalating PULP. Added tests for free spoofing, charge persistence across recharge, and full versus rounded-up half STR with SCRAMBLE and SHIELD.
+Godot 4.3 gameplay suite: 445 passed, 0 failed.

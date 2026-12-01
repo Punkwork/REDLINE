@@ -213,7 +213,7 @@ You can also **lower ICE STR** with cards like PROBE (−2 STR for the rest of t
 
 ## 7. TRACE [NEW at 100%]
 
-**Tier 2 TRACE subroutines (ICE-SUB-EXP-001b).** Standard TRACE gains the reduced amount, then resolves its printed rider. Threshold TRACE gains the reduced amount, then resolves its rider only if the meter is above 20. Spoofable TRACE gives the Rustler a choice to cancel the whole TRACE attempt and its printed rider for 3 CRED per point of TRACE after reductions. Payment covers the full reduced amount, including 0 CRED when fully reduced. Declining resolves the gain and rider. Independent effects on the same key, such as DEADLOCK calling home, resolve separately.
+**Tier 2 TRACE subroutines (ICE-SUB-EXP-001b).** Standard TRACE gains the reduced amount, then resolves its printed rider. Threshold TRACE gains the reduced amount, then resolves its rider only if the meter is above 20. Spoofable TRACE (ICE-SUB-EXP-001c, which supersedes the original printed-value price) gives the Rustler a choice to cancel the whole TRACE attempt and its printed rider for 3 CRED per point of TRACE after reductions. Payment covers the full reduced amount, including 0 CRED when fully reduced. Declining resolves the gain and rider. Independent effects on the same key, such as DEADLOCK calling home, resolve separately.
 
 
 - TRACE is a meter from **0 to 40**. ICE, Bloatware and some of your own cards add TRACE.

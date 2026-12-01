@@ -4334,3 +4334,7 @@ The designer confirmed the order of subroutine effects and automatic game-rule c
 ## ICE-SUB-EXP-001b — Tier 2 PULP and TRACE playtest (2026-11-30)
 
 Designer requested the four PULP and three TRACE variants in the next build. [HALCYON ICE §5](REDLINE_ICE_CORP1.md#5-halcyon-ice-roster) owns the roster. [Core Rules §7](REDLINE_CORE_RULES.md#7-trace-new-at-100) owns TRACE cancellation and timing. Interpretations to confirm in playtest are full STR before existing damage modifiers, the DEADLOCK bonus when any key remains unbroken, and charge counters advancing when their key resolves.
+
+## ICE-SUB-EXP-001c — Tier 2 pricing and cadence revision (2026-11-30)
+
+The designer explicitly superseded printed-value spoof pricing with post-reduction pricing, including a free cancellation at zero. Charge advances on actual firings and persists across recharge. Tier 2 keeps full current STR for the build and supports rounded-up half STR for balance testing. Escalating PULP is deferred.
