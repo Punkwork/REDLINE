@@ -357,3 +357,4 @@ Godot 4.3 headless checks: test_game 437/0, test_adp 17/0 and test_signal_carbon
 
 Recorded the pricing revision and deferred escalating PULP. Added tests for free spoofing, charge persistence across recharge, and full versus rounded-up half STR with SCRAMBLE and SHIELD.
 Godot 4.3 gameplay suite: 445 passed, 0 failed.
+The first architecture-v2 CI run (46554782432) found stale flat-value expectations in the Tier 2 roster spec test. Updated the fixture to assert the approved subroutine modes, values and riders. Local map-tier test: 195 passed, 0 failed.

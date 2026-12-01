@@ -7,9 +7,7 @@ extends SceneTree
 ##   ICE Corp 1 §8.1: a Tier 1 ICE can support a Tier 2 main. §8.2 (UPL-008): Tier 2 reserves 15 / 20.
 ##   Roster: ICE Corp 1 §5 Tier 2 table, FREE TRIAL (DSY-013) and the former escape ICE
 ##     (Upgrades/Events/Escape §4; ESCAPE-ICE-001). HOUSE CALL stays Black ICE.
-##   Values (designer 2026-11-28, "quickest method"): the doc values plus STR-001 (+2 STR) and FORM-002
-##     (TRACE +2, PULP +1). Abilities held except DEADBOLT's "Its STR can't be reduced below 3."
-##     PANIC BUTTON's TRACER goes into the draw pile (designer 2026-11-28). FREE TRIAL unchanged as built.
+##   ICE-SUB-EXP-001b replaces the earlier flat attack values with the approved Tier 2 allocation.
 ##   The four-row slice map stays the test default.
 
 var passed := 0
@@ -21,22 +19,20 @@ func check(ok: bool, what: String) -> void:
 		failed += 1
 		push_error("FAIL: " + what)
 
-## ICE-TYPE-002 (designer 2026-11-29): the Tier 2 FORTRESSES were revised (high STR, 2–3 subroutines, DEADLOCK counts):
-## [STR, subroutine count, [PULP values in order]]. They replace the doc-row comparison for these three.
-const REVISED := {"SMART_LOCK": [12, 2, [4]], "PANIC_ROOM": [11, 3, [5]], "DEADBOLT": [12, 2, [5]]}
-# The doc rows before adjustment: [type, STR, subroutines]. Each subroutine is a list of [effect, value].
-const DOC := {
-	"SMART_LOCK": ["FORTRESS", 6, [[["PULP", 3], ["DEADLOCK", 0]]]],
-	"PANIC_ROOM": ["FORTRESS", 4, [[["PULP", 4]], [["DEADLOCK", 0]], [["DEADLOCK", 0]]]],
-	"LOYALTY_PROGRAM": ["TUMBLER", 3, [[["INSERT", 1]], [["TRACE", 2], ["DEADLOCK", 0]]]],
-	"FIRMWARE_UPDATE": ["TUMBLER", 4, [[["PURGE_ALL", 0]], [["PULP", 3]], [["DEADLOCK", 0]]]],
-	"NANNY_CAM": ["VOID", 3, [[["PULP", 3]], [["TRACE", 2], ["DEADLOCK", 0]]]],
-	"HOME_ASSISTANT": ["VOID", 4, [[["CORTEX", 1]], [["PULP", 2], ["DEADLOCK", 0]]]],
-	"REPO_DRONE": ["VOID", 3, [[["PULP", 4]], [["PULP", 4], ["DEADLOCK", 0]]]],
-	"ALARM_PANEL": ["TUMBLER", 3, [[["TRACE", 3]], [["DEADLOCK", 0]]]],
-	"MOTION_SENSOR": ["VOID", 3, [[["PULP", 3], ["DEADLOCK", 0]]]],
-	"DEADBOLT": ["FORTRESS", 6, [[["PULP", 4]], [["DEADLOCK", 0]]]],
-	"PANIC_BUTTON": ["TUMBLER", 2, [[["INSERT", 1]], [["DEADLOCK", 0]]]],
+## ICE-SUB-EXP-001b: ICE Corp 1 §5. Each key lists [effect, value, optional mode, optional rider].
+const ROSTER := {
+	"SMART_LOCK": ["FORTRESS", 12, [[["PULP", 0, "STR"]], [["DEADLOCK", 0]]]],
+	"PANIC_ROOM": ["FORTRESS", 11, [[["PULP", 3, "CHARGE"]], [["DEADLOCK", 0]], [["DEADLOCK", 0]]]],
+	"LOYALTY_PROGRAM": ["TUMBLER", 5, [[["INSERT", 1]], [["TRACE", 3, "SPOOF", [{"k": "CORTEX", "v": 1}]], ["DEADLOCK", 0]]]],
+	"FIRMWARE_UPDATE": ["TUMBLER", 6, [[["PURGE_ALL", 0]], [["PULP", 4, "PROGRAM"]], [["DEADLOCK", 0]]]],
+	"NANNY_CAM": ["VOID", 5, [[["PULP", 0, "STR"]], [["TRACE", 4, "THRESHOLD", [{"k": "PULP", "v": 3}]], ["DEADLOCK", 0]]]],
+	"HOME_ASSISTANT": ["VOID", 6, [[["CORTEX", 1]], [["PULP", 2, "DEADLOCK"], ["DEADLOCK", 0]]]],
+	"REPO_DRONE": ["VOID", 5, [[["PULP", 4, "PROGRAM"]], [["PULP", 2, "DEADLOCK"], ["DEADLOCK", 0]]]],
+	"FREE_TRIAL": ["TUMBLER", 4, [[["TRACE", 2, "STANDARD"]], [["DEADLOCK", 0]], [["PULP", 3, "CHARGE"]], [["DEADLOCK", 0]]]],
+	"ALARM_PANEL": ["TUMBLER", 5, [[["TRACE", 4, "THRESHOLD", [{"k": "PULP", "v": 3}]]], [["DEADLOCK", 0]]]],
+	"MOTION_SENSOR": ["VOID", 5, [[["PULP", 4, "PROGRAM"], ["DEADLOCK", 0]]]],
+	"DEADBOLT": ["FORTRESS", 12, [[["PULP", 2, "DEADLOCK"]], [["DEADLOCK", 0]]]],
+	"PANIC_BUTTON": ["TUMBLER", 4, [[["INSERT", 1]], [["DEADLOCK", 0]]]],
 }
 
 func _initialize() -> void:
@@ -52,43 +48,32 @@ func tier_of(id: String) -> String:
 	return String(IceDB.def(id).get("tier", ""))
 
 func roster() -> void:
-	for id in DOC:
+	for id in ROSTER:
 		check(IceDB.DEFS.has(id), "%s is in IceDB" % id)
 		if not IceDB.DEFS.has(id): continue
 		var d: Dictionary = IceDB.def(id)
-		var doc: Array = DOC[id]
-		check(d.tier == "T2" and d.type == doc[0], "%s: Tier 2 %s" % [id, doc[0]])
-		if REVISED.has(id):
-			var rv: Array = REVISED[id]
-			check(int(d.str) == int(rv[0]), "%s: STR %d (ICE-TYPE-002)" % [id, rv[0]])
-			check(d.subs.size() == int(rv[1]) and d.subs.size() >= 2 and d.subs.size() <= 3, "%s: %d subroutines (ICE-TYPE-002: 2–3)" % [id, rv[1]])
-			var pulps := []
-			for sub in d.subs:
-				for e in sub:
-					if e.k == "PULP": pulps.append(int(e.v))
-			check(pulps == rv[2], "%s: PULP %s" % [id, rv[2]])
-			continue
-		check(int(d.str) == int(doc[1]) + 2, "%s: STR %d + 2 (STR-001)" % [id, doc[1]])
-		check(d.subs.size() == doc[2].size(), "%s: %d subroutines, none added" % [id, doc[2].size()])
-		for s in mini(d.subs.size(), doc[2].size()):
-			var want: Array = doc[2][s]
-			check(d.subs[s].size() == want.size(), "%s S%d: %d effects" % [id, s + 1, want.size()])
-			for k in mini(d.subs[s].size(), want.size()):
-				var e: Dictionary = d.subs[s][k]
-				var bonus: int = {"TRACE": 2, "PULP": 1}.get(want[k][0], 0)   # FORM-002
-				check(e.k == want[k][0], "%s S%d: %s" % [id, s + 1, want[k][0]])
-				if want[k][0] in ["PULP", "TRACE", "CORTEX", "INSERT"]:
-					check(int(e.v) == int(want[k][1]) + bonus, "%s S%d: %s %d" % [id, s + 1, e.k, int(want[k][1]) + bonus])
-		check(d.subs.any(func(sub): return sub.any(func(e): return e.k == "DEADLOCK")), "%s has a DEADLOCK (main ICE, ICE Corp 1 §2.4)" % id)
-		check(not d.has("passive") and (id == "DEADBOLT" or not d.has("ability")), "%s: no reactive ability built" % id)
+		var spec: Array = ROSTER[id]
+		check(d.tier == "T2" and d.type == spec[0], "%s: Tier 2 %s" % [id, spec[0]])
+		check(int(d.str) == int(spec[1]), "%s: STR %d" % [id, spec[1]])
+		var actual := []
+		for sub in d.subs:
+			var effects := []
+			for e in sub:
+				var effect := [e.k, int(e.get("v", 0))]
+				var mode := String(e.get("pulp_mode", e.get("trace_mode", "")))
+				if not mode.is_empty(): effect.append(mode)
+				if e.has("then"): effect.append(e.then)
+				effects.append(effect)
+			actual.append(effects)
+		check(actual == spec[2], "%s follows the approved Tier 2 subroutine allocation" % id)
+		check(not d.has("passive") and (id in ["DEADBOLT", "FREE_TRIAL"] or not d.has("ability")), "%s: no new reactive ability" % id)
 	check(int(IceDB.def("DEADBOLT").get("str_floor", 0)) == 3, "DEADBOLT: STR can't be reduced below 3")
 	check(not IceDB.def("SMART_LOCK").has("passive") and not IceDB.def("SMART_LOCK").has("ability"), "SMART LOCK: no +1 STR per response (ENTRENCH is THE GRID's)")
 	check(IceDB.def("LOYALTY_PROGRAM").subs[0][0].card == "SPAM" and IceDB.def("LOYALTY_PROGRAM").subs[0][0].to == "draw", "LOYALTY PROGRAM: INSERT 1 SPAM into the draw pile")
 	check(IceDB.def("PANIC_BUTTON").subs[0][0].card == "TRACER" and IceDB.def("PANIC_BUTTON").subs[0][0].to == "draw", "PANIC BUTTON: INSERT 1 TRACER into the draw pile")
-	var ft: Dictionary = IceDB.def("FREE_TRIAL")
-	check(ft.tier == "T2" and ft.type == "TUMBLER" and int(ft.str) == 4, "FREE TRIAL unchanged: Tier 2 TUMBLER 4 (DSY-013)")
 	check(tier_of("HOUSE_CALL") == "BLACK", "HOUSE CALL stays Black ICE")
-	for id in DOC.keys() + ["FREE_TRIAL"]:
+	check(IceDB.TIER2.size() == ROSTER.size(), "Tier 2 has exactly the approved number of ICE")
+	for id in ROSTER:
 		check(IceDB.TIER2.has(id), "%s is in the Tier 2 roster" % id)
 	check(not IceDB.TIER2.has("HOUSE_CALL"), "HOUSE CALL is not a Tier 2 Node ICE")
 	for id in IceDB.TIER1:
