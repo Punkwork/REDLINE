@@ -137,9 +137,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — BL
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — CRED-RESERVE-001: reserves rolled per run (Claude Code).
 
-## 2026-11-28 — UPLINK-CAPS-001: CAPS in the painted vials (Claude Code)
-
-Designer direction: put the three CAPS over the Uplink's three painted vials. `UplinkRoom` (`uplink_room.gd`): the drawn fuse bank is removed; each CAP offer is a hotspot over a painted vial whose liquid is recoloured from the CAP art (colour sampled from the art, its cream symbol cut out of it), with a two-line price tag on the shelf lip; sold CAPS drain their vial and the tag reads SOLD; purchase, replacement dialog and hover are unchanged. Fixture `shot_uplink_room` gains `uplink_04_cap_vials` (bought and hovered; CI count 3 → 4). Captures for review in `docs/visual/fixtures/uplink-caps-001/`. Master Design, UI Bible note and HANDOFF record the change as PROPOSED pending the designer's review. Tests: test_map_uplink_ui 21/0; every suite 0 failed; shot_node_map 6, shot_arch_v2_ice 42.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — UPLINK-CAPS-001: CAPS in the painted vials (Claude Code).
 
 ## 2026-11-28 — MEMORY-LANE-001: MEMORY LANE built for the first mini-boss playtest (Claude Code)
 
@@ -362,3 +360,7 @@ The designer created the tag `playtest-19` with the GitHub pre-release [HALCYON 
 ## 2026-12-01 — HOVER-STUCK-001: the hover closes when its card's screen goes away (Claude Code)
 
 Designer, Playtest 19: a card hover (TUMBLER ICEPICK) stayed over the Rustler select screen after quitting a game. Reproduced headlessly: once open, `KeyInspector` stopped processing and closed only on `mouse_exited`, which a freed or hidden screen never sends. It now watches its source while open (`_subject_in_tree`, checked in `_tick`). `test_ui_inspector_001.gd` 67/0 (new: four source-gone cases, 4 failures without the fix). Full CI list on the fix: all 32 test scripts exit 0 with no errors (`test_game` 1527/0, also `SIM=1`); Python checks pass; all 9 CI screenshot fixtures pass with their expected counts. On `claude/kind-albattani-hpbosl`; not merged or built.
+
+## 2026-12-01 — UI-TYPO-003 (PROPOSED): effect pops (Claude Code)
+
+Designer request with the *Event flyout titles* mockup: quick 0.5–0.75 s typographic animations for TRACE, PULP, CORTEX, ICE and icebreaker STR, SHIELD and similar, with rules for Corporation- and Rustler-generated effects; flash in, rise slowly from the source, fade quickly. Built for review: `EffectPopRules` (what changed, wording, who caused it, from before/after snapshots of what the screen shows), `EffectPop` (0.65 s: 0.08 s flash-in, 38 px rise, 0.18 s fade; halo by side, fill by effect), `VasTokens.EFFECT_POP`, and `EncounterController.last_intent` (the request behind each change). The GUARD hit, BREACH heal and break-cost labels now use the same pop. Pops step up when they would overlap. `test_ui_typo_003.gd` 54/0 (6 failures when the side rule is broken on purpose); `shot_ui_typo_003.gd` 4 captures in `docs/visual/fixtures/ui-typo-003/`; both added to CI. PROPOSED: UI Bible §2b, Master Design UI-TYPO-003, HANDOFF. Not merged or built.

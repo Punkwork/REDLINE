@@ -149,6 +149,12 @@ var flags_path := FLAGS
 var nr_lines: Array = []     # what NUL/REM said this encounter, newest last
 ## R06: the last batch of Game.events this screen handled (tests read it).
 var last_events: Array = []
+## UI-TYPO-003 (PROPOSED): effect pops. The layer sits just under the event flyouts; _pop_base is the last
+## snapshot (EffectPopRules) the pops compare against; _batch is this refresh's new events.
+var pop_layer: Control
+var _pop_base := {}
+var _batch: Array = []
+var _pop_flashes: Array = []
 ## ARCH-V2-006j (designer 2026-11-26 20:35): no TRACE STRIKE banner; the first strike shows on the
 ## eye's lamps with the red wash and NUL/REM.
 ## UI-TYPO-002 (M06, designer 2026-11-27): LETHAL has no global announcement (no flyout, no wash);
@@ -238,6 +244,7 @@ func attach(g: Game) -> void:
 	ctrl.phase_changed.connect(func(_o, n): app_phase_changed.emit(n))
 	_last_turn = 0
 	inspector.clear()   # UI-INSPECTOR-001: an encounter change clears the inspector
+	_pop_base = {}      # UI-TYPO-003: a new game starts a new baseline (no pops for it)
 	_banner.hide()
 	_graffiti_key = ""
 	refresh()
@@ -264,6 +271,9 @@ func _build() -> void:
 	flyout = EventFlyout.new(); flyout.name = "EventFlyout"; flyout.position = Vector2.ZERO; flyout.size = REF
 	flyout.band_y = 0.36
 	stage.add_child(flyout)
+	pop_layer = Control.new(); pop_layer.name = "EffectPops"; pop_layer.size = REF
+	pop_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage.add_child(pop_layer); stage.move_child(pop_layer, flyout.get_index())   # under the flyouts
 	## UI-TYPO-002 RESERVE EXTRACTED: EXTRACTED turns gold as the CRED readout lands (same clock).
 	flyout.started.connect(func(k: String): if k == "full_extraction" and ledger: ledger.sync_reward())
 	choice = ChoiceOverlay.new(); choice.name = "ChoiceOverlay"; choice.position = Vector2.ZERO; choice.size = REF
@@ -690,7 +700,9 @@ func refresh() -> void:
 		rail.sync(VisibleStateAdapter.response_model(game, ctrl))
 	_update_ad_plate()
 	_update_graffiti()
+	_batch = []
 	_handle_events()
+	_update_pops()
 	_refresh_speakers()
 	_refresh_inspector()
 	turn_counter.set_value(int(game.enc.get("turn", 0)))
@@ -780,6 +792,7 @@ func refresh() -> void:
 func _handle_events() -> void:
 	if game.events.is_empty(): return
 	last_events = game.events.duplicate()
+	_batch = last_events
 	game.events.clear()
 	for e in last_events:
 		var t := String(e.get("t", ""))
@@ -795,11 +808,11 @@ func _handle_events() -> void:
 			var ref: Dictionary = {}
 			for x in game.enc.get("ice", []):
 				if x.id == String(e.ice): ref = x
-			_rise("GUARD  −%d" % int(e.get("vitae_lost", 0)) if int(e.get("vitae_lost", 0)) > 0 else "GUARD  SHIELD −%d" % int(e.get("shield_lost", 0)),
-				_key_center(ref, int(e.sub)), Color("#FF6A4A"), "GuardFeedback")
+			_pop("GUARD  −%d" % int(e.get("vitae_lost", 0)) if int(e.get("vitae_lost", 0)) > 0 else "GUARD  SHIELD −%d" % int(e.get("shield_lost", 0)),
+				"PULP", "corp", _key_center(ref, int(e.sub)), "GuardFeedback")
 			if not reduced_motion: _flash(0.30)
 		if t == "BREACH_HEAL" and int(e.get("amount", 0)) > 0:
-			_rise("+%d VITAE" % int(e.amount), (meters.VITAE as Control).get_global_rect().get_center(), Color("#7FE08A"), "HealFeedback")
+			_pop("VITAE +%d" % int(e.amount), "VITAE", "rustler", (meters.VITAE as Control).get_global_rect().get_center(), "HealFeedback")
 	_on_events(last_events)
 
 ## ARCH-V2-006f: NUL/REM picks one line per batch of events (Build 12's priority order), speaks it
@@ -856,7 +869,7 @@ func _flash(peak: float) -> void:
 ## I11: a small "−n BW" rises from the key a paid break used (none for free breaks).
 func _break_feedback(ice_ref: Dictionary, sub: int, spent: int) -> void:
 	if spent <= 0: return
-	_rise("−%d BW" % spent, _key_center(ice_ref, sub), VasTokens.AMBER, "BreakFeedback")
+	_pop("BW −%d" % spent, "BW", "rustler", _key_center(ice_ref, sub), "BreakFeedback")
 
 ## CAPS-003: a CAP offered mid-encounter with the rack full: the Uplink's CAP RACK FULL window over the console (modal), one
 ## offer at a time. Replace a CAP or LEAVE IT; either is one Game call.
@@ -888,23 +901,78 @@ func _key_center(ice_ref: Dictionary, sub: int) -> Vector2:
 		if is_same(p.ice_ref, ice_ref): key = p.find_child("Key_S%d" % (sub + 1), true, false)
 	return key.get_global_rect().get_center() if key else get_viewport_rect().size / 2.0
 
-## A short label that rises and fades from a point (I11's break feedback; HEARTH-001's GUARD and heal). Reduced motion:
-## it stays still and goes after 0.9 s.
-func _rise(text: String, at: Vector2, col: Color, node_name: String) -> void:
-	var l := _label(text, 26, col, VasTokens.FONT_PLAQUE)
-	l.name = node_name
-	l.add_theme_constant_override("outline_size", 6); l.add_theme_color_override("font_outline_color", Color(0.04, 0.03, 0.03))
-	l.z_index = 160; l.top_level = true
-	add_child(l)
-	l.reset_size()
-	l.global_position = at - l.size / 2.0
-	if reduced_motion or not is_inside_tree():
-		get_tree().create_timer(0.9).timeout.connect(l.queue_free) if is_inside_tree() else l.queue_free()
-		return
-	var tw := create_tween().set_parallel(true)
-	tw.tween_property(l, "global_position:y", l.global_position.y - 40.0, 0.8)
-	tw.tween_property(l, "modulate:a", 0.0, 0.8).set_delay(0.3)
-	tw.chain().tween_callback(l.queue_free)
+## UI-TYPO-003 (PROPOSED): compare what the screen shows with the last refresh and pop each change
+## (EffectPopRules: what, wording, who; EffectPop: the animation). A new encounter starts a new baseline.
+## The GUARD hit and the BREACH heal already pop with their own words, so their VITAE/SHIELD change doesn't
+## pop twice. Read-only: nothing here changes Game.
+func _update_pops() -> void:
+	var now := EffectPopRules.snapshot(game)
+	var before := _pop_base
+	_pop_base = now
+	if before.is_empty() or now.is_empty() or not is_visible_in_tree(): return
+	var kinds := _batch.map(func(e): return String(e.get("t", "")))
+	for c in EffectPopRules.changes(before, now):
+		if kinds.has("GUARD_HIT") and String(c.what) in ["PULP", "SHIELD"] and int(c.delta) < 0: continue
+		if kinds.has("BREACH_HEAL") and String(c.what) == "VITAE": continue
+		var who := EffectPopRules.side(c, ctrl.last_intent, ctrl.firing)
+		_pop(EffectPopRules.words(c), String(c.what), who, _pop_anchor(c, who))
+
+## Where a pop starts (global): a Corporation pop from the key that fired; otherwise the readout it changed.
+## It starts at the source's top edge, so the key or readout stays readable as the pop rises away.
+func _pop_anchor(c: Dictionary, who: String) -> Vector2:
+	if who == "corp" and not ctrl.firing.is_empty():
+		var key := _key_node(ctrl.firing.ref, int(ctrl.firing.sub))
+		if key: return _top_of(key)
+	var at: Control = null
+	match String(c.what):
+		"TRACE": at = trace_gauge
+		"PULP", "VITAE": at = meters.VITAE
+		"SHIELD": at = meters.SHIELD
+		"CORTEX": at = cortex_now
+		"CRED": at = ledger
+		"ICE_STR":
+			for p in lane.panels():
+				if is_same(p.ice_ref, c.get("ref")): at = p.str_badge
+		"PICK_STR": at = rig_bay.screen if rig_bay else null
+	return _top_of(at) if at else get_viewport_rect().size / 2.0
+
+func _top_of(c: Control) -> Vector2:
+	var r := c.get_global_rect()
+	return Vector2(r.get_center().x, r.position.y)
+
+func _key_node(ice_ref: Dictionary, sub: int) -> Control:
+	for p in lane.panels():
+		if is_same(p.ice_ref, ice_ref): return p.find_child("Key_S%d" % (sub + 1), true, false)
+	return null
+
+## Start one pop at a global point. node_name: a fixed name a test can find (else EffectPop_<what>).
+func _pop(words: String, what: String, who: String, at: Vector2, node_name := "") -> EffectPop:
+	if pop_layer == null: return null
+	var cfg: Dictionary = VasTokens.EFFECT_POP
+	var now_ms := Time.get_ticks_msec()
+	_pop_flashes = _pop_flashes.filter(func(ms): return now_ms - int(ms) < 1000)
+	var with_flash := _pop_flashes.size() < int(cfg.flashes_per_second)
+	if with_flash and not reduced_motion: _pop_flashes.append(now_ms)
+	var p := EffectPop.new()
+	if node_name != "": p.name = node_name
+	p.setup(words, what, who, reduced_motion, with_flash)
+	pop_layer.add_child(p)
+	var bounds := Rect2(Vector2.ZERO, REF)
+	var local := pop_layer.get_global_transform().affine_inverse() * at
+	p.place(local, bounds)
+	# Keep pops apart: step up while this one would land on a pop that is still showing.
+	for tries in 4:
+		var hit := false
+		for o in pop_layer.get_children():
+			if o != p and o is EffectPop and not o.is_queued_for_deletion() and (o as EffectPop).area().intersects(p.area()): hit = true
+		if not hit: break
+		local.y -= float(cfg.stack_gap)
+		p.place(local, bounds)
+	if not is_inside_tree(): p.set_process(false)
+	while pop_layer.get_child_count() > int(cfg.max_live):
+		var old := pop_layer.get_child(0)
+		pop_layer.remove_child(old); old.queue_free()
+	return p
 
 ## ARCH-V2-007b: PIXEL-TRACE-001 step from TRACE and strikes, with Build 12's transition (a short
 ## spike to coarser cells, then settle); instant under reduced motion.

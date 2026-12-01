@@ -139,6 +139,21 @@ UI-INSPECTOR-001 and ICE inspectors use T1–T5 as applicable; node classificati
 5. RESERVE EXTRACTED's gold completes as the CRED readout lands on its new value (the ledger's 0.9 s count-up and 0.45 s settle). If the flyout waits in the queue, a CRED count still in progress restarts with it; one that has already landed isn't replayed.
 6. RUSTLER TURN keeps the 76 px provisional scale, and PARTING SHOT is 85% of it (65 px).
 
+### Effect pops (UI-TYPO-003, PROPOSED 2026-12-01)
+
+**Status: PROPOSED, built for review, not approved.** Designer request (2026-12-01; full wording in Master Design UI-TYPO-003): quick 0.5–0.75 s typographic animations for effects such as TRACE, PULP, CORTEX, ICE strength, icebreaker strength and SHIELD, with rules for Corporation- and Rustler-generated effects, after the designer's *Event flyout titles* mockup; the text flashes into view, rises slowly from the source, then fades quickly. Values: `VasTokens.EFFECT_POP`; rules: `EffectPopRules`; animation: `EffectPop`.
+
+| Rule | Proposal |
+|---|---|
+| **What pops** | A real change to TRACE, VITAE (lost: **PULP −N**; gained: **VITAE +N**), SHIELD, CORTEX, CRED, an ICE's STR (**ICE STR ±N**) or an Icepick's STR (**ICEPICK STR ±N**). Nothing pops for a change that didn't happen (TRACE reduced to 0, a value that didn't move). BW keeps its existing break-cost pop. The GUARD hit and the BREACH heal keep their own words. |
+| **Who caused it (the halo)** | **Corporation** (vermilion halo): while an ICE subroutine resolves, in the Corporation Response or the PARTING SHOT, including a choice it asks for; and END TURN or turn-start changes that hurt the Rustler (Bloatware such as TRACER and MEMORY, ICE abilities). **Rustler** (cyan halo): the Rustler's own actions (cards, breaks, programs, CAPS, choices) and END TURN changes that help (extraction). CRED is always the Rustler's. Cyan and vermilion are §2a's Rustler-agency and corporate-authority roles. |
+| **What changed (the fill)** | TRACE amber, PULP rose, VITAE green, SHIELD ice blue, CORTEX violet, CRED gold, ICE STR orange, ICEPICK STR program green, BW amber; each ≥ 4.5:1 on its dark outline. |
+| **Where it starts** | A Corporation pop rises from the top edge of the subroutine key that fired. Any other pop rises from the top edge of the readout it changed: the TRACE gauge, the VITAE or SHIELD meter, the CORTEX readout, the CRED ledger, the ICE's STR badge, the program CRT. A pop that would land on one still showing steps up until clear. |
+| **Motion** | 0.65 s in all: flashes in (0.08 s: from 135% scale and a white-hot fill), rises slowly (38 px over its life), fades quickly (last 0.18 s). Heavy, forward-leaning condensed type (Barlow Condensed Bold, 38 px at reference), dark outline, tight halo and soft outer glow. |
+| **Limits** | No input; no filled area; ≤ 0.75 s over anything (inside UI-TYPO-001a). At most 8 at once. Reduced motion: no scale, rise or white flash, a plain fade in place over the same 0.65 s. No hazardous flashing: at most 3 white-hot flashes in any second; others appear without it. Presentation only: pops read what the screen already shows and never change rules. |
+
+Captures: `docs/visual/fixtures/ui-typo-003/`. *Open for the designer:* the side rule for END TURN and turn-start changes; pops for the Rustler's effects rising from the readout they changed rather than the card played (the card has left the hand); the sizes, colours and timing (all playtest targets).
+
 **Encounter screen additions (2026-11-29; decision records in Master Design):**
 - **CORTEX readout (CORTEX-UI-001):** a violet-framed readout just right of the meter rack, level with VITAE: brain glyph and the CORTEX counter count, always shown; hover explains the −DRAW. When the next response can deal CORTEX, a dashed-frame "+N" beside incoming PULP (like MEMORY's SHIELD forecast beside SHIELD).
 - **RECHARGING (RECHARGE-001):** while an ICE recharges during a Corporation Response, a "RECHARGING" plate shows over its portrait, above the status strip, clear of keys and plates. No countdown and no warning beforehand.

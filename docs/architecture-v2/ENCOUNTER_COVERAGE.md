@@ -60,6 +60,7 @@ Every element the Build 12 encounter shows, and where it lives on the V2 encount
 | R03 | PARTING SHOT after BREACH (PT11-UI 1) | PULP INCOMING row | `MeterPULP` | BUILT | — | PULP meter reads PARTING SHOT after BREACH; END TURN hover states it; rail drops DEADLOCKs. |
 | R04 | Encounter log | log_text | `RailLog` | BUILT | — | Hover the rail for the latest lines; click pins the full log; Esc closes (ARCH-V2-006i). |
 | R05 | Phase flyouts | none | `EventFlyout` | BUILT | — |  |
+| R07 | Effect pops (UI-TYPO-003, PROPOSED) | `_rise` labels (I11, HEARTH-001) | `EffectPop`, `EffectPopRules` | BUILT | Designer review | TRACE, PULP, VITAE, SHIELD, CORTEX, CRED, ICE STR, ICEPICK STR; halo by who caused it. |
 | R06 | Event flyouts from Game.events (EV-xx) | toasts, punch arrival | `EventFlyout` | BUILT | — | RUSTLER TURN, CORP COUNTERMEASURE, DEADLOCK BREACHED, LOCKDOWN, MASK OFF, PARTING SHOT, RESERVE EXTRACTED, each with its UI-TYPO-002 treatment (1.15–1.7 s targets, UI Bible §2b); queued, max 3. LETHAL is a lens on the affected ICE, not a flyout. Wording APPROVED. |
 
 ## Rig

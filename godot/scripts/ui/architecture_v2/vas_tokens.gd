@@ -237,3 +237,30 @@ const ENCOUNTER_REVEAL := {
 }
 ## Settled type sizes at 1080 px tall; each is shrunk further if a line would not fit the width.
 const REVEAL_PX := {"warning": 170, "activation": 104, "activated": 132, "identity": 150, "fit": 0.86}
+
+# UI-TYPO-003 (PROPOSED, designer request 2026-12-01; specification UI Bible §2b "Effect pops"): short
+# typographic pops for resource and strength changes, styled after the designer's "Event flyout titles"
+# mockup. Every number is an initial playtest target, tuned here and nowhere else.
+# A pop flashes into view (scale-in and a white-hot fill), rises slowly from its source, then fades quickly.
+# Fill (ink) says WHAT changed; the outer halo says WHO caused it: cyan for the Rustler, vermilion for the
+# Corporation (UI Bible §2a semantic roles). A dark outline under the fill keeps contrast above 4.5:1.
+const EFFECT_POP := {
+	"seconds": 0.65,       # whole life (designer: 0.5 to 0.75 s)
+	"flash": 0.08,         # flash-in: scale and white-hot fill settle
+	"fade": 0.18,          # quick fade at the end
+	"rise": 38.0,          # slow rise over the whole life, reference px
+	"scale_from": 1.35,    # flash-in scale
+	"px": 38, "skew": 0.22, "font": FONT_PLAQUE,
+	"outline": 6, "halo": 12, "halo_alpha": 0.85,   # tight halo
+	"glow": 26, "glow_alpha": 0.30,                 # soft outer glow (the mockup's neon)
+	"dark": Color("#0A0807"),
+	"stack_gap": 34.0,     # a pop that would land on one still showing steps up by this much (at most 4 times)
+	"max_live": 8,         # oldest go first beyond this
+	"flashes_per_second": 3,   # no hazardous flashing: beyond this a pop appears without the white-hot flash
+	"side_halo": {"corp": Color("#FF5A2E"), "rustler": Color("#29E3E8")},
+	"ink": {
+		"TRACE": Color("#FFC560"), "PULP": Color("#FF8FB0"), "VITAE": Color("#B8FFB0"),
+		"SHIELD": Color("#BFE2FF"), "CORTEX": Color("#D9C2FF"), "CRED": Color("#FFE89A"),
+		"ICE_STR": Color("#FFC98A"), "PICK_STR": Color("#B9FFD2"), "BW": Color("#FFD27A"),
+	},
+}

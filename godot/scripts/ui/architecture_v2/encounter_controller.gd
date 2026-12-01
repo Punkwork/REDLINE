@@ -21,6 +21,9 @@ var fired: Array = []
 var tumbled_in: Array = []
 ## Count of mutating Game calls this controller has made (tests assert one per intent).
 var game_calls := 0
+## UI-TYPO-003: the request that made the last Game call (e.g. "request_play", "step_response"). Presentation
+## only: the effect pops use it to tell the Rustler's changes from the Corporation's.
+var last_intent := ""
 
 var _enc_ref: Dictionary = {}
 var _phase := ""
@@ -69,7 +72,7 @@ func request_break(ice_ref: Dictionary, sub: int, pick_uid: int = -1) -> bool:
 	var i := ice_index(ice_ref)
 	if i < 0 or sub < 0 or sub >= ice_ref.broken.size(): return false
 	if game.phase == "CHOICE" and game.pending.get("kind") == "card_break":
-		game_calls += 1
+		_call("request_break")
 		game.choose_sub(i, sub)
 		_after()
 		return true
@@ -82,7 +85,7 @@ func request_break(ice_ref: Dictionary, sub: int, pick_uid: int = -1) -> bool:
 			active_program = uid
 	var before: int = int(ice_ref.break_progress[sub])
 	var bw_before := game.bw
-	game_calls += 1
+	_call("request_break")
 	var ok := game.break_sub(i, sub, uid)
 	if ok and int(ice_ref.break_progress[sub]) > before:
 		break_resolved.emit(ice_ref, sub, bw_before - game.bw)
@@ -97,14 +100,14 @@ func request_play(uid: int, ice_ref: Variant = null, mode: String = "") -> bool:
 		target = ice_index(ice_ref)
 		if target < 0: return false
 	if game.phase != "PLAYER": return false
-	game_calls += 1
+	_call("request_play")
 	var ok := game.play_card(uid, target, mode)
 	_after()
 	return ok
 
 func request_choice(uid: int) -> bool:
 	if game.phase != "CHOICE" and game.phase != "READY_RIG": return false
-	game_calls += 1
+	_call("request_choice")
 	if game.phase == "READY_RIG": game.choose_ready_rig(uid)
 	else: game.choose(uid)
 	_after()
@@ -113,21 +116,21 @@ func request_choice(uid: int) -> bool:
 ## Choice-overlay secondary intents (C15): READY RIG skip, SCAN finish, CULL strain/finish.
 func request_skip_ready_rig() -> bool:
 	if game.phase != "READY_RIG": return false
-	game_calls += 1
+	_call("request_skip_ready_rig")
 	game.skip_ready_rig()
 	_after()
 	return true
 
 func request_finish_scan() -> bool:
 	if game.phase != "CHOICE" or game.pending.get("kind") != "scan": return false
-	game_calls += 1
+	_call("request_finish_scan")
 	game.finish_scan()
 	_after()
 	return true
 
 func request_cull(strain: String = "") -> bool:
 	if game.phase != "CHOICE" or game.pending.get("kind") != "cull": return false
-	game_calls += 1
+	_call("request_cull")
 	game.cull_strain(strain)
 	_after()
 	return true
@@ -136,7 +139,7 @@ func request_cull(strain: String = "") -> bool:
 
 func request_boost(uid: int) -> bool:
 	if game.phase != "PLAYER" or not game.can_boost(uid).get("ok", false): return false
-	game_calls += 1
+	_call("request_boost")
 	var ok := game.boost_pick(uid)
 	if ok: active_program = uid
 	_after()
@@ -144,7 +147,7 @@ func request_boost(uid: int) -> bool:
 
 func request_uninstall_cache(uid: int) -> bool:
 	if not game.can_uninstall_cache(uid).get("ok", false): return false
-	game_calls += 1
+	_call("request_uninstall_cache")
 	var ok := game.uninstall_cache(uid)
 	_after()
 	return ok
@@ -152,7 +155,7 @@ func request_uninstall_cache(uid: int) -> bool:
 ## SKELETON-KEY-001: SKELETON KEY's paid break (one Game call), and finishing its "up to" breaks early.
 func request_skeleton(uid: int) -> bool:
 	if not game.can_skeleton(uid).get("ok", false): return false
-	game_calls += 1
+	_call("request_skeleton")
 	var ok := game.use_skeleton(uid)
 	if active_program == uid: active_program = -1
 	_after()
@@ -160,14 +163,14 @@ func request_skeleton(uid: int) -> bool:
 
 func request_finish_break() -> bool:
 	if game.phase != "CHOICE" or not game.pending.get("optional", false): return false
-	game_calls += 1
+	_call("request_finish_break")
 	var ok := game.finish_card_break()
 	_after()
 	return ok
 
 func request_unload(uid: int) -> bool:
 	if game.phase != "PLAYER" or game._installed_entry(uid).is_empty(): return false
-	game_calls += 1
+	_call("request_unload")
 	game.unload(uid)
 	if active_program == uid: active_program = -1
 	_after()
@@ -182,7 +185,7 @@ func request_use_cap(uid: int, ice_ref: Variant = null) -> bool:
 		target = ice_index(ice_ref)
 		if target < 0: return false
 	if game.phase != "PLAYER": return false
-	game_calls += 1
+	_call("request_use_cap")
 	var ok := game.use_cap(uid, target)
 	_after()
 	return ok
@@ -190,14 +193,14 @@ func request_use_cap(uid: int, ice_ref: Variant = null) -> bool:
 ## ARCH-V2-008b / RUN-001: the player ends the run (only between plays on their own turn or a choice).
 func end_run() -> bool:
 	if not (game.phase in ["PLAYER", "CHOICE", "READY_RIG"]): return false
-	game_calls += 1
+	_call("end_run")
 	game.abandon()
 	_after()
 	return true
 
 func end_turn() -> bool:
 	if game.phase != "PLAYER" or not is_current(): return false
-	game_calls += 1
+	_call("end_turn")
 	game.end_turn()
 	firing = {}; fired = []
 	_after()
@@ -207,7 +210,7 @@ func end_turn() -> bool:
 func request_choose_ice(ice_ref: Dictionary) -> bool:
 	var i := ice_index(ice_ref)
 	if i < 0 or game.phase != "CHOICE" or game.pending.get("kind", "") != "patient_zero": return false
-	game_calls += 1
+	_call("request_choose_ice")
 	game.choose_ice(i)
 	_after()
 	return true
@@ -228,7 +231,7 @@ func step_response() -> Dictionary:
 	if not response_pending(): return {}
 	var st: Dictionary = game.response_queue[0]
 	firing = {"ref": st.ref, "sub": st.sub}
-	game_calls += 1
+	_call("step_response")
 	var done := game.response_step()
 	fired.append(firing.duplicate())
 	_after()
@@ -241,7 +244,7 @@ func finish_response() -> bool:
 	for i in game.enc.ice.size():
 		if IceDB.is_tumbler(game.enc.ice[i].id):
 			_tumbler_before.append([game.enc.ice[i], game.active_subs(i).duplicate()])
-	game_calls += 1
+	_call("finish_response")
 	game.response_finish()
 	firing = {}; fired = []
 	tumbled_in = []
@@ -262,6 +265,10 @@ func tumbled_subs(ice_ref: Dictionary) -> Array:
 
 func is_firing(ice_ref: Dictionary, sub: int) -> bool:
 	return not firing.is_empty() and is_same(firing.ref, ice_ref) and firing.sub == sub
+
+func _call(intent: String) -> void:
+	game_calls += 1
+	last_intent = intent
 
 func _after() -> void:
 	if game.phase != _phase:
