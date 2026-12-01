@@ -128,6 +128,7 @@ func new_run(who: String = "GENERALIST") -> void:
 	compiled_owner = {}
 	compiled_target = {}
 	rustler = who
+	puzzle_stage = 0   # ICE-PUZZLE-001
 	punch_cards.clear()
 	run_deck.clear()
 	log.clear()
@@ -165,6 +166,12 @@ var map_rows: Array = IceDB.MAP
 var payload_options: Array = []   # HEARTH-001: the Central Node's Ghostware payload offer (1 of 3)
 var easter_egg_gift := ""   # EASTER-EGG-001: the Ghostware waiting in the EASTER EGG Node
 var map_seed := -1   # which generated map (index into godot/data/maps/map003_v5.json), -1 = slice
+## ICE-PUZZLE-001 / EXP-X014 (designer 2026-12-01, "on the generated map"): EXPERIMENTAL. The first three ordinary Tier 1
+## ICE Nodes entered on a generated map (rows 2–8, after the Opening Node) play Puzzle 01A, 01B and 01C in that order.
+## Assigned on entry, so the order holds on every route; a Node shows its type only until visited (MAP-003a), so the map
+## gives nothing away. Off = the map plays exactly as before. puzzle_stage = how many have been placed this run.
+const PUZZLES_ON_MAP := true
+var puzzle_stage := 0
 const MAP_DATA := "res://data/maps/map003_v5.json"
 
 ## MAP-003f (validated V5 generator, exported by tools/map/export_maps.py): the 16-row HALCYON map.
@@ -305,7 +312,42 @@ func enter_node(index: int) -> void:
 		_event("EV-28")
 		_say("SAFEHOUSE. Choose: heal %d VITAE, or a PATCHWORK upgrade (not in this slice)." % SAFEHOUSE_HEAL)
 		return
+	_puzzle_node(r)
 	_start_ice_node()
+
+## ICE-PUZZLE-001: on a generated map, turn this ordinary Tier 1 ICE Node into the next Puzzle 01 stage (see PUZZLES_ON_MAP).
+## Row index r is 0-based (row 1 = the Opening Node, untouched); row 9 (index 8) onward, the Mini-Boss and the boss never change.
+func _puzzle_node(r: int) -> void:
+	if not PUZZLES_ON_MAP or map_seed < 0 or puzzle_stage >= IceDB.PUZZLE_01.size(): return
+	if node.kind != "ICE" or r < 1 or r > 7 or node.get("miniboss", false) or node.get("central", false): return
+	if node.has("puzzle"): return
+	_apply_puzzle(node, puzzle_stage)
+	puzzle_stage += 1
+	_event("PUZZLE_NODE", {"puzzle": node.puzzle, "stage": puzzle_stage})
+
+static func _apply_puzzle(n: Dictionary, stage: int) -> void:
+	var p: Dictionary = IceDB.PUZZLE_01[stage]
+	n.name = String(p.name)
+	n.layers = [{"ice": (p.ice as Array).duplicate(), "reserve": int(p.reserve)}]
+	n["puzzle"] = String(p.id)
+	n["experimental"] = true
+	n["tier"] = "T1"
+
+## ICE-PUZZLE-001 controlled access (repeatable, for tests and fixtures): a map of just the given Puzzle 01 stages in
+## order (0 = 01A, 1 = 01B, 2 = 01C), one Node per row, through the ordinary map and encounter flow. [0, 1, 2] is the
+## sequential run (VITAE, SHIELD, TRACE and CRED carry over; no card or CAP rewards); [k] is one stage on its own.
+## Clearing the last row ends in SLICE_DONE, as the slice map does.
+func use_puzzle_map(stages: Array = [0, 1, 2]) -> void:
+	var rows := []
+	for k in stages.size():
+		var n := {"id": "PZ%d" % k, "kind": "ICE", "name": "", "layers": [], "next": [] if k == stages.size() - 1 else [0]}
+		_apply_puzzle(n, int(stages[k]))
+		rows.append([n])
+	map_rows = rows
+	map_seed = -1
+	row = -1
+	available = [0]
+	revealed.clear()
 
 func leave_room() -> void:
 	if phase != "NODE_ROOM": return
@@ -427,6 +469,7 @@ func _start_encounter() -> void:
 	for id in L.ice:
 		enc.ice.append(_new_ice(id))
 	_link_guards()
+	_link_amplifiers()
 	# GHOST-BUILD-001: FIRST CONTACT, the first ICE you meet in each Node (layer 1's leftmost) gets −2 STR.
 	if layer == 0 and not enc.ice.is_empty() and ghostware.has("FIRST_CONTACT"):
 		enc.ice[0].str_mod -= 2
@@ -469,6 +512,50 @@ func _link_guards() -> void:
 						if not ice.has("guard"): ice["guard"] = {}
 						ice.guard[gs] = target
 						break
+
+## AMPLIFY-001 (designer 2026-12-01; ICE-PUZZLE-001 fixture interpretations confirmed 2026-12-01): bind each AMPLIFY key
+## to the FORTRESS it names (by reference, like GUARD). ice.amplify = {AMPLIFY key index: target ICE}. Only an adjacent
+## FORTRESS qualifies; one explicit target per key. Several adjacent FORTRESSES, TUMBLER rotation and several sources on
+## one ICE remain open AMPLIFY-001 questions: the puzzle fixtures avoid them (2 of 2 slots, one source, one target).
+func _link_amplifiers() -> void:
+	for k in enc.ice.size():
+		var ice: Dictionary = enc.ice[k]
+		var d := ice_definition(ice)
+		for s in d.subs.size():
+			for e in d.subs[s]:
+				if e.k != "AMPLIFY": continue
+				for j in [k - 1, k + 1]:
+					if j < 0 or j >= enc.ice.size(): continue
+					var target: Dictionary = enc.ice[j]
+					if target.id == String(e.link) and ice_definition(target).type == "FORTRESS":
+						if not ice.has("amplify"): ice["amplify"] = {}
+						ice.amplify[s] = target
+						break
+				if not ice.get("amplify", {}).has(s):
+					push_warning("AMPLIFY on %s: no adjacent FORTRESS %s" % [ice.id, String(e.link)])
+
+## AMPLIFY-001: the STR `target` gains from unbroken AMPLIFY keys linked to it. Continuous: applied once while the key is
+## unbroken (RECHARGE stops firing only), gone the moment the key breaks; never accumulates per response.
+func amplify_bonus(target: Dictionary) -> int:
+	var total := 0
+	if enc.is_empty(): return 0
+	for g in enc.ice:
+		for s in g.get("amplify", {}):
+			if is_same(g.amplify[s], target) and not g.broken[s]:
+				for e in ice_definition(g).subs[s]:
+					if e.k == "AMPLIFY": total += int(e.v)
+	return total
+
+## The AMPLIFY keys boosting `target`, as [{ice, sub, v}] (unbroken only), for the inspector and the forecast.
+func amplifiers_of(target: Dictionary) -> Array:
+	var out := []
+	if enc.is_empty(): return out
+	for g in enc.ice:
+		for s in g.get("amplify", {}):
+			if is_same(g.amplify[s], target) and not g.broken[s]:
+				for e in ice_definition(g).subs[s]:
+					if e.k == "AMPLIFY": out.append({"ice": g, "sub": int(s), "v": int(e.v)})
+	return out
 
 ## The GUARD key protecting key s of `target`, as {ice, sub, e}, or {} when none.
 func guard_for(target: Dictionary, s: int) -> Dictionary:
@@ -1650,6 +1737,7 @@ func _apply_effect(e: Dictionary) -> void:
 				add_trace(calls, true)
 		"BW_DRAIN": enc.bw_drain += e.v
 		"GUARD": pass   # HEARTH-001 / GUARD-001: never fires on its own (only a break of its linked key, _guard_check)
+		"AMPLIFY": pass   # AMPLIFY-001: continuous (amplify_bonus); not a Corporation Response effect
 		# SUB-001 (core loop): new subroutine effects
 		"HARDEN":
 			if not acting_ice.is_empty():
@@ -1785,7 +1873,7 @@ func _strength_floor(ice: Dictionary) -> int:
 
 func _raw_strength(i: int) -> int:
 	var ice: Dictionary = enc.ice[i]
-	var value: int = ice_definition(ice).str + ice.str_mod + ice.get("harden", 0)
+	var value: int = ice_definition(ice).str + ice.str_mod + ice.get("harden", 0) + amplify_bonus(ice)   # AMPLIFY-001
 	return value
 
 func ice_str(i: int) -> int:
@@ -1961,6 +2049,14 @@ func _do_break(i: int, s: int) -> bool:
 	_sync_strengths()
 	enc.breaks_turn += 1
 	var d := ice_definition(ice)
+	# AMPLIFY-001: breaking AMPLIFY removes its bonus at once (amplify_bonus reads the broken flag); report the drop.
+	if ice.broken[s] and ice.get("amplify", {}).has(s):
+		var amp_target: Dictionary = ice.amplify[s]
+		var amp_v := 0
+		for e in d.subs[s]:
+			if e.k == "AMPLIFY": amp_v += int(e.v)
+		_say("AMPLIFY broken: %s loses %d STR." % [ice_definition(amp_target).name, amp_v])
+		_event("AMPLIFY_OFF", {"ice": ice.id, "sub": s, "target": amp_target.id, "v": amp_v, "str": ice_str(enc.ice.find(amp_target))})
 	if _has_deadlock(d.subs[s]) and ice.broken[s]:
 		if not enc.has("salvage_used"): enc["salvage_used"] = {}
 		for card in rack:
@@ -2035,9 +2131,10 @@ func deadlock_count() -> Vector2i:
 				done += deadlock_steps(d.subs[s]) if ice.broken[s] else int(ice.break_progress[s])
 	return Vector2i(done, total)
 
-## HEARTH-001: a key that never fires on its own (GUARD): left out of responses and PARTING SHOTS.
+## HEARTH-001: a key that never fires on its own (GUARD; AMPLIFY-001: AMPLIFY is continuous): left out of responses and
+## PARTING SHOTS.
 static func _inert(effects: Array) -> bool:
-	return not effects.is_empty() and effects.all(func(e): return e.k == "GUARD")
+	return not effects.is_empty() and effects.all(func(e): return e.k in ["GUARD", "AMPLIFY"])
 
 static func _has_deadlock(effects: Array) -> bool:
 	for e in effects:
@@ -2106,6 +2203,13 @@ func _finish_node(full: bool) -> void:
 	reward_note = ""
 	reward_cap = ""
 	reward_ghostware = ""
+	if node.has("puzzle"):
+		# ICE-PUZZLE-001 (designer 2026-12-01): experimental puzzle Nodes give no card or CAP reward; only the state carries.
+		_say("%s complete (experimental): no card or CAP reward." % String(node.name))
+		_event("PUZZLE_DONE", {"puzzle": node.puzzle, "vitae": vitae, "shield": shield, "trace": trace, "cred": cred})
+		_end_ice_node()
+		_complete_map_step()
+		return
 	if node.get("miniboss", false):
 		_miniboss_rewards()   # MEMORY-LANE-001: the mini-boss package (its CAP is this Node's completion CAP)
 	else:

@@ -798,6 +798,15 @@ func _handle_events() -> void:
 			_rise("GUARD  −%d" % int(e.get("vitae_lost", 0)) if int(e.get("vitae_lost", 0)) > 0 else "GUARD  SHIELD −%d" % int(e.get("shield_lost", 0)),
 				_key_center(ref, int(e.sub)), Color("#FF6A4A"), "GuardFeedback")
 			if not reduced_motion: _flash(0.30)
+		# AMPLIFY-001 (ICE-PUZZLE-001): breaking AMPLIFY rises "STR −X" from the boosted FORTRESS's STR medallion, in steel
+		# (the same numeric rise as GUARD; no new visual language); the medallion itself updates on refresh.
+		if t == "AMPLIFY_OFF":
+			var at := get_viewport_rect().size / 2.0
+			for x in game.enc.get("ice", []):
+				if x.id == String(e.target):
+					var tp = lane.panel_for(x)
+					if tp and tp.str_badge: at = tp.str_badge.get_global_rect().get_center() + Vector2(0, 96)   # starts below the badge and stays clear of the number
+			_rise("STR −%d" % int(e.get("v", 0)), at, Color("#B9C7D6"), "AmplifyFeedback")
 		if t == "BREACH_HEAL" and int(e.get("amount", 0)) > 0:
 			_rise("+%d VITAE" % int(e.amount), (meters.VITAE as Control).get_global_rect().get_center(), Color("#7FE08A"), "HealFeedback")
 	_on_events(last_events)

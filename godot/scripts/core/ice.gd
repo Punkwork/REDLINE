@@ -93,7 +93,31 @@ const DEFS := {
 	# (CHAIN-PARK-001); not on any map until redesigned. ICE data moves to a canonical record in CSA-07.
 	"PATTERN_ANALYSIS": {"name": "PATTERN ANALYSIS", "status": "experimental", "type": "VOID", "str": 4, "tier": "T2", "recharge": 5, "ability": "CHAIN_PULP", "subs": [[{"k": "PULP", "v": 3}], [{"k": "DEADLOCK"}]]},
 	"RECURRING_DREAM": {"name": "RECURRING DREAM", "type": "TUMBLER", "str": 4, "tier": "T2", "recharge": 4, "slots": 2, "ability": "REBOOT_FORGET", "subs": [[{"k": "FORGET", "v": 1}], [{"k": "TRACE", "v": 2}], [{"k": "DEADLOCK"}]]},
+	# ICE-PUZZLE-001 / EXP-X014 (designer 2026-12-01): EXPERIMENTAL test-formation fixtures, not live ICE definitions. The
+	# formations (STR, subroutine order, links) are the Experimentation Bible's EXP-S058–060; do not tune here without
+	# designer review. Fixture values confirmed by the designer 2026-12-01: TUMBLER supports show both keys (2 of 2 slots),
+	# recharge FORTRESS 3, 01B AMPLIFY support 2, 01C GUARD support 3 / AMPLIFY support 2. Names are placeholders.
+	# AMPLIFY "link" names the FORTRESS it boosts; GUARD "link"/"link_sub" the ICE and printed key it protects (S1 = 0).
+	"PZ01_FORTRESS": {"name": "PUZZLE FORTRESS", "status": "experimental", "puzzle": "ICE-PUZZLE-001", "type": "FORTRESS", "str": 4, "tier": "T1", "recharge": 3,
+		"subs": [[{"k": "PULP", "v": 0, "pulp_mode": "STR"}], [{"k": "DEADLOCK"}]]},
+	"PZ01B_AMPLIFIER": {"name": "PUZZLE AMPLIFIER", "status": "experimental", "puzzle": "ICE-PUZZLE-001", "type": "TUMBLER", "str": 3, "tier": "T1", "recharge": 2, "slots": 2,
+		"subs": [[{"k": "AMPLIFY", "v": 2, "link": "PZ01_FORTRESS"}], [{"k": "DEADLOCK"}]]},
+	"PZ01C_GUARD": {"name": "PUZZLE GUARD", "status": "experimental", "puzzle": "ICE-PUZZLE-001", "type": "TUMBLER", "str": 3, "tier": "T1", "recharge": 3, "slots": 2,
+		"subs": [[{"k": "GUARD", "v": 3, "link": "PZ01C_AMPLIFIER", "link_sub": 0}], [{"k": "DEADLOCK"}]]},
+	"PZ01C_AMPLIFIER": {"name": "PUZZLE AMPLIFIER", "status": "experimental", "puzzle": "ICE-PUZZLE-001", "type": "TUMBLER", "str": 3, "tier": "T1", "recharge": 2, "slots": 2,
+		"subs": [[{"k": "AMPLIFY", "v": 2, "link": "PZ01C_FORTRESS"}], [{"k": "DEADLOCK"}]]},
+	"PZ01C_FORTRESS": {"name": "PUZZLE FORTRESS", "status": "experimental", "puzzle": "ICE-PUZZLE-001", "type": "FORTRESS", "str": 6, "tier": "T1", "recharge": 3,
+		"subs": [[{"k": "PULP", "v": 0, "pulp_mode": "STR"}], [{"k": "DEADLOCK"}]]},
 }
+
+## ICE-PUZZLE-001 / EXP-X014: the three Puzzle 01 test formations, easy → intermediate → hard (left to right, main rightmost).
+## Fixed CRED reserve 15 each (designer 2026-12-01; not rolled). EXPERIMENTAL: a cleared puzzle Node gives no card or CAP
+## reward, so a sequential run carries only VITAE, SHIELD, TRACE and CRED. Placement: Game._puzzle_node.
+const PUZZLE_01 := [
+	{"id": "EXP-S058", "name": "PUZZLE 01A", "ice": ["PZ01_FORTRESS"], "reserve": 15},
+	{"id": "EXP-S059", "name": "PUZZLE 01B", "ice": ["PZ01B_AMPLIFIER", "PZ01_FORTRESS"], "reserve": 15},
+	{"id": "EXP-S060", "name": "PUZZLE 01C", "ice": ["PZ01C_GUARD", "PZ01C_AMPLIFIER", "PZ01C_FORTRESS"], "reserve": 15},
+]
 
 ## The slice's HALCYON route: 4 rows. Each node: kind, layers (each layer = list of ICE ids left→right + reserve).
 const MAP := [

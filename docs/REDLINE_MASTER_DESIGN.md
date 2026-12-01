@@ -4374,3 +4374,14 @@ Designer endorsed Puzzle 01 easy/intermediate/hard and requested recording in th
 ## ASSET-PIPELINE-001 / AUDIO-PLAYTEST-001 — Binary transfers and Reverend Hammer (2026-12-01)
 
 The designer directed a repeatable binary transfer procedure for artwork, music and sound effects on `architecture-v2`. The [operations procedure](operations/ASSET-PIPELINE-001.md) defines source checks, publishing and remote verification. Its first batch is [Reverend Hammer · Experimental Loop Pack V1](../godot/audio/SOURCES.md#reverend-hammer--experimental-loop-pack-v1), ten atmospheric loops delivered in runtime and master formats. AUDIO-PLAYTEST-001 retains experimental status pending listening tests.
+
+## ICE-PUZZLE-001a — Puzzle 01 implementation: hold release, placement and fixture answers (designer, 2026-12-01)
+
+**Designer confirmations in a Claude Code session, 2026-12-01:**
+- **Hold:** the CSA enforcement gate is cleared for this work and the ICE puzzle development suspension is lifted. This releases ICE-PUZZLE-001 only; CSA-ENFORCE-001's other acceptance work (A02 negative tests, required checks) stays open as recorded in HANDOFF.
+- **Placement: on the generated map.** On a generated HALCYON map, the first three ordinary Tier 1 ICE Nodes the Rustler enters (rows 2–8, after the Opening Node) become 01A, 01B and 01C, in that order. They're assigned on entry, so the order holds on every route. The Opening Node, row 9 (SENTRY and Tier 2), rows 10–16, MEMORY LANE, THE HEARTH and the map generator are unchanged. Repeatable access to one stage, or to the three in sequence, is a test entry point (`Game.use_puzzle_map`), not a menu.
+- **Carryover:** VITAE, SHIELD, TRACE and CRED carry over. A cleared puzzle Node gives **no card and no CAP reward**, so the canonical starter deck stays unchanged across the three stages. The Clean Node CRED bonus and extraction are unchanged.
+- **Fixture values (not in EXP-S058–060):** CRED reserve **15** per puzzle (fixed, not rolled). TUMBLER supports show **2 of 2** slots, so AMPLIFY, GUARD and DEADLOCK are always visible. RECHARGE: main FORTRESS every **3rd** response; 01B AMPLIFY support every **2nd**; 01C GUARD support every **3rd** and AMPLIFY support every **2nd**.
+- **AMPLIFY-001, for these fixtures only:** the target is the explicitly linked adjacent FORTRESS. The bonus holds through RECHARGE (recharge only stops firing). STR reduced below 0 while amplified isn't banked: breaking AMPLIFY then leaves STR at 0. WARY/LETHAL are measured against printed STR. Several adjacent FORTRESSES, TUMBLER rotation and several sources remain open AMPLIFY-001 questions.
+
+The formations themselves stay owned by the Experimentation Bible (EXP-S058–060). Experimental values; not production balance or new rules. Implementation, evidence and open findings: HANDOFF ICE-PUZZLE-001.

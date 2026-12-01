@@ -42,7 +42,7 @@ static func ice_model(game: Game, ctrl: EncounterController, i: int, biggest: in
 		"lethal": bool(ice.get("lethal", false)),
 		## RECHARGE-001: recharging this response (shown only while it happens; no countdown).
 		"recharging": bool(ice.get("recharging", false)),
-		"passive": String(d.get("ability_text", "")), "zeroed": bool(ice.get("zeroed", false)),
+		"passive": _passive_text(game, ice, d), "zeroed": bool(ice.get("zeroed", false)),
 		"keys": keys, "pool": pool, "hidden_pool": game.hidden_count(i) if tumbler else 0,
 		"broken": ice.broken.count(true), "subs": d.subs.size(),
 		"slots": int(d.get("slots", d.subs.size())) if tumbler else d.subs.size(),
@@ -51,6 +51,15 @@ static func ice_model(game: Game, ctrl: EncounterController, i: int, biggest: in
 		"art": String(d.get("art", ice.id)),
 		"signature": signature_model(game, d),
 	}
+
+## The passive chip's text: the ICE's ability, plus AMPLIFY-001's note on an amplified FORTRESS (source, key and bonus), so
+## the existing chip and inspector show where its extra STR comes from. Empty when there's neither.
+static func _passive_text(game: Game, ice: Dictionary, d: Dictionary) -> String:
+	var parts := []
+	if String(d.get("ability_text", "")) != "": parts.append(String(d.ability_text))
+	for a in game.amplifiers_of(ice):
+		parts.append("AMPLIFIED +%d STR by %s (S%d). Break that key to remove it at once." % [int(a.v), String(game.ice_definition(a.ice).name), int(a.sub) + 1])
+	return " ".join(parts)
 
 ## MEMORY-LANE-001: a signature attack (not a subroutine, no key) for the ICE panel's album lamps and the inspector.
 const SIGNATURE_TEXT := {"FOND_MEMORIES": "After every 2nd Corporation Response, 2 MEMORY cards are shuffled into your draw pile. MEMORY can't be played; each one in your hand at the end of your turn removes 2 SHIELD. FOND MEMORIES can't be broken or disabled."}
@@ -140,6 +149,14 @@ static func key_model(game: Game, ctrl: EncounterController, i: int, s: int, ord
 		rules = [{"kind": "GUARD", "text": ("GUARD %d: protects %s's key S%d. Breaking that key while this GUARD is active and unbroken costs PULP %d at once (SHIELD first). Break this key first to disarm it. It never fires on its own." % [int(source.v), tname, tsub + 1, hit]) if shown
 			else ("GUARD %d: protects a concealed key on %s. Breaking that key while this GUARD is active and unbroken costs PULP %d at once (SHIELD first). Break this key first to disarm it. It never fires on its own." % [int(source.v), tname, hit])}]
 		if not mini and shown and m.badge == "": m.badge = "link"
+	# AMPLIFY-001: the AMPLIFY key names the FORTRESS it boosts; both show the existing link badge (the FORTRESS through its
+	# STR badge's +X and its AMPLIFIED note).
+	for source in d.subs[s]:
+		if source.k != "AMPLIFY": continue
+		var amp_t: Dictionary = ice.get("amplify", {}).get(s, {})
+		var amp_name := String(game.ice_definition(amp_t).name) if not amp_t.is_empty() else "an adjacent FORTRESS"
+		rules = [{"kind": "AMPLIFY", "text": "AMPLIFY +%d: while this key is unbroken, %s has +%d STR. Breaking it removes the bonus at once. It never fires on its own." % [int(source.v), amp_name, int(source.v)]}]
+		if not mini and not ice.broken[s] and m.badge == "": m.badge = "link"
 	var gd := game.guard_for(ice, s)
 	if not gd.is_empty() and (ice.seen[s] or ice.broken[s]):
 		var ghit := int(game.effect_value(gd.ice, {"k": "PULP", "v": int(gd.e.v)}).v)
@@ -239,6 +256,7 @@ static func effect_word(e: Dictionary) -> String:
 			return w
 		"HARDEN": return "HARDEN +%d STR" % e.v
 		"GUARD": return "GUARD %d" % e.v
+		"AMPLIFY": return "AMPLIFY +%d STR" % e.v
 		"RETALIATE": return "RETALIATE %d · PULP %d" % [e.v, int(e.get("dmg", 0))]
 		_: return "%s %d" % [e.k, e.get("v", 0)]
 

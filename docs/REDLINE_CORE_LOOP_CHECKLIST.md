@@ -93,3 +93,14 @@ Rustler played: Generalist / ECHO / RIOT (circle one per run).
 - [ ] STR, charge, DEADLOCK and program-choice PULP behave as printed.
 - [ ] Threshold TRACE fires its rider above 20 and resolves before a 40 TRACE rollover.
 - [ ] Spoofable TRACE offers the full reduced cost and skips its rider when paid.
+
+## ICE PUZZLE 01: Strength as a weapon (ICE-PUZZLE-001, experimental; next build) (1–5, 5 = strongly yes)
+On the map, the first three ordinary ICE Nodes after the Opening Node are PUZZLE 01A, 01B and 01C, in that order. They give no card or CAP reward. Rustler played: Generalist / ECHO / RIOT (circle one per run).
+1. 01A (one FORTRESS): I noticed its PULP equals its current STR, and that weakening it lowered the hit.
+2. 01B (AMPLIFIER + FORTRESS): I could tell which ICE the AMPLIFY key boosts without reading long text (link badge, the +2 on the STR medallion, hovering the FORTRESS's chip).
+3. 01B: breaking AMPLIFY first felt useful, but not like the only way through. What did you break first? ______
+4. 01C (GUARD + AMPLIFIER + FORTRESS): I could tell which key GUARD protects before I broke anything.
+5. 01C: did you break GUARD first, take the GUARD hit to remove AMPLIFY early, or go straight for the FORTRESS? Why? ______
+6. Each stage taught something new rather than just hitting harder.
+7. Did you see all three? If your route met only two puzzles, note the map: ______
+8. Anything confusing, hard to read, or a single obvious solution: one line each.

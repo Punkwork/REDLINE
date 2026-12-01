@@ -108,6 +108,8 @@ jobs:
           "$GODOT" --headless --path godot --script res://tests/test_spec_rules_20261129.gd 2>&1 | tee -a /tmp/rules.log
           # HEARTH-001: THE HEARTH, HALCYON's Central Node (GUARD, BREACH heal, victory CRED, payload).
           "$GODOT" --headless --path godot --script res://tests/test_spec_hearth.gd 2>&1 | tee -a /tmp/rules.log
+          # ICE-PUZZLE-001 / EXP-X014: Puzzle 01 fixtures (AMPLIFY-001, GUARD, strength-dependent PULP, map placement).
+          "$GODOT" --headless --path godot --script res://tests/test_spec_puzzle_01.gd 2>&1 | tee -a /tmp/rules.log
           # TRACE-002 / CAPS-002: TRACER overload (no strikes), DEAD CODE / PERSISTENT, the twelve CAPS, weighted CAP rewards.
           "$GODOT" --headless --path godot --script res://tests/test_spec_trace_caps.gd 2>&1 | tee -a /tmp/rules.log
           if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed' /tmp/import.log /tmp/rules.log; then exit 1; fi
@@ -143,7 +145,8 @@ jobs:
           # UPLINK-SPEC-001 / MAP-003f: the Uplink room and the map board. SIGNAL-002: the Signal barcodes.
           # HALCYON-REVEAL-001: every stage of both reveals, full and reduced motion.
           # HEARTH-001: THE HEARTH's opening board, GUARD link, BREACH heal and payout.
-          for script in shot_uplink_room shot_node_map shot_signal_barcodes shot_memory_lane shot_halcyon_reveal shot_hearth; do
+          # ICE-PUZZLE-001: Puzzle 01's AMPLIFY and GUARD links, STR changes and feedback.
+          for script in shot_uplink_room shot_node_map shot_signal_barcodes shot_memory_lane shot_halcyon_reveal shot_hearth shot_puzzle_01; do
             xvfb-run -a -s '-screen 0 2600x1500x24' timeout 180 \
               "Godot_v${GODOT_VERSION}-stable_linux.x86_64" --audio-driver Dummy \
               --rendering-driver opengl3 --path godot --script "res://tests/${script}.gd" \
@@ -156,6 +159,7 @@ jobs:
           grep -q 'MEMORY LANE screenshots: 4 written, 0 failures' /tmp/shot_memory_lane.log
           grep -q 'HALCYON REVEAL screenshots: 33 written, 0 failures' /tmp/shot_halcyon_reveal.log
           grep -q 'HEARTH screenshots: 4 written, 0 failures' /tmp/shot_hearth.log
+          grep -q 'PUZZLE 01 screenshots: 7 written, 0 failures' /tmp/shot_puzzle_01.log
           # UI-TYPO-002 (M06): the typography fixture on the production EventFlyout, lens and sandbox.
           xvfb-run -a -s '-screen 0 2600x1500x24' timeout 180 \
             "Godot_v${GODOT_VERSION}-stable_linux.x86_64" --audio-driver Dummy \

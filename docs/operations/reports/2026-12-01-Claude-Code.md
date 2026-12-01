@@ -12,3 +12,16 @@ PR activity (native links): [Punkwork/REDLINE#32](https://github.com/Punkwork/RE
 To-dos (native issue links): none filed. Open (HANDOFF): the Playtest 18 freeze on the Tier 2 ICE pair beside MOTION SENSOR (known issue in 19, not reproduced or fixed); ICE-SUB-EXP-001 review findings (no half-STR ICE; no charge counter on recharge; SPOOF offered in the PARTING SHOT and no greyed-out state; DEADLOCK PULP sharing a key with its DEADLOCK on HOME ASSISTANT and REPO DRONE).
 Blockers / unverified results: The `.exe` was checked by hash and version string only; the first launch is the designer's.
 Recommended priorities: designer playtest of 19; diagnose the MOTION SENSOR freeze with a reproduction; settle the ICE-SUB-EXP-001 findings.
+
+---
+
+Session time: afternoon 2026-12-01 (from 14:01 Toronto)
+Branch / commit: `architecture-v2`, based on `161d40a`; ICE-PUZZLE-001a commit in the development log entry of the same name
+Branch drift (heads of architecture-v2, main, release; main = prototype-baseline?): architecture-v2 `161d40a` at start; main `21922ad` = prototype-baseline; release `54b40be` (playtest-19). No drift.
+Work completed: ICE-PUZZLE-001a / AMPLIFY-001. Puzzle 01A–C built and placed on the generated map after the designer released the hold and answered the fixture questions (Master Design ICE-PUZZLE-001a). New spec test `test_spec_puzzle_01` 271/0 and fixture `shot_puzzle_01` 7/0, both in CI; all 32 CI rules suites pass. Automated playtest across 4 Rustlers × strategies, 1,000 runs ([evidence](../../architecture-v2/evidence/ice-puzzle-001/README.md)).
+Surprises (IDs and evidence, or none observed): CC-2026-12-01-2: in the bot runs, breaking the main FORTRESS's strength-dependent PULP key directly is the cheapest route in 01B and 01C for every Rustler, ahead of the intended AMPLIFY-first and GUARD-first lines (evidence README, findings 1–3). CC-2026-12-01-3: 3 of the 20 generated maps (indices 6, 10, 15) have routes with only two Tier 1 ICE Nodes, so 01C can be missed.
+Missing tools (IDs, attempts, workaround, or none observed): none observed (Godot 4.3 fetched and checksum-verified as in CI).
+PR activity (native links): none.
+To-dos (native issue links): none filed. Open in HANDOFF ICE-PUZZLE-001: designer review of the dominant-route finding, placeholder names and art, the short routes, human playtest.
+Blockers / unverified results: no human playtest; no build cut; Windows export not run.
+Recommended priorities: designer review of the Puzzle 01 bot findings before the build; then prepare the next HALCYON build when asked (RELEASE-002).

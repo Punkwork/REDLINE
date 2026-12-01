@@ -580,7 +580,7 @@ All PULP variants use normal PULP absorption. SHIELD absorbs damage first and th
 
 ## ICE-PUZZLE-001 — Strength as a weapon (2026-12-01)
 
-**Status: TEST AUTHORIZED by designer for next eligible HALCYON slice; implementation BLOCKED by CSA-ENFORCE-001 until verified enforcement and explicit release of the hold.** The designer endorsed the three-iteration progression and requested inclusion in the next build. These are experimental encounter fixtures, not independent live ICE definitions, a new rules authority or authorization to cut a release. Claude Code owns implementation. No new Rustler cards, deck edits or BYPASS dependency.
+**Status: TEST AUTHORIZED by designer for next eligible HALCYON slice. Hold released by the designer 2026-12-01 (CSA gate confirmed cleared, suspension lifted); BUILT by Claude Code (ICE-PUZZLE-001a), human playtest and designer acceptance PENDING.** Fixture interpretations and placement: Master Design ICE-PUZZLE-001a. The designer endorsed the three-iteration progression and requested inclusion in the next build. These are experimental encounter fixtures, not independent live ICE definitions, a new rules authority or authorization to cut a release. Claude Code owns implementation. No new Rustler cards, deck edits or BYPASS dependency.
 
 ### Design method
 
