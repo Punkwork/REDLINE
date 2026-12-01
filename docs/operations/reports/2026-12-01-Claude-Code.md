@@ -38,3 +38,16 @@ PR activity (native links): none.
 To-dos (native issue links): none filed. Open in HANDOFF AUDIO-PLAYTEST-001a: listening review of the assignments; in-run settings menu (none exists).
 Blockers / unverified results: actual audibility and crossfade feel unverified; no build cut.
 Recommended priorities: a listening pass on the ten assignments in the next HALCYON build.
+
+---
+
+Session time: late afternoon 2026-12-01 (from 16:51 Toronto)
+Branch / commit: `architecture-v2`, based on `2b0456f`; SUSPEND commit in the development log entry of the same name
+Branch drift (heads of architecture-v2, main, release; main = prototype-baseline?): unchanged (main `21922ad`, release `54b40be`).
+Work completed: SUSPEND-001..005 and ECHO-007. The mechanic is in Core Rules §5.3a, with 14 cards, the engine, UI states and ECHO's 15-card starter. All CI rules suites and screenshot fixtures pass, and the new `test_spec_suspend` (222/0) and `shot_suspend` (5/0) are in CI.
+Surprises (IDs and evidence, or none observed): CC-2026-12-01-6: the brief's BURNED tests speak of "the same Node", but canonical BURNED-001 ends at the encounter; the canonical rule was kept and the difference is listed in HANDOFF. CC-2026-12-01-7: the core-loop `SIM=1` covers only the Generalist, so the ECHO simulation was run separately. CC-2026-12-01-8: a `git stash` made for a baseline simulation overlapped a background screenshot run; that run was discarded and the fixtures re-run on the final tree.
+Missing tools (IDs, attempts, workaround, or none observed): no card art for the 14 new cards (designer asset needed).
+PR activity (native links): none.
+To-dos (native issue links): none filed. HANDOFF SUSPEND-001 lists 16 interpretations to confirm.
+Blockers / unverified results: human playtest; balance; card art.
+Recommended priorities: designer review of the SUSPEND interpretations and visuals, then a playtest build when asked.

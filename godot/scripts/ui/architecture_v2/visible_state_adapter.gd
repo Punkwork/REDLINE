@@ -115,6 +115,10 @@ static func key_model(game: Game, ctrl: EncounterController, i: int, s: int, ord
 	elif not mini:
 		if kind == "PULP" and main.get("curve", "") != "B" and int(main.get("v", 0)) == biggest and biggest > 0: state = "hit"
 		elif ctrl.tumbled_subs(ice).has(s): state = "new"
+	# SUSPEND-004 (Core Rules §5.3a): a suspended key stays visible, isn't broken, and reads as paused.
+	var suspended: bool = not ice.broken[s] and ice.get("suspended", {}).has(s)
+	var deferred := int(ice.get("deferred", {}).get(s, 0)) if not ice.broken[s] else 0
+	if suspended: state = "suspended"
 	m.kind = kind; m.value = value; m.state = state
 	if not mini and not ice.broken[s]:
 		var info := ctrl.break_preview(i, s)
@@ -122,6 +126,7 @@ static func key_model(game: Game, ctrl: EncounterController, i: int, s: int, ord
 		m.cost = int(info.get("cost", 0))
 		m.reason = String(info.get("reason", ""))
 		m.cost_text = ("FREE" if m.cost == 0 else "%d BW" % m.cost) if m.breakable else "—"
+		if info.get("suspend", false): m.cost_text = "PAUSE" if m.breakable else "—"   # SUSPEND choice: the chip says what a click does
 		m.locked = m.reason.begins_with("LOCKED")
 	if not mini:
 		if Game._has_deadlock(d.subs[s]) and kind != "DEADLOCK": m.badge = "lock"
@@ -130,6 +135,8 @@ static func key_model(game: Game, ctrl: EncounterController, i: int, s: int, ord
 		elif main.get("curve", "") == "C": m.badge = "hammer"
 		elif main.get("escalate", false): m.badge = "up"
 		m.extra = maxi(0, effects.filter(func(e): return e.k != "DEADLOCK").size() - 1)
+		if deferred > 0: m.badge = "x2"     # SUSPEND-004: deferred double resolution (wins over other corner badges)
+		elif suspended: m.badge = "pause"
 	var words := []
 	var rules := []
 	for source in d.subs[s]:
@@ -164,7 +171,17 @@ static func key_model(game: Game, ctrl: EncounterController, i: int, s: int, ord
 		rules.append({"kind": "GUARD", "text": ("GUARDED by %s (S%d): breaking this key now costs PULP %d at once. Break the GUARD first to avoid it." % [String(game.ice_definition(gd.ice).name), gd.sub + 1, ghit]) if live
 			else "GUARD disarmed: breaking this key costs nothing extra."})
 		if not mini and live: m.badge = "link"
+	# SUSPEND-004: the inspector explains the pause and any deferred double resolution (Core Rules §5.3a).
+	var times := int(ice.get("deferred_times", {}).get(s, 2))
+	if deferred == 1:
+		rules.append({"kind": "SUSPEND", "text": "SUSPENDED and DEFERRED: it skips the next Corporation Response, then resolves %d times, separately, in the one after, unless you break it first. A BREACH also cancels that." % times})
+	elif deferred == 2:
+		rules.append({"kind": "SUSPEND", "text": "DEFERRED: resolves %d times, separately, in the next Corporation Response unless you break it first (a BREACH also cancels it). It can't be suspended again." % times})
+	elif suspended:
+		rules.append({"kind": "SUSPEND", "text": "SUSPENDED: it won't resolve in the next Corporation Response (or the PARTING SHOT), and is active again after it. It isn't broken and doesn't count toward BREACH."})
 	m.rules = rules
+	m["suspended"] = suspended
+	m["deferred"] = deferred
 	return m
 
 static func place_label(game: Game, i: int, s: int) -> String:

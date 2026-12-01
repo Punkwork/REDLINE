@@ -165,6 +165,21 @@ You can also **lower ICE STR** with cards like PROBE (−2 STR for the rest of t
 
 **Screen rule [NEW]:** when you drag an Icepick onto an ICE, the game shows the **total BW needed** to break each subroutine from the current state, including boosts and STR reductions. Players should never have to do this sum themselves.
 
+### 5.3a SUSPEND [NEW, SUSPEND-001; designer-authorized for playtesting 2026-12-01]
+
+**This section is the single authoritative definition of SUSPEND.** Individual cards' costs, conditions and extra consequences live in `godot/data/cards.json`; presentation lives in the UI Design Bible; playtest objectives live in the Experimentation Bible. Other documents refer here instead of restating it. SUSPEND is independent of BYPASS (SUSPEND-005).
+
+SUSPEND temporarily disables one ICE subroutine **without breaking it**.
+1. **Duration.** A suspended subroutine does not resolve during the **next Corporation Response** (the repository's term for the "Corporation Countermeasure" phase). The suspension ends at the end of that Corporation Response, and the subroutine is active again. A Corporation Response skipped by BLACKOUT or replaced by a PURGE still counts as that response, and the suspension still ends. On an ICE that is recharging (RECHARGE-001) nothing fires anyway, and the suspension still ends with that response.
+2. **The PARTING SHOT.** If the Rustler BREACHes before that response, the PARTING SHOT takes its place: a suspended subroutine doesn't fire in the PARTING SHOT *(interpretation, SUSPEND-001; designer confirmation pending)*.
+3. **Eligibility.** Only a **revealed, active, unbroken** subroutine may be suspended: a TUMBLER key in a slot, any FORTRESS key, a VOID key that has been revealed. The same visibility limits as breaking apply (§5.3). A key with **DEADLOCK** in it can't be suspended. Keys that never fire on their own (GUARD, AMPLIFY) can't be suspended either, because suspending them would do nothing *(interpretation, SUSPEND-001; designer confirmation pending)*. A subroutine that is already suspended, or one carrying a deferred double resolution, can't be suspended again.
+4. **Not a break.** SUSPEND doesn't count as breaking: it triggers nothing that a break triggers (GUARD, SALVAGE, the VOID ICEPICK reveal, TUMBLE, break counts or "if you broke" conditions). It doesn't satisfy DEADLOCK and doesn't count toward BREACH.
+5. **Breaking a suspended subroutine** works normally and ends the suspension; a broken subroutine stays broken.
+6. **Scope.** SUSPEND is allowed in every encounter, including final layers, the Mini-Boss and the Central Node. Suspension lasts at most to the end of its encounter: a new encounter (the next layer, or the next Node) starts with nothing suspended.
+7. **BURNED (SUSPEND-002).** Every Rustler card that directly applies SUSPEND carries **BURNED** at the end of its text and follows the existing BURNED lifecycle (§3.2: out for the rest of the encounter, then to the discard pile). There's no separate exhaust rule.
+8. **STR.** Conditions that compare STR use the ICE's **current** STR (every modifier included). STR never goes below 0 (§5.3, ZEROED-001).
+9. **Deferred double resolution.** A card may defer a suspended subroutine's resolution (DEFERRED EXECUTION). It skips the next Corporation Response as above. In the Corporation Response after that, if it is still unbroken and active, it resolves **twice**, as two separate resolutions (each one meets SHIELD, TRACE reductions and passive effects as normal), not one doubled value. Breaking the subroutine, a BREACH, or the end of the encounter cancels the deferred resolution. A deferred subroutine can't be suspended again, and deferrals don't stack. If its ICE is recharging in that response, it doesn't fire and the deferral ends.
+
 ### 5.4 TUMBLER rotation [NEW, ROT-001]
 
 - A TUMBLER has a **pool** of 1–8 subroutines and fewer **slots**. Only the subroutines in its slots are active; the rest are **face-down** (the card shows how many).

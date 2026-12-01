@@ -298,6 +298,11 @@ func _badge(p: Vector2) -> void:
 			draw_rect(Rect2(p + Vector2(0, -6), Vector2(7, 4)), Color("#FFB85A"))
 		"up":
 			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -5), p + Vector2(5, 3), p + Vector2(-5, 3)]), Color("#FFB85A"))
+		"pause":   # SUSPEND-004: suspended (two bars)
+			draw_rect(Rect2(p + Vector2(-4, -5), Vector2(3, 10)), Color("#BFD8F0"))
+			draw_rect(Rect2(p + Vector2(1, -5), Vector2(3, 10)), Color("#BFD8F0"))
+		"x2":   # SUSPEND-004: deferred double resolution
+			draw_string(FONT, p + Vector2(-7, 4.5), "×2", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#FF8A6A"))
 		"link":   # HEARTH-001: a GUARD link (two chain links)
 			draw_arc(p + Vector2(-2.5, 0), 3.6, 0, TAU, 12, Color("#FFB85A"), 1.6, true)
 			draw_arc(p + Vector2(2.5, 0), 3.6, 0, TAU, 12, Color("#FFB85A"), 1.6, true)

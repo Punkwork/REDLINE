@@ -962,6 +962,32 @@ HALCYON Playtest 18 was packaged from 775b30d. Architecture-v2 CI passed in run 
 
 *Original entry:* **QUEUED / BLOCKED — Claude Code:** designer requests the three-stage Strength as a weapon family in the next HALCYON slice. Use the sole experimental fixture specification [ICE-PUZZLE-001](PANOPTICON_DESIGN_EXPERIMENTATION_BIBLE.md#ice-puzzle-001--strength-as-a-weapon-2026-12-01) (EXP-S058–060, EXP-X014). Do not duplicate parameters here. CSA-ENFORCE-001 hold remains until verified enforcement and designer release; AMPLIFY-001 open interpretations and fixture placement/slots/recharge/access require resolution. Implement and test after gates; report blockers if next build cannot include it. No card changes by ChatGPT, no release cut authorized.
 
+## SUSPEND-001 to SUSPEND-005 / ECHO-007 — SUSPEND and ECHO's 15-card starter (2026-12-01)
+
+**BUILT for playtesting; human playtest, designer balance approval and card art pending (commit in the development log).**
+- **Records:** Master Design register, mechanic in [Core Rules §5.3a](REDLINE_CORE_RULES.md#53a-suspend-new-suspend-001-designer-authorized-for-playtesting-2026-12-01), visuals in the UI Bible's SUSPEND-004 section, objectives in the Experimentation Bible's SUSPEND-005 section. The 14 cards are in `cards.json` (design `playtest`, implementation `implemented`, `slice_excluded`, not in `core_pool`, so they're in no reward or Uplink pool). The database grew from 128 to 142 cards.
+- **ECHO starter (`starters.ECHO`, ECHO-007):** the original 12 plus PROCESS INTERRUPT, DEFERRED EXECUTION and CROSS SIGNAL make 15. DRAW 6, HUSH the only Icepick and LOW PROFILE are unchanged, and the other Rustlers are unchanged.
+- **Tests:** `test_spec_suspend.gd` 222/0 (mutation-checked) and `shot_suspend.gd` 5/0, both in CI. `test_csa_cards` / `test_csa04_consumers` / `tests/python/test_csa_cards.py` were updated for the authorized additions (the 14 records, ECHO's three playtest-design starters, and art pending for the 14). Captures are in `docs/visual/fixtures/suspend-004/`.
+- **Open:** (a) **card art** for the 14 cards; they show the placeholder bolt. (b) ECHO bot simulation: the core-loop `SIM=1` runs only the Generalist, so ECHO was run separately (results in the log).
+
+**Interpretations to confirm (designer):**
+1. "Corporation Countermeasure" is the repository's **Corporation Response**. DEFERRED EXECUTION's card text says "Corporation Response".
+2. If the Rustler BREACHes first, the **PARTING SHOT** counts as the next resolution: a suspended key doesn't fire in it.
+3. **GUARD and AMPLIFY keys can't be suspended**, since they never fire, so suspending them would do nothing.
+4. "Revealed" means **active and visible**: a TUMBLER key in a slot, a revealed VOID key (the same limits as breaking).
+5. **BURNED lasts the encounter** (canonical BURNED-001, Core Rules §3.2), not the Node. A SUSPEND card burned in layer 1 of a two-layer Node can come back in layer 2. The brief's "same Node" test was run as "same encounter".
+6. A conditional card with **no valid target or condition is refused** before anything is spent (ZERO SIGNAL, DESYNCHRONIZE, SILENT FREQUENCY, STASIS, SIGNAL LOOP, TOTAL OUTAGE, CROSS SIGNAL, and MEMORY LEAK with no other card). The STR-reducing three (PROCESS INTERRUPT, COLD START, DEEP FREEZE) are always playable, and their STR reduction alone is still worth having.
+7. Once played, the **SUSPEND choice can't be cancelled** (the card is spent). With exactly as many eligible keys as the card needs, the game picks them automatically.
+8. **STASIS** with only one eligible key on the ICE suspends that one.
+9. **COLD START** draws only when the ICE reaches 0 STR, even if nothing on it can be suspended.
+10. **SYSTEM LAG**'s −1 BW applies to the Rustler's next turn wherever it falls (the next layer or Node). It isn't lost at the end of the encounter.
+11. **MEMORY LEAK** discards after the suspension choice; **OVERRIDE**'s +3 TRACE is gained after it.
+12. A deferral that falls due on a **recharging** ICE (or a TUMBLER key rotated out of its slot) doesn't fire, and the deferral is spent.
+13. A suspension also ends with a response skipped by **BLACKOUT** or replaced by a **PURGE**.
+14. **Tags:** the STR-reducing three are EXPLOIT (they count for STACK SMASH and ESCALATION); the other eleven are CLOAK (they count for SILENT PARTNER, and CLOAK-reactive ICE add TRACE). Both have mechanical effects.
+15. **Rarity:** the three starter SUSPEND cards keep the brief's COMMON rarity rather than STARTER.
+16. **Visuals:** steel-blue suspended cap, pause bars and badge, coral ×2 badge, and the "PAUSED" / "ACTIVE AGAIN" / "×2 NEXT" rises (UI Bible SUSPEND-004).
+
 ## GHOST-BUILD-002 — Eight more Ghostware (2026-12-01)
 
 **BUILT; all implementation choices confirmed by the designer 2026-12-01 (HEARTH KEY per layer and not Black ICE that joins later; DASHCAM FEED after THE HEARTH's heal); awaiting playtest (commit in the development log).** HEARTH KEY, AD BLOCKER, DASHCAM FEED, LUCKY STRIKE, MONEY MULE, FIELD MEDIC, SIXTH SENSE and STREET CRED are now `implemented` in `cards.json`. Master Design GHOST-BUILD-002 lists the choices made. `test_spec_ghostware_002.gd` 46/0 is in CI (mutation-checked). `test_spec_ghostware` now expects 15 Ghostware for sale (was 13).

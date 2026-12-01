@@ -614,6 +614,8 @@ func refresh() -> void:
 	log_label.text = "  ·  ".join(g.log.slice(max(0, g.log.size() - 3)))
 	if g.phase == "CHOICE" and g.pending.get("kind", "") == "card_break":
 		log_label.text = "%s: choose a subroutine to break (%d left)." % [g.pending.card, g.pending.n]
+	if g.phase == "CHOICE" and g.pending.get("kind", "") == "card_suspend":   # SUSPEND-004
+		log_label.text = "%s: choose a subroutine to SUSPEND (%d left)." % [g.pending.card, g.pending.n]
 	if g.phase == "CHOICE" and g.pending.get("kind", "") == "patient_zero":
 		log_label.text = "PATIENT ZERO: choose an ICE to INFECT with 1 ROT."
 	if targeting >= 0:
@@ -1240,6 +1242,14 @@ func _sub_row(i: int, s: int, effects: Array, broken: bool, tag: String) -> Cont
 		cb.disabled = not g.card_break_ok(i, s)
 		cb.pressed.connect(func(): g.choose_sub(i, s); refresh())
 		row.add_child(cb)
+		return row
+	if g.phase == "CHOICE" and g.pending.get("kind", "") == "card_suspend":   # SUSPEND-004
+		var sb := Button.new()
+		sb.custom_minimum_size = Vector2(92, 30)
+		sb.text = "SUSPEND · %s" % g.pending.card
+		sb.disabled = not g.card_suspend_ok(i, s)
+		sb.pressed.connect(func(): g.choose_suspend(i, s); refresh())
+		row.add_child(sb)
 		return row
 	if Game.deadlock_steps(g.ice_definition(g.enc.ice[i]).subs[s]) > 1:
 		row.add_child(_lbl("%d/%d" % [g.enc.ice[i].break_progress[s], Game.deadlock_steps(g.ice_definition(g.enc.ice[i]).subs[s])], 12, TEXT))

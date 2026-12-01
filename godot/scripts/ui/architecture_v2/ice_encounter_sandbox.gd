@@ -808,6 +808,13 @@ func _handle_events() -> void:
 					var tp = lane.panel_for(x)
 					if tp and tp.str_badge: at = tp.str_badge.get_global_rect().get_center() + Vector2(0, 96)   # starts below the badge and stays clear of the number
 			_rise("STR −%d" % int(e.get("v", 0)), at, Color("#B9C7D6"), "AmplifyFeedback")
+		# SUSPEND-004: short rises from the key (the same rise as GUARD, in the suspended key's steel blue).
+		if t in ["SUSPENDED", "SUSPEND_ENDED", "DEFERRED_DUE"]:
+			var sref: Dictionary = {}
+			for x in game.enc.get("ice", []):
+				if x.id == String(e.ice): sref = x
+			var words := {"SUSPENDED": "×2 LATER" if bool(e.get("deferred", false)) else "PAUSED", "SUSPEND_ENDED": "ACTIVE AGAIN", "DEFERRED_DUE": "×2 NEXT"}
+			_rise(String(words[t]), _key_center(sref, int(e.sub)), Color("#FF8A6A") if t == "DEFERRED_DUE" else Color("#BFD8F0"), "SuspendFeedback")
 		if t == "BREACH_HEAL" and int(e.get("amount", 0)) > 0:
 			_rise("+%d VITAE" % int(e.amount), (meters.VITAE as Control).get_global_rect().get_center(), Color("#7FE08A"), "HealFeedback")
 	_on_events(last_events)
@@ -1104,21 +1111,24 @@ func _refresh_hand() -> void:
 	## SKELETON-KEY-001: an optional break ("up to N") shows how many are left and a DONE key; the breaks are
 	## chosen on the lit subroutine keys.
 	var optional_break := game.phase == "CHOICE" and String(game.pending.get("kind", "")) == "card_break" and bool(game.pending.get("optional", false))
+	var suspending := game.phase == "CHOICE" and String(game.pending.get("kind", "")) == "card_suspend"   # SUSPEND-004
 	var targeting := (_pending_target >= 0 and game.phase == "PLAYER") or patient_zero
 	if not targeting or patient_zero: _pending_target = -1
 	var plaque_text := "PATIENT ZERO: CHOOSE AN ICE TO INFECT (1 ROT)" if patient_zero else "CHOOSE AN ICE"
 	if optional_break:
 		plaque_text = "%s: BREAK UP TO %d MORE (VISIBLE, ICE AT STR 0)" % [String(game.pending.get("card", "")), int(game.pending.get("n", 0))]
+	if suspending:
+		plaque_text = "%s: CHOOSE %d SUBROUTINE%s TO SUSPEND" % [String(game.pending.get("card", "")), int(game.pending.get("n", 1)), "" if int(game.pending.get("n", 1)) == 1 else "S"]
 	var plaque_label := _target_plaque.get_child(0).get_child(0) as Label
 	var plaque_btn := _target_plaque.get_child(0).get_child(1) as Button
 	if plaque_label.text != plaque_text:
 		plaque_label.text = plaque_text
-		plaque_btn.visible = not patient_zero   # PATIENT ZERO can't be skipped
+		plaque_btn.visible = not patient_zero and not suspending   # PATIENT ZERO and a SUSPEND choice can't be skipped
 		plaque_btn.text = "DONE" if optional_break else "✕"
 		_target_plaque.reset_size()
 		_target_plaque.position.x = REF.x / 2.0 - _target_plaque.get_combined_minimum_size().x / 2.0
 	lane.set_targeting(targeting or (aiming_cap and game.phase == "PLAYER"))
-	_target_plaque.visible = (targeting and aiming_uid < 0) or optional_break   # the arrow replaces the plaque for the mouse
+	_target_plaque.visible = (targeting and aiming_uid < 0) or optional_break or suspending   # the arrow replaces the plaque for the mouse
 	for c in game.hand:
 		var cv := _card_view(VisibleStateAdapter.card_model(game, c, "hand"))
 		cv.selected = int(c.uid) == _pending_target
@@ -1215,6 +1225,7 @@ func _choice_spec() -> Dictionary:
 			return {"kind": "cull", "title": "CULL", "text": "Choose up to %d more counters to remove." % int(p.get("n", 0)), "strains": strains,
 				"secondary": {"label": "Finish", "intent": "finish_cull"}}
 		"card_break": return {}   # chosen on the subroutine keys
+		"card_suspend": return {}   # SUSPEND-004: chosen on the subroutine keys
 		"patient_zero": return {}  # chosen on the ICE windows (ARCH-V2-007c)
 	return {}
 

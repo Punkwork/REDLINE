@@ -647,3 +647,22 @@ Run all three encounters against every supported Rustler (GENERALIST control, EC
 Required checks: PULP forecast and resolution use current STR; AMPLIFY bonus is applied once and removed immediately on break, not accumulated each response; GUARD checks the correct printed AMPLIFY key, retaliates only on qualifying break, and is disarmed by breaking GUARD; DEADLOCK and PARTING SHOT follow canonical rules; fatal outcomes do not grant successful completion. Check all interactions against approved rules and independent test expectations. Compare time and damage across tiers; if a single mandatory path, excessive grind or no meaningful new decision emerges, revise fixture values only with designer review. Test before adding puzzle family 02.
 
 **Next-build target:** designer requested the next HALCYON build; if enforcement, interpretation, implementation or validation gates are unmet, report the blocker and carry this to the next eligible build. Do not silently omit it or bypass the CSA hold. Existing release authorization rules remain in force.
+
+## SUSPEND-005 — SUSPEND and ECHO's expanded starter deck: playtest objectives (2026-12-01)
+
+**Status: built for playtesting (SUSPEND-001..004, ECHO-007); human playtest and designer balance approval pending.** The mechanic is defined only in [Core Rules §5.3a](REDLINE_CORE_RULES.md#53a-suspend-new-suspend-001-designer-authorized-for-playtesting-2026-12-01). The 14 cards' costs and effects are in `godot/data/cards.json`. ECHO's starter deck is in `cards.json` `starters.ECHO` (generated view: [Rustlers](REDLINE_RUSTLERS.md)). SUSPEND is playtested before, and independently of, BYPASS.
+
+| Objective | Question | Watch |
+|---|---|---|
+| ECHO viability | Does SUSPEND make up for ECHO having a single starting Icepick (HUSH)? | Survival, BREACH efficiency, how often HUSH is the only way through |
+| BW efficiency | Do the 0-BW SUSPEND cards give enough control without becoming too strong? | Damage avoided per card, unspent BW, turns to BREACH |
+| BURNED and resources | Does BURNED create real decisions across multi-encounter Nodes? Do players save strong SUSPEND cards for dangerous encounters? | When each SUSPEND card is played, by layer and Node type |
+| Starter consistency | Does the 15-card deck make HUSH too hard to draw? | Opening hands with HUSH, deck cycling, first-break turn |
+| PROCESS INTERRUPT | Strength-reduction combinations, especially with PROBE | How often the 0-STR SUSPEND fires |
+| DEFERRED EXECUTION | Does deferred double resolution create urgency, risk and real decisions? | Whether players break the key before it falls due, and damage taken from double resolutions |
+| CROSS SIGNAL | Does it encourage multi-ICE puzzle solving, break sequencing and deliberate STR manipulation? | How often it is playable; break order |
+| ICE families | Does SUSPEND feel different against FORTRESS, TUMBLER and VOID? | Choices per family (TUMBLER slots, VOID reveals) |
+| Readability | Can players tell suspended keys from broken ones, and understand deferrals, without explanation? | Misreads reported in playtest notes |
+| Independence from BYPASS | Finish this first SUSPEND phase before BYPASS is introduced. | — |
+
+**Automated baseline (not a balance verdict):** the existing `test_game.gd` bot on the four-row slice, ECHO, seeds 100–129, playing SUSPEND cards naively (first eligible key): 23/30 runs cleared with the 15-card deck, against 22/30 with the old 12-card deck. Survivors averaged 19.7 VITAE (19.3 before) and 7.51 turns per encounter (7.16). Evidence is in the development log.

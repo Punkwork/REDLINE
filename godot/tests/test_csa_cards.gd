@@ -60,6 +60,11 @@ const PENDING_POOL := ["KEYLOGGER", "STASH", "QUANTUM_CORE", "HOT_SWAP", "JACK_O
 ## MEMORY-LANE-001 (designer 2026-11-28): MEMORY LANE's MEMORY Bloatware, added after the snapshot; spawned only by
 ## FOND MEMORIES, never in a pool, starter or the Uplink.
 const MINIBOSS_CARDS := ["MEMORY"]
+## SUSPEND-003 (designer 2026-12-01): the 14 SUSPEND cards, added after the snapshot (design `playtest`, built, in no reward
+## pool or Uplink). ECHO-007 adds three of them to ECHO's starter deck.
+const SUSPEND := ["PROCESS_INTERRUPT", "DEFERRED_EXECUTION", "ZERO_SIGNAL", "DESYNCHRONIZE", "SILENT_FREQUENCY", "STASIS",
+	"SIGNAL_LOOP", "COLD_START", "OVERRIDE", "SYSTEM_LAG", "MEMORY_LEAK", "DEEP_FREEZE", "TOTAL_OUTAGE", "CROSS_SIGNAL"]
+const ECHO_007 := ["PROCESS_INTERRUPT", "DEFERRED_EXECUTION", "CROSS_SIGNAL"]
 const EXPERIMENTAL := ["MINIMALIST", "SCALPEL", "ZERO_FOOTPRINT", "SMASH_AND_GRAB", "COVER_FIRE", "KILL_CHAIN", "HANDOFF"]
 
 func check(ok: bool, what: String) -> void:
@@ -73,7 +78,7 @@ func _initialize() -> void:
 	check(not snap.is_empty(), "snapshot readable")
 	check(CardDB.DATA.get("schema", "") == CardDB.SCHEMA, "cards.json schema " + CardDB.SCHEMA)
 	# UI-PROTOCOL-001: the ten playtest cards joined DEFS after the snapshot's cards; the snapshot's order is kept.
-	check(CardDB.DEFS.keys().filter(func(id): return not PLAYTEST.has(id) and not MINIBOSS_CARDS.has(id)) == snap.def_keys, "card order unchanged (reward pools iterate it)")
+	check(CardDB.DEFS.keys().filter(func(id): return not PLAYTEST.has(id) and not MINIBOSS_CARDS.has(id) and not SUSPEND.has(id)) == snap.def_keys, "card order unchanged (reward pools iterate it)")
 	for id in MINIBOSS_CARDS:
 		check(CardDB.def(id).type == "BLOATWARE" and CardDB.def(id).get("unplayable", false), "%s: unplayable Bloatware" % id)
 		for rar in ["COMMON", "UNCOMMON", "RARE"]:
@@ -129,9 +134,16 @@ func _initialize() -> void:
 			expected_g.starter = GENERALIST_STARTER
 			check(same(CardDB.RUSTLERS[r], expected_g), "RUSTLERS[GENERALIST]: only the approved SKELETON-KEY-001 starter change")
 		else:
-			check(same(CardDB.RUSTLERS[r], snap.rustlers[r]), "RUSTLERS[%s] unchanged (starter deck included)" % r)
+			var expected_r: Dictionary = snap.rustlers[r].duplicate(true)
+			if r == "ECHO": expected_r.starter = Array(expected_r.starter) + ECHO_007   # ECHO-007: + three SUSPEND cards, nothing else
+			check(same(CardDB.RUSTLERS[r], expected_r), "RUSTLERS[%s] unchanged apart from approved starter changes" % r)
 	# --- CSA-03 C2 ---
-	check(CardDB.RECORDS.size() == snap.def_keys.size() + PLAYTEST.size() + PENDING_POOL.size() + MINIBOSS_CARDS.size(), "records = the 112 cards + 10 playtest cards + 5 pending pool cards + MEMORY")
+	check(CardDB.RECORDS.size() == snap.def_keys.size() + PLAYTEST.size() + PENDING_POOL.size() + MINIBOSS_CARDS.size() + SUSPEND.size(), "records = the 112 cards + 10 playtest cards + 5 pending pool cards + MEMORY + 14 SUSPEND cards")
+	for id in SUSPEND:
+		check(CardDB.DEFS.has(id) and CardDB.design_status(id) == "playtest", "%s: playtest design, built" % id)
+		for rar in ["COMMON", "UNCOMMON", "RARE"]:
+			for pool in ["SHARED", "GENERALIST", "ECHO", "RIOT", "VECTOR"]:
+				check(not CardDB.reward_pool(pool, rar).has(id), "%s is in no reward pool (%s %s)" % [id, pool, rar])
 	for id in PENDING_POOL:
 		check(CardDB.RECORDS.has(id) and not CardDB.DEFS.has(id) and CardDB.design_status(id) == "approved", "%s: recorded, approved, pending, never dealt or played" % id)
 		check(CardDB.DATA.core_pool.has(id) and not CardDB.CORE_POOL.has(id), "%s: in the core pool's data, joins CardDB.CORE_POOL once built" % id)
@@ -149,7 +161,9 @@ func _initialize() -> void:
 		check(CardDB.design_status(id) == "experimental" and CardDB.DEFS.has(id), "%s: experimental, its handler kept" % id)
 	for deck in [CardDB.STARTER_GENERALIST, CardDB.STARTER_ECHO, CardDB.STARTER_RIOT, CardDB.STARTER_VECTOR]:
 		for id in deck:
-			check(CardDB.design_status(id) == "approved" and CardDB.DEFS.has(id), "starter card %s is approved and built" % id)
+			# ECHO-007: the three SUSPEND starters are designer-authorized `playtest` designs (validate_cards allows playtest).
+			var want := "playtest" if ECHO_007.has(id) and deck == CardDB.STARTER_ECHO else "approved"
+			check(CardDB.design_status(id) == want and CardDB.DEFS.has(id), "starter card %s is %s and built" % [id, want])
 	check(String(CardDB.def("PROBE").text).begins_with("Choose one") and not CardDB.RECORDS.PROBE.has("approved_text"),
 		"PROBE shows its approved PROBE-004a text and is no longer divergent (CSA-04b)")
 	check(CardDB.DEFS.is_read_only() and CardDB.DEFS.PROBE.is_read_only() and CardDB.STARTER_RIOT.is_read_only(), "card data read-only, as the constants were")

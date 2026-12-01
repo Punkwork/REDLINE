@@ -22,6 +22,8 @@ func _state_colors() -> Dictionary:
 		return {"top": Color("#4A443E"), "bot": Color("#231F1B"), "glow": Color.TRANSPARENT, "g": 0.0, "ink": CREAM_INK, "lit": false}
 	if state == "broken":
 		return {"top": Color("#7A6F62"), "bot": Color("#4B4239"), "glow": Color.TRANSPARENT, "g": 0.0, "ink": Color("#2A2018"), "lit": false}
+	if state == "suspended":   # SUSPEND-004: cool steel-blue, softly lit, glyph intact (not broken)
+		return {"top": Color("#D6E4F2"), "bot": Color("#6F8FB0"), "glow": Color("#8FB8E0"), "g": 0.3, "ink": INK, "lit": true}
 	if state == "hit":
 		return {"top": Color("#FFB09A"), "bot": Color("#E0301C"), "glow": Color("#FF4A2A"), "g": 1.0, "ink": Color("#2A0A04"), "lit": true}
 	if deadlock:
@@ -103,6 +105,14 @@ func _draw() -> void:
 		draw_string(FONT, Vector2(c.x - tw.x / 2.0, face.end.y - 1 * u), value, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(ink, alpha))
 	if broken and not deadlock:
 		draw_line(face.position + Vector2(2, face.size.y - 2), face.position + Vector2(face.size.x - 2, 2), Color(SOCKET, 0.85), 3.5 * u, true)
+	if state == "suspended":   # SUSPEND-004: a pause sign over the glyph (two bars), readable without colour; the number stays clear
+		var bw := face.size.x * 0.08
+		var bh := face.size.y * (0.36 if with_value else 0.5)
+		var pc := c + (Vector2(0, -face.size.y * 0.2) if with_value else Vector2.ZERO)
+		for dx in [-bw * 1.1, bw * 1.1]:
+			var bar := Rect2(pc + Vector2(dx - bw / 2.0, -bh / 2.0), Vector2(bw, bh))
+			draw_rect(bar.grow(1.5 * u), Color(1, 1, 1, 0.85))
+			draw_rect(bar, Color("#1B2A3A"))
 	if badge != "" or locked:
 		var bp := socket.position + Vector2(socket.size.x - 2, 2)
 		var bi := art("ICON_BOOTING_LIGHT") if locked else null

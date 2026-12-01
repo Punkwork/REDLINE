@@ -120,6 +120,9 @@ It doesn't come from your hand, so your first hand stays full.
 | 1 | **SMOKESCREEN** | SCRIPT — CLOAK | 1 BW | +2 SHIELD. The first TRACE you gain during the next Corporation Response is reduced by 2. |
 | 1 | **DEAD AIR** | SCRIPT — CLOAK | 0 BW | CACHE 1 card in your hand. |
 | 1 | **GHOST SIGNAL** | SCRIPT — CLOAK | 1 BW | The first TRACE added in the next Corporation Response becomes 0. BURNED. |
+| 1 | **PROCESS INTERRUPT** | SCRIPT — EXPLOIT | 0 BW | Target ICE: −1 STR this encounter. If its STR is 0, SUSPEND one of its subroutines. BURNED. |
+| 1 | **DEFERRED EXECUTION** | SCRIPT — CLOAK | 0 BW | SUSPEND one subroutine. During the Corporation Response after the one in which it was suspended, that subroutine resolves twice if it remains unbroken. BURNED. |
+| 1 | **CROSS SIGNAL** | SCRIPT — CLOAK | 0 BW | If you broke a subroutine on an ICE this turn, SUSPEND one subroutine on another ICE with lower STR. BURNED. |
 <!-- /GENERATED -->
 
 **Signature:** HUSH. **Fallback:** BORROWED CREDENTIALS (replaces BACKDOOR, ECHO-005).

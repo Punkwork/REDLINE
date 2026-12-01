@@ -47,6 +47,7 @@ var corporation := "HALCYON"
 var punch_cards: Array[String] = []
 var ghost_draw_enabled := false # DSY-001b: optional, OFF by default.
 var bloat_tax_paid := 0
+var bw_lag := 0   # SUSPEND-003: SYSTEM LAG, BW your next turn starts without (carries to that turn, wherever it is)
 var node_tax_pending := false
 var compiled_queue: Array = []
 var compiled_owner: Dictionary = {}
@@ -129,6 +130,7 @@ func new_run(who: String = "GENERALIST") -> void:
 	compiled_target = {}
 	rustler = who
 	puzzle_stage = 0   # ICE-PUZZLE-001
+	bw_lag = 0   # SUSPEND-003
 	punch_cards.clear()
 	run_deck.clear()
 	log.clear()
@@ -571,6 +573,183 @@ func amplifiers_of(target: Dictionary) -> Array:
 					if e.k == "AMPLIFY": out.append({"ice": g, "sub": int(s), "v": int(e.v)})
 	return out
 
+# =====================================================================
+# SUSPEND (SUSPEND-001..004; Core Rules §5.3a is the authority, card numbers come from cards.json)
+# =====================================================================
+
+## Can key s of ICE i be suspended now? Revealed, active, unbroken, no DEADLOCK in it, not GUARD/AMPLIFY (they never fire),
+## not already suspended and not carrying a deferred double resolution.
+func suspend_ok(i: int, s: int) -> bool:
+	if enc.is_empty() or i < 0 or i >= enc.ice.size(): return false
+	var ice: Dictionary = enc.ice[i]
+	var d := ice_definition(ice)
+	if s < 0 or s >= d.subs.size() or ice.broken[s] or not ice.seen[s] or not is_active(i, s): return false
+	if _has_deadlock(d.subs[s]) or _inert(d.subs[s]): return false
+	return not ice.get("suspended", {}).has(s) and not ice.get("deferred", {}).has(s)
+
+func is_suspended(i: int, s: int) -> bool:
+	return not enc.is_empty() and i >= 0 and i < enc.ice.size() and enc.ice[i].get("suspended", {}).has(s)
+
+## 0 none, 1 deferred (suspended now, resolves twice in the response after next), 2 due (resolves twice next response).
+func deferred_stage(i: int, s: int) -> int:
+	return int(enc.ice[i].get("deferred", {}).get(s, 0)) if not enc.is_empty() and i >= 0 and i < enc.ice.size() else 0
+
+## Every eligible key, optionally on one ICE only, as Vector2i(ice, key).
+func suspend_targets(only_ice: int = -1, filter: Callable = Callable()) -> Array:
+	var out := []
+	if enc.is_empty(): return out
+	for i in enc.ice.size():
+		if only_ice >= 0 and i != only_ice: continue
+		for s in ice_definition(enc.ice[i]).subs.size():
+			if suspend_ok(i, s) and (not filter.is_valid() or filter.call(i, s)): out.append(Vector2i(i, s))
+	return out
+
+func _broke_this_turn(ice: Dictionary) -> bool:
+	return enc.get("broke_turn", []).any(func(x): return is_same(x, ice))
+
+## The keys a SUSPEND card may choose from right now (for a targeted card, on `target`). Conditions read current STR.
+func suspend_options(id: String, target: int = -1) -> Array:
+	match id:
+		"ZERO_SIGNAL": return suspend_targets(-1, func(i, _s): return ice_str(i) == 0)
+		"SILENT_FREQUENCY": return suspend_targets(-1, func(i, s): return ice_definition(enc.ice[i]).subs[s].any(func(e): return e.k == "TRACE"))
+		"SIGNAL_LOOP": return suspend_targets(-1, func(i, _s): return _broke_this_turn(enc.ice[i]))
+		"CROSS_SIGNAL":
+			# Another ICE with strictly lower current STR than an ICE the Rustler broke a subroutine on this turn.
+			return suspend_targets(-1, func(i, _s):
+				for k in enc.ice.size():
+					if k != i and _broke_this_turn(enc.ice[k]) and ice_str(k) > ice_str(i): return true
+				return false)
+		"DESYNCHRONIZE":
+			if target < 0 or target >= enc.ice.size(): return []
+			if int(enc.ice[target].get("str_turn_start", ice_str(target))) - ice_str(target) < int(_suspend_params(id).str_lost): return []
+			return suspend_targets(target)
+		"STASIS", "TOTAL_OUTAGE":
+			return suspend_targets(target) if target >= 0 and target < enc.ice.size() else []
+		"PROCESS_INTERRUPT", "COLD_START", "DEEP_FREEZE":
+			return suspend_targets(target) if target >= 0 and target < enc.ice.size() and ice_str(target) == 0 else []
+	return suspend_targets()
+
+## Why this SUSPEND card can't be played now ("" = it can). STR-reducing ones always can (the reduction still helps).
+func suspend_play_check(id: String, uid: int) -> String:
+	if id in ["PROCESS_INTERRUPT", "COLD_START", "DEEP_FREEZE"]: return ""
+	if id == "MEMORY_LEAK" and hand.filter(func(c): return c.uid != uid).is_empty(): return "Need another card in hand to discard"
+	if CardDB.def(id).get("target", false):
+		for i in enc.ice.size():
+			if not suspend_options(id, i).is_empty(): return ""
+		return _suspend_reason(id)
+	return "" if not suspend_options(id).is_empty() else _suspend_reason(id)
+
+func suspend_target_ok(id: String, target: int) -> bool:
+	return id in ["PROCESS_INTERRUPT", "COLD_START", "DEEP_FREEZE"] or not suspend_options(id, target).is_empty()
+
+func suspend_target_reason(id: String, _target: int) -> String:
+	return _suspend_reason(id)
+
+func _suspend_reason(id: String) -> String:
+	match id:
+		"ZERO_SIGNAL": return "No ICE at 0 STR with a subroutine to SUSPEND"
+		"SILENT_FREQUENCY": return "No revealed TRACE subroutine to SUSPEND"
+		"SIGNAL_LOOP": return "Break a subroutine on an ICE first this turn"
+		"CROSS_SIGNAL": return "No ICE with lower STR than one you broke this turn"
+		"DESYNCHRONIZE": return "Target ICE must have lost %d STR this turn" % int(_suspend_params(id).str_lost)
+	return "No subroutine that can be SUSPENDED"
+
+## Play a SUSPEND card. Returns true (BURNED, SUSPEND-002) unless a choice is left open, in which case the card is already
+## in the BURNED pile and the choice resolves the rest (choose_suspend).
+func _resolve_suspend(inst: Dictionary, target: int) -> bool:
+	var id := String(inst.id)
+	var p := _suspend_params(id)
+	var then := {}
+	if p.has("str_down"):
+		reduce_ice_str(target, int(p.str_down))
+		if ice_str(target) != 0: return true   # the reduction alone (no SUSPEND)
+	for k in ["draw", "trace_gain", "bw_less", "discard"]:
+		if p.has(k): then[k] = int(p[k])
+	var options := suspend_options(id, target)
+	var all: bool = id in ["DEEP_FREEZE", "TOTAL_OUTAGE"]
+	var n: int = options.size() if all else int(p.get("count", p.get("suspends", 1)))
+	var deferred: int = int(p.get("resolutions", 0))   # DEFERRED EXECUTION: resolutions in the response after next
+	if options.size() <= n:
+		for o in options: _suspend(o.x, o.y, deferred, String(CardDB.def(id).name))
+		_suspend_then(then)
+		return true
+	pending = {"kind": "card_suspend", "n": n, "options": options, "card_uid": inst.uid, "card": CardDB.def(id).name,
+		"deferred": deferred, "same_ice": id == "STASIS", "then": then}
+	burned.append(inst)
+	phase = "CHOICE"
+	return true
+
+## Each SUSPEND card's numbers, read from its cards.json record (CSA-04i: the engine holds no copy of them).
+func _suspend_params(id: String) -> Dictionary:
+	match id:
+		"PROCESS_INTERRUPT": return {"str_down": CardDB.param("PROCESS_INTERRUPT", "str_down"), "suspends": CardDB.param("PROCESS_INTERRUPT", "suspends")}
+		"DEFERRED_EXECUTION": return {"suspends": CardDB.param("DEFERRED_EXECUTION", "suspends"), "resolutions": CardDB.param("DEFERRED_EXECUTION", "resolutions")}
+		"ZERO_SIGNAL": return {"suspends": CardDB.param("ZERO_SIGNAL", "suspends")}
+		"DESYNCHRONIZE": return {"str_lost": CardDB.param("DESYNCHRONIZE", "str_lost"), "suspends": CardDB.param("DESYNCHRONIZE", "suspends")}
+		"SILENT_FREQUENCY": return {"suspends": CardDB.param("SILENT_FREQUENCY", "suspends")}
+		"STASIS": return {"count": CardDB.param("STASIS", "count")}
+		"SIGNAL_LOOP": return {"suspends": CardDB.param("SIGNAL_LOOP", "suspends")}
+		"COLD_START": return {"str_down": CardDB.param("COLD_START", "str_down"), "suspends": CardDB.param("COLD_START", "suspends"), "draw": CardDB.param("COLD_START", "draw")}
+		"OVERRIDE": return {"suspends": CardDB.param("OVERRIDE", "suspends"), "trace_gain": CardDB.param("OVERRIDE", "trace_gain")}
+		"SYSTEM_LAG": return {"suspends": CardDB.param("SYSTEM_LAG", "suspends"), "bw_less": CardDB.param("SYSTEM_LAG", "bw_less")}
+		"MEMORY_LEAK": return {"suspends": CardDB.param("MEMORY_LEAK", "suspends"), "discard": CardDB.param("MEMORY_LEAK", "discard")}
+		"DEEP_FREEZE": return {"str_down": CardDB.param("DEEP_FREEZE", "str_down")}
+		"CROSS_SIGNAL": return {"suspends": CardDB.param("CROSS_SIGNAL", "suspends")}
+	return {}
+
+func card_suspend_ok(i: int, s: int) -> bool:
+	return phase == "CHOICE" and pending.get("kind", "") == "card_suspend" and pending.options.has(Vector2i(i, s)) and suspend_ok(i, s)
+
+## The Rustler picks a key for an open SUSPEND choice.
+func choose_suspend(i: int, s: int) -> void:
+	if not card_suspend_ok(i, s): return
+	_suspend(i, s, int(pending.deferred), String(pending.card))
+	pending.n -= 1
+	var left: Array = pending.options.filter(func(o): return o != Vector2i(i, s) and suspend_ok(o.x, o.y) and (not pending.same_ice or o.x == i))
+	pending.options = left
+	if pending.n > 0 and not left.is_empty(): return
+	var then: Dictionary = pending.get("then", {})
+	pending = {}
+	phase = "PLAYER"
+	_suspend_then(then)
+
+func _suspend_then(then: Dictionary) -> void:
+	if then.has("draw"): draw_cards(int(then.draw))
+	if then.has("trace_gain"): add_trace(int(then.trace_gain), false)
+	if then.has("bw_less"): bw_lag += int(then.bw_less)
+	if then.has("discard") and not hand.is_empty():
+		pending = {"kind": "discard", "n": mini(int(then.discard), hand.size())}
+		phase = "CHOICE"
+		_say("Discard %d card from your hand." % int(pending.n))
+
+## deferred: 0, or how many times the key resolves in the Corporation Response after the next one (DEFERRED EXECUTION).
+func _suspend(i: int, s: int, deferred: int = 0, card: String = "") -> void:
+	var ice: Dictionary = enc.ice[i]
+	if not ice.has("suspended"): ice["suspended"] = {}
+	ice.suspended[s] = true
+	if deferred > 0:
+		if not ice.has("deferred"): ice["deferred"] = {}
+		if not ice.has("deferred_times"): ice["deferred_times"] = {}
+		ice.deferred[s] = 1
+		ice.deferred_times[s] = deferred
+	_say("%s: %s's S%d is SUSPENDED for the next Corporation Response%s." % [card, ice_definition(ice).name, s + 1, ("; in the one after, it resolves %d times" % deferred) if deferred > 0 else ""])
+	_event("SUSPENDED", {"ice": ice.id, "sub": s, "deferred": deferred > 0, "card": card})
+
+## End of a Corporation Response (or PARTING SHOT): suspensions end; a deferral moves from "suspended" to "due", and a due one
+## is spent (it fired twice, or its ICE recharged).
+func _expire_suspensions() -> void:
+	for ice in enc.get("ice", []):
+		for s in ice.get("suspended", {}).keys():
+			if not ice.broken[s]: _event("SUSPEND_ENDED", {"ice": ice.id, "sub": s})
+		ice.erase("suspended")
+		var df: Dictionary = ice.get("deferred", {})
+		for s in df.keys():
+			if int(df[s]) == 1 and not ice.broken[s]:
+				df[s] = 2
+				_event("DEFERRED_DUE", {"ice": ice.id, "sub": s})
+			else:
+				df.erase(s)
+
 ## The GUARD key protecting key s of `target`, as {ice, sub, e}, or {} when none.
 func guard_for(target: Dictionary, s: int) -> Dictionary:
 	if enc.is_empty(): return {}
@@ -755,6 +934,10 @@ func _start_turn() -> void:
 	bw = maxi(0, BW_PER_TURN - enc.bw_drain) + (1 if ghostware.has("ONE_TRICK") else 0)
 	# GHOST-BUILD-001: BLACK MIRROR +1 BW every turn; OVERCLOCKED BUS +1 BW on each encounter's (layer's) first turn.
 	bw += (1 if ghostware.has("BLACK_MIRROR") else 0) + (1 if ghostware.has("OVERCLOCKED_BUS") and enc.turn == 1 else 0)
+	if bw_lag > 0:   # SUSPEND-003: SYSTEM LAG
+		bw = maxi(0, bw - bw_lag)
+		_say("SYSTEM LAG: −%d BW this turn." % bw_lag)
+		bw_lag = 0
 	enc.bw_drained = enc.bw_drain
 	if enc.bw_drain > 0:
 		_say("DETAINER: −%d BW this turn." % enc.bw_drain)
@@ -770,6 +953,7 @@ func _start_turn() -> void:
 	if trace >= 20:
 		shield += (2 + amp) * _rack_count("PAIN_TOLERANCE")
 	enc.breaks_turn = 0
+	enc["broke_turn"] = []   # SUSPEND-003: the ICE the Rustler broke a subroutine on this turn (SIGNAL LOOP, CROSS SIGNAL)
 	for p in installed:
 		p.free_used = false   # BOOST-002: boosts are no longer cleared each turn (BOOST-001 superseded)
 	enc["toolbelt_used"] = false
@@ -778,6 +962,7 @@ func _start_turn() -> void:
 	_sync_strengths()
 	if _rack_has("SURGE_PROTECTOR"):
 		shield += (CardDB.param("SURGE_PROTECTOR", "shield") + amp) * _rack_count("SURGE_PROTECTOR")
+	for k in enc.ice.size(): enc.ice[k]["str_turn_start"] = ice_str(k)   # SUSPEND-003: DESYNCHRONIZE's "lost this turn"
 	var n := draw_size()
 	if enc.turn == 1 and ghost_draw_enabled and footprint_band() == "GHOST":
 		n += 1
@@ -906,6 +1091,9 @@ func can_play(uid: int) -> Dictionary:
 			return {"ok": false, "reason": "Need another hand card for %s" % CardDB.def(again).name}
 	if bw < card_cost(inst.id, uid):
 		return {"ok": false, "reason": "Need %d BW" % card_cost(inst.id, uid)}
+	if d.get("suspend", false):   # SUSPEND-003: no play without something it could do
+		var why := suspend_play_check(inst.id, uid)
+		if why != "": return {"ok": false, "reason": why}
 	if cred < int(d.get("cred_cost", 0)):
 		return {"ok": false, "reason": "Need %d CRED" % d.cred_cost}
 	if d.has("target_types") and not enc.ice.any(func(ice): return d.target_types.has(ice_definition(ice).type)):
@@ -964,6 +1152,9 @@ func _play_card(uid: int, target: int, mode: String) -> bool:
 		if not play_modes(inst.id, target).has(mode):
 			_say("Nothing hidden to reveal." if mode == "reveal" else "%s can't do that here." % d.name)
 			return false
+	if d.get("suspend", false) and td.get("target", false) and not suspend_target_ok(inst.id, target):
+		_say(suspend_target_reason(inst.id, target))   # SUSPEND-003: refused before paying, so nothing is spent
+		return false
 	var paid := card_cost(inst.id, uid, target)
 	if bw < paid:
 		_say("Need %d BW" % paid)
@@ -1027,6 +1218,8 @@ func _play_card(uid: int, target: int, mode: String) -> bool:
 	return true
 
 func _resolve_script(inst: Dictionary, target: int) -> bool:
+	if CardDB.def(inst.id).get("suspend", false):
+		return _resolve_suspend(inst, target)
 	match inst.id:
 		"ZERO_FOOTPRINT":
 			trace = maxi(0, trace - mini(10, maxi(0, footprint_cap() - footprint())))
@@ -1532,7 +1725,17 @@ func response_preview() -> Array:
 		var ice: Dictionary = enc.ice[i]
 		var d := ice_definition(ice)
 		for s in active_subs(i):
-			steps.append({"ice": i, "sub": s, "name": d.name, "effects": d.subs[s], "skipped": ice.broken[s], "hidden": not ice.seen[s]})
+			# SUSPEND-001 (Core Rules §5.3a): a suspended key sits this response (or PARTING SHOT) out; a deferred one that is
+			# due resolves twice, as two separate steps.
+			var sus: bool = ice.get("suspended", {}).has(s) and not ice.broken[s]
+			var st := {"ice": i, "sub": s, "name": d.name, "effects": d.subs[s], "skipped": ice.broken[s] or sus, "hidden": not ice.seen[s], "suspended": sus}
+			steps.append(st)
+			if not ice.broken[s] and not sus and int(ice.get("deferred", {}).get(s, 0)) == 2:
+				st["deferred"] = true
+				for _r in int(ice.get("deferred_times", {}).get(s, 2)) - 1:
+					var again := st.duplicate()
+					again["repeat"] = true
+					steps.append(again)
 	return steps
 
 func _begin_response() -> void:
@@ -1666,6 +1869,7 @@ func response_finish() -> void:
 	for ice in enc.ice:
 		ice.erase("amend")   # AMEND lasts one response
 		ice.erase("recharging")   # RECHARGE-001: back online for the next response
+	_expire_suspensions()
 	enc.erase("jammer")   # JAMMER lasts one response
 	if enc.get("parting", false):
 		enc.parting = false
@@ -2062,6 +2266,11 @@ func _do_break(i: int, s: int) -> bool:
 	ice.broken[s] = ice.break_progress[s] >= deadlock_steps(ice_definition(ice).subs[s])
 	if ice.broken[s]:
 		broken_ice[ice.id] = int(broken_ice.get(ice.id, 0)) + 1
+		# SUSPEND-001 (Core Rules §5.3a): breaking ends a suspension and cancels a deferred double resolution.
+		ice.get("suspended", {}).erase(s)
+		ice.get("deferred", {}).erase(s)
+		if not enc.has("broke_turn"): enc["broke_turn"] = []
+		if not enc.broke_turn.any(func(x): return is_same(x, ice)): enc.broke_turn.append(ice)
 		if corporation == "LUCIDA": _say_flavour("break_notice")
 	if ice.broken[s] and ice_definition(ice).type == "TUMBLER":
 		var showing := active_subs(i)
@@ -2097,6 +2306,7 @@ func _do_break(i: int, s: int) -> bool:
 			return true
 	if not enc.breached and _all_deadlocks_broken():
 		enc.breached = true
+		for x in enc.ice: x.erase("deferred")   # SUSPEND-001 §5.3a 9: a BREACH cancels deferred double resolutions
 		core_stats.breaches += 1
 		_event("EV-07")
 		# HEARTH-001: the Central Node's Signal barcode is granted on a survived completion (_finish_node), not here.

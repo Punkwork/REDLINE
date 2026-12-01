@@ -56,6 +56,8 @@ func active_pick() -> int:
 func break_preview(i: int, sub: int) -> Dictionary:
 	if game.phase == "CHOICE" and game.pending.get("kind") == "card_break":
 		return {"ok": game.card_break_ok(i, sub), "reason": "normal break limits", "cost": 0}
+	if game.phase == "CHOICE" and game.pending.get("kind") == "card_suspend":   # SUSPEND-004: chosen on the keys
+		return {"ok": game.card_suspend_ok(i, sub), "reason": "SUSPEND: revealed, active, not a DEADLOCK", "cost": 0, "suspend": true}
 	if game.phase != "PLAYER": return {"ok": false, "reason": "Not your turn", "cost": 0}
 	var pick := active_pick()
 	if pick >= 0:
@@ -71,6 +73,12 @@ func request_break(ice_ref: Dictionary, sub: int, pick_uid: int = -1) -> bool:
 	if game.phase == "CHOICE" and game.pending.get("kind") == "card_break":
 		game_calls += 1
 		game.choose_sub(i, sub)
+		_after()
+		return true
+	if game.phase == "CHOICE" and game.pending.get("kind") == "card_suspend":   # SUSPEND-004
+		if not game.card_suspend_ok(i, sub): return false
+		game_calls += 1
+		game.choose_suspend(i, sub)
 		_after()
 		return true
 	if game.phase != "PLAYER": return false

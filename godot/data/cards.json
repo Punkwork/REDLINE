@@ -2965,6 +2965,473 @@
 			],
 			"params_in_code": true,
 			"note": "Spawned only by MEMORY LANE's FOND MEMORIES during that fight (IceDB.FOND_CARDS, MEMORY_SHIELD). Never in starters, rewards, the Uplink or the permanent deck; no BW clear."
+		},
+		"PROCESS_INTERRUPT": {
+			"name": "PROCESS INTERRUPT",
+			"type": "SCRIPT",
+			"tags": [
+				"EXPLOIT"
+			],
+			"bw": 0,
+			"rarity": "COMMON",
+			"target": true,
+			"suspend": true,
+			"slice_excluded": true,
+			"text": "Target ICE: −{str_down} STR this encounter. If its STR is 0, SUSPEND one of its subroutines. BURNED.",
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"SUSPEND-001",
+				"SUSPEND-002",
+				"SUSPEND-003",
+				"SUSPEND-004"
+			],
+			"params": {
+				"str_down": 1,
+				"suspends": 1
+			},
+			"strategy": {
+				"ice_suppression": [
+					"enabler"
+				],
+				"precision_breaching": [
+					"support"
+				]
+			}
+		},
+		"DEFERRED_EXECUTION": {
+			"name": "DEFERRED EXECUTION",
+			"type": "SCRIPT",
+			"tags": [
+				"CLOAK"
+			],
+			"bw": 0,
+			"rarity": "COMMON",
+			"suspend": true,
+			"slice_excluded": true,
+			"text": "SUSPEND one subroutine. During the Corporation Response after the one in which it was suspended, that subroutine resolves twice if it remains unbroken. BURNED.",
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"SUSPEND-001",
+				"SUSPEND-002",
+				"SUSPEND-003",
+				"SUSPEND-004"
+			],
+			"params": {
+				"suspends": 1,
+				"resolutions": 2
+			},
+			"strategy": {
+				"ice_suppression": [
+					"enabler"
+				],
+				"defensive_endurance": [
+					"support"
+				]
+			}
+		},
+		"ZERO_SIGNAL": {
+			"name": "ZERO SIGNAL",
+			"type": "SCRIPT",
+			"tags": [
+				"CLOAK"
+			],
+			"bw": 0,
+			"rarity": "COMMON",
+			"suspend": true,
+			"slice_excluded": true,
+			"text": "SUSPEND one subroutine on an ICE with 0 STR. BURNED.",
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"SUSPEND-001",
+				"SUSPEND-002",
+				"SUSPEND-003",
+				"SUSPEND-004"
+			],
+			"params": {
+				"suspends": 1
+			},
+			"strategy": {
+				"ice_suppression": [
+					"payoff"
+				],
+				"precision_breaching": [
+					"payoff"
+				]
+			}
+		},
+		"DESYNCHRONIZE": {
+			"name": "DESYNCHRONIZE",
+			"type": "SCRIPT",
+			"tags": [
+				"CLOAK"
+			],
+			"bw": 1,
+			"rarity": "COMMON",
+			"target": true,
+			"suspend": true,
+			"slice_excluded": true,
+			"text": "If target ICE has lost at least {str_lost} STR this turn, SUSPEND one of its subroutines. BURNED.",
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"SUSPEND-001",
+				"SUSPEND-002",
+				"SUSPEND-003",
+				"SUSPEND-004"
+			],
+			"params": {
+				"str_lost": 2,
+				"suspends": 1
+			},
+			"strategy": {
+				"ice_suppression": [
+					"payoff"
+				],
+				"exploit_synergy": [
+					"payoff"
+				]
+			}
+		},
+		"SILENT_FREQUENCY": {
+			"name": "SILENT FREQUENCY",
+			"type": "SCRIPT",
+			"tags": [
+				"CLOAK"
+			],
+			"bw": 1,
+			"rarity": "COMMON",
+			"suspend": true,
+			"slice_excluded": true,
+			"text": "SUSPEND one revealed TRACE subroutine. BURNED.",
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"SUSPEND-001",
+				"SUSPEND-002",
+				"SUSPEND-003",
+				"SUSPEND-004"
+			],
+			"params": {
+				"suspends": 1
+			},
+			"strategy": {
+				"ice_suppression": [
+					"enabler"
+				],
+				"surveillance_evasion": [
+					"support"
+				]
+			}
+		},
+		"STASIS": {
+			"name": "STASIS",
+			"type": "SCRIPT",
+			"tags": [
+				"CLOAK"
+			],
+			"bw": 1,
+			"rarity": "UNCOMMON",
+			"target": true,
+			"suspend": true,
+			"slice_excluded": true,
+			"text": "SUSPEND two eligible subroutines on the same ICE. BURNED.",
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"SUSPEND-001",
+				"SUSPEND-002",
+				"SUSPEND-003",
+				"SUSPEND-004"
+			],
+			"params": {
+				"count": 2
+			},
+			"strategy": {
+				"ice_suppression": [
+					"enabler"
+				],
+				"defensive_endurance": [
+					"support"
+				]
+			}
+		},
+		"SIGNAL_LOOP": {
+			"name": "SIGNAL LOOP",
+			"type": "SCRIPT",
+			"tags": [
+				"CLOAK"
+			],
+			"bw": 0,
+			"rarity": "COMMON",
+			"suspend": true,
+			"slice_excluded": true,
+			"text": "If you broke a subroutine on an ICE this turn, SUSPEND another subroutine on that ICE. BURNED.",
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"SUSPEND-001",
+				"SUSPEND-002",
+				"SUSPEND-003",
+				"SUSPEND-004"
+			],
+			"params": {
+				"suspends": 1
+			},
+			"strategy": {
+				"ice_suppression": [
+					"payoff"
+				],
+				"precision_breaching": [
+					"payoff"
+				]
+			}
+		},
+		"COLD_START": {
+			"name": "COLD START",
+			"type": "SCRIPT",
+			"tags": [
+				"EXPLOIT"
+			],
+			"bw": 1,
+			"rarity": "UNCOMMON",
+			"target": true,
+			"suspend": true,
+			"slice_excluded": true,
+			"text": "Target ICE: −{str_down} STR this encounter. If its STR is 0, SUSPEND one of its subroutines and draw one card. BURNED.",
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"SUSPEND-001",
+				"SUSPEND-002",
+				"SUSPEND-003",
+				"SUSPEND-004"
+			],
+			"params": {
+				"str_down": 2,
+				"suspends": 1,
+				"draw": 1
+			},
+			"strategy": {
+				"ice_suppression": [
+					"enabler"
+				],
+				"precision_breaching": [
+					"support"
+				],
+				"momentum": [
+					"support"
+				]
+			}
+		},
+		"OVERRIDE": {
+			"name": "OVERRIDE",
+			"type": "SCRIPT",
+			"tags": [
+				"CLOAK"
+			],
+			"bw": 0,
+			"rarity": "COMMON",
+			"suspend": true,
+			"slice_excluded": true,
+			"text": "SUSPEND one subroutine. Gain {trace_gain} TRACE. BURNED.",
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"SUSPEND-001",
+				"SUSPEND-002",
+				"SUSPEND-003",
+				"SUSPEND-004"
+			],
+			"params": {
+				"suspends": 1,
+				"trace_gain": 3
+			},
+			"strategy": {
+				"ice_suppression": [
+					"enabler"
+				]
+			}
+		},
+		"SYSTEM_LAG": {
+			"name": "SYSTEM LAG",
+			"type": "SCRIPT",
+			"tags": [
+				"CLOAK"
+			],
+			"bw": 0,
+			"rarity": "COMMON",
+			"suspend": true,
+			"slice_excluded": true,
+			"text": "SUSPEND one subroutine. Start your next turn with {bw_less} less BW. BURNED.",
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"SUSPEND-001",
+				"SUSPEND-002",
+				"SUSPEND-003",
+				"SUSPEND-004"
+			],
+			"params": {
+				"suspends": 1,
+				"bw_less": 1
+			},
+			"strategy": {
+				"ice_suppression": [
+					"enabler"
+				]
+			}
+		},
+		"MEMORY_LEAK": {
+			"name": "MEMORY LEAK",
+			"type": "SCRIPT",
+			"tags": [
+				"CLOAK"
+			],
+			"bw": 0,
+			"rarity": "COMMON",
+			"suspend": true,
+			"slice_excluded": true,
+			"text": "SUSPEND one subroutine. Discard one other card from your hand. BURNED.",
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"SUSPEND-001",
+				"SUSPEND-002",
+				"SUSPEND-003",
+				"SUSPEND-004"
+			],
+			"params": {
+				"suspends": 1,
+				"discard": 1
+			},
+			"strategy": {
+				"ice_suppression": [
+					"enabler"
+				]
+			}
+		},
+		"DEEP_FREEZE": {
+			"name": "DEEP FREEZE",
+			"type": "SCRIPT",
+			"tags": [
+				"EXPLOIT"
+			],
+			"bw": 1,
+			"rarity": "UNCOMMON",
+			"target": true,
+			"suspend": true,
+			"slice_excluded": true,
+			"text": "Target ICE: −{str_down} STR this encounter. If its STR is 0, SUSPEND all eligible subroutines on that ICE. BURNED.",
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"SUSPEND-001",
+				"SUSPEND-002",
+				"SUSPEND-003",
+				"SUSPEND-004"
+			],
+			"params": {
+				"str_down": 1
+			},
+			"strategy": {
+				"ice_suppression": [
+					"payoff"
+				],
+				"precision_breaching": [
+					"support"
+				]
+			}
+		},
+		"TOTAL_OUTAGE": {
+			"name": "TOTAL OUTAGE",
+			"type": "SCRIPT",
+			"tags": [
+				"CLOAK"
+			],
+			"bw": 0,
+			"rarity": "RARE",
+			"target": true,
+			"suspend": true,
+			"slice_excluded": true,
+			"text": "SUSPEND all eligible subroutines on target ICE. BURNED.",
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"SUSPEND-001",
+				"SUSPEND-002",
+				"SUSPEND-003",
+				"SUSPEND-004"
+			],
+			"strategy": {
+				"ice_suppression": [
+					"payoff"
+				],
+				"defensive_endurance": [
+					"support"
+				]
+			}
+		},
+		"CROSS_SIGNAL": {
+			"name": "CROSS SIGNAL",
+			"type": "SCRIPT",
+			"tags": [
+				"CLOAK"
+			],
+			"bw": 0,
+			"rarity": "COMMON",
+			"suspend": true,
+			"slice_excluded": true,
+			"text": "If you broke a subroutine on an ICE this turn, SUSPEND one subroutine on another ICE with lower STR. BURNED.",
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"SUSPEND-001",
+				"SUSPEND-002",
+				"SUSPEND-003",
+				"SUSPEND-004"
+			],
+			"params": {
+				"suspends": 1
+			},
+			"strategy": {
+				"ice_suppression": [
+					"payoff"
+				],
+				"precision_breaching": [
+					"bridge"
+				]
+			}
 		}
 	},
 	"caps": {
@@ -3165,7 +3632,10 @@
 			"PULP_SHIELD",
 			"SMOKESCREEN",
 			"DEAD_AIR",
-			"GHOST_SIGNAL"
+			"GHOST_SIGNAL",
+			"PROCESS_INTERRUPT",
+			"DEFERRED_EXECUTION",
+			"CROSS_SIGNAL"
 		],
 		"RIOT": [
 			"SLEDGE",
@@ -3261,7 +3731,8 @@
 		"ECHO": [
 			"ECHO-001",
 			"ECHO-003",
-			"ECHO-005"
+			"ECHO-005",
+			"ECHO-007"
 		],
 		"RIOT": [
 			"RIOT-002",

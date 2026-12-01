@@ -4407,3 +4407,18 @@ The designer asked for the easiest of the 24 unbuilt Ghostware to be implemented
 **GHOST-BUILD-002 follow-up (designer 2026-12-01 16:48):** confirmed as built: LUCKY STRIKE's fourth card comes from the SHARED pool on every card reward; MONEY MULE adds 25% (rounded up) to Extractor payouts only, still limited by the reserve. AD BLOCKER (TRACE overload's TRACER), HEARTH KEY (each layer; not Black ICE that joins later), STREET CRED (waits for the next corporation) and DASHCAM FEED (after THE HEARTH's heal) remain to confirm.
 
 **GHOST-BUILD-002 follow-up (designer 2026-12-01 16:51):** "Correct on all 4." Confirmed as built: AD BLOCKER doesn't catch TRACE overload's TRACER; HEARTH KEY applies at each encounter (each layer), not to Black ICE that joins later; STREET CRED waits for the next corporation; DASHCAM FEED heals after THE HEARTH's BREACH heal. Every GHOST-BUILD-002 choice is now confirmed.
+
+## SUSPEND-001 to SUSPEND-005, ECHO-007 — SUSPEND and ECHO's 15-card starter deck (designer-authorized for playtesting, 2026-12-01)
+
+Designer brief (2026-12-01): introduce SUSPEND as a first-class mechanic, chiefly as an ECHO specialization, for experimental playtesting. Final balance approval remains pending human playtesting and designer confirmation. All proposed IDs were free; none were remapped.
+
+| ID | Decision |
+|---|---|
+| SUSPEND-001 | Establish SUSPEND as a first-class game mechanic. [Core Rules §5.3a](REDLINE_CORE_RULES.md#53a-suspend-new-suspend-001-designer-authorized-for-playtesting-2026-12-01) is its authoritative owner. |
+| SUSPEND-002 | Every Rustler card that directly applies SUSPEND carries BURNED (the existing BURNED lifecycle). |
+| SUSPEND-003 | Introduce 14 new SUSPEND SCRIPT cards into `godot/data/cards.json` (design status `playtest`). They stay out of the reward and Uplink pools until distribution is separately authorized. |
+| SUSPEND-004 | Implement SUSPEND's gameplay and its visual representation (UI Design Bible). |
+| SUSPEND-005 | Playtest SUSPEND independently of BYPASS; BYPASS is neither implemented nor changed. |
+| ECHO-007 | ECHO's starter deck grows from 12 to 15 cards: + PROCESS INTERRUPT, DEFERRED EXECUTION, CROSS SIGNAL (one each). All existing ECHO cards are kept, DRAW stays 6, HUSH stays its only Icepick, LOW PROFILE is unchanged. Other Rustlers are unchanged. |
+
+Interpretations awaiting designer confirmation are listed in HANDOFF SUSPEND-001.

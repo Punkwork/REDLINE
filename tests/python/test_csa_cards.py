@@ -156,7 +156,7 @@ class LiveFile(unittest.TestCase):
         self.assertEqual(missing, NO_DECISION_YET)   # fewer is progress: update the list
 
     def test_counts(self):
-        self.assertEqual(len(LIVE["cards"]), 128)   # 112 engine cards + 10 SYNERGY-PLAYTEST-002 + 5 CSA-04f pool records (pending) + MEMORY (MEMORY-LANE-001)
+        self.assertEqual(len(LIVE["cards"]), 142)   # 112 engine cards + 10 SYNERGY-PLAYTEST-002 + 5 CSA-04f pool records (pending) + MEMORY (MEMORY-LANE-001) + 14 SUSPEND cards (SUSPEND-003)
         self.assertEqual(len(LIVE["caps"]), 12)   # 5 common (CAPS-TEST-001) + the 7 remaining UPL-002 CAPS (CAPS-002)
 
     def test_register(self):
