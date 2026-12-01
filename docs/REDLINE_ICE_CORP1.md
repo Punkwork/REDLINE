@@ -229,7 +229,7 @@ HALCYON's consent banner: two buttons that look the same. Every route starts her
 
 ### 8.4a The Rustlers' own starts (row 1, OPEN-003; PROPOSED)
 
-Designer (2026-12-01): each Rustler's own starting encounter is "the easiest encounter they'll ever face": a very straightforward FORTRESS at its most basic, different for each Rustler. Offered on row 1 beside COOKIE BANNER (Core Rules §10.1a). **ICE PROPOSED by Claude Code (working values, built for playtest; avatars not painted yet).** STR 2 so every starter deck can break it (FORTRESS ICEPICK, SLEDGE, or PROBE then HUSH with BORROWED CREDENTIALS; SKELETON KEY after PROBE). No BOOTING, no passive; recharge every 3rd response; one layer, the Opening reserve (23).
+Designer (2026-12-01): each Rustler's own starting encounter is "the easiest encounter they'll ever face": a very straightforward FORTRESS at its most basic, different for each Rustler. Offered on row 1 beside COOKIE BANNER (Core Rules §10.1a). **ICE PROPOSED by Claude Code (working values, built for playtest; avatars not painted yet).** STR 2 so every starter deck can break it (FORTRESS ICEPICK, SLEDGE, or PROBE then HUSH with BORROWED CREDENTIALS; SKELETON KEY after PROBE). No BOOTING, no passive; recharge every 3rd response; one layer, the Opening reserve (23). Turn-1 clears are intended, and every corporation uses these same three starts (designer 2026-12-01).
 
 | Rustler | Start | ICE | Type | STR | Subroutines | Why |
 |---|---|---|---|---|---|---|
