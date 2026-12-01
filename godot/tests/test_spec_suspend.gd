@@ -202,18 +202,22 @@ func burned() -> void:
 		check(ok, "%s plays" % id)
 		check(g.burned.any(func(c): return int(c.uid) == uid) and not g.discard.any(func(c): return int(c.uid) == uid), "%s: BURNED, not discarded" % id)
 		check(bw0 - g.bw == int(BRIEF[id][0]), "%s: costs %d BW" % [id, BRIEF[id][0]])
-		# Not recycled in the encounter: empty the draw pile and reshuffle.
+		# Not recycled in the Node: empty the draw pile and reshuffle.
 		g.draw_pile.clear()
 		g.draw_cards(3)
-		check(not g.hand.any(func(c): return int(c.uid) == uid) and not g.draw_pile.any(func(c): return int(c.uid) == uid), "%s: not drawn back this encounter" % id)
-	# Returns at encounter end (BURNED-001: the encounter, §3.2).
+		check(not g.hand.any(func(c): return int(c.uid) == uid) and not g.draw_pile.any(func(c): return int(c.uid) == uid), "%s: not drawn back" % id)
+	# BURNED-002 (designer 2026-12-01): out for the rest of the Node, layer 2 included; back when the Node ends.
 	var r := game_with(["COOKIE_WALL"], 2)
-	var uid2 := give(r, "OVERRIDE")
+	var real := r._new_inst("OVERRIDE")
+	r.run_deck.append(real); r.hand.append(real)
+	var uid2 := int(real.uid)
 	r.play_card(uid2)
 	if r.phase == "CHOICE": r.choose_suspend(r.pending.options[0].x, r.pending.options[0].y)
 	r._do_break(0, 2); r.end_turn()
 	if r.phase == "DEEPER": r.go_deeper()
-	check(r.discard.any(func(c): return int(c.uid) == uid2) or r.draw_pile.any(func(c): return int(c.uid) == uid2) or r.hand.any(func(c): return int(c.uid) == uid2), "after the encounter: back in the deck cycle (BURNED-001)")
+	check(r.layer == 1 and r.burned.any(func(c): return int(c.uid) == uid2), "next layer of the same Node: still BURNED (BURNED-002)")
+	r._end_ice_node()
+	check(r.run_deck.any(func(c): return int(c.uid) == uid2) and r.burned.is_empty(), "Node end: back in the deck (BURNED-002)")
 	# Cancelled targeting / invalid target: nothing spent.
 	var c := game_with(["COOKIE_WALL", "CAPTCHA"])
 	var bw1: int = c.bw

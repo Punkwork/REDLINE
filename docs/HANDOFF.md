@@ -964,7 +964,7 @@ HALCYON Playtest 18 was packaged from 775b30d. Architecture-v2 CI passed in run 
 
 ## SUSPEND-001 to SUSPEND-005 / ECHO-007 — SUSPEND and ECHO's 15-card starter (2026-12-01)
 
-**BUILT for playtesting; human playtest, designer balance approval and card art pending (commit in the development log).**
+**BUILT for playtesting; human playtest, designer balance approval and card art pending (commit in the development log).** **Designer 2026-12-01 17:42 (SUSPEND-001a): all 16 interpretations below are confirmed; the phase is called "Corporation Response" from now on; the designer will supply the 14 card images.** BURNED now lasts the **Node** for every BURNED card (BURNED-002, Core Rules §3.2; built: a new layer no longer returns BURNED cards; `test_spec_burned` rewritten for it). The playtest guide's build-19 line ("BURNED cards are out for the rest of the encounter") gets updated at the next build prep.
 - **Records:** Master Design register, mechanic in [Core Rules §5.3a](REDLINE_CORE_RULES.md#53a-suspend-new-suspend-001-designer-authorized-for-playtesting-2026-12-01), visuals in the UI Bible's SUSPEND-004 section, objectives in the Experimentation Bible's SUSPEND-005 section. The 14 cards are in `cards.json` (design `playtest`, implementation `implemented`, `slice_excluded`, not in `core_pool`, so they're in no reward or Uplink pool). The database grew from 128 to 142 cards.
 - **ECHO starter (`starters.ECHO`, ECHO-007):** the original 12 plus PROCESS INTERRUPT, DEFERRED EXECUTION and CROSS SIGNAL make 15. DRAW 6, HUSH the only Icepick and LOW PROFILE are unchanged, and the other Rustlers are unchanged.
 - **Tests:** `test_spec_suspend.gd` 222/0 (mutation-checked) and `shot_suspend.gd` 5/0, both in CI. `test_csa_cards` / `test_csa04_consumers` / `tests/python/test_csa_cards.py` were updated for the authorized additions (the 14 records, ECHO's three playtest-design starters, and art pending for the 14). Captures are in `docs/visual/fixtures/suspend-004/`.
@@ -975,7 +975,7 @@ HALCYON Playtest 18 was packaged from 775b30d. Architecture-v2 CI passed in run 
 2. If the Rustler BREACHes first, the **PARTING SHOT** counts as the next resolution: a suspended key doesn't fire in it.
 3. **GUARD and AMPLIFY keys can't be suspended**, since they never fire, so suspending them would do nothing.
 4. "Revealed" means **active and visible**: a TUMBLER key in a slot, a revealed VOID key (the same limits as breaking).
-5. **BURNED lasts the encounter** (canonical BURNED-001, Core Rules §3.2), not the Node. A SUSPEND card burned in layer 1 of a two-layer Node can come back in layer 2. The brief's "same Node" test was run as "same encounter".
+5. ~~BURNED lasts the encounter~~ **Superseded by BURNED-002 (designer 2026-12-01): BURNED lasts the Node**, for every BURNED card.
 6. A conditional card with **no valid target or condition is refused** before anything is spent (ZERO SIGNAL, DESYNCHRONIZE, SILENT FREQUENCY, STASIS, SIGNAL LOOP, TOTAL OUTAGE, CROSS SIGNAL, and MEMORY LEAK with no other card). The STR-reducing three (PROCESS INTERRUPT, COLD START, DEEP FREEZE) are always playable, and their STR reduction alone is still worth having.
 7. Once played, the **SUSPEND choice can't be cancelled** (the card is spent). With exactly as many eligible keys as the card needs, the game picks them automatically.
 8. **STASIS** with only one eligible key on the ICE suspends that one.

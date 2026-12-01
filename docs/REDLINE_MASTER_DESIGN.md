@@ -4422,3 +4422,11 @@ Designer brief (2026-12-01): introduce SUSPEND as a first-class mechanic, chiefl
 | ECHO-007 | ECHO's starter deck grows from 12 to 15 cards: + PROCESS INTERRUPT, DEFERRED EXECUTION, CROSS SIGNAL (one each). All existing ECHO cards are kept, DRAW stays 6, HUSH stays its only Icepick, LOW PROFILE is unchanged. Other Rustlers are unchanged. |
 
 Interpretations awaiting designer confirmation are listed in HANDOFF SUSPEND-001.
+
+## BURNED-002 — BURNED lasts the Node (designer, 2026-12-01)
+
+**Designer:** "For burned, i would keep it for the node. We should place that rule in core rules as well." **APPROVED:** a BURNED card is out of play for the rest of the **Node**, across all of its encounters (layers), and returns to the deck with everything else when the Node ends. This applies to every BURNED card, the SUSPEND cards included: one lifecycle, no separate rule (SUSPEND-002). It supersedes BURNED-001 / 001a (2026-11-27, the rest of the encounter). BURNED-001b is unchanged: cleared SPAM, and Bloatware BURNED any other way, never comes back. The authoritative wording is in [Core Rules §3.2](REDLINE_CORE_RULES.md#32-card-states).
+
+## SUSPEND-001a — SUSPEND interpretations confirmed; one name for the Corporation Response (designer, 2026-12-01)
+
+**Designer:** "Ok for all the rule interpretations. I will use corporation response from now on." All 16 interpretations in HANDOFF SUSPEND-001 are **confirmed as built**. Among them: the PARTING SHOT counts as the next resolution; GUARD and AMPLIFY keys can't be suspended; eligibility means active and visible; a conditional card with no valid target is refused before anything is spent; the choice can't be cancelled once the card is played; STASIS with one eligible key suspends it; COLD START draws only at 0 STR; SYSTEM LAG carries to the next turn; MEMORY LEAK and OVERRIDE apply after the choice; a deferral that falls due on a recharging or rotated-out key is spent; BLACKOUT and PURGE responses end suspensions; the EXPLOIT and CLOAK tags; the three starter SUSPEND cards' COMMON rarity; and the SUSPEND-004 visuals. **Terminology:** the phase is the **Corporation Response**, and "Corporation Countermeasure" isn't used. The card-art request is open: the designer will supply the 14 images.

@@ -2403,17 +2403,9 @@ func go_deeper() -> void:
 			c.cached = false
 			c.erase("cache_turns")
 	_cleanup()
-	_return_burned()
+	# BURNED-002 (designer 2026-12-01, supersedes BURNED-001/001a): BURNED cards stay out for the rest of the Node, so a
+	# new layer doesn't bring them back; the Node's end returns everything to the deck (_end_ice_node, Core Rules §3.2).
 	_start_encounter()
-
-func _return_burned() -> void:
-	## BURNED-001 / 001a (designer 2026-11-27): BURNED lasts the rest of the encounter; when the encounter
-	## ends its BURNED cards go to the discard pile. Bloatware never comes back (BURNED-001b; UNINSTALLER
-	## too, an interpretation to confirm). A Node's end still returns everything to the deck (§3.1).
-	for c in burned:
-		if String(CardDB.def(c.id).type) != "BLOATWARE":
-			discard.append(c)
-	burned = []
 
 func leave_node() -> void:
 	if phase != "DEEPER":

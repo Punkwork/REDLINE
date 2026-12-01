@@ -1,7 +1,7 @@
 extends SceneTree
-## CSA-04c spec test: BURNED as approved by the designer, 2026-11-27.
-##   BURNED-001:  "BURNED should be for the rest of the encounter" (was: the rest of the Node).
-##   BURNED-001a: at the end of an encounter, that encounter's BURNED cards go to the discard pile.
+## CSA-04c spec test: BURNED as approved by the designer.
+##   BURNED-002 (2026-12-01, supersedes BURNED-001 / 001a): "For burned, i would keep it for the node." A BURNED card is
+##     out for the rest of the Node, across all its encounters (layers); at the Node's end everything returns to the deck.
 ##   BURNED-001b: "Cleared SPAM does not return - it disappears forever."
 ## Interpretation to confirm (recorded in HANDOFF): Bloatware BURNED any other way (UNINSTALLER) does
 ## not return either. Expectations are literals from those decisions, never read from the engine.
@@ -18,9 +18,8 @@ func check(ok: bool, what: String) -> void:
 		push_error("FAIL: " + what)
 
 func _initialize() -> void:
-	burned_stays_out_for_the_encounter()
-	burned_goes_to_discard_when_the_encounter_ends()
-	garbage_collect_card_returns()
+	burned_stays_out_for_the_node()
+	garbage_collect_card_stays_out()
 	cleared_spam_disappears_forever()
 	uninstaller_bloatware_does_not_return()
 	node_end_unchanged()
@@ -68,33 +67,19 @@ func next_encounter(g: Game) -> bool:
 
 # --- checks -----------------------------------------------------------------------------------
 
-func burned_stays_out_for_the_encounter() -> void:
+func burned_stays_out_for_the_node() -> void:
 	var g := two_encounter_node()
 	g.bw = 5
 	var gs := hand(g, "GHOST_SIGNAL")
 	check(g.play_card(int(gs.uid)), "GHOST SIGNAL plays")
-	check(where(g, gs) == "burned", "BURNED-001: a BURNED card is out of play (in the burned pile)")
+	check(where(g, gs) == "burned", "BURNED: a BURNED card is out of play (in the burned pile)")
 	g.end_turn()
 	while g.phase == "RESPONSE": g.response_step()
-	check(g.layer == 0 and where(g, gs) == "burned", "BURNED-001: it stays out for the rest of the encounter, across turns")
-
-func burned_goes_to_discard_when_the_encounter_ends() -> void:
-	var g := two_encounter_node()
-	g.bw = 5
-	var gs := hand(g, "GHOST_SIGNAL")
-	g.play_card(int(gs.uid))
-	# The rule itself, at the moment the encounter ends (go_deeper calls this before the next one starts):
-	var probe := two_encounter_node(11)
-	probe.bw = 5
-	var gs2 := hand(probe, "GHOST_SIGNAL")
-	probe.play_card(int(gs2.uid))
-	probe._return_burned()
-	check(where(probe, gs2) == "discard" and probe.burned.is_empty(), "BURNED-001a: when the encounter ends the BURNED card goes to the discard pile")
+	check(g.layer == 0 and where(g, gs) == "burned", "BURNED-002: it stays out across turns")
 	check(next_encounter(g), "fixture reaches the Node's second encounter")
-	check(where(g, gs) in ["discard", "draw_pile", "hand"], "BURNED-001: next encounter the card is back in circulation (is in %s)" % where(g, gs))
-	check(g.burned.is_empty(), "BURNED-001a: the burned pile is empty at the start of the next encounter")
+	check(where(g, gs) == "burned", "BURNED-002: it stays out in the Node's next encounter too (is in %s)" % where(g, gs))
 
-func garbage_collect_card_returns() -> void:
+func garbage_collect_card_stays_out() -> void:
 	var g := two_encounter_node()
 	var other := hand(g, "PULP_SHIELD")
 	var gc := hand(g, "GARBAGE_COLLECT")
@@ -102,7 +87,7 @@ func garbage_collect_card_returns() -> void:
 	if g.phase == "CHOICE": g.choose(int(other.uid))
 	check(where(g, other) == "burned", "GARBAGE COLLECT burns the chosen card")
 	next_encounter(g)
-	check(where(g, other) in ["discard", "draw_pile", "hand"], "BURNED-001: the card GARBAGE COLLECT burned is back in circulation next encounter (is in %s)" % where(g, other))
+	check(where(g, other) == "burned", "BURNED-002: the card GARBAGE COLLECT burned stays out for the rest of the Node (is in %s)" % where(g, other))
 
 func cleared_spam_disappears_forever() -> void:
 	var g := two_encounter_node()
@@ -122,10 +107,12 @@ func uninstaller_bloatware_does_not_return() -> void:
 	if g.phase == "CHOICE": g.choose(int(spam.uid))
 	check(where(g, spam) == "burned", "UNINSTALLER burns the Bloatware")
 	next_encounter(g)
-	check(where(g, spam) == "gone", "Interpretation: Bloatware BURNED by UNINSTALLER does not return either")
+	check(where(g, spam) in ["burned", "gone"], "BURNED-002: still out in the Node's next encounter")
+	g._end_ice_node()
+	check(where(g, spam) == "gone" and not g.run_deck.any(func(c): return int(c.uid) == int(spam.uid)), "Interpretation: Bloatware BURNED by UNINSTALLER does not return either (not even at the Node's end)")
 
 func node_end_unchanged() -> void:
-	## Leaving the Node: everything returns to the deck, as before (Core Rules §3.1); BURNED changes nothing there.
+	## BURNED-002: the Node's end is when a BURNED card comes back: everything returns to the deck (Core Rules §3.1, §3.2).
 	var g := two_encounter_node()
 	g.bw = 5
 	var gs := hand(g, "GHOST_SIGNAL")

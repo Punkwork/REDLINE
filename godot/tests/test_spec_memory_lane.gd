@@ -247,8 +247,8 @@ func removal() -> void:
 	u.play_card(un.uid)
 	if u.phase == "CHOICE": u.choose(m2.uid)
 	check(u.burned.any(func(c): return c.uid == m2.uid), "UNINSTALLER burns the MEMORY")
-	u._return_burned()
-	check(not (u.discard + u.draw_pile + u.hand).any(func(c): return c.uid == m2.uid), "a burned MEMORY stays out of circulation")
+	u._end_ice_node()   # BURNED-002: BURNED lasts the Node; at its end only the run deck comes back
+	check(not (u.discard + u.draw_pile + u.hand).any(func(c): return c.uid == m2.uid) and not u.run_deck.any(func(c): return c.uid == m2.uid), "a burned MEMORY stays out of circulation")
 
 func breach_and_rewards() -> void:
 	# Surviving full clear: the mini-boss package, once.

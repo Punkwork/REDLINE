@@ -1392,7 +1392,7 @@ func open_pile(pile: String) -> void:
 	var names := {"deck": "DECK", "discard": "DISCARD", "burned": "BURNED"}
 	var models := VisibleStateAdapter.pile_models(game, pile)
 	var text: String = {"deck": "Your draw pile, sorted by name (the draw order stays hidden).",
-		"discard": "Your discard pile, oldest first.", "burned": "Burned for this encounter (BURNED-001)."}[pile]
+		"discard": "Your discard pile, oldest first.", "burned": "Burned for the rest of this Node (BURNED-002)."}[pile]
 	if models.is_empty(): text = "Empty."
 	inspector.close()
 	pile_view.open({"kind": "view_" + pile, "view": true, "title": "%s · %d" % [names[pile], models.size()],

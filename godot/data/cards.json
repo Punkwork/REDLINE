@@ -282,7 +282,8 @@
 				"BURNED-001",
 				"CONSISTENCY-001a",
 				"BURNED-001a",
-				"CARD-REVIEW-001"
+				"CARD-REVIEW-001",
+				"BURNED-002"
 			],
 			"flavor": "Please disregard the absence of evidence.",
 			"strategy": {
@@ -582,7 +583,8 @@
 			"decisions": [
 				"BURNED-001",
 				"BURNED-001a",
-				"CARD-003"
+				"CARD-003",
+				"BURNED-002"
 			],
 			"params": {
 				"shield": 2
@@ -841,7 +843,8 @@
 			"decisions": [
 				"BURNED-001",
 				"BURNED-001a",
-				"CARD-003"
+				"CARD-003",
+				"BURNED-002"
 			],
 			"flavor": "Please retain these ashes for your records."
 		},
@@ -874,7 +877,8 @@
 			"decisions": [
 				"BURNED-001",
 				"BURNED-001a",
-				"CARD-003"
+				"CARD-003",
+				"BURNED-002"
 			],
 			"params": {
 				"draw": 1
@@ -895,7 +899,8 @@
 			"decisions": [
 				"BURNED-001",
 				"BURNED-001a",
-				"CARD-003"
+				"CARD-003",
+				"BURNED-002"
 			],
 			"params": {
 				"heal": 4
@@ -1289,7 +1294,8 @@
 			"decisions": [
 				"BURNED-001",
 				"BURNED-001a",
-				"CARD-005"
+				"CARD-005",
+				"BURNED-002"
 			]
 		},
 		"SIDE_CHANNEL": {
@@ -1336,7 +1342,8 @@
 			"decisions": [
 				"BURNED-001",
 				"BURNED-001a",
-				"CARD-005"
+				"CARD-005",
+				"BURNED-002"
 			]
 		},
 		"SLEDGE": {
@@ -1710,7 +1717,8 @@
 			"decisions": [
 				"BURNED-001",
 				"BURNED-001a",
-				"CARD-006"
+				"CARD-006",
+				"BURNED-002"
 			],
 			"params_in_code": true
 		},
@@ -2043,7 +2051,8 @@
 				"BURNED-001",
 				"BURNED-001a",
 				"BURNED-001b",
-				"ICE-004"
+				"ICE-004",
+				"BURNED-002"
 			],
 			"params_in_code": true
 		},
@@ -2116,7 +2125,8 @@
 			"decisions": [
 				"BURNED-001",
 				"CONSISTENCY-001a",
-				"BURNED-001a"
+				"BURNED-001a",
+				"BURNED-002"
 			]
 		},
 		"SHORT_LOOP": {
@@ -2169,7 +2179,8 @@
 			"decisions": [
 				"CONSISTENCY-001a",
 				"BURNED-001",
-				"BURNED-001a"
+				"BURNED-001a",
+				"BURNED-002"
 			],
 			"params_in_code": true
 		},
@@ -2352,7 +2363,8 @@
 			"decisions": [
 				"BURNED-001",
 				"BURNED-001a",
-				"NULL-POINTER-001"
+				"NULL-POINTER-001",
+				"BURNED-002"
 			]
 		},
 		"FLATLINE": {
@@ -2986,7 +2998,8 @@
 				"SUSPEND-001",
 				"SUSPEND-002",
 				"SUSPEND-003",
-				"SUSPEND-004"
+				"SUSPEND-004",
+				"BURNED-002"
 			],
 			"params": {
 				"str_down": 1,
@@ -3020,7 +3033,8 @@
 				"SUSPEND-001",
 				"SUSPEND-002",
 				"SUSPEND-003",
-				"SUSPEND-004"
+				"SUSPEND-004",
+				"BURNED-002"
 			],
 			"params": {
 				"suspends": 1,
@@ -3054,7 +3068,8 @@
 				"SUSPEND-001",
 				"SUSPEND-002",
 				"SUSPEND-003",
-				"SUSPEND-004"
+				"SUSPEND-004",
+				"BURNED-002"
 			],
 			"params": {
 				"suspends": 1
@@ -3088,7 +3103,8 @@
 				"SUSPEND-001",
 				"SUSPEND-002",
 				"SUSPEND-003",
-				"SUSPEND-004"
+				"SUSPEND-004",
+				"BURNED-002"
 			],
 			"params": {
 				"str_lost": 2,
@@ -3122,7 +3138,8 @@
 				"SUSPEND-001",
 				"SUSPEND-002",
 				"SUSPEND-003",
-				"SUSPEND-004"
+				"SUSPEND-004",
+				"BURNED-002"
 			],
 			"params": {
 				"suspends": 1
@@ -3156,7 +3173,8 @@
 				"SUSPEND-001",
 				"SUSPEND-002",
 				"SUSPEND-003",
-				"SUSPEND-004"
+				"SUSPEND-004",
+				"BURNED-002"
 			],
 			"params": {
 				"count": 2
@@ -3189,7 +3207,8 @@
 				"SUSPEND-001",
 				"SUSPEND-002",
 				"SUSPEND-003",
-				"SUSPEND-004"
+				"SUSPEND-004",
+				"BURNED-002"
 			],
 			"params": {
 				"suspends": 1
@@ -3223,7 +3242,8 @@
 				"SUSPEND-001",
 				"SUSPEND-002",
 				"SUSPEND-003",
-				"SUSPEND-004"
+				"SUSPEND-004",
+				"BURNED-002"
 			],
 			"params": {
 				"str_down": 2,
@@ -3261,7 +3281,8 @@
 				"SUSPEND-001",
 				"SUSPEND-002",
 				"SUSPEND-003",
-				"SUSPEND-004"
+				"SUSPEND-004",
+				"BURNED-002"
 			],
 			"params": {
 				"suspends": 1,
@@ -3292,7 +3313,8 @@
 				"SUSPEND-001",
 				"SUSPEND-002",
 				"SUSPEND-003",
-				"SUSPEND-004"
+				"SUSPEND-004",
+				"BURNED-002"
 			],
 			"params": {
 				"suspends": 1,
@@ -3323,7 +3345,8 @@
 				"SUSPEND-001",
 				"SUSPEND-002",
 				"SUSPEND-003",
-				"SUSPEND-004"
+				"SUSPEND-004",
+				"BURNED-002"
 			],
 			"params": {
 				"suspends": 1,
@@ -3355,7 +3378,8 @@
 				"SUSPEND-001",
 				"SUSPEND-002",
 				"SUSPEND-003",
-				"SUSPEND-004"
+				"SUSPEND-004",
+				"BURNED-002"
 			],
 			"params": {
 				"str_down": 1
@@ -3389,7 +3413,8 @@
 				"SUSPEND-001",
 				"SUSPEND-002",
 				"SUSPEND-003",
-				"SUSPEND-004"
+				"SUSPEND-004",
+				"BURNED-002"
 			],
 			"strategy": {
 				"ice_suppression": [
@@ -3419,7 +3444,8 @@
 				"SUSPEND-001",
 				"SUSPEND-002",
 				"SUSPEND-003",
-				"SUSPEND-004"
+				"SUSPEND-004",
+				"BURNED-002"
 			],
 			"params": {
 				"suspends": 1
