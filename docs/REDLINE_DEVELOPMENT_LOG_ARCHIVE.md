@@ -82,3 +82,7 @@ Designer: replace the placeholder boss avatars before a build; bosses are always
 ## 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 14 prepared (Claude Code)
 
 Designer: "cut a build". Step 1: `config/version` 0.14.0-playtest.14; the selection screen line reads HALCYON PLAYTEST 14; `HALCYON_PLAYTEST_GUIDE.md` marked as the Playtest 14 build, with the encounter reveals and MEMORY LANE's avatar added; `REDLINE_CORE_LOOP_CHECKLIST.md` gains a Playtest 14 section (map, Uplink, Tier 2, MEMORY LANE, both reveals). The cut, CI run and artifact are recorded after CI passes.
+
+## 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 14 cut (Claude Code)
+
+CI passed on the prep commit `18692e2` ([run 748](https://github.com/Punkwork/REDLINE/actions/runs/46208483651)); `release` fast-forwarded a6f4476 → 18692e2; the release run passed ([run 749](https://github.com/Punkwork/REDLINE/actions/runs/46209349548)) and uploaded `PANOPTICON-HALCYON-PLAYTEST-14-0.14.0-playtest.14-Windows-x86_64` (6 files; [artifact](https://github.com/Punkwork/REDLINE/actions/runs/46209349548/artifacts/15289365994), expires 2026-12-13). Tag `playtest-14` created by the designer as a GitHub release; verified on `18692e2` (= `release`).

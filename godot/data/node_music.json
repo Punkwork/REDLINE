@@ -1,0 +1,36 @@
+{
+  "decision": "AUDIO-PLAYTEST-001",
+  "status": "experimental",
+  "note": "Node music registry. The track assignments are experimental: change them here without touching code. Runtime OGGs are in godot/audio/music/reverend_hammer; WAV production masters are in assets/audio/reverend_hammer/masters (not exported). gain_db brings each loop to target_lufs (integrated loudness measured with ffmpeg ebur128 on the runtime OGG, 2026-12-01). A context that names no track, or a track that fails to load, plays silence.",
+  "crossfade_seconds": 2.0,
+  "duck_seconds": 0.4,
+  "target_lufs": -17.0,
+  "bus": "Music",
+  "tracks": {
+    "RH-001": {"path": "res://audio/music/reverend_hammer/PANOPTICON_loop_01.ogg", "master": "assets/audio/reverend_hammer/masters/PANOPTICON_loop_01.wav", "lufs": -16.2, "gain_db": -0.8},
+    "RH-002": {"path": "res://audio/music/reverend_hammer/PANOPTICON_loop_02.ogg", "master": "assets/audio/reverend_hammer/masters/PANOPTICON_loop_02.wav", "lufs": -16.9, "gain_db": -0.1},
+    "RH-003": {"path": "res://audio/music/reverend_hammer/PANOPTICON_loop_03.ogg", "master": "assets/audio/reverend_hammer/masters/PANOPTICON_loop_03.wav", "lufs": -16.6, "gain_db": -0.4},
+    "RH-004": {"path": "res://audio/music/reverend_hammer/PANOPTICON_loop_04.ogg", "master": "assets/audio/reverend_hammer/masters/PANOPTICON_loop_04.wav", "lufs": -16.6, "gain_db": -0.4},
+    "RH-005": {"path": "res://audio/music/reverend_hammer/PANOPTICON_loop_05.ogg", "master": "assets/audio/reverend_hammer/masters/PANOPTICON_loop_05.wav", "lufs": -16.9, "gain_db": -0.1},
+    "RH-006": {"path": "res://audio/music/reverend_hammer/PANOPTICON_loop_06.ogg", "master": "assets/audio/reverend_hammer/masters/PANOPTICON_loop_06.wav", "lufs": -16.6, "gain_db": -0.4},
+    "RH-007": {"path": "res://audio/music/reverend_hammer/PANOPTICON_loop_07.ogg", "master": "assets/audio/reverend_hammer/masters/PANOPTICON_loop_07.wav", "lufs": -16.8, "gain_db": -0.2},
+    "RH-008": {"path": "res://audio/music/reverend_hammer/PANOPTICON_loop_08.ogg", "master": "assets/audio/reverend_hammer/masters/PANOPTICON_loop_08.wav", "lufs": -16.9, "gain_db": -0.1},
+    "RH-009": {"path": "res://audio/music/reverend_hammer/PANOPTICON_loop_09.ogg", "master": "assets/audio/reverend_hammer/masters/PANOPTICON_loop_09.wav", "lufs": -16.9, "gain_db": -0.1},
+    "RH-010": {"path": "res://audio/music/reverend_hammer/PANOPTICON_loop_10.ogg", "master": "assets/audio/reverend_hammer/masters/PANOPTICON_loop_10.wav", "lufs": -16.4, "gain_db": -0.6}
+  },
+  "contexts": {
+    "MAP": "RH-004",
+    "ICE_STANDARD": "RH-001",
+    "ICE_ADVANCED": "RH-006",
+    "MINIBOSS": "RH-009",
+    "BOSS": "RH-010",
+    "UPLINK": "RH-005",
+    "CONSOLE_LAB": "RH-002",
+    "SAFEHOUSE": "RH-007",
+    "DEAD_DROP": "RH-008",
+    "SIGNAL_UNCLEAR": "RH-003"
+  },
+  "aliases": {
+    "EASTER_EGG": "MAP"
+  }
+}

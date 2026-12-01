@@ -77,6 +77,10 @@ var voice_on := true
 var reduced_motion := false
 var music_volume: float = AtomicDecoPunk.settings.music.default_volume
 var music_muted := false
+var sfx_volume := 1.0   # AUDIO-PLAYTEST-001: Sound effects setting (SFX bus)
+var sfx_muted := false
+var voice_volume := 1.0   # AUDIO-PLAYTEST-001: NUL/REM voice setting (Voice bus); voice_on is its mute
+var node_music: NodeMusic   # AUDIO-PLAYTEST-001: the session's one music controller (node loops, Music bus)
 var observed_break_encounter: Dictionary
 var observed_broken := 0
 var voice_btn: Button
@@ -113,6 +117,18 @@ func _ready() -> void:
 	g.animate = true
 	_build_layout()
 	_install_friendly()
+	# AUDIO-PLAYTEST-001: one NodeMusic for the whole session, following the current Game; it steps aside while an
+	# encounter reveal plays its own cues and silences (HALCYON-REVEAL-001). The app's placeholder stems stay off.
+	AudioMix.ensure_all()
+	AudioMix.set_channel(AudioMix.SFX, sfx_volume, sfx_muted)
+	AudioMix.set_channel(AudioMix.VOICE, voice_volume, not voice_on)
+	node_music = NodeMusic.new(); node_music.name = "NodeMusic"
+	add_child(node_music)
+	node_music.set_level(music_volume, music_muted)
+	node_music.game_source = func(): return g
+	node_music.duck_query = func(): return v2 != null and v2.visible and v2.is_revealing()
+	friendly.music.stems_enabled = false
+	friendly.music.set_active(false)
 	_new_run()
 
 func _make_theme() -> Theme:
@@ -155,11 +171,14 @@ func _load_flags() -> void:
 			reduced_motion = data.get("reduced_motion", false)
 			music_volume = clampf(float(data.get("music_volume", music_volume)), 0.0, 1.0)
 			music_muted = data.get("music_muted", false)
+			sfx_volume = clampf(float(data.get("sfx_volume", sfx_volume)), 0.0, 1.0)
+			sfx_muted = data.get("sfx_muted", false)
+			voice_volume = clampf(float(data.get("voice_volume", voice_volume)), 0.0, 1.0)
 
 func _save_flags() -> void:
 	var f := FileAccess.open("user://redline_flags.json", FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"first_run_done": not first_run, "personalized_ads": personalized_ads, "voice_on": voice_on, "reduced_motion": reduced_motion, "music_volume": music_volume, "music_muted": music_muted, "legacy_encounter": not use_v2}))
+		f.store_string(JSON.stringify({"first_run_done": not first_run, "personalized_ads": personalized_ads, "voice_on": voice_on, "reduced_motion": reduced_motion, "music_volume": music_volume, "music_muted": music_muted, "sfx_volume": sfx_volume, "sfx_muted": sfx_muted, "voice_volume": voice_volume, "legacy_encounter": not use_v2}))
 
 func _build_layout() -> void:
 	var bg := ColorRect.new()
@@ -703,6 +722,7 @@ func _toggle_voice() -> void:
 	if v2: v2.voice_on = voice_on
 	if not voice_on:
 		(voice as VoiceQueue).clear()   # mute drops waiting clips too
+	AudioMix.set_channel(AudioMix.VOICE, voice_volume, not voice_on)
 	_update_voice_btn()
 	_save_flags()
 
@@ -1890,24 +1910,10 @@ func _overlay_select() -> void:
 			clear_carbon.text = "Lost Rustler record cleared")
 	record_options.add_child(clear_carbon)
 	settings.add_child(record_options)
-	var music_options := HBoxContainer.new()
-	music_options.add_child(_lbl("Music volume", 15, TEXT))
-	var volume_slider := HSlider.new()
-	volume_slider.name = "MusicVolume"
-	volume_slider.max_value = 1.0
-	volume_slider.step = 0.01
-	volume_slider.value = music_volume
-	volume_slider.custom_minimum_size.x = 180
-	volume_slider.tooltip_text = "Music volume"
-	volume_slider.value_changed.connect(func(value): set_music(value, music_muted))
-	music_options.add_child(volume_slider)
-	var mute_option := CheckBox.new()
-	mute_option.name = "MuteMusic"
-	mute_option.text = "Mute music"
-	mute_option.button_pressed = music_muted
-	mute_option.toggled.connect(func(value): set_music(music_volume, value))
-	music_options.add_child(mute_option)
-	settings.add_child(music_options)
+	# AUDIO-PLAYTEST-001: three separate channels (Music, Sound effects, NUL/REM voice), each a volume and a mute.
+	settings.add_child(_audio_row("Music", "Music", music_volume, music_muted, "Mute music", func(v, m): set_music(v, m)))
+	settings.add_child(_audio_row("Sound effects", "Sfx", sfx_volume, sfx_muted, "Mute effects", func(v, m): set_sfx(v, m)))
+	settings.add_child(_audio_row("NUL/REM voice", "Voice", voice_volume, not voice_on, "Mute voice", func(v, m): set_voice(v, not m)))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
 	row.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
@@ -2268,7 +2274,7 @@ func _install_friendly() -> void:
 		add_child(v2)
 		move_child(v2, blocker.get_index())
 		v2.app_phase_changed.connect(func(_p): if not _v2_refreshing: refresh())
-		v2.voice_toggled.connect(func(on): voice_on = on; _update_voice_btn())
+		v2.voice_toggled.connect(func(on): voice_on = on; AudioMix.set_channel(AudioMix.VOICE, voice_volume, not on); _update_voice_btn())
 		v2.end_run_requested.connect(_confirm_end_run)   # ARCH-V2-008b
 	move_child(inspect, get_child_count() - 1)
 
@@ -2287,4 +2293,36 @@ func set_music(level: float, muted: bool) -> void:
 	music_muted = muted
 	friendly.music.set_level(level, muted)
 	if v2 and v2.music: v2.music.set_level(level, muted)
+	if node_music: node_music.set_level(level, muted)
 	_save_flags()
+
+## AUDIO-PLAYTEST-001: Sound effects (effects, alarms, reveal cues) volume and mute, saved with the other flags.
+func set_sfx(level: float, muted: bool) -> void:
+	sfx_volume = clampf(level, 0.0, 1.0)
+	sfx_muted = muted
+	AudioMix.set_channel(AudioMix.SFX, sfx_volume, sfx_muted)
+	_save_flags()
+
+## AUDIO-PLAYTEST-001: NUL/REM voice volume; `on` is the same switch as the VOICE ON / MUTED button.
+func set_voice(level: float, on: bool) -> void:
+	voice_volume = clampf(level, 0.0, 1.0)
+	if on != voice_on: _toggle_voice()
+	AudioMix.set_channel(AudioMix.VOICE, voice_volume, not voice_on)
+	_save_flags()
+
+## One settings row: label, 0..1 slider and a mute box. `apply` gets (level, muted).
+func _audio_row(label: String, id: String, level: float, muted: bool, mute_text: String, apply: Callable) -> HBoxContainer:
+	var row := HBoxContainer.new(); row.name = id + "Row"
+	var l := _lbl(label, 15, TEXT); l.custom_minimum_size.x = 150
+	row.add_child(l)
+	var slider := HSlider.new(); slider.name = id + "Volume"
+	slider.max_value = 1.0; slider.step = 0.01; slider.value = level
+	slider.custom_minimum_size.x = 180
+	slider.tooltip_text = label
+	row.add_child(slider)
+	var box := CheckBox.new(); box.name = "Mute" + id
+	box.text = mute_text; box.button_pressed = muted
+	row.add_child(box)
+	slider.value_changed.connect(func(v): apply.call(v, box.button_pressed))
+	box.toggled.connect(func(on): apply.call(slider.value, on))
+	return row

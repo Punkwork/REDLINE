@@ -16,6 +16,7 @@ var waiting: Array[AudioStream] = []
 
 func _init() -> void:
 	finished.connect(_next)
+	bus = AudioMix.VOICE   # AUDIO-PLAYTEST-001: the NUL/REM voice setting (Master if the bus doesn't exist)
 
 ## Play now if the channel is free, otherwise wait. Returns the seconds until this clip starts.
 func enqueue(clip: AudioStream) -> float:

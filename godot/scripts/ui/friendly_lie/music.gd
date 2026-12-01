@@ -34,6 +34,9 @@ var muted := false
 var mix_time := 0.0
 var current_cents := 0.0
 var pitch_bus: StringName
+## AUDIO-PLAYTEST-001: false inside the app, where NodeMusic plays the node loops; the placeholder stems then stay
+## silent (one music source only). Effects and the strike chime are unaffected. Standalone screens keep the stems.
+var stems_enabled := true
 
 func _ready() -> void:
  var dry := loop(CORPORATE)
@@ -60,10 +63,12 @@ func _ready() -> void:
   var player := AudioStreamPlayer.new()
   player.stream = EFFECTS[id]
   player.volume_db = linear_to_db(float(AtomicDecoPunk.settings.effects.get(id, 0.8)))   # PLAY-002 hits have no tuned volume yet
+  player.bus = AudioMix.SFX   # AUDIO-PLAYTEST-001: the Sound effects setting (Master if the bus doesn't exist)
   add_child(player)
   effect_players[id] = player
 
  chime.stream = CHIME
+ chime.bus = AudioMix.SFX   # AUDIO-PLAYTEST-001: the strike chime is an alarm, on the SFX channel
  add_child(chime)
  set_level(volume, muted)
  update_mix(0.0, true, 0.0)
@@ -79,6 +84,7 @@ func loop(source: AudioStreamWAV) -> AudioStreamWAV:
  return result
 
 func set_active(active: bool) -> void:
+ if not stems_enabled: active = false
  if active == stems.playing: return
  if active:
   mix_time = 0.0

@@ -191,6 +191,7 @@ func _ready() -> void:
 	if nr_voice == null:
 		nr_voice = VoiceQueue.new(); nr_voice.name = "NulRemVoice"; add_child(nr_voice)
 	music = FriendlyMusic.new(); music.name = "Music"; add_child(music)
+	music.stems_enabled = not embedded   # AUDIO-PLAYTEST-001: in the app, NodeMusic is the only music
 	music.set_level(float(flags.get("music_volume", AtomicDecoPunk.settings.music.default_volume)), bool(flags.get("music_muted", false)))
 	music.set_active(true)
 	_build()

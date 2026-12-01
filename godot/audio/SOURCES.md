@@ -35,3 +35,22 @@ The [transfer manifest](../../assets/audio/reverend_hammer/transfer.csv) pairs e
 |---|---|
 | PANOPTICON_OGG_Loops.zip | `e6eee1e64e7cc2934a89a85760d36ff9f13715ffb61459167461595a097e0f7f` |
 | PANOPTICON_WAV_Loops.zip | `c1869880c532da112e9dba416b5885879c3db27bccb62b822e73f8b4ba927543` |
+
+### AUDIO-PLAYTEST-001 · Node music assignments (experimental, 2026-12-01)
+
+The registry [`godot/data/node_music.json`](../data/node_music.json) holds these assignments and is their only home: change a context's track there, with no code change. The picks come from measurements, not a listening session: brightness (spectral centroid and high share), density (onsets per second) and low end ([analysis](../../docs/architecture-v2/evidence/audio-playtest-001/loop_analysis.json), `tools/analyze_music_loops.py`). They need the designer's listening review.
+
+| Context | Loop | Why (measured) |
+|---|---|---|
+| Network map | RH-004 | The longest loop (36.6 s), so it repeats least on the screen heard most; bright, medium density |
+| Standard ICE Node (Opening, Tier 1, ICE-PUZZLE-001) | RH-001 | Brightest, medium density |
+| Advanced ICE Node (Tier 2) | RH-006 | Bright, busier (5.4 onsets/s), long (34 s) |
+| Mini-boss (SENTRY) | RH-009 | Heaviest low end, dark |
+| Corporation boss (CENTRAL INTELLIGENCE) | RH-010 | Dark, the densest and most dynamic |
+| BLACK MARKET UPLINK | RH-005 | Darkest, dense, few highs: murky |
+| CONSOLE LAB | RH-002 | Bright, fast pulse |
+| SAFEHOUSE | RH-007 | The sparsest (3.0 onsets/s): calmest |
+| DEAD DROP | RH-008 | Dark and quiet (lowest peak) |
+| SIGNAL UNCLEAR | RH-003 | Mid-bright, slow pulse |
+
+The EASTER EGG isn't in the brief and uses the map loop (registry alias). Loudness: all ten measure −16.2 to −16.9 LUFS integrated, and each entry's `gain_db` brings it to −17 LUFS. The archives themselves (`PANOPTICON_OGG_Loops.zip`, `PANOPTICON_WAV_Loops.zip`) aren't in the repository or this workspace. Their extracted members are, verified by the SHA-256 values above.

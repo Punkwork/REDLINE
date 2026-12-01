@@ -25,3 +25,16 @@ PR activity (native links): none.
 To-dos (native issue links): none filed. Open in HANDOFF ICE-PUZZLE-001: designer review of the dominant-route finding, placeholder names and art, the short routes, human playtest.
 Blockers / unverified results: no human playtest; no build cut; Windows export not run.
 Recommended priorities: designer review of the Puzzle 01 bot findings before the build; then prepare the next HALCYON build when asked (RELEASE-002).
+
+---
+
+Session time: afternoon 2026-12-01 (from 14:55 Toronto)
+Branch / commit: `architecture-v2`, based on `b4d163b`; AUDIO-PLAYTEST-001a commit in the development log entry of the same name
+Branch drift (heads of architecture-v2, main, release; main = prototype-baseline?): unchanged since the previous session (main `21922ad`, release `54b40be`).
+Work completed: AUDIO-PLAYTEST-001a. Node music (registry, NodeMusic, crossfades) and three audio channels (Music, SFX, NUL/REM voice) with settings that persist. `test_audio_node_music` 119/0 is in CI, and all CI rules suites and screenshot fixtures pass.
+Surprises (IDs and evidence, or none observed): CC-2026-12-01-4: the source archives `PANOPTICON_OGG_Loops.zip` and `PANOPTICON_WAV_Loops.zip` aren't in the repository or the workspace, only their verified members. CC-2026-12-01-5: this session's log-to-archive move truncated the archive the same way as CC-2026-12-01-1 (write-open before read in one Python expression). Caught by checking the diff before commit and restored from HEAD.
+Missing tools (IDs, attempts, workaround, or none observed): no listening is possible in the session (headless audio driver), so the track choices come from measurements only.
+PR activity (native links): none.
+To-dos (native issue links): none filed. Open in HANDOFF AUDIO-PLAYTEST-001a: listening review of the assignments; in-run settings menu (none exists).
+Blockers / unverified results: actual audibility and crossfade feel unverified; no build cut.
+Recommended priorities: a listening pass on the ten assignments in the next HALCYON build.
