@@ -4370,3 +4370,7 @@ Designer directed elimination of independently maintained starter deck definitio
 ## ICE-PUZZLE-001 — Strength as a weapon, three-stage experimental progression (designer, 2026-12-01)
 
 Designer endorsed Puzzle 01 easy/intermediate/hard and requested recording in the Experimentation Bible and inclusion in the next HALCYON build. [Experimentation Bible — ICE-PUZZLE-001](PANOPTICON_DESIGN_EXPERIMENTATION_BIBLE.md#ice-puzzle-001--strength-as-a-weapon-2026-12-01) owns the fixture proposals EXP-S058–060 and test EXP-X014. Test intent approved; experimental values are not production balance or new rules. Implementation by Claude Code is queued for next eligible build, conditional on CSA-ENFORCE-001 verified enforcement and explicit hold release, AMPLIFY-001 interpretation/implementation and normal release gates. No code or card changes in this decision record.
+
+## ASSET-PIPELINE-001 / AUDIO-PLAYTEST-001 — Binary transfers and Reverend Hammer (2026-12-01)
+
+The designer directed a repeatable binary transfer procedure for artwork, music and sound effects on `architecture-v2`. The [operations procedure](operations/ASSET-PIPELINE-001.md) defines source checks, publishing and remote verification. Its first batch is [Reverend Hammer · Experimental Loop Pack V1](../godot/audio/SOURCES.md#reverend-hammer--experimental-loop-pack-v1), ten atmospheric loops delivered in runtime and master formats. AUDIO-PLAYTEST-001 retains experimental status pending listening tests.

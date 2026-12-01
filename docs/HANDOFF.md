@@ -953,3 +953,9 @@ HALCYON Playtest 18 was packaged from 775b30d. Architecture-v2 CI passed in run 
 ## ICE-PUZZLE-001 — Next HALCYON build candidate (2026-12-01)
 
 **QUEUED / BLOCKED — Claude Code:** designer requests the three-stage Strength as a weapon family in the next HALCYON slice. Use the sole experimental fixture specification [ICE-PUZZLE-001](PANOPTICON_DESIGN_EXPERIMENTATION_BIBLE.md#ice-puzzle-001--strength-as-a-weapon-2026-12-01) (EXP-S058–060, EXP-X014). Do not duplicate parameters here. CSA-ENFORCE-001 hold remains until verified enforcement and designer release; AMPLIFY-001 open interpretations and fixture placement/slots/recharge/access require resolution. Implement and test after gates; report blockers if next build cannot include it. No card changes by ChatGPT, no release cut authorized.
+
+## ASSET-PIPELINE-001 / AUDIO-PLAYTEST-001 — Reverend Hammer (2026-12-01)
+
+**BUILT** — [Binary transfer procedure](operations/ASSET-PIPELINE-001.md) and [ten paired soundtrack candidates](../godot/audio/SOURCES.md#reverend-hammer--experimental-loop-pack-v1). For listening review, audition RH-001 through RH-010 over repeated boundaries and record which IDs suit a scene.
+
+**Interpretations to confirm in listening tests.** The imported OGGs repeat from the beginning of each supplied cut. Filenames preserve the originals and the manifest maps them to the RH identifiers.

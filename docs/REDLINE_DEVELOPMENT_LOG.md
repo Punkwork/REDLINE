@@ -141,15 +141,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — UP
 
 LOG-001 moved oldest dated entry to archive unchanged: 2026-11-28 — MEMORY-LANE-001: MEMORY LANE built for the first mini-boss playtest (Claude Code).
 
-## 2026-11-28 — UPLINK-CAPS-001 approved (Claude Code)
-
-Designer: "Vials look great." Recorded in Master Design, the UI Bible note and HANDOFF; issue #28 updated. Documentation only.
-
-## 2026-11-29 — HALCYON-REVEAL-001: MEMORY LANE and THE HEARTH encounter reveals (Claude Code)
-
-Designer brief: two full-screen SHMUP-style motion-typography reveals, one reusable component. New `EncounterReveal` (`encounter_reveal.gd`) plays configurations from `VasTokens.ENCOUNTER_REVEAL` (`REVEAL_RED`, `REVEAL_PX`): HALCYON_SENTINEL (WARNING · HALCYON SENTINEL / ACTIVATED · MEMORY LANE; 2.80 s, reduced 1.75 s) and HALCYON_CORE (WARNING · HALCYON CORE INTELLIGENCE / ACTIVATED · THE HEARTH and the ICE formation; 3.70 s, reduced 2.10 s). Seven stages with black-only separations; each text envelope reaches zero before its stage ends and only the current stage's group is drawn; red and black only until the identity, which arrives in peak red and settles into CHROME-001's pearl / slate / teal. Reused: the V2 encounter screen's overlay layer and stage transform, the EventFlyout queue (new `hold()` / `release()`), Jost (UI-TYPO-001), `VasTokens.contrast`, FriendlyMusic effect routing, the live IceLane for the formation order, the screen's reduced-motion setting. `IceEncounterSandbox`: trigger from Node metadata once per entry (`_check_reveal`), input lock (`_input`, `_unhandled_input`, END TURN / END RUN / aim / CAPS / drop guards), music paused for the cues, cancel on hide / new run / free, `finish_reveal()` for fixtures, and an identity plate in the header. `shot_memory_lane` now skips to the end of the reveal before its encounter frames. No rules, data or map change.
-
-Tests: new `test_halcyon_reveal` 379/0 (in CI: wording, stage order and durations, palette, contrast, 2 ms sampling of both timelines in both modes for one group at a time and black-only separations, fit at six resolutions, metadata triggers, no disclosure before entry, input lock with pushed clicks and keys, duplicate triggers, flyout queue resumption, unchanged rules state and RNG, formation order from the live lane, cancellation, the app's map → encounter path). New `shot_halcyon_reveal` 33 frames, 0 failures (in CI; pixel checks). Unchanged and 0 failed: test_game 453, adp 17, signal_carbon 695, arch_v2_ice 211, coverage 511, batch3 125, batch4 77, app 33, parity 4,017, CSA cards 577, CSA-04 47, PROBE 32, BURNED 29, PIVOT 54, CORTEX 26, card review 16, UI-TYPO-002 172, inspector 59, UI-PROTOCOL-001 135, note 56, PT13 10, uplink_map 341, map_uplink_ui 21, map_tier 266, ghostware 73, memory_lane 245. Fixtures: arch_v2_ice 42, cred_cost 4/0, ui_protocol_001 6, uplink_room 4, node_map 6, signal_barcodes 4, memory_lane 4/0, UI-TYPO-002 event fixture 32 PASS. Records: UI Bible §2c, Master Design, ARCHITECTURE, HANDOFF (interpretations, THE HEARTH's real ICE still WAITING). No release.
+LOG-001 moved the UPLINK-CAPS-001 approval (November 28) and HALCYON-REVEAL-001 encounter reveal (November 29) entries to the archive unchanged.
 
 ## 2026-11-29 — BOSS-AVATAR-001: boss avatars installed (Claude Code)
 
@@ -377,3 +369,7 @@ Designer directed link-only starter authority. Inspected targeted Markdown desig
 ## 2026-12-01 — ICE-PUZZLE-001: record experimental progression (ChatGPT)
 
 Designer endorsed three-stage Strength as a weapon and requested next HALCYON build inclusion. Added experimental scenarios EXP-S058–060 and EXP-X014 to Experimentation Bible; linked decision and Claude Code handoff, preserving CSA hold and normal release gates. Flagged unresolved AMPLIFY and fixture configuration. No game, card, ICE or build changes; tests not run.
+
+## 2026-12-01 — ASSET-PIPELINE-001 / AUDIO-PLAYTEST-001 (Codex)
+
+Installed the ten Reverend Hammer OGG/WAV pairs and their original cue sheet. SHA-256 receipts came from the uncompressed archive members. Each file decoded with FFmpeg, paired stream durations matched exactly, and Godot 4.3 loaded all ten OGGs with full-stream repeat. Headless results were 1,527/0 game, 17/0 ADP and 698/0 Signal/Carbon. A clean Git test installed 21 files, a repeat installed zero, and standalone artwork and SFX passed the same transfer and commit readback. Deliberate source and committed-byte corruption both failed verification. See the [procedure](operations/ASSET-PIPELINE-001.md) and [session report](operations/reports/2026-12-01-Codex.md). Listening review is pending.
