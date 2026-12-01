@@ -123,7 +123,7 @@ WHITE PICKET FENCE — FORTRESS — STR 3
 - **Types** *(ICEBIBLE-001; see the ICE Rules Bible)*:
   - **FORTRESS** — **high STR and 2–3 subroutines, a DEADLOCK counting as one** *(ICE-TYPE-002, designer 2026-11-29; the HALCYON FORTRESSES were revised to match: `REDLINE_ICE_CORP1.md` Later amendments)*. Almost all PULP (the odd other effect; TRACE rare). Everything is visible and fires every response.
   - **TUMBLER** — where the quirks and puzzles happen. Its subroutines rotate through a few slots (§5.4), which is what lets a TUMBLER carry **more than two subroutines**. *(Replaced SIGYL, ROT-001.)*
-  - **VOID** — where the deadly happens: **more deadly, generally more than two subroutines, but lower STR than a FORTRESS** *(ICE-TYPE-002)*. Its subroutines start face-down (§5.6). VOID ICE are the main source of CORTEX damage, but any ICE can deal it.
+  - **VOID** — where the deadly happens: **more deadly, generally more than two subroutines, but lower STR than a FORTRESS** *(ICE-TYPE-002)*. Its first subroutine starts revealed and the rest face-down (§5.6, VOID-002). VOID ICE are the main source of CORTEX damage, but any ICE can deal it.
   - *(WALL, CODE GATE and SENTRY were renamed by NAME-001.)*
 - **STR** is the ICE's strength. Your Icepick needs equal or higher strength to break it.
 - **RECHARGE** *(RECHARGE-001, designer 2026-11-29; a general ICE attribute)*: every ICE recharges on its own fixed schedule, **once every N Corporation Responses** (its Nth, 2Nth, 3Nth… response). On that response **none of its subroutines fire** (DEADLOCKs don't call home either), giving the Rustler a chance to reset. Weak ICE (Opening and Tier 1) recharge every **2 or 3** responses; Tier 2 ICE (and Black ICE and the Mini-Boss) every **4 or 5**. N is fixed for each ICE, the same every run, so it looks random at first but a player who meets an ICE often can learn it. It is still a Corporation Response for everything else: TUMBLERs rotate, VOIDs advance, PULP curves and HARDENING step, FOND MEMORIES counts; a PURGE or BLACKOUT turn isn't a response and doesn't count. There is no countdown: the ICE shows **RECHARGING** only when it happens. Current values: the `recharge` field of each ICE in `godot/scripts/core/ice.gd`.
@@ -182,9 +182,9 @@ You can also **lower ICE STR** with cards like PROBE (−2 STR for the rest of t
 
 ### 5.6 VOID reveal [NEW, VOID-001]
 
-- A VOID's subroutines start **face-down**. Its 1st Corporation Response fires subroutine 1 (revealed as it fires); the 2nd fires subroutines 1 and 2; and so on until all fire every response.
+- **[CHANGED by VOID-002, designer 2026-12-01]** A VOID starts **each encounter** with its **first subroutine revealed**, so it can be broken before it fires; its other subroutines start **face-down**. Its 1st Corporation Response fires subroutine 1; the 2nd fires subroutines 1 and 2 (subroutine 2 revealed as it fires); and so on until all fire every response. *(Was: every subroutine started face-down, subroutine 1 revealed as it first fired, VOID-001.)*
 - A revealed subroutine stays revealed for the encounter; face-down ones can't be broken.
-- The response preview shows a face-down firing as "? (hidden)". Black ICE HOUSE CALL is a VOID and follows the same rule from the moment it joins.
+- The response preview shows a face-down firing as "? (hidden)". Black ICE HOUSE CALL is a VOID and follows the same rule from the moment it joins, except that joining isn't the start of an encounter: it joins with every subroutine face-down and reveals its first when it sets up (§7, TRACE-002).
 
 ### 5.7 Virus counters and the corporation PURGE [NEW, RUSTLER-002 and PURGE-001]
 
@@ -506,7 +506,7 @@ Earlier decisions for this redesign (also 2026-11-12): damage is PULP + CORTEX o
 | FIX-002 | **Boost installed Icepicks** at any time on your turn; boosts last the encounter (§4.2). — **APPROVED 2026-11-13** |
 | TUNE-001 | ICE **STR +1** (Opening) / **+2** (Tier 1, Black ICE) and **PULP ×4/3** rounded up (values in `REDLINE_ICE_CORP1.md` §5.0). — **APPROVED 2026-11-13** |
 | DET-001 | **DETAINER** TUMBLER subtype: S1 −1 BW next turn; ~20% of TUMBLERS; max 1 per encounter (§5.5). — **APPROVED 2026-11-13** |
-| VOID-001 | **VOID reveal**: face-down subroutines fire progressively and are revealed as they fire (§5.6). — **APPROVED 2026-11-13** |
+| VOID-001 | **VOID reveal**: face-down subroutines fire progressively and are revealed as they fire (§5.6). — **APPROVED 2026-11-13** *(start state changed by VOID-002: the first subroutine starts revealed)* |
 | PLAY-001 | The Corporation Response **plays out over at least 5 seconds**, one subroutine at a time (§4.4). — **APPROVED 2026-11-13** |
 | ICEBIBLE-001 | **Type identities**: FORTRESS hits hard (highest STR, mostly PULP), TUMBLER is the puzzle, VOID is deadly (§5.1). — **APPROVED 2026-11-13** |
 | PASSIVE-001 | **Subtypes and passive abilities** on the slice ICE (§5.5). — **BUILT for playtest 2026-11-13** |
@@ -656,4 +656,4 @@ REPRISE is the first approved application; its card-specific eligibility and tar
 | CAPS-002 | The remaining UPL-002 CAPS built; NEW IDENTITY now reads "Set TRACE to 0 and remove every TRACER from your hand, draw pile and discard pile." Reward CAPS are random, rarity weighted 60/30/10; a full ICE Node clear gives one; a full rack asks which to replace (§9.3). JACK OUT loses its LOCKDOWN limit (§8.2). |
 | CAPS-003 | The 20% CAP drop after each BREACH is built (UPL-001), THE HEARTH's BREACH included; with a full rack it uses the CAP RACK FULL window instead of being skipped (§9.3). **Superseded by CAPS-004.** |
 | CAPS-004 | **20% of ICE Nodes give a CAP:** one 20% roll at an ICE Node's full clear replaces both the guaranteed completion CAP (CAPS-002) and the per-BREACH drop (CAPS-003). The SENTRY package and THE HEARTH's full clear still always give one. Random, rarity weighted 60/30/10; a full rack uses the CAP RACK FULL window (§9.3). |
-
+| VOID-002 | **A VOID starts each encounter with its first subroutine revealed** (and breakable before it fires); the rest start face-down and reveal as they fire, or by PROBE or VOID ICEPICK. Black ICE joining mid-encounter keeps its TRACE-002 setup (§5.6, §7). *(designer 2026-12-01)* |

@@ -44,7 +44,7 @@ The mini-boss sits at row 9, so its ability is the one new thing on that Node; e
 | 1 | **TUMBLER rotation** | Only subroutines in the slots act; the pool rotates each turn; a break tumbles the next one in at once. | 2 | TUMBLER | In build |
 | 1 | **Parting shot** | At BREACH, every unbroken showing subroutine fires once. | 2 | All | In build |
 | 5 | **FORTRESS** | Everything visible, fires every turn, highest STR. | 1 | FORTRESS | In build |
-| 10 | **VOID face-down** | Subroutines hidden until they fire or a PROBE reveals them. | 2 | VOID | In build |
+| 10 | **VOID face-down** | Subroutines after the first hidden until they fire or a PROBE reveals them (VOID-002: the first starts each encounter revealed; Core Rules §5.6). | 2 | VOID | In build |
 | 8 | **WARY / LETHAL forms** | Below half STR: WARY. Also half its subroutines broken: LETHAL, PULP and TRACE double. | 3 | All (Black ICE: look only) | In build |
 | — | **Black ICE** | Joins when a TRACER is in hand at the end of the turn (TRACE-002); no DEADLOCK. | 2 | VOID | In build |
 

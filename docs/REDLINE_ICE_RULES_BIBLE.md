@@ -30,7 +30,7 @@ Each type owns one kind of threat, and its rules follow from that threat.
 
 ### VOID: where the deadly happens
 - **APPROVED:** VOIDS are **where the deadly happens**.
-- **LOCKED (VOID-001):** subroutines start face-down; the Corporation Response fires subroutine 1, then 1–2, then 1–3, revealing each as it first fires. Hidden subroutines can't be broken.
+- **LOCKED (VOID-001; start changed by VOID-002, 2026-12-01):** the first subroutine starts each encounter revealed, the rest face-down; the Corporation Response fires subroutine 1, then 1–2, then 1–3, revealing each as it first fires. Hidden subroutines can't be broken. Current definition: Core Rules §5.6.
 - **LOCKED (NAME-001):** VOIDS are the main source of **CORTEX** damage (−1 DRAW each).
 - **PROPOSED:** the biggest single hits in a tier (PULP 5–6, CORTEX), traded for **lower STR**, so a VOID is cheap to break once you can see what it does.
 

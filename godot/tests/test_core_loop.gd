@@ -9,6 +9,7 @@ func run(runner) -> void:
 	test_parting_shot()
 	test_turn_001_draw()
 	test_void_probe_reveal()
+	test_void_first_revealed()
 	test_pool_and_data()
 	test_forms()
 	test_sub_001()
@@ -92,16 +93,54 @@ func test_void_probe_reveal() -> void:
 	if g.phase == "READY_RIG":
 		g.choose_ready_rig(t.uid_of(g, g.draw_pile, "VOID_ICEPICK"))
 	t.check(g.enc.ice[0].id == "DOORBELL_CAM", "DOORBELL CAM encounter")
-	t.check(not g.enc.ice[0].seen[0], "VOID starts face-down")
+	# VOID-002 (designer 2026-12-01) supersedes "VOID starts face-down": the first subroutine starts revealed.
+	t.check(g.enc.ice[0].seen[0] and not g.enc.ice[0].seen[1], "VOID-002: a VOID starts with S1 revealed, S2 face-down")
 	# PROBE-004a (CSA-04b) supersedes STRIP-001's "a PROBE on a VOID reveals its top face-down sub":
 	# PROBE is choose-one, and its reveal mode reveals every hidden subroutine. Full spec: test_spec_probe.gd.
 	var p: int = t.put_in_hand(g, "PROBE")
 	g.play_card(p, 0)
-	t.check(not g.enc.ice[0].seen[0], "PROBE-004a: PROBE's −2 STR mode reveals nothing")
+	t.check(not g.enc.ice[0].seen[1], "PROBE-004a: PROBE's −2 STR mode reveals nothing")
 	var p2: int = t.put_in_hand(g, "PROBE")
 	g.play_card(p2, 0, "reveal")
 	t.check(g.enc.ice[0].seen[0] and g.enc.ice[0].seen[1] and g.sub_breakable(0, 0) and g.sub_breakable(0, 1),
 		"PROBE-004a: the reveal mode reveals every hidden subroutine; they are breakable")
+
+## VOID-002 (designer 2026-12-01: "void ice start each encounter with their first subroutine revealed"; Core Rules §5.6).
+func encounter(ids: Array, layers := 1) -> Game:
+	var g := Game.new(21)
+	g.new_run()
+	var ls := []
+	for k in layers: ls.append({"ice": ids, "reserve": 15})
+	g.node = {"id": "T", "kind": "ICE", "name": "TEST", "layers": ls, "next": [0]}
+	g._start_ice_node()
+	if g.phase == "READY_RIG": g.skip_ready_rig()
+	return g
+
+func test_void_first_revealed() -> void:
+	var g := encounter(["HOME_ASSISTANT", "AUTO_RENEW", "CAPTCHA"])
+	var v: Dictionary = g.enc.ice[0]
+	t.check(v.seen[0] and not v.seen[1], "VOID-002: HOME ASSISTANT starts with S1 revealed, S2 face-down")
+	t.check(g.sub_breakable(0, 0) and not g.sub_breakable(0, 1), "VOID-002: S1 can be broken before it fires; S2 can't")
+	var pv := g.response_preview().filter(func(st): return int(st.ice) == 0)
+	t.check(not pv.is_empty() and not bool(pv[0].hidden), "VOID-002: the response preview shows S1, not '? (hidden)'")
+	t.check(g.play_modes("PROBE", 0).has("reveal"), "PROBE can still reveal a VOID's other hidden subroutines")
+	# Not every VOID key: a one-key VOID has nothing left to reveal.
+	var m := encounter(["MOTION_SENSOR"])
+	t.check(m.enc.ice[0].seen == [true], "VOID-002: MOTION SENSOR's only key starts revealed")
+	t.check(not m.play_modes("PROBE", 0).has("reveal"), "PROBE offers no reveal on a VOID with nothing hidden")
+	# FORTRESS and TUMBLER are unchanged; THE HEARTH (VOID) starts with S1 only.
+	t.check(g.enc.ice[1].seen.all(func(x): return x), "a FORTRESS still shows every key")
+	# Each encounter (each layer) starts this way.
+	var d := encounter(["DOORBELL_CAM"], 2)
+	d._probe_reveal_all(0)
+	for s in d.enc.ice[0].broken.size(): d.enc.ice[0].broken[s] = true
+	d.layer = 1
+	d._start_encounter()
+	t.check(d.enc.ice[0].seen[0] and not d.enc.ice[0].seen[1], "VOID-002: the next layer's VOID starts with S1 revealed again")
+	# Black ICE joining mid-encounter isn't starting an encounter: TRACE-002's setup is unchanged.
+	var b := encounter(["AUTO_RENEW"])
+	b._add_black_ice()
+	t.check(b.enc.ice[0].id == "HOUSE_CALL" and not b.enc.ice[0].seen[0], "Black ICE joins with S1 face-down; it reveals it when it sets up (TRACE-002)")
 
 func test_pool_and_data() -> void:
 	for id in CardDB.CORE_POOL:

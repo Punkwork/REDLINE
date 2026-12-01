@@ -426,6 +426,13 @@ func _start_encounter() -> void:
 		"purge_limit": IceDB.CORPS.HALCYON.purge_limit, "purges": 0, "purged_now": false, "skipped": false}
 	for id in L.ice:
 		enc.ice.append(_new_ice(id))
+	# VOID-002 (designer 2026-12-01, Core Rules §5.6): every VOID starts each encounter with its first subroutine revealed
+	# (it can be broken before it fires). The rest stay face-down until they fire or are revealed. Black ICE joining later
+	# isn't starting an encounter: it keeps its TRACE-002 setup.
+	for ice in enc.ice:
+		if ice_definition(ice).type == "VOID" and not ice.seen.is_empty():
+			ice.seen[0] = true
+			ice["reveal"] = maxi(int(ice.get("reveal", 0)), 1)
 	_link_guards()
 	# GHOST-BUILD-001: FIRST CONTACT, the first ICE you meet in each Node (layer 1's leftmost) gets −2 STR.
 	if layer == 0 and not enc.ice.is_empty() and ghostware.has("FIRST_CONTACT"):
