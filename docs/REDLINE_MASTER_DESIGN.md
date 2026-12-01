@@ -4401,3 +4401,5 @@ The designer asked for the easiest of the 24 unbuilt Ghostware to be implemented
 - **DASHCAM FEED:** +3 VITAE after the BREACH, after THE HEARTH's BREACH heal when both apply.
 
 **How they can be obtained (unchanged rules):** GENERAL Ghostware join the Uplink stock, the EASTER EGG and THE HEARTH's general payload slots, so LUCKY STRIKE and MONEY MULE now appear in play. RESERVE Ghostware are in no pool. HALCYON's are offered only by THE HEARTH's payload, at the end of the HALCYON run, and IRONWATCH's only after IRONWATCH. So the other six don't change play in the current single-corporation build.
+
+**GHOST-BUILD-002 follow-up (designer 2026-12-01):** "that is fine for the other 6 that can't be part of the halcyon only build." FIELD MEDIC, SIXTH SENSE, STREET CRED (RESERVE), HEARTH KEY, AD BLOCKER (HALCYON) and DASHCAM FEED (IRONWATCH) keep their sets; no pool changes. LUCKY STRIKE and MONEY MULE are the two that appear in this build. The other implementation choices above are still awaiting confirmation.
