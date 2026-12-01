@@ -949,3 +949,7 @@ HALCYON Playtest 18 was packaged from 775b30d. Architecture-v2 CI passed in run 
 ## CSA-ENFORCE-001c — Remaining identified active starter duplicates removed (2026-12-01)
 
 **Targeted cleanup complete; A02 NOT ACCEPTED.** Card Pools no longer owns a separate starter-card audit table; current starter data links to cards.json and generated Rustler views. Historical upgrade rationale is retained by immutable revision link. Deck Synergy, Core Rules, Rustlers and Playtest Guide starter prose now reference owners. Claude Code must scan full tracked checkout (including non-Markdown consumers and linked assets), verify generated drift and runtime tests, implement negative cases and prove required checks block integration. ICE Puzzle Matrix remains suspended.
+
+## ICE-PUZZLE-001 — Next HALCYON build candidate (2026-12-01)
+
+**QUEUED / BLOCKED — Claude Code:** designer requests the three-stage Strength as a weapon family in the next HALCYON slice. Use the sole experimental fixture specification [ICE-PUZZLE-001](PANOPTICON_DESIGN_EXPERIMENTATION_BIBLE.md#ice-puzzle-001--strength-as-a-weapon-2026-12-01) (EXP-S058–060, EXP-X014). Do not duplicate parameters here. CSA-ENFORCE-001 hold remains until verified enforcement and designer release; AMPLIFY-001 open interpretations and fixture placement/slots/recharge/access require resolution. Implement and test after gates; report blockers if next build cannot include it. No card changes by ChatGPT, no release cut authorized.

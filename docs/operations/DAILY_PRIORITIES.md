@@ -244,3 +244,7 @@ Retain all proposed owners, dependencies, blockers, decision gates and existing 
 ## 2026-12-01 — Designer-directed priority amendment (CSA-ENFORCE-001)
 
 ICE Puzzle Matrix design and implementation are suspended. Canonical authority and enforcement is the blocking priority for that work; see [Game Authority & Enforcement](../architecture-v2/GAME_AUTHORITY_AND_ENFORCEMENT.md). Start with starter deck ownership and enforceable positive/negative tests. Resume puzzle work only after verified enforcement and explicit designer approval. This amendment does not reorder or authorize unrelated work or grant permission to modify card data, schemas, repository settings or releases.
+
+## 2026-12-01 — Next HALCYON build candidate (ICE-PUZZLE-001)
+
+Designer endorsed Puzzle 01's three difficulty iterations for playtesting and requested inclusion in the next HALCYON build. Claude Code uses the [Experimentation Bible fixture specification](../PANOPTICON_DESIGN_EXPERIMENTATION_BIBLE.md#ice-puzzle-001--strength-as-a-weapon-2026-12-01) after verified CSA enforcement and explicit hold release, resolution of AMPLIFY and fixture interpretations, and normal build validation. Report blockers rather than bypassing gates. No unrelated priority or release change.

@@ -4366,3 +4366,7 @@ Designer requested correction of REDLINE_RUSTLERS.md against canonical data. Rem
 ## CSA-ENFORCE-001c — Link-only active starter documentation (designer, 2026-12-01)
 
 Designer directed elimination of independently maintained starter deck definitions in active documentation, retaining links to the sole canonical source and generated consumer views. Targeted cleanup: Card Pools starter audit (original preserved in immutable revision), Deck Synergy starting-size assumptions, Core Rules pacing reference, Rustlers starter membership prose and Playtest Guide starter copy. Historical approvals and explicitly historical/proposed examples are not live definitions. No game/card data or behavior changed. Full-checkout verification and A02 enforcement acceptance remain open.
+
+## ICE-PUZZLE-001 — Strength as a weapon, three-stage experimental progression (designer, 2026-12-01)
+
+Designer endorsed Puzzle 01 easy/intermediate/hard and requested recording in the Experimentation Bible and inclusion in the next HALCYON build. [Experimentation Bible — ICE-PUZZLE-001](PANOPTICON_DESIGN_EXPERIMENTATION_BIBLE.md#ice-puzzle-001--strength-as-a-weapon-2026-12-01) owns the fixture proposals EXP-S058–060 and test EXP-X014. Test intent approved; experimental values are not production balance or new rules. Implementation by Claude Code is queued for next eligible build, conditional on CSA-ENFORCE-001 verified enforcement and explicit hold release, AMPLIFY-001 interpretation/implementation and normal release gates. No code or card changes in this decision record.

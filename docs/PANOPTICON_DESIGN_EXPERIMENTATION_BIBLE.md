@@ -577,3 +577,73 @@ All PULP variants use normal PULP absorption. SHIELD absorbs damage first and th
 | EXP-M025 | PULP or program loss | Deal 4 PULP unless the Rustler unloads one installed program of their choice. If they keep their programs or have none installed, resolve the damage normally. | Compare the decision with a spare program installed and with only a valuable Icepick. SHIELD can absorb the hit in either case. |
 
 **Tier 2 playtest roster (ICE-SUB-EXP-001b).** The four PULP variants selected for the build are current STR, alternating charge and discharge, DEADLOCK-linked, and PULP or program loss. See the [HALCYON Tier 2 roster](REDLINE_ICE_CORP1.md#tier-2-after-the-mini-boss-core-rules-101).
+
+## ICE-PUZZLE-001 — Strength as a weapon (2026-12-01)
+
+**Status: TEST AUTHORIZED by designer for next eligible HALCYON slice; implementation BLOCKED by CSA-ENFORCE-001 until verified enforcement and explicit release of the hold.** The designer endorsed the three-iteration progression and requested inclusion in the next build. These are experimental encounter fixtures, not independent live ICE definitions, a new rules authority or authorization to cut a release. Claude Code owns implementation. No new Rustler cards, deck edits or BYPASS dependency.
+
+### Design method
+
+One puzzle family at a time. Introduce one meaningful tactical concept at easy difficulty, reinforce it and add a relationship at intermediate difficulty, then combine those lessons with a new decision at hard difficulty. Difficulty should come from reasoning and resource allocation rather than simply increasing damage. Test the same encounter with unmodified canonical starter decks; distinguish a designed counterplay hypothesis from an observed viable route.
+
+Rules references: [Core Rules §4 and §5](REDLINE_CORE_RULES.md) (BREACH, PARTING SHOT, DEADLOCK, GUARD-001, AMPLIFY-001, visibility, recharge and resolution); [ICE-SUB-EXP-001](#ice-sub-exp-001--trace-and-pulp-subroutine-variants); [canonical starter arrays](../godot/data/cards.json) and [generated Rustler views](REDLINE_RUSTLERS.md). Do not reproduce current card costs, deck counts or effect rules as independent specifications. Values below are proposed test-formation parameters only. Main ICE is rightmost; rows are listed left to right in printed subroutine order.
+
+### EXP-S058 — Puzzle 01A: Easy / strength-dependent damage
+
+| Position | Family | Base STR | Printed subroutines (in order) |
+|---|---|---:|---|
+| Main | FORTRESS | 4 | PULP equal to current STR; DEADLOCK |
+
+- Introduces: strength-dependent PULP.
+- Reinforces: the defensive value of weakening ICE.
+- Purpose: show that STR reduction simultaneously reduces the threat and improves break access.
+- Decisions: weaken the ICE, break the damage subroutine, or prioritize BREACH and survive PARTING SHOT.
+- Expected realization: damage mitigation does not always require breaking the damage subroutine.
+- Acceptance hypothesis: the player recognizes the dual benefit of weakening, and direct breaking remains a viable alternative.
+
+### EXP-S059 — Puzzle 01B: Intermediate / amplification
+
+| Position | Family | Base STR | Printed subroutines (in order) |
+|---|---|---:|---|
+| Left support | TUMBLER | 3 | AMPLIFY 2 targeting the adjacent main FORTRESS; DEADLOCK |
+| Main | FORTRESS | 4 | PULP equal to current STR; DEADLOCK |
+
+- Introduces: the AMPLIFY relationship.
+- Reinforces: strength-dependent damage and efficient weakening.
+- Purpose: teach the value of disrupting a weaker supporting ICE instead of attacking the main threat directly.
+- Decisions: spend resources on the main ICE or break AMPLIFY first; manage both DEADLOCKs and remaining damage.
+- Expected initial effective main STR: 6, dropping to 4 on breaking AMPLIFY in the absence of other modifiers.
+- Expected realization: the most dangerous ICE is not necessarily the best first target.
+- Acceptance hypothesis: the relationship is legible, and breaking AMPLIFY is useful but not the only viable plan.
+
+### EXP-S060 — Puzzle 01C: Hard / protected amplification
+
+| Position | Family | Base STR | Printed subroutines (in order) |
+|---|---|---:|---|
+| Left support | TUMBLER | 3 | GUARD 3 targeting middle ICE's printed AMPLIFY key; DEADLOCK |
+| Middle support | TUMBLER | 3 | AMPLIFY 2 targeting adjacent main FORTRESS; DEADLOCK |
+| Main | FORTRESS | 6 | PULP equal to current STR; DEADLOCK |
+
+- Introduces: protection of a relationship and the cost of breaking out of order.
+- Reinforces: weakening, supporting-ICE disruption and target prioritization.
+- Purpose: require the player to evaluate the whole formation.
+- Decisions: break GUARD first, accept its immediate retaliation to remove AMPLIFY earlier, or weaken the FORTRESS directly while managing damage.
+- Expected initial effective main STR: 8, dropping to 6 when AMPLIFY is broken absent other modifiers.
+- Expected realization: dismantle the formation in order or accept a calculated risk to disrupt it faster.
+- Acceptance hypothesis: more than one approach remains viable; the hard iteration rewards planning instead of being merely a damage spike.
+
+### EXP-X014 — Three-stage learning progression / HALCYON next-build test
+
+| Stage | ICE count | Initial main effective STR | New concept | Strategic skill |
+|---|---:|---:|---|---|
+| EXP-S058 | 1 | 4 | Strength-dependent PULP | Resource efficiency |
+| EXP-S059 | 2 | 6 | Amplification | Target prioritization |
+| EXP-S060 | 3 | 8 | Protection | Planning and break order |
+
+**Implementation handoff (Claude Code):** after CSA gate clearance, include all three as accessible experimental encounters in the next eligible HALCYON playtest slice. Preserve encounter order easy → intermediate → hard for a teaching progression, with independent repeatable access to each for comparative tests. Exact map placement, test-only access, reserves, recharge schedules, TUMBLER slot configuration and entry-state carryover are technical/design interpretations to confirm before implementation, not implicit changes to the existing route, boss or economy. Prefer existing fixture/access infrastructure and no unrelated route changes. For the relationship-focused first test, keep AMPLIFY/GUARD readable and accessible; verify whether two visible keys are legal under the current TUMBLER pool/slot contract; if not, escalate a minimal legal fixture alternative rather than silently adding a mechanic. AMPLIFY-001 implementation pending; resolve its open targeting, rotation, recharge and multi-source interpretations as required before implementing it. The single-target fixture does not authorize global answers to those open cases.
+
+Run all three encounters against every supported Rustler (GENERALIST control, ECHO, RIOT, VECTOR where supported) using canonical starter decks. Use a fresh controlled baseline per encounter for comparison and a separate sequential run for learning/carryover. Record commit/build, seed, starting state, actual deck identity, turns to BREACH and survived completion, PULP/SHIELD/VITAE, TRACE, CORTEX, CRED, BW usage, chosen first target, break order, recognition of intended puzzle, viable alternative routes, failures and reasons. Include unfavorable draw orders. No assumption that every Rustler is available in the current HALCYON slice; report any unsupported case.
+
+Required checks: PULP forecast and resolution use current STR; AMPLIFY bonus is applied once and removed immediately on break, not accumulated each response; GUARD checks the correct printed AMPLIFY key, retaliates only on qualifying break, and is disarmed by breaking GUARD; DEADLOCK and PARTING SHOT follow canonical rules; fatal outcomes do not grant successful completion. Check all interactions against approved rules and independent test expectations. Compare time and damage across tiers; if a single mandatory path, excessive grind or no meaningful new decision emerges, revise fixture values only with designer review. Test before adding puzzle family 02.
+
+**Next-build target:** designer requested the next HALCYON build; if enforcement, interpretation, implementation or validation gates are unmet, report the blocker and carry this to the next eligible build. Do not silently omit it or bypass the CSA hold. Existing release authorization rules remain in force.

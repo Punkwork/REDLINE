@@ -373,3 +373,7 @@ Designer requested correction of Rustlers documentation against canonical record
 ## 2026-12-01 — CSA-ENFORCE-001c: remove identified active starter duplicates (ChatGPT)
 
 Designer directed link-only starter authority. Inspected targeted Markdown design/guide files; removed Card Pools independent starter audit table with immutable historical reference, replaced obsolete starter size/membership declarations with canonical links in Deck Synergy, Core Rules, Rustlers and guide. Preserved generated blocks byte-for-byte and approval history. Full repository scan attempted but tool call budget prevented exhaustive coverage; targeted scan and source read-back only. No card data, engine or CI changes. A02 enforcement remains unverified.
+
+## 2026-12-01 — ICE-PUZZLE-001: record experimental progression (ChatGPT)
+
+Designer endorsed three-stage Strength as a weapon and requested next HALCYON build inclusion. Added experimental scenarios EXP-S058–060 and EXP-X014 to Experimentation Bible; linked decision and Claude Code handoff, preserving CSA hold and normal release gates. Flagged unresolved AMPLIFY and fixture configuration. No game, card, ICE or build changes; tests not run.
