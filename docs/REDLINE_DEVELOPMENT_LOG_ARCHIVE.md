@@ -19,3 +19,21 @@ Designer answered #27 question 1: the overlaid Signal is a hidden 1950s program 
 ## 2026-11-28 — #27 questions 2–4 answered (Claude Code)
 
 Designer accepted the recommendations: overlaid hint strip in the eye hover, full Signal on a holder page, small views texture only, the encoded string printed under the overlaid Signal (single barcodes keep their mark). Recorded in Master Design (SIGNAL-002a) and HANDOFF; built with the SIGNAL-002a encoding. Documentation only.
+
+## 2026-11-28 — MAP-003a answers; HALCYON playtest guide updated (Claude Code)
+
+Designer confirmed the reveal reaches every Node within 3 steps and the type-only hover (Master Design, HANDOFF). Designer asked for the guide update ahead of the build: `HALCYON_PLAYTEST_GUIDE.md` now opens with a Playtest 14 section (16-row map, MAP-003a visibility, Node types and rooms, Black Market Uplink and Clinic, CAPS, Tier 2 rows and working values, stand-in Mini-Boss and boss, Signal barcodes, CORTEX-001 and card changes since PT13); the Playtest 13 notes that this build makes wrong (eye hover wording, empty CAPS, old map, download name, slice Tier 1 route, FREE TRIAL placement) are corrected or marked. No build is cut: `config/version` stays `0.13.0-playtest.13` and the selection screen still says PLAYTEST 13 until RELEASE-002 step 1. Documentation only.
+
+## 2026-11-28 — MAP-003a fully confirmed; SIGNAL-002a on hold (Claude Code)
+
+Designer confirmed that past rows stay drawn, so no MAP-003a interpretation remains open. SIGNAL-002a (Colonel Bogey Signal) is on hold until the notes are received. Recorded in Master Design and HANDOFF. Documentation only.
+
+## 2026-11-28 — CARD-COUNT-001: card count accepted (Claude Code)
+
+Designer: 33–36 cards offered per run "works"; no change to deck targets, rewards or prices. Recorded in Master Design and HANDOFF. Documentation only.
+
+## 2026-11-28 — GHOST-BUILD-001: ten Ghostware effects built (Claude Code)
+
+Designer lifted the Ghostware hold and answered the edge cases (Master Design GHOST-BUILD-001). Built in `game.gd`: EXPANDED MEMORY and LONG MEMORY (`ram_total`), OVERCLOCKED BUS and BLACK MIRROR (turn BW; each layer is an encounter), BLEEDING EDGE (`draw_size`; −8 Max VITAE on purchase), NEURAL BUFFER (+6 Max VITAE, heal 6 on purchase; new `add_ghostware`, used by the Uplink), COLD STORAGE and LONG MEMORY's cost (`card_cost`), FIRST CONTACT (layer 1's leftmost ICE −2 STR), CHAOS ENGINE (`_after_card_played`, 4th play draws 1, PROGRAM installs included), BURNOUT CHIP (`pick_base_str` +2; `pulp_taken` +2 per PULP source after LETHAL, SHIELD blocks it; the V2 incoming-PULP number includes it; SHATTER still drops SLEDGE to 0). BLACK MIRROR's 10 TRACE is in a new `begin_corporation` (Core Rules §10.4), which nothing calls until a second corporation is playable. `cards.json`: the ten records `implemented` with GHOST-BUILD-001; the Uplink now sells 13. Playtest guide updated.
+
+Tests: new `test_spec_ghostware` 73/0 (in CI; literal expectations from the approved texts and rulings; a mutation of OVERCLOCKED BUS and of CHAOS ENGINE each failed). Unchanged and 0 failed: test_game 453 (also SIM=1), adp 17, signal_carbon 693, arch_v2_ice 210, coverage 511, batch3 125, batch4 77, app 33, parity 4,017, csa_cards 557, CSA-04 47, spec PROBE 32, BURNED 29, PIVOT 54, CORTEX 26, card review 16, UI-TYPO-002 172, inspector 59, UI-PROTOCOL-001 135, note 56, PT13 10, uplink_map 341, map_uplink_ui 21, map_tier 242. Canonical checks: validate_cards VALID, gen_card_docs `--check` in step (no block changed), export_maps `--check` in step, `tests/python` 88 OK. Fixtures: uplink_room 3, node_map 6, arch_v2_ice 42, signal_barcodes 4, ui_protocol_001 6, cred_cost 4/0. No release.

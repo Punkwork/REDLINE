@@ -123,23 +123,13 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — SI
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — #27 questions 2–4 answered (Claude Code).
 
-## 2026-11-28 — MAP-003a answers; HALCYON playtest guide updated (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MAP-003a answers; HALCYON playtest guide updated (Claude Code).
 
-Designer confirmed the reveal reaches every Node within 3 steps and the type-only hover (Master Design, HANDOFF). Designer asked for the guide update ahead of the build: `HALCYON_PLAYTEST_GUIDE.md` now opens with a Playtest 14 section (16-row map, MAP-003a visibility, Node types and rooms, Black Market Uplink and Clinic, CAPS, Tier 2 rows and working values, stand-in Mini-Boss and boss, Signal barcodes, CORTEX-001 and card changes since PT13); the Playtest 13 notes that this build makes wrong (eye hover wording, empty CAPS, old map, download name, slice Tier 1 route, FREE TRIAL placement) are corrected or marked. No build is cut: `config/version` stays `0.13.0-playtest.13` and the selection screen still says PLAYTEST 13 until RELEASE-002 step 1. Documentation only.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MAP-003a fully confirmed; SIGNAL-002a on hold (Claude Code).
 
-## 2026-11-28 — MAP-003a fully confirmed; SIGNAL-002a on hold (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — CARD-COUNT-001: card count accepted (Claude Code).
 
-Designer confirmed that past rows stay drawn, so no MAP-003a interpretation remains open. SIGNAL-002a (Colonel Bogey Signal) is on hold until the notes are received. Recorded in Master Design and HANDOFF. Documentation only.
-
-## 2026-11-28 — CARD-COUNT-001: card count accepted (Claude Code)
-
-Designer: 33–36 cards offered per run "works"; no change to deck targets, rewards or prices. Recorded in Master Design and HANDOFF. Documentation only.
-
-## 2026-11-28 — GHOST-BUILD-001: ten Ghostware effects built (Claude Code)
-
-Designer lifted the Ghostware hold and answered the edge cases (Master Design GHOST-BUILD-001). Built in `game.gd`: EXPANDED MEMORY and LONG MEMORY (`ram_total`), OVERCLOCKED BUS and BLACK MIRROR (turn BW; each layer is an encounter), BLEEDING EDGE (`draw_size`; −8 Max VITAE on purchase), NEURAL BUFFER (+6 Max VITAE, heal 6 on purchase; new `add_ghostware`, used by the Uplink), COLD STORAGE and LONG MEMORY's cost (`card_cost`), FIRST CONTACT (layer 1's leftmost ICE −2 STR), CHAOS ENGINE (`_after_card_played`, 4th play draws 1, PROGRAM installs included), BURNOUT CHIP (`pick_base_str` +2; `pulp_taken` +2 per PULP source after LETHAL, SHIELD blocks it; the V2 incoming-PULP number includes it; SHATTER still drops SLEDGE to 0). BLACK MIRROR's 10 TRACE is in a new `begin_corporation` (Core Rules §10.4), which nothing calls until a second corporation is playable. `cards.json`: the ten records `implemented` with GHOST-BUILD-001; the Uplink now sells 13. Playtest guide updated.
-
-Tests: new `test_spec_ghostware` 73/0 (in CI; literal expectations from the approved texts and rulings; a mutation of OVERCLOCKED BUS and of CHAOS ENGINE each failed). Unchanged and 0 failed: test_game 453 (also SIM=1), adp 17, signal_carbon 693, arch_v2_ice 210, coverage 511, batch3 125, batch4 77, app 33, parity 4,017, csa_cards 557, CSA-04 47, spec PROBE 32, BURNED 29, PIVOT 54, CORTEX 26, card review 16, UI-TYPO-002 172, inspector 59, UI-PROTOCOL-001 135, note 56, PT13 10, uplink_map 341, map_uplink_ui 21, map_tier 242. Canonical checks: validate_cards VALID, gen_card_docs `--check` in step (no block changed), export_maps `--check` in step, `tests/python` 88 OK. Fixtures: uplink_room 3, node_map 6, arch_v2_ice 42, signal_barcodes 4, ui_protocol_001 6, cred_cost 4/0. No release.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — GHOST-BUILD-001: ten Ghostware effects built (Claude Code).
 
 ## 2026-11-28 — GHOST-BUILD-001 interpretations confirmed; icon status corrected (Claude Code)
 
@@ -366,4 +356,8 @@ Designer's Playtest 17 screenshot: with HOUSE CALL joined (three ICE) each avata
 ## 2026-12-01 — RELEASE-002: HALCYON PLAYTEST 19 prepared (Claude Code)
 
 Designer: merge PR Punkwork/REDLINE#32 and prepare the next Windows playtest build. PR #32 (CAPS-004, AVATAR-FOOT-001, the LOG-001 archive repair) merged into `architecture-v2` as `bdff442` after both CI runs passed on its head `065ed94`. Step 1 of RELEASE-002: `config/version` 0.19.0-playtest.19; the selection screen reads HALCYON PLAYTEST 19; the bundled guide's CAPS-004 and avatar lines move from "New in 18" to "New in 19" (Playtest 18, cut from `775b30d`, did not have them) and it gains the known issue; the core-loop checklist gains a Playtest 19 section. Known issue, not fixed: the Playtest 18 freeze in a Tier 2 encounter on the ICE pair beside MOTION SENSOR (designer report; no fix in this build). No other changes.
+
+## 2026-12-01 — RELEASE-002: HALCYON PLAYTEST 19 cut and verified (Claude Code)
+
+Build commit `54b40be` (0.19.0-playtest.19). `architecture-v2` CI passed ([run 46575397129](https://github.com/Punkwork/REDLINE/actions/runs/46575397129)). `release` fast-forwarded from `775b30d` to `54b40be`; release CI passed with the Windows export ([run 46576331851](https://github.com/Punkwork/REDLINE/actions/runs/46576331851)). Artifact `PANOPTICON-HALCYON-PLAYTEST-19-0.19.0-playtest.19-Windows-x86_64` ([15453291516](https://github.com/Punkwork/REDLINE/actions/runs/46576331851/artifacts/15453291516); zip SHA-256 `2b000a90…36e4c3`, matching the upload log) downloaded and checked: `BUILD_COMMIT.txt` = `54b40be11dd561d99807530103a51f5527d53ad5`; `SHA256SUMS.txt` (`1985bc3f…5f045b`) matches `PANOPTICON_HALCYON_slice.exe` (`sha256sum -c` OK); `README.md`, `REDLINE_CORE_LOOP_CHECKLIST.md` and `REDLINE_PLAYTEST_CHECKLIST.md` are byte-identical to the guide and checklists at `54b40be`; the `.exe` carries `0.19.0-playtest.19`. Downloading needed the artifact storage host `productionresultssa0.blob.core.windows.net`, added to this session's environment with the designer's approval. Not tagged: the designer tags `playtest-19`. An export is not a playtest; the designer's first launch is the hands-on check. Known issue carried into 19, not fixed: the Playtest 18 freeze on the Tier 2 ICE pair beside MOTION SENSOR.
 
