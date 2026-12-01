@@ -4368,3 +4368,9 @@ Designer, Playtest 19 (screenshot of TUMBLER ICEPICK's hover over the Rustler se
 ## CRED-START-001 — The Rustler starts with 50 CRED (designer, 2026-12-01)
 
 **Designer:** "Rustler starts the game with 50 CRED." **APPROVED (designer directive).** A new run starts with 50 CRED (was 0), for every Rustler. Current definition: `REDLINE_RUSTLERS.md` shared starting stats; `Game.START_CRED`. The selection screen's stats line names it. Built without new tests at the designer's direction ("I will playtest in next build").
+
+## RECHARGE-002 — RECHARGING shows one turn ahead (designer, 2026-12-01)
+
+**Designer:** "any ice that will recharge on their next screen should display recharging on the rustler's turn just before the recharge. The player needs to know what's going to happen next turn with … the corporation, so they can plan their turn." **APPROVED (designer directive).** On the Rustler's turn before an ICE's recharge response, its RECHARGING plate already shows; it stays through that response. Amends RECHARGE-001's "shown only when it happens". Current definition: Core Rules §5.1 (RECHARGE); UI Bible §2b. Built in `VisibleStateAdapter.recharges_next` (presentation only; the schedule is the rules' own). Built without new tests at the designer's direction.
+
+*Interpretations to confirm (HANDOFF):* (1) that ICE's subroutines are left out of the incoming forecast (PULP, TRACE, CORTEX) and the response rail, since they won't fire; (2) no early RECHARGING after a BREACH (the PARTING SHOT isn't a response) or with BLACKOUT played (the response is skipped); (3) a PURGE can still delay a shown recharge, because the PURGE limit is never shown.

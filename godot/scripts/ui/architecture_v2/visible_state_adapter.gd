@@ -40,8 +40,8 @@ static func ice_model(game: Game, ctrl: EncounterController, i: int, biggest: in
 		"mood": mood(game, i), "breached": bool(game.enc.get("breached", false)),
 		## UI-TYPO-002 LETHAL lens: the ICE has turned LETHAL (FORM-001); not Black ICE's look-only form.
 		"lethal": bool(ice.get("lethal", false)),
-		## RECHARGE-001: recharging this response (shown only while it happens; no countdown).
-		"recharging": bool(ice.get("recharging", false)),
+		## RECHARGE-001 / RECHARGE-002: recharging this response, or (on the Rustler's turn) on the next one.
+		"recharging": bool(ice.get("recharging", false)) or recharges_next(game, i),
 		"passive": String(d.get("ability_text", "")), "zeroed": bool(ice.get("zeroed", false)),
 		"keys": keys, "pool": pool, "hidden_pool": game.hidden_count(i) if tumbler else 0,
 		"broken": ice.broken.count(true), "subs": d.subs.size(),
@@ -170,6 +170,7 @@ static func response_model(game: Game, ctrl: EncounterController) -> Array:
 		var breached: bool = game.enc.get("breached", false)
 		for st in game.response_preview():
 			if st.skipped or game._inert(st.effects): continue   # HEARTH-001: GUARD never fires in a response
+			if recharges_next(game, int(st.ice)): continue   # RECHARGE-002: it recharges: none of its keys fire
 			# After a BREACH the rail previews the parting shot: no DEADLOCKs, no hidden steps (BREACH-001).
 			if breached and (st.hidden or game._has_deadlock(st.effects)): continue
 			steps.append({"ref": game.enc.ice[st.ice], "sub": st.sub, "done": false})
@@ -187,13 +188,26 @@ static func response_model(game: Game, ctrl: EncounterController) -> Array:
 			"hidden": key.kind == "HIDDEN", "title": key.title, "state": state})
 	return out
 
+## RECHARGE-002 (designer 2026-12-01): on the Rustler's turn, an ICE that will recharge on the next Corporation
+## Response already shows RECHARGING, so the Rustler can plan the turn. Same schedule as Game._begin_response
+## (its Nth, 2Nth… response). False during the response (the rules' own flag shows it then), after a BREACH
+## (the PARTING SHOT isn't a response) and with BLACKOUT played (the response is skipped). A hidden PURGE can
+## still delay it: the PURGE limit is never shown, so the screen doesn't account for it.
+static func recharges_next(game: Game, i: int) -> bool:
+	if game.enc.is_empty() or i < 0 or i >= game.enc.ice.size() or game.phase == "RESPONSE": return false
+	if game.enc.get("breached", false) or game.enc.get("blackout", false): return false
+	var ice: Dictionary = game.enc.ice[i]
+	if ice.has("recharging"): return false
+	var per := int(game.ice_definition(ice).get("recharge", 0))
+	return per > 0 and (int(ice.get("corp_turns", 0)) + 1) % per == 0
+
 ## PULP the next Corporation Response will deal from subroutines the Rustler can see (hidden steps
 ## are not counted, so the readout discloses nothing). Before SHIELD.
 static func incoming_pulp(game: Game) -> int:
 	var total := 0
 	if game.enc.is_empty(): return 0
 	for step in game.response_preview():
-		if step.skipped or step.hidden: continue
+		if step.skipped or step.hidden or recharges_next(game, int(step.ice)): continue   # RECHARGE-002
 		for source in step.effects:
 			var e := game.effect_value(game.enc.ice[step.ice], source)
 			if e.k == "PULP": total += game.pulp_taken(int(e.get("v", 0)))   # GHOST-BUILD-001: BURNOUT CHIP +2 per source
@@ -202,7 +216,7 @@ static func incoming_pulp(game: Game) -> int:
 static func biggest_hit(game: Game) -> int:
 	var biggest := 0
 	for step in game.response_preview():
-		if step.skipped or step.hidden: continue
+		if step.skipped or step.hidden or recharges_next(game, int(step.ice)): continue   # RECHARGE-002
 		for source in step.effects:
 			var e := game.effect_value(game.enc.ice[step.ice], source)
 			if e.k == "PULP": biggest = maxi(biggest, int(e.get("v", 0)))
@@ -381,7 +395,7 @@ static func incoming(game: Game) -> Dictionary:
 	var out := {"pulp": 0, "trace": 0, "cortex": 0, "parting": bool(game.enc.get("breached", false))}
 	if game.enc.is_empty(): return out
 	for step in game.response_preview():
-		if step.skipped or step.hidden: continue
+		if step.skipped or step.hidden or recharges_next(game, int(step.ice)): continue   # RECHARGE-002
 		if out.parting and game._has_deadlock(step.effects): continue
 		for source in step.effects:
 			var e := game.effect_value(game.enc.ice[step.ice], source)
