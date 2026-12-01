@@ -38,34 +38,34 @@ const DEFS := {
 		"subs": [[{"k": "PULP", "v": 4}], [{"k": "TRACE", "v": 2, "then": [{"k": "CORTEX", "v": 1}]}], [{"k": "TRACE", "v": 3, "then": [{"k": "PULP", "v": 2}]}], [{"k": "DEADLOCK"}]]},
 	"HOUSE_CALL": {"name": "HOUSE CALL", "type": "VOID", "str": 9, "tier": "BLACK", "recharge": 5, "black": true,
 		"subs": [[{"k": "PULP", "v": 5}], [{"k": "PULP", "v": 5}]]},
-	"FREE_TRIAL": {"name": "FREE TRIAL", "type": "TUMBLER", "str": 4, "tier": "T2", "recharge": 4, "slots": 2, "ability": "REBOOT_SPAM", "ability_text": "Whenever you REBOOT: INSERT 1 SPAM into draw.", "subs": [[{"k": "TRACE", "v": 2}], [{"k": "DEADLOCK"}], [{"k": "PULP", "v": 3}], [{"k": "DEADLOCK"}]]},
+	"FREE_TRIAL": {"name": "FREE TRIAL", "type": "TUMBLER", "str": 4, "tier": "T2", "recharge": 4, "slots": 2, "ability": "REBOOT_SPAM", "ability_text": "Whenever you REBOOT: INSERT 1 SPAM into draw.", "subs": [[{"k": "TRACE", "v": 2, "trace_mode": "STANDARD"}], [{"k": "DEADLOCK"}], [{"k": "PULP", "v": 3, "pulp_mode": "CHARGE"}], [{"k": "DEADLOCK"}]]},
 	# MAP-TIER-001 / MAP-TIER-001a / ESCAPE-ICE-001 (designer 2026-11-28): HALCYON's Tier 2 roster, placed on row 9's
 	# ordinary ICE Nodes and rows 10–15 of the generated map. Sources: REDLINE_ICE_CORP1.md §5 Tier 2 table and the former
 	# escape ICE (REDLINE_UPGRADES_EVENTS_ESCAPE.md §4). Working values, designer's "quickest method" (2026-11-28): the doc
 	# values plus STR-001 (+2 STR) and FORM-002 (TRACE +2, PULP +1); no SUB-001 subroutines invented. Reactive abilities
 	# held (designer 2026-11-28) except DEADBOLT's STR floor; SMART LOCK's +1 STR is ENTRENCH, reserved for THE GRID.
-	# PANIC BUTTON's TRACER goes into the draw pile (designer 2026-11-28; the doc said hand). FREE TRIAL is unchanged.
+	# PANIC BUTTON's TRACER goes into the draw pile (designer 2026-11-28; the doc said hand). Tier 2 attack variants: ICE-SUB-EXP-001b.
 	"SMART_LOCK": {"name": "SMART LOCK", "type": "FORTRESS", "str": 12, "tier": "T2", "recharge": 5,
-		"subs": [[{"k": "PULP", "v": 4}], [{"k": "DEADLOCK"}]]},
+		"subs": [[{"k": "PULP", "v": 0, "pulp_mode": "STR"}], [{"k": "DEADLOCK"}]]},
 	"PANIC_ROOM": {"name": "PANIC ROOM", "type": "FORTRESS", "str": 11, "tier": "T2", "recharge": 4,
-		"subs": [[{"k": "PULP", "v": 5}], [{"k": "DEADLOCK"}], [{"k": "DEADLOCK"}]]},
+		"subs": [[{"k": "PULP", "v": 3, "pulp_mode": "CHARGE"}], [{"k": "DEADLOCK"}], [{"k": "DEADLOCK"}]]},
 	"LOYALTY_PROGRAM": {"name": "LOYALTY PROGRAM", "type": "TUMBLER", "str": 5, "tier": "T2", "recharge": 5,
-		"subs": [[{"k": "INSERT", "card": "SPAM", "to": "draw", "v": 1}], [{"k": "TRACE", "v": 4}, {"k": "DEADLOCK"}]]},
+		"subs": [[{"k": "INSERT", "card": "SPAM", "to": "draw", "v": 1}], [{"k": "TRACE", "v": 3, "trace_mode": "SPOOF", "then": [{"k": "CORTEX", "v": 1}]}, {"k": "DEADLOCK"}]]},
 	"FIRMWARE_UPDATE": {"name": "FIRMWARE UPDATE", "type": "TUMBLER", "str": 6, "tier": "T2", "recharge": 4,
-		"subs": [[{"k": "PURGE_ALL"}], [{"k": "PULP", "v": 4}], [{"k": "DEADLOCK"}]]},
+		"subs": [[{"k": "PURGE_ALL"}], [{"k": "PULP", "v": 4, "pulp_mode": "PROGRAM"}], [{"k": "DEADLOCK"}]]},
 	"NANNY_CAM": {"name": "NANNY CAM", "type": "VOID", "str": 5, "tier": "T2", "recharge": 5,
-		"subs": [[{"k": "PULP", "v": 4}], [{"k": "TRACE", "v": 4}, {"k": "DEADLOCK"}]]},
+		"subs": [[{"k": "PULP", "v": 0, "pulp_mode": "STR"}], [{"k": "TRACE", "v": 4, "trace_mode": "THRESHOLD", "then": [{"k": "PULP", "v": 3}]}, {"k": "DEADLOCK"}]]},
 	"HOME_ASSISTANT": {"name": "HOME ASSISTANT", "type": "VOID", "str": 6, "tier": "T2", "recharge": 4,
-		"subs": [[{"k": "CORTEX", "v": 1}], [{"k": "PULP", "v": 3}, {"k": "DEADLOCK"}]]},
+		"subs": [[{"k": "CORTEX", "v": 1}], [{"k": "PULP", "v": 2, "pulp_mode": "DEADLOCK"}, {"k": "DEADLOCK"}]]},
 	"REPO_DRONE": {"name": "REPO DRONE", "type": "VOID", "str": 5, "tier": "T2", "recharge": 5,
-		"subs": [[{"k": "PULP", "v": 5}], [{"k": "PULP", "v": 5}, {"k": "DEADLOCK"}]]},
+		"subs": [[{"k": "PULP", "v": 4, "pulp_mode": "PROGRAM"}], [{"k": "PULP", "v": 2, "pulp_mode": "DEADLOCK"}, {"k": "DEADLOCK"}]]},
 	"ALARM_PANEL": {"name": "ALARM PANEL", "type": "TUMBLER", "str": 5, "tier": "T2", "recharge": 4,
-		"subs": [[{"k": "TRACE", "v": 5}], [{"k": "DEADLOCK"}]]},
+		"subs": [[{"k": "TRACE", "v": 4, "trace_mode": "THRESHOLD", "then": [{"k": "PULP", "v": 3}]}], [{"k": "DEADLOCK"}]]},
 	"MOTION_SENSOR": {"name": "MOTION SENSOR", "type": "VOID", "str": 5, "tier": "T2", "recharge": 5,
-		"subs": [[{"k": "PULP", "v": 4}, {"k": "DEADLOCK"}]]},
+		"subs": [[{"k": "PULP", "v": 4, "pulp_mode": "PROGRAM"}, {"k": "DEADLOCK"}]]},
 	"DEADBOLT": {"name": "DEADBOLT", "type": "FORTRESS", "str": 12, "tier": "T2", "recharge": 4, "str_floor": 3,
 		"ability_text": "Its STR can't be reduced below 3.",
-		"subs": [[{"k": "PULP", "v": 5}], [{"k": "DEADLOCK"}]]},
+		"subs": [[{"k": "PULP", "v": 2, "pulp_mode": "DEADLOCK"}], [{"k": "DEADLOCK"}]]},
 	"PANIC_BUTTON": {"name": "PANIC BUTTON", "type": "TUMBLER", "str": 4, "tier": "T2", "recharge": 5,
 		"subs": [[{"k": "INSERT", "card": "TRACER", "to": "draw", "v": 1}], [{"k": "DEADLOCK"}]]},
 	# MEMORY-LANE-001 (designer brief 2026-11-28; MINIBOSS-002): HALCYON's row-9 mini-boss, one FORTRESS, printed values as

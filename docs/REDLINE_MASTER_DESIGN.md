@@ -4330,3 +4330,7 @@ The designer confirmed the three TRACE forms and selected all three PULP variant
 ## ICE-SUB-EXP-001a — Subroutine timing (2026-11-30)
 
 The designer confirmed the order of subroutine effects and automatic game-rule consequences. The 37 + 4 TRACE case in ICE-SUB-EXP-001 is resolved. [Core Rules §7](REDLINE_CORE_RULES.md#7-trace-new-at-100) owns the rule. “Passive game effect” is provisional terminology. The decision concerns game-rule timing and leaves card-specific passive timing to the cards.
+
+## ICE-SUB-EXP-001b — Tier 2 PULP and TRACE playtest (2026-11-30)
+
+Designer requested the four PULP and three TRACE variants in the next build. [HALCYON ICE §5](REDLINE_ICE_CORP1.md#5-halcyon-ice-roster) owns the roster. [Core Rules §7](REDLINE_CORE_RULES.md#7-trace-new-at-100) owns TRACE cancellation and timing. Interpretations to confirm in playtest are full STR before existing damage modifiers, the DEADLOCK bonus when any key remains unbroken, and charge counters advancing when their key resolves.

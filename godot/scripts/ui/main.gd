@@ -429,6 +429,8 @@ func _play_response() -> void:
 		g.response_step()        # values change only now, as it flashes
 		_effect_feedback(st.effects)   # PLAY-002: a sound (and a shake for PULP) per effect type
 		refresh()
+		while String(g.pending.get("kind", "")).begins_with("response_"):
+			await get_tree().process_frame
 		while friendly.visible and friendly.strike_overlay.visible:
 			await get_tree().process_frame
 		await get_tree().create_timer(gap).timeout
@@ -1355,6 +1357,7 @@ func _build_preview() -> void:
 			preview_total.remove_theme_color_override("font_color")
 
 func _effect_word(e: Dictionary) -> String:
+	if e.has("trace_mode") or e.has("pulp_mode"): return VisibleStateAdapter.effect_word(e)
 	match e.k:
 		"INSERT": return "INSERT %s" % e.card
 		"DEADLOCK": return "DEADLOCK"
@@ -1553,6 +1556,16 @@ func _build_overlay() -> void:
 		"READY_RIG": _overlay_options("READY RIG", "Generalist ORIGIN: choose one PROGRAM in your deck. It starts installed for free; your first hand stays full.", g.pending.options, g.draw_pile, func(u): g.choose_ready_rig(u); refresh(), "Skip", func(): g.skip_ready_rig(); refresh())
 		"CHOICE":
 			match g.pending.kind:
+				"response_spoof":
+					var panel := _dim_box("SPOOF TRACE", "Cancel the entire TRACE attempt or let its printed effects resolve.")
+					for option in [[0, "Pay %d CRED" % int(g.pending.cost)], [-1, "Let it resolve"]]:
+						var b := Button.new()
+						b.text = option[1]
+						var uid := int(option[0])
+						b.pressed.connect(func(): g.choose(uid); refresh())
+						panel.add_child(b)
+				"response_program":
+					_overlay_options("PULP OR UNINSTALL", "Choose an installed PROGRAM to uninstall.", g.pending.options, g.installed.map(func(program): return program.inst), func(u): g.choose(u); refresh(), "Take %d PULP" % int(g.pending.effect.v), func(): g.choose(-1); refresh())
 				"cull":
 					var panel := _dim_box("CULL", "Choose up to %d more counters to remove." % g.pending.n)
 					for strain in g.pending.ice_ref.virus:
@@ -1833,7 +1846,7 @@ func _overlay_select() -> void:
 	# ECHO-SELECT-001: three or more portraits beside the settings column need a wider dialog and narrower cards.
 	var card_w := 320 if roster.size() <= 2 else 280
 	var v := _dim_box("CHOOSE YOUR RUSTLER", "Same stats for all: 30 VITAE, 4 BW, DRAW 6, 4 RAM. They differ by deck and ORIGIN Ghostware.", 1360 if roster.size() <= 2 else 1500)
-	v.add_child(_lbl("HALCYON PLAYTEST 17 · CORE LOOP · " + str(ProjectSettings.get_setting("application/config/version", "")), 12, DIM))
+	v.add_child(_lbl("HALCYON PLAYTEST 18 · CORE LOOP · " + str(ProjectSettings.get_setting("application/config/version", "")), 12, DIM))
 	# PT14-FB-001 (2): settings (and the ad that knows you) in a column beside the Rustler portraits, not stacked
 	# above and below them: with an ad the stacked screen ran past the bottom of the window.
 	var body := HBoxContainer.new(); body.name = "SelectBody"

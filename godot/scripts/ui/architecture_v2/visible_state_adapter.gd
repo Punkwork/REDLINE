@@ -225,8 +225,16 @@ static func effect_word(e: Dictionary) -> String:
 		"SHIELD_BREAK": return "SHIELD BREAK"
 		"PURGE_ALL": return "PURGE ALL"
 		"AMEND": return "AMEND +%d" % e.v
+		"PULP":
+			match String(e.get("pulp_mode", "")):
+				"CHARGE":
+					if int(e.get("charges", 0)) == 0: return "CHARGE"
+				"PROGRAM": return "PULP %d OR UNINSTALL" % e.v
+			return "PULP %d" % e.v
 		"TRACE":
+			var mode := String(e.get("trace_mode", ""))
 			var w := "TRACE %d" % e.v
+			if mode in ["THRESHOLD", "SPOOF"]: w = mode + " " + w
 			for rider in e.get("then", []): w += " ▸ " + effect_word(rider)
 			return w
 		"HARDEN": return "HARDEN +%d STR" % e.v
@@ -246,8 +254,19 @@ static func effect_rule(e: Dictionary) -> String:
 	var v := int(e.get("v", 0))
 	var t := ""
 	match String(e.k):
-		"PULP": t = "Lose %d VITAE (SHIELD blocks)." % v
-		"TRACE": t = "Gain %d TRACE." % v
+		"PULP":
+			t = "Lose %d VITAE (SHIELD blocks)." % v
+			match String(e.get("pulp_mode", "")):
+				"STR": t = "Inflict PULP equal to this ICE's current STR (currently %d after modifiers)." % v
+				"CHARGE": t = "If this ICE has no Charge Counters, put one on it. Otherwise, remove them all and inflict 3 PULP per counter. Current counters %d." % int(e.get("charges", 0))
+				"DEADLOCK": t = "Inflict 2 PULP plus 2 if any of this ICE's DEADLOCK subroutines are unbroken (currently %d after modifiers)." % v
+				"PROGRAM": t = "Inflict %d PULP unless the Rustler uninstalls an installed PROGRAM of their choice." % v
+
+		"TRACE":
+			t = "Gain %d TRACE." % v
+			if e.get("trace_mode", "") == "SPOOF":
+				t = "Pay 3 CRED per point of TRACE after reductions to cancel the entire attempt. Otherwise, " + t.to_lower()
+
 		"DEADLOCK": t = "Blocks BREACH until broken. Calls home: each Corporation Response it fires in adds TRACE: none the first time, then 1, 2, 3…" + ((" Next: +%d TRACE." % int(e.calls) if int(e.calls) > 0 else " Next: no TRACE yet.") if e.has("calls") else "")   # DEADLOCK-CALLS-HOME-001
 		"DISCARD": t = "Discard %d card%s at the start of your next turn." % [v, "" if v == 1 else "s"]
 		"INSERT": t = "Put %d %s into your %s." % [v, e.get("card", ""), String(e.get("to", "draw pile")).replace("_", " ")]
@@ -263,7 +282,10 @@ static func effect_rule(e: Dictionary) -> String:
 	if e.k == "TRACE" and not e.get("then", []).is_empty():
 		var riders := []
 		for r in e.then: riders.append(effect_word(r))
-		t += " If any of this TRACE lands (not stopped by JAMMER, GHOST SIGNAL or PROXY CHAIN), also: %s." % ", ".join(riders)
+		match String(e.get("trace_mode", "")):
+			"STANDARD", "SPOOF": t += " Then %s." % ", ".join(riders)
+			"THRESHOLD": t += " Then, if TRACE is above 20, %s." % ", ".join(riders)
+			_: t += " If any of this TRACE lands (not stopped by JAMMER, GHOST SIGNAL or PROXY CHAIN), also: %s." % ", ".join(riders)
 	if e.get("curve", "") == "B": t += " Random roll."
 	if e.get("curve", "") == "C": t += " Hammer curve."
 	if e.get("escalate", false): t += " Grows each response."

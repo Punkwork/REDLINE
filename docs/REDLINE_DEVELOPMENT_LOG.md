@@ -346,3 +346,9 @@ Recorded the designer’s three TRACE forms and three PULP playtest candidates, 
 ## 2026-11-30 — ICE-SUB-EXP-001a (Codex)
 
 Recorded the designer’s subroutine timing clarification in Core Rules §7, updated the 37 + 4 example in the Design Experimentation Bible and closed the timing question in HANDOFF.
+
+## 2026-11-30 — ICE-SUB-EXP-001b (Codex)
+
+Implemented four Tier 2 PULP variants and three TRACE modes, including all-or-nothing spoof payment and post-subroutine TRACE rollover. Added headless coverage for the rules and encounter prompts for the two response choices.
+
+Godot 4.3 headless checks: test_game 437/0, test_adp 17/0 and test_signal_carbon 698/0.

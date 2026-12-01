@@ -80,3 +80,9 @@ Rustler played: Generalist / ECHO / RIOT (circle one per run).
 8. (ECHO) The game didn't freeze when I picked a card to CACHE. If it did: which card, and what was already CACHED? ______
 9. Bugs or anything hard to read: one line each.
 
+
+## Tier 2 attack checks (ICE-SUB-EXP-001b)
+
+- [ ] STR, charge, DEADLOCK and program-choice PULP behave as printed.
+- [ ] Threshold TRACE fires its rider above 20 and resolves before a 40 TRACE rollover.
+- [ ] Spoofable TRACE offers the full reduced cost and skips its rider when paid.

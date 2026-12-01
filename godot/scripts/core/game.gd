@@ -24,6 +24,7 @@ var pulp_stats := {"incoming": 0, "absorbed": 0, "hits": 0, "black": 0, "encount
 var played := {}            # playtest stats: card id → times played
 ## STRIP-001 playtest stats for the bot sims (docs/REDLINE_CORE_LOOP.md §5).
 var core_stats := {"turns": 0, "unspent_bw": 0, "playable_left": 0, "playable_left_real": 0, "parting_vitae": 0, "parting_fired": 0, "threat_breaks": 0, "breaches": 0, "max_bw": 0}
+var resolving_subroutine := false
 var acting_ice: Dictionary = {}   # the ICE whose subroutine is resolving (HARDEN)
 var purges_run := 0          # PURGE-001: run total, for playtest stats
 var rustler := "GENERALIST"   # RUSTLER-001: GENERALIST, ECHO, RIOT or VECTOR
@@ -1171,6 +1172,9 @@ func unload(uid: int) -> void:
 	## Core Rules §3.1: unload a Program for 0 BW in your turn; it goes to the discard pile.
 	if phase != "PLAYER":
 		return
+	_discard_program(uid)
+
+func _discard_program(uid: int) -> void:
 	for i in installed.size():
 		if installed[i].inst.uid == uid:
 			discard.append(installed[i].inst)
@@ -1490,16 +1494,68 @@ func response_step() -> Dictionary:
 		return {}
 	var st: Dictionary = response_queue.pop_front()
 	st.ref.seen[st.sub] = true   # VOID: revealed as it fires
+	_resolve_subroutine(st, 0)
+	return st
+
+func _resolve_subroutine(st: Dictionary, first: int) -> void:
 	acting_ice = st.ref
-	for e in st.effects:
-		_apply_effect(effect_value(st.ref, e))
+	resolving_subroutine = true
+	for index in range(first, st.effects.size()):
+		var e: Dictionary = st.effects[index]
+		var value := effect_value(st.ref, e)
+		if value.get("trace_mode", "") == "SPOOF":
+			var gain := _subroutine_trace_gain(int(value.v))
+			var cost := gain * 3
+			if animate and cred >= cost:
+				pending = {"kind": "response_spoof", "step": st, "next": index + 1,
+					"effect": value, "gain": gain, "cost": cost, "options": [-1, 0]}
+				phase = "CHOICE"
+				return
+			_resolve_trace_variant(value, gain)
+		elif value.get("pulp_mode", "") == "PROGRAM" and animate and not installed.is_empty():
+			var options := installed.map(func(program): return int(program.inst.uid))
+			options.append(-1)
+			pending = {"kind": "response_program", "step": st, "next": index + 1,
+				"effect": value, "options": options}
+			phase = "CHOICE"
+			return
+		else:
+			if value.get("pulp_mode", "") == "CHARGE":
+				var charges := int(st.ref.get("charge_counters", 0))
+				st.ref["charge_counters"] = 1 if charges == 0 else 0
+				if charges == 0:
+					_say("%s gains a Charge Counter." % ice_definition(st.ref).name)
+				else:
+					_apply_effect(value)
+			else:
+				_apply_effect(value)
 		var key := escalation_key(st.ref, e)
 		if key != "": st.ref.escalation[key] = int(st.ref.escalation.get(key, 0)) + 1
-		var dl := deadlock_key(st.ref, e)   # DEADLOCK-CALLS-HOME-001: count this call
+		var dl := deadlock_key(st.ref, e)
 		if dl != "": st.ref.escalation[dl] = int(st.ref.escalation.get(dl, 0)) + 1
 		if phase == "DEAD":
 			break
-	return st
+	resolving_subroutine = false
+	if trace >= MAX_TRACE and not enc.is_empty():
+		_trace_overload()
+
+func _choose_response(uid: int) -> void:
+	if not pending.options.has(uid):
+		return
+	var choice := pending
+	pending = {}
+	phase = "RESPONSE"
+	if choice.kind == "response_spoof":
+		if uid == 0:
+			cred -= int(choice.cost)
+			_say("SPOOF: paid %d CRED to cancel the TRACE attempt." % int(choice.cost))
+		else:
+			_resolve_trace_variant(choice.effect, int(choice.gain))
+	elif uid == -1:
+		_apply_effect(choice.effect)
+	else:
+		_discard_program(uid)
+	_resolve_subroutine(choice.step, int(choice.next) if phase != "DEAD" else choice.step.effects.size())
 
 func response_finish() -> void:
 	if phase == "DEAD":
@@ -1571,6 +1627,9 @@ func _apply_effect(e: Dictionary) -> void:
 	match e.k:
 		"PULP": take_pulp(e.v)
 		"TRACE":
+			if e.has("trace_mode"):
+				_resolve_trace_variant(e, _subroutine_trace_gain(int(e.v)))
+				return
 			# RIDER-001: TRACE X ▸ effect. The rider happens only if some of this TRACE lands.
 			if CORE_LOOP and int(enc.get("jammer", 0)) > 0:
 				enc.jammer -= 1   # JAMMER: this TRACE subroutine adds 0
@@ -1634,6 +1693,9 @@ func _apply_effect(e: Dictionary) -> void:
 			_event("EV-21", {"card": e.card})
 
 func choose(uid: int) -> void:
+	if String(pending.get("kind", "")).begins_with("response_"):
+		_choose_response(uid)
+		return
 	_choose(uid)
 	_resume_compiled()
 	_flush_salvage()
@@ -2428,10 +2490,29 @@ func _check_low_vitae() -> void:
 		low_vitae_warned = true
 		_event("EV-18")
 
+func _subroutine_trace_gain(n: int) -> int:
+	if CORE_LOOP and int(enc.get("jammer", 0)) > 0:
+		enc.jammer -= 1
+		_say("JAMMER: TRACE %d adds nothing." % n)
+		return 0
+	return _reduce_trace(n, true)
+
+func _resolve_trace_variant(e: Dictionary, gain: int) -> void:
+	_gain_trace(gain)
+	if e.trace_mode == "THRESHOLD" and trace <= 20:
+		return
+	for rider in e.get("then", []):
+		_apply_effect(effect_value(acting_ice, rider))
+		if phase == "DEAD":
+			break
+
 func add_trace(n: int, during_response: bool) -> void:
+	_gain_trace(_reduce_trace(n, during_response))
+
+func _reduce_trace(n: int, during_response: bool) -> int:
 	if during_response and enc.get("vanish", false):
 		_say("VANISH: TRACE %d adds nothing." % n)
-		return
+		return 0
 	# LOW PROFILE (ECHO ORIGIN): every TRACE gain is 1 less.
 	if rustler == "ECHO" and n > 0:
 		n -= 1
@@ -2444,9 +2525,12 @@ func add_trace(n: int, during_response: bool) -> void:
 		if enc.get("ghost", false):
 			enc.ghost = false
 			_say("GHOST SIGNAL: TRACE %d reduced to 0." % n)
-			return
+			return 0
 		if _rack_has("PROXY_CHAIN"):
 			n = max(0, n - _rack_count("PROXY_CHAIN") * CardDB.param("PROXY_CHAIN", "trace_less"))
+	return n
+
+func _gain_trace(n: int) -> void:
 	if n <= 0:
 		return
 	var before := trace
@@ -2457,7 +2541,7 @@ func add_trace(n: int, during_response: bool) -> void:
 	if before < 20 and trace >= 20 and trace < MAX_TRACE:
 		_event("EV-13")
 	# TRACE-002: TRACE at its maximum during an encounter overloads (outside one it waits at the maximum until the next).
-	while trace >= MAX_TRACE and not enc.is_empty():
+	if not resolving_subroutine and trace >= MAX_TRACE and not enc.is_empty():
 		_trace_overload()
 	trace = mini(trace, MAX_TRACE)
 
@@ -2890,6 +2974,22 @@ func _effect_value_base(ice: Dictionary, e: Dictionary) -> Dictionary:
 	if e.k == "PULP_CURVE":
 		var seq: Array = ice.curves[e.curve]
 		e = {"k": "PULP", "v": int(seq[int(ice.corp_turns) % seq.size()]), "curve": e.curve}
+	if e.k == "PULP" and e.has("pulp_mode"):
+		e = e.duplicate()
+		match String(e.pulp_mode):
+			"STR":
+				var index: int = enc.get("ice", []).find(ice)
+				e.v = ice_str(index) if index >= 0 else int(ice_definition(ice).str)
+			"CHARGE":
+				e["charges"] = int(ice.get("charge_counters", 0))
+				e.v = int(e.v) * int(e.charges)
+			"DEADLOCK":
+				var subs: Array = ice_definition(ice).subs
+				var broken: Array = ice.get("broken", [])
+				for index in broken.size():
+					if not broken[index] and _has_deadlock(subs[index]):
+						e.v += 2
+						break
 	if e.k == "PULP" and v.get("SCRAMBLE", 0) > 0:
 		var out := e.duplicate()
 		out.v = maxi(0, e.v - int(v.SCRAMBLE) - amp)

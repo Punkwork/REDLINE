@@ -46,6 +46,9 @@ func run() -> void:
 		await _wait(gap * 0.35)
 		if not _live(epoch, enc_ref): return
 		ctrl.step_response()
+		while _live(epoch, enc_ref) and String(ctrl.game.pending.get("kind", "")).begins_with("response_"):
+			await get_tree().process_frame
+		if not _live(epoch, enc_ref): return
 		step_resolved.emit(effects)
 		await _hold(epoch, enc_ref)
 		await _wait(gap * 0.65)
