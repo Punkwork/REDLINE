@@ -227,6 +227,16 @@ HALCYON's consent banner: two buttons that look the same. Every route starts her
 - **CRED reserve:** 15. Rewards as a normal 1-layer Node.
 - **Measured** (starter decks, rushing test bot): Generalist and ECHO 3 turns; RIOT about 4; VECTOR about 6.5 (no TUMBLER Icepick; RUNTIME ERROR needs INJECT first). Average about 4.
 
+### 8.4a The Rustlers' own starts (row 1, OPEN-003; PROPOSED)
+
+Designer (2026-12-01): each Rustler's own starting encounter is "the easiest encounter they'll ever face": a very straightforward FORTRESS at its most basic, different for each Rustler. Offered on row 1 beside COOKIE BANNER (Core Rules §10.1a). **ICE PROPOSED by Claude Code (working values, built for playtest; avatars not painted yet).** STR 2 so every starter deck can break it (FORTRESS ICEPICK, SLEDGE, or PROBE then HUSH with BORROWED CREDENTIALS; SKELETON KEY after PROBE). No BOOTING, no passive; recharge every 3rd response; one layer, the Opening reserve (23).
+
+| Rustler | Start | ICE | Type | STR | Subroutines | Why |
+|---|---|---|---|---|---|---|
+| Generalist | **WELCOME MAT** | WELCOME MAT | FORTRESS | 2 | [S1] PULP 1 · [S2] DEADLOCK | The plainest lesson: break the DEADLOCK to BREACH. |
+| ECHO | **PORCH LIGHT** | PORCH LIGHT | FORTRESS | 2 | [S1] TRACE 1 · [S2] DEADLOCK | LOW PROFILE turns its TRACE 1 into 0. |
+| RIOT | **GARDEN GATE** | GARDEN GATE | FORTRESS | 2 | [S1] TRACE 2 · [S2] DEADLOCK | A little TRACE, which REDLINER likes. |
+
 ## 9. Every Rustler has a way through
 
 | Rustler | Easy against | Hard against | Their answer |

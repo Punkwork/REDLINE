@@ -170,7 +170,26 @@ func generated_map() -> void:
 	g.new_run("GENERALIST")
 	g.use_generated_map(3)
 	check(g.map_rows.size() == 16, "16 rows (MAP-003f)")
-	check(g.map_rows[0].size() == 1 and g.map_rows[0][0].kind == "ICE" and g.map_rows[0][0].name == "COOKIE BANNER", "row 1: the Opening Node")
+	# OPEN-003 (designer 2026-12-01): row 1 has 2 or 3 starting points: the Rustler's own start, COOKIE BANNER and, with
+	# three, another Rustler's start. All are open at the start of a run.
+	var names: Array = g.map_rows[0].map(func(n): return String(n.name))
+	check(g.map_rows[0].size() in [2, 3] and g.map_rows[0].all(func(n): return n.kind == "ICE" and n.get("opening", false)), "row 1: 2 or 3 starting points (%s)" % [names])
+	check(names.has("WELCOME MAT") and names.has("COOKIE BANNER"), "row 1 offers the Generalist's own start and COOKIE BANNER (%s)" % [names])
+	check(g.available == range(g.map_rows[0].size()), "every starting point can be chosen")
+	for who in [["GENERALIST", "WELCOME MAT"], ["ECHO", "PORCH LIGHT"], ["RIOT", "GARDEN GATE"]]:
+		var mine := 0
+		var thirds_ok := true
+		var same := true
+		for k in 20:
+			var s := Game.new(5 + k); s.new_run(who[0]); s.use_generated_map(k)
+			var ns: Array = s.map_rows[0].map(func(n): return String(n.name))
+			if ns.has(who[1]) and ns.has("COOKIE BANNER"): mine += 1
+			if ns.size() == 3 and not ns.any(func(x): return x != who[1] and x != "COOKIE BANNER" and x in ["WELCOME MAT", "PORCH LIGHT", "GARDEN GATE"]): thirds_ok = false
+			var s2 := Game.new(99 + k); s2.new_run(who[0]); s2.use_generated_map(k)
+			if s2.map_rows[0].map(func(n): return String(n.name)) != ns: same = false
+		check(mine == 20, "%s: its own start and COOKIE BANNER on every map (%d / 20)" % [who[0], mine])
+		check(thirds_ok, "%s: a third start is another Rustler's" % who[0])
+		check(same, "%s: a map offers the same starts in the same places on every run" % who[0])
 	check(g.map_rows[15].size() == 1 and g.map_rows[15][0].get("central", false), "row 16: the BOSS, the central Node")
 	var bad := []
 	for ri in 15:
@@ -254,7 +273,8 @@ func visibility() -> void:
 	g.new_run("ECHO")
 	g.use_generated_map(6)
 	var start := shown(g)
-	var always := {String(g.map_rows[0][0].id): true, String(g.map_rows[15][0].id): true}
+	var always := {String(g.map_rows[15][0].id): true}
+	for n in g.map_rows[0]: always[String(n.id)] = true   # OPEN-003: every starting point on row 1
 	check(start == always, "a new run shows row 1 and the BOSS only (MAP-UI-004, designer 2026-11-30)")
 	var mb := Game.new(4)
 	mb.new_run("ECHO")

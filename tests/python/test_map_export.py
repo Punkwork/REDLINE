@@ -20,7 +20,11 @@ class MapExport(unittest.TestCase):
         for m in d["maps"]:
             rows = m["rows"]
             self.assertEqual(len(rows), 16)
-            self.assertEqual([n["type"] for n in rows[0]], ["ICE"])
+            # OPEN-003 (designer 2026-12-01): row 1 has 2 or 3 starting points, all ICE encounters.
+            self.assertIn(len(rows[0]), (2, 3))
+            self.assertTrue(all(n["type"] == "ICE" for n in rows[0]))
+            # MAP-005: row 9 is the Sentry alone.
+            self.assertEqual([n["type"] for n in rows[8]], ["MINIBOSS"])
             self.assertEqual([n["type"] for n in rows[15]], ["BOSS"])
             ids = {n["id"] for row in rows for n in row}
             for ri, row in enumerate(rows[:-1]):

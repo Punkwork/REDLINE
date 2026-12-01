@@ -319,7 +319,7 @@ Complete a Node without gaining any TRACE during it: **+5 CRED** (working value)
 
 | Row | Nodes | ICE tier [MAP-TIER-001] |
 |---|---|---|
-| 1 | The **Opening Node** only (§10.1a), the first of the route's ICE Nodes | Opening |
+| 1 | **2 or 3 starting points** (§10.1a, OPEN-003): the Rustler's own start, the **Opening Node** (COOKIE BANNER) and, on a three-start map, another Rustler's start. The Rustler chooses one; it is the first of the route's ICE Nodes. *(Was: the Opening Node only.)* | Opening |
 | 2–8 | 3–4 Nodes per row: ICE, or one of the five other Node types (§8.3) | **Tier 1** |
 | 9 | The **Mini-Boss** Node **alone**, so **every route passes through it** (the **SENTRY** to the player, MAP-UI-002; MINIBOSS-001, `REDLINE_MINIBOSSES.md`) **[CHANGED by MAP-005, designer 2026-12-01; was: not on every route, beside ordinary Tier 2 ICE Nodes]** | Mini-Boss |
 | 10 | **[MAP-004, HALCYON]** The **EASTER EGG** only (§8.3), which every route passes through | — |
@@ -329,7 +329,7 @@ Complete a Node without gaining any TRACE during it: **+5 CRED** (working value)
 **ICE tiers by row [MAP-TIER-001, MAP-TIER-001a, designer 2026-11-28]:** before the Mini-Boss (rows 2–8), ICE Nodes draw Tier 1 ICE; from the Mini-Boss row on (rows 10–15; row 9 is the Mini-Boss alone since MAP-005), Tier 2. The rule is by row, so it holds whatever the generated map puts in each row. What each tier means (STR, threat, layers, rosters): `REDLINE_ICE_CORP1.md`–`3.md` §2 and `REDLINE_PACING.md`.
 
 **Every route [MAP-003b, MAP-003c, MAP-003f; CHANGED by MAP-004, designer 2026-11-29]:**
-- **8 encounters before the boss:** the Opening Node, 6 more ICE Nodes, and row 9, the Mini-Boss (on every route since MAP-005; it was the Mini-Boss or an ICE Node).
+- **8 encounters before the boss:** a starting point (row 1, OPEN-003), 6 more ICE Nodes, and row 9, the Mini-Boss (on every route since MAP-005; it was the Mini-Boss or an ICE Node).
 - **7 other Nodes:** the **EASTER EGG** (row 10) and 6 more: **1–2 Uplinks** and **at least 1 each** of SAFEHOUSE, DEAD DROP, Console Lab and SIGNAL UNCLEAR. The valid mixes of those 6 (Uplink, SAFEHOUSE, DEAD DROP, Console Lab, SIGNAL UNCLEAR) are (2,1,1,1,1), (1,2,1,1,1), (1,1,2,1,1), (1,1,1,2,1) and (1,1,1,1,2). Every Uplink has a Clinic (§8.3, MAP-003e). *(MAP-003f's 2–3 Uplinks per route is superseded.)*
 - **Uplinks map-wide [MAP-004]:** at most **2 Uplinks** on the whole map in rows 2–8 (before the Sentry), at most 5 in all.
 - **No repeats [MAP-004]:** a Node never leads straight to another Node of the same type, except ICE → ICE. (What a SIGNAL UNCLEAR event turns out to be doesn't count.)
@@ -339,7 +339,9 @@ Complete a Node without gaining any TRACE during it: **+5 CRED** (working value)
 
 MAP-002's rows 2–5 / 6–9 tier split and the `map.node_odds` ICE odds in `rules.json` belong to the retired 10-row map; MAP-TIER-001 replaces the split.
 
-### 10.1a The Opening Node [NEW, OPEN-001]
+### 10.1a Starting points and the Opening Node [NEW, OPEN-001; CHANGED by OPEN-003]
+**Starting points [OPEN-003, designer 2026-12-01]:** row 1 offers **2 or 3 starting points** (random per map) and the Rustler chooses one. The Rustler's **own start** is always offered, the corporation's **Opening Node** (below) is another, and a three-start map adds **another Rustler's start**; their places are shuffled. A Rustler's own start is the easiest encounter of the game: **one very basic FORTRESS** (STR 2, one small threat and one DEADLOCK, no BOOTING), on the Opening reserve. Each Rustler's start is different: Generalist **WELCOME MAT**, ECHO **PORCH LIGHT**, RIOT **GARDEN GATE** (values: `REDLINE_ICE_CORP1.md` §8.4a; *ICE PROPOSED, working values*). The BOOTING and 3-turn minimum below apply to the Opening Node, not to the basic starts.
+
 Every corporation starts with the same designed encounter, so every run gets **one guaranteed card reward per corporation** and every corporation teaches its main lesson before the random rows begin.
 - **One layer, two ICE:** a **support** ICE with no DEADLOCK that supplies the pressure, and a **main** ICE that holds the only DEADLOCK.
 - **BOOTING:** the main ICE's DEADLOCK **can't be broken before your 3rd turn** of the encounter. Every Rustler needs **at least 3 turns**; turns 1–2 are for decisions: set up, extract (reserve **15 CRED**), defend, or break the support's subroutines.
@@ -660,3 +662,4 @@ REPRISE is the first approved application; its card-specific eligibility and tar
 | CRED-START-001 | **The Rustler starts the game with 50 CRED** (was 0). Shared starting stats: `REDLINE_RUSTLERS.md`. *(designer 2026-12-01)* |
 | RECHARGE-002 | **RECHARGING is shown one turn ahead:** on the Rustler's turn before an ICE's recharge response, the ICE already shows RECHARGING and its subroutines are left out of the incoming forecast (§5.1). Not after a BREACH, and not with BLACKOUT played; a PURGE can still delay it (the PURGE limit stays hidden). *(designer 2026-12-01)* |
 | MAP-005 | **Every route passes through the Mini-Boss (SENTRY):** row 9 is the Mini-Boss alone, like row 10's EASTER EGG; rows 2–8 all lead to it. Row 9 has no ordinary Tier 2 ICE Node any more. Every route keeps 8 encounters and the same 7 other Nodes (§10.1). Maps: V7, `tools/map/export_maps.py`. *(designer 2026-12-01)* |
+| OPEN-003 | **2 or 3 starting points on row 1:** the Rustler's own start (one very basic FORTRESS, different for each Rustler), the Opening Node and, on three-start maps, another Rustler's start; the Rustler chooses (§10.1, §10.1a). Maps: V8. Start ICE PROPOSED (working values). *(designer 2026-12-01)* |

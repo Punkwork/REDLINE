@@ -44,7 +44,8 @@ func map_board() -> void:
 	for r in m.pins.size():
 		for p in m.pins[r]:
 			if p.open: open.append([r, p.index])
-	check(open == [[0, 0]], "a new run: only the Opening Node is open")
+	# OPEN-003: every starting point on row 1 is open, nothing else.
+	check(open == range(g.map_rows[0].size()).map(func(i): return [0, i]), "a new run: only the starting points are open (%s)" % [open])
 	var chosen := []
 	m.node_chosen.connect(func(i): chosen.append(i))
 	var ev := InputEventMouseButton.new(); ev.button_index = MOUSE_BUTTON_LEFT; ev.pressed = true
@@ -57,13 +58,16 @@ func map_board() -> void:
 	await frames()
 	var words := m.inspector.find_children("*", "Label", true, false).map(func(l): return String(l.text))
 	# MAP-UI-003: before it is visited the Opening Node shows its type only, not its name or ICE.
-	check(words.has("ICE") and not words.has("COOKIE BANNER") and not words.any(func(w): return w.begins_with("ICE: ")), "hover/focus shows the Opening Node as an ICE Node only (%s)" % [words])
+	check(words.has("ICE") and not words.any(func(w): return w in ["COOKIE BANNER", "WELCOME MAT", "PORCH LIGHT", "GARDEN GATE"]) and not words.any(func(w): return w.begins_with("ICE: ")), "hover/focus shows a starting point as an ICE Node only (%s)" % [words])
 	# MAP-UI-004: a new run shows row 1 and the BOSS only; the SENTRY and the EASTER EGG wait for a reveal.
 	var shown := []
 	for r in m.pins.size():
 		for p in m.pins[r]:
 			if p.visible: shown.append(r)
-	check(shown == [0, 15], "a new run draws row 1 and the BOSS only (%s)" % [shown])
+	var want: Array = []
+	for i in g.map_rows[0].size(): want.append(0)   # OPEN-003: all of row 1's starting points
+	want.append(15)
+	check(shown == want, "a new run draws row 1 and the BOSS only (%s)" % [shown])
 	check(m.board.links.size() == 0, "no links to hidden Nodes (%d)" % m.board.links.size())
 	# After the Opening Node: row 2 is drawn; its hover gives the type, not the Node's name or ICE.
 	g.row = 0; g.available = g.map_rows[0][0].next.duplicate(); m.refresh()

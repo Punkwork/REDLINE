@@ -37,7 +37,7 @@ var trace := 0
 var cortex := 0
 var run_deck: Array = []      # [{uid, id}]
 var next_uid := 1
-var row := -1                 # last completed map row (-1 = before COOKIE BANNER)
+var row := -1                 # last completed map row (-1 = before the starting point, OPEN-003)
 var available: Array = [0]    # node indices selectable in row+1
 var path: Array = []          # visited node ids
 var revealed: Dictionary = {}  # MAP-003a: Node ids revealed ahead by fully extracting a Node (id → true)
@@ -209,6 +209,9 @@ func use_generated_map(k: int) -> void:
 					elif t == "ICE" and ri >= 8:
 						# MAP-TIER-001 / 001a: row 9's ordinary ICE Nodes and rows 10–15 draw Tier 2 ICE.
 						_tier2_node(n, ri, i)
+					elif ri == 0 and m.rows[0].size() > 1:
+						# OPEN-003: several starting points; which encounter sits where is dealt below (_deal_starts).
+						n["opening"] = true
 					else:
 						var src: Dictionary = IceDB.MAP[0][0] if ri == 0 else later[(ri + i) % later.size()]
 						n.name = String(src.name)
@@ -230,8 +233,35 @@ func use_generated_map(k: int) -> void:
 			row.append(n)
 		rows.append(row)
 	map_rows = rows
+	_deal_starts()
+	if row < 0: available = range(map_rows[0].size())   # OPEN-003: every starting point can be chosen
 	revealed.clear()
 	_roll_reserves()
+
+## OPEN-003 (designer 2026-12-01): with 2 or 3 starting points on row 1, the Rustler's own start is always one, COOKIE
+## BANNER (OPEN-001) another, and a third is another Rustler's start; their places are shuffled. Seeded by the map and
+## the Rustler only (MAP-TIER-001: a map's Nodes and ICE come from the map, not the run RNG), so a map always offers a
+## Rustler the same starts in the same places. A one-start map keeps COOKIE BANNER.
+func _deal_starts() -> void:
+	var slots: Array = map_rows[0]
+	if slots.size() < 2: return
+	var r := RandomNumberGenerator.new()
+	r.seed = hash("OPEN-003:%d:%s" % [map_seed, rustler])
+	var own: Dictionary = IceDB.STARTS.get(rustler, IceDB.STARTS.GENERALIST)
+	var others := IceDB.STARTS.keys().filter(func(k): return not is_same(IceDB.STARTS[k], own) and String(IceDB.STARTS[k].id) != String(own.id))
+	var picks: Array = [own, IceDB.MAP[0][0]]
+	while picks.size() < slots.size() and not others.is_empty():
+		picks.append(IceDB.STARTS[others.pop_at(r.randi_range(0, others.size() - 1))])
+	for k in range(picks.size() - 1, 0, -1):   # shuffle their places
+		var j := r.randi_range(0, k)
+		var t: Variant = picks[k]; picks[k] = picks[j]; picks[j] = t
+	for i in slots.size():
+		var src: Dictionary = picks[i % picks.size()]
+		slots[i].name = String(src.name)
+		slots[i].layers = (src.layers as Array).duplicate(true)
+		slots[i]["opening"] = true
+		slots[i]["start"] = String(src.id)
+		if is_same(src, own): slots[i]["own_start"] = true
 
 ## CRED-RESERVE-001 (designer 2026-11-28): roll every ICE layer's CRED reserve once, when the map is built. Seeded by
 ## the run's seed and the map, so a run keeps its numbers (MAP-003a's "every CRED" is a fixed target) while runs differ.
