@@ -240,3 +240,7 @@ OPS-001 — Designer explicitly confirms the November 30 proposed agenda above i
 6. Repository governance and documentation
 
 Retain all proposed owners, dependencies, blockers, decision gates and existing holds. Approved designs remain closed unless explicitly reopened or new playtest evidence warrants designer review. Card changes remain Claude Code only. Preserve the validated UI-BIBLE-001 batch and standing DOCS-MIG-001 gate. This confirmation establishes priority order only; no new implementation, merge, branch, release, settings change or issue closure is authorized. All agents use this shared record on architecture-v2 (ARCH-V2-002).
+
+## 2026-12-01 — Designer-directed priority amendment (CSA-ENFORCE-001)
+
+ICE Puzzle Matrix design and implementation are suspended. Canonical authority and enforcement is the blocking priority for that work; see [Game Authority & Enforcement](../architecture-v2/GAME_AUTHORITY_AND_ENFORCEMENT.md). Start with starter deck ownership and enforceable positive/negative tests. Resume puzzle work only after verified enforcement and explicit designer approval. This amendment does not reorder or authorize unrelated work or grant permission to modify card data, schemas, repository settings or releases.

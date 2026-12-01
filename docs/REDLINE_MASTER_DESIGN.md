@@ -4350,3 +4350,7 @@ Designer, Playtest 17: "the ice avatars did not scale properly when house call w
 ## AMPLIFY-001 — Continuous ICE relationship subroutine (designer, 2026-12-01)
 
 **APPROVED FOR PLAYTESTING; implementation pending.** Designer explicitly approved AMPLIFY as a continuous ICE relationship effect and requested its addition to Core Rules under ICE and subroutine effects. Canonical definition and example: [Core Rules §5.2](REDLINE_CORE_RULES.md#52-subroutine-effects). The purpose is meaningful interconnected ICE puzzles that the three Rustlers can solve with their distinct toolkits. No ICE/card assignment or code change is approved by this documentation entry. Open timing and targeting interpretations are listed in Core Rules §5.2.
+
+## CSA-ENFORCE-001 — Authority registry and enforcement gate (designer, 2026-12-01)
+
+Designer directed suspension of ICE Puzzle Matrix development and requested a game authority document and enforcement policy for each element. **APPROVED direction:** establish per-property single authority and enforce it before resuming puzzle work; resumption requires verified enforcement and explicit designer approval. [Authority & Enforcement specification](architecture-v2/GAME_AUTHORITY_AND_ENFORCEMENT.md) records existing owners, proposed assignments, required checks and negative acceptance cases. Specific unapproved schemas, owner migrations and branch settings remain proposed; no mechanics/card changes. Start with starter deck composition (A02).

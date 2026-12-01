@@ -389,3 +389,7 @@ Baseline suites run in this session at `c0e4acb` (all exit 0, no `SCRIPT ERROR`)
 
 **Exceptions:** none.
 **Recommendation:** approve CSA-02 with decisions Q1–Q9, or revise.
+
+## CSA-ENFORCE-001 — Enforcement continuation (2026-12-01)
+
+See [Game Authority & Enforcement](GAME_AUTHORITY_AND_ENFORCEMENT.md) for the designer-requested per-element authority routing and enforcement acceptance specification. Existing CSA evidence remains historical baseline evidence; no gap is deemed closed by the new document. Specific migrations and required-check settings await review. ICE Puzzle Matrix development is suspended pending verified enforcement and designer authorization.

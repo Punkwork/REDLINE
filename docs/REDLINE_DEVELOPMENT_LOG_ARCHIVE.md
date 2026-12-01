@@ -42,3 +42,8 @@ Tests: new `test_spec_ghostware` 73/0 (in CI; literal expectations from the appr
 
 Designer confirmed the three GHOST-BUILD-001 interpretations (Master Design). Correction: the earlier note that all 13 Ghostware for sale show initials was wrong. The designer's 30 icons were imported on 2026-11-27 (`15b281b`, `godot/assets/concept/ghostware/`), and all ten new Ghostware have one; an Uplink capture shows BURNOUT CHIP and LONG MEMORY painted. Only HEARTBEAT, MINIMAL INSTALL and ONE-TRICK lack an icon among those for sale (also missing: DEDUPLICATOR, AD BLOCKER and the IRONWATCH and LUCIDA sets). HANDOFF and the playtest guide corrected. Documentation only.
 
+
+## 2026-11-28 — BLACK MIRROR stays for sale (Claude Code)
+
+Designer: sell BLACK MIRROR in Playtest 14 even though its TRACE drawback can't trigger with one corporation. Recorded in Master Design and HANDOFF; no code change.
+

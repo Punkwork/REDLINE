@@ -133,9 +133,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — GH
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — GHOST-BUILD-001 interpretations confirmed; icon status corrected (Claude Code).
 
-## 2026-11-28 — BLACK MIRROR stays for sale (Claude Code)
-
-Designer: sell BLACK MIRROR in Playtest 14 even though its TRACE drawback can't trigger with one corporation. Recorded in Master Design and HANDOFF; no code change.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — BLACK MIRROR stays for sale (Claude Code).
 
 ## 2026-11-28 — CRED-RESERVE-001: reserves rolled per run (Claude Code)
 
@@ -367,3 +365,7 @@ The designer created the tag `playtest-19` with the GitHub pre-release [HALCYON 
 ## 2026-12-01 — AMPLIFY-001: continuous ICE relationship subroutine (ChatGPT)
 
 Designer approved AMPLIFY for playtesting and requested a Core Rules entry. Added the definition in §5.2 and recorded the decision and handoff. No card data, engine code, or releases changed. Interpretation questions are explicitly deferred in §5.2. Documentation only; gameplay tests not run.
+
+## 2026-12-01 — CSA-ENFORCE-001: game authority and enforcement specification (ChatGPT)
+
+Designer suspended ICE Puzzle Matrix development and requested explicit authority and enforcement for each game element. Created the linked architecture specification, recorded the approved hold and handoff, and established proposed domain review and positive/negative acceptance requirements. Repository structure, canonical starter data, runtime loading and CI workflow inspected; no full checkout audit or automated tests run. No gameplay, card, CI or repository settings changed. Proposed owner migrations and settings require review; enforcement remains unverified.

@@ -933,3 +933,7 @@ HALCYON Playtest 18 was packaged from 775b30d. Architecture-v2 CI passed in run 
 ## AMPLIFY-001 — Continuous ICE relationship playtest (2026-12-01)
 
 **TO DO — Claude Code:** designer approved the mechanic for playtesting; see Core Rules §5.2 and Master Design AMPLIFY-001. Confirm unresolved targeting, rotation, recharge and multi-source behaviour with the designer before implementation. Then prepare controlled ICE combinations and test each Rustler against the same encounter. No BYPASS dependency. Card and ICE data changes remain Claude's responsibility; no build or release requested.
+
+## CSA-ENFORCE-001 — Blocking canonical authority/enforcement gate (2026-12-01)
+
+**TO DO — Claude Code + designer:** use [Game Authority & Enforcement](architecture-v2/GAME_AUTHORITY_AND_ENFORCEMENT.md) to review property owners and build enforceable positive/negative acceptance tests, beginning with starter decks A02. Existing CSA infrastructure must be reused. Designer approves unresolved owner assignments and technical migration/settings before implementation. ICE Puzzle Matrix development **SUSPENDED** until verified enforcement and explicit designer resumption; AMPLIFY-001 remains approved for testing but implementation pending. No code or card data changes authorized by this document. Card changes Claude Code only. Evidence and exact commit required per domain.
