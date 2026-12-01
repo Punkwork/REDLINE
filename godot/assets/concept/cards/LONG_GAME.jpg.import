@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/LONG_GAME.jpg-c461f2553f4a8a7d35738660400c833
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.5
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

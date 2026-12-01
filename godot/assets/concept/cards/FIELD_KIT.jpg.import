@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/FIELD_KIT.jpg-b9d152f6c55a8270a53ed2453b1f162
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.5
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

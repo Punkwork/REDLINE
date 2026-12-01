@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/PASSKEY.jpg-e93937beb19d568e1c08e5f051fb26af.
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.5
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/STINGER.jpg-c8e4297bd624b599a8f66f1c78b40f79.
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.5
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

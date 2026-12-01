@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/STUN_BATON.jpg-839edf58a30d011d1e4d85b0683dfc
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.5
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

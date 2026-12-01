@@ -155,13 +155,9 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — Ru
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — Rules batch tested (Claude Code).
 
-## 2026-11-29 — ICE-TYPE-002: FORTRESS revision built (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — ICE-TYPE-002: FORTRESS revision built (Claude Code).
 
-Designer: "2-3 subroutines, deadlock counts, leave memory lane for now." `ice.gd`: COOKIE WALL STR 9 (TRACE 2 ▸ PULP 2 · PULP 3 · DEADLOCK); AUTO-RENEW STR 9 (HARDEN 1 · PULP 2 + −1 BW · DEADLOCK ×2); TERMS OF SERVICE STR 11 (INSERT SPAM + PULP 2 · RETALIATE 2 · DEADLOCK ×2); SMART LOCK STR 12 (PULP 4 · DEADLOCK, split from one compound subroutine: interpretation); PANIC ROOM STR 11; DEADBOLT STR 12; MEMORY LANE unchanged. Docs: Core Rules §5.1 and the 2026-11-29 table, ICE Corp 1 Later amendments, Master Design, HANDOFF. Tests updated for the new subroutine indices (test_arch_v2_ice, test_ui_protocol_001, test_spec_pivot uses MEMORY LANE as its five-subroutine FORTRESS, test_spec_skeleton_key) and the Tier 2 FORTRESS values (test_map_tier). All CI suites 0 failed; SIM=1 449/0 (fewer per-subroutine checks); the Generalist bot now clears 18/30 slice runs (5/30 before this revision, 0/30 before today's rules): a balance signal for the designer. Fixtures all pass; canonical checks VALID. No release.
-
-## 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 15 prepared (Claude Code)
-
-Designer: "cut a build". Step 1: `config/version` 0.15.0-playtest.15; the selection screen reads HALCYON PLAYTEST 15; the guide gains a Playtest 15 section (boosts, recharge, DEADLOCK calls home, FORTRESS revision, SKELETON KEY, CORTEX readout, Icepick type, PT14 fixes); the core-loop checklist gains a Playtest 15 section. The cut follows once CI passes.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 15 prepared (Claude Code).
 
 ## 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 15 cut (Claude Code)
 
@@ -285,8 +281,6 @@ Designer: "prepare the next build". Step 1 of RELEASE-002: `config/version` 0.17
 
 CI on PR Punkwork/REDLINE#31 failed: after `shot_hearth.gd` (4 shots, 0 failures) two script errors, `response_preview` on a null game in `FriendlyEncounter.incoming`, called from `main.gd` `_end_turn_label` after a BREACH. CARD-TEMPLATE-001 had removed the FriendlyCard builders that also set `friendly.game = g`; `_end_turn_label` now sets it itself. Reproduced locally and confirmed absent at `283ac8b`; after the fix every CI screenshot fixture passes locally with CI's expected counts (arch_v2_ice 42, cred_cost 4/0, ui_protocol_001 6, uplink_room 4, node_map 6, signal_barcodes 4, memory_lane 4, halcyon_reveal 33, hearth 4, UI-TYPO-002 32 PASS). I hadn't run the CI screenshot fixtures before opening the PR; they're now part of the pre-PR check.
 
-
-
 ## 2026-11-30 — ICE-SUB-EXP-001 (Codex)
 
 Recorded the designer’s three TRACE forms and three PULP playtest candidates, with boundary examples and the open TRACE reset interaction. See [TRACE and PULP subroutine variants](PANOPTICON_DESIGN_EXPERIMENTATION_BIBLE.md#ice-sub-exp-001--trace-and-pulp-subroutine-variants).
@@ -328,7 +322,6 @@ Build commit `54b40be` (0.19.0-playtest.19). `architecture-v2` CI passed ([run 4
 ## 2026-12-01 — RELEASE-002: playtest-19 tag verified (Claude Code)
 
 The designer created the tag `playtest-19` with the GitHub pre-release [HALCYON PLAYTEST 19](https://github.com/Punkwork/REDLINE/releases/tag/playtest-19) (agent sessions can't create tags: the API refused it and the tag push was cut off). Verified: `playtest-19` → `54b40be11dd561d99807530103a51f5527d53ad5`, equal to `release` and the build commit; pre-release, not draft.
-
 
 ## 2026-12-01 — AMPLIFY-001: continuous ICE relationship subroutine (ChatGPT)
 
@@ -386,3 +379,6 @@ Validation (Godot 4.3 headless, as CI): import clean; all 34 CI rules suites pas
 
 Designer: "For burned, i would keep it for the node. We should place that rule in core rules as well." Core Rules §3.2 now says BURNED lasts the rest of the Node (BURNED-002, superseding BURNED-001 / 001a; BURNED-001b's Bloatware rule unchanged), and §5.3a 7 refers to it. Engine: `go_deeper` no longer returns BURNED cards (`_return_burned` removed); the Node's end returns the deck as before. The BURNED pile's hover text now says "Burned for the rest of this Node (BURNED-002)". `cards.json`: BURNED-002 added to the 26 BURNED card records' decisions. Tests: `test_spec_burned` rewritten from the decision (28/0), and `test_spec_memory_lane` and `test_spec_suspend` (223/0) updated. The designer confirmed all 16 SUSPEND interpretations and the name "Corporation Response" (SUSPEND-001a; Core Rules §5.3a markers updated). Card art: the designer will supply it.
 
+## 2026-12-01 — CARD-ART-003 and CARD-ART-003b: card art compressed for the build (Claude Code)
+
+Designer: "compress them as much as possible for the build", then "yes please do that for the other 123 card images." Batch 1 of the SUSPEND art (MEMORY LEAK, OVERRIDE, COLD START, CROSS SIGNAL, DEEP FREEZE, DEFERRED EXECUTION, DESYNCHRONIZE) was cropped to 600×520 and saved at JPEG quality 40 with lossy import (commit `784c327`). The other 123 card images now use the same standard: repo 25.4 MB → 5.4 MB, build textures about 63 MB → about 7 MB (the folder's default lossless import had been storing about 470 KB per card). Reward-screen check: no visible loss at card size. `test_csa04_consumers.gd` checks every card JPEG is under 90 KB and imported lossy. Seven SUSPEND images still to come.

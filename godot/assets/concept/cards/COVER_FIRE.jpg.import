@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/COVER_FIRE.jpg-62064cde46309f5b5c1bd872d4182c
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.5
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

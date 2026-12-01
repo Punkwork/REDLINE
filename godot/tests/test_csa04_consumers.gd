@@ -163,11 +163,14 @@ func test_card_art() -> void:
 	var no_art: Array = CardDB.DEFS.keys().filter(func(id): return not ResourceLoader.exists(CardDB.art_path(id)))
 	# SUSPEND-003 / CARD-ART-003 (2026-12-01): 7 SUSPEND cards still await designer art (the second batch); every other card has art.
 	var art_pending := ["PROCESS_INTERRUPT", "ZERO_SIGNAL", "SILENT_FREQUENCY", "STASIS", "SIGNAL_LOOP", "SYSTEM_LAG", "TOTAL_OUTAGE"]
-	# CARD-ART-003: SUSPEND art is a small JPEG (quality 40) imported lossy (WebP 0.5), so the build copy stays small.
-	for id in ["MEMORY_LEAK", "OVERRIDE", "COLD_START", "CROSS_SIGNAL", "DEEP_FREEZE", "DEFERRED_EXECUTION", "DESYNCHRONIZE"]:
-		var imp := FileAccess.get_file_as_string(dir + id + ".jpg.import")
-		check(imp.contains("compress/mode=1") and imp.contains("compress/lossy_quality=0.5"), "%s art is imported lossy (CARD-ART-003)" % id)
-		check(FileAccess.get_file_as_bytes(dir + id + ".jpg").size() < 90000, "%s art JPEG is under 90 KB" % id)
+	# CARD-ART-003 (designer 2026-12-01, all card art): a small JPEG (quality 40) imported lossy (WebP 0.5), so the build
+	# copy stays small (about 50 KB a card, not about 470 KB lossless).
+	var heavy := []
+	for f in DirAccess.get_files_at(dir):
+		if not f.ends_with(".jpg"): continue
+		var imp := FileAccess.get_file_as_string(dir + f + ".import")
+		if not (imp.contains("compress/mode=1") and imp.contains("compress/lossy_quality=0.5")) or FileAccess.get_file_as_bytes(dir + f).size() >= 90000: heavy.append(f)
+	check(heavy.is_empty(), "every card art JPEG is under 90 KB and imported lossy (CARD-ART-003) (not: %s)" % [heavy])
 	check(no_art.filter(func(id): return not art_pending.has(id)).is_empty(), "CARD-ART-002: every card has art apart from the SUSPEND cards awaiting art (missing: %s)" % [no_art])
 
 ## CSA-04i/j: templates render to finished text; engine parameters resolve; the gap is declared.

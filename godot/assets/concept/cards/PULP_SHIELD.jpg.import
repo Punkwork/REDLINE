@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/PULP_SHIELD.jpg-1512fad27d355a61a46eb928ea8aa
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.5
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
