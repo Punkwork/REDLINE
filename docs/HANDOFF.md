@@ -956,6 +956,6 @@ HALCYON Playtest 18 was packaged from 775b30d. Architecture-v2 CI passed in run 
 
 ## ASSET-PIPELINE-001 / AUDIO-PLAYTEST-001 — Reverend Hammer (2026-12-01)
 
-**BUILT** — [Binary transfer procedure](operations/ASSET-PIPELINE-001.md) and [ten paired soundtrack candidates](../godot/audio/SOURCES.md#reverend-hammer--experimental-loop-pack-v1). For listening review, audition RH-001 through RH-010 over repeated boundaries and record which IDs suit a scene.
+**DONE — transfer and remote verification** at [`c64a7d9f`](https://github.com/Punkwork/REDLINE/commit/c64a7d9f84cd6aca87044db5a57c9d0c0cec303b). [Binary transfer procedure](operations/ASSET-PIPELINE-001.md) and [ten paired soundtrack candidates](../godot/audio/SOURCES.md#reverend-hammer--experimental-loop-pack-v1). For listening review, audition RH-001 through RH-010 over repeated boundaries and record which IDs suit a scene.
 
 **Interpretations to confirm in listening tests.** The imported OGGs repeat from the beginning of each supplied cut. Filenames preserve the originals and the manifest maps them to the RH identifiers.

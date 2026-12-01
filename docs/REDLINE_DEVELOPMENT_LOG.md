@@ -373,3 +373,5 @@ Designer endorsed three-stage Strength as a weapon and requested next HALCYON bu
 ## 2026-12-01 — ASSET-PIPELINE-001 / AUDIO-PLAYTEST-001 (Codex)
 
 Installed the ten Reverend Hammer OGG/WAV pairs and their original cue sheet. SHA-256 receipts came from the uncompressed archive members. Each file decoded with FFmpeg, paired stream durations matched exactly, and Godot 4.3 loaded all ten OGGs with full-stream repeat. Headless results were 1,527/0 game, 17/0 ADP and 698/0 Signal/Carbon. A clean Git test installed 21 files, a repeat installed zero, and standalone artwork and SFX passed the same transfer and commit readback. Deliberate source and committed-byte corruption both failed verification. See the [procedure](operations/ASSET-PIPELINE-001.md) and [session report](operations/reports/2026-12-01-Codex.md). Listening review is pending.
+
+**Remote receipt:** Verified [`c64a7d9f`](https://github.com/Punkwork/REDLINE/commit/c64a7d9f84cd6aca87044db5a57c9d0c0cec303b) in an independent fetch. The 20 audio files and cue sheet matched the original archive members byte for byte. Validation details are in the session report.
