@@ -45,6 +45,7 @@ var _home := Vector2.ZERO
 var _dir := Vector2.ZERO
 var _pending: Callable
 var _pointer_inside := false
+var _subject_in_tree := false   # HOVER-STUCK-001: the source was on screen when the inspector opened
 
 func _init() -> void:
 	name = "KeyInspector"
@@ -179,6 +180,7 @@ func _build(build: Callable) -> void:
 
 func _open(animate: bool) -> void:
 	state = "open"
+	_subject_in_tree = subject is Node and (subject as Node).is_inside_tree()
 	_place(anchor)
 	show()
 	if reduced_motion or not animate:
@@ -211,6 +213,7 @@ func _hide_now() -> void:
 	subject = null
 	_pending = Callable()
 	_pointer_inside = false
+	_subject_in_tree = false
 	set_process(false)
 	modulate.a = 1.0
 	hide()
@@ -221,6 +224,10 @@ func _process(delta: float) -> void:
 func _tick(dt: float) -> void:
 	if typeof(subject) == TYPE_OBJECT and not is_instance_valid(subject):   # a freed object == null
 		_hide_now(); return   # the source was removed
+	# HOVER-STUCK-001 (designer, Playtest 19: "i quit a game and the hover still is persistent"): a screen that is
+	# freed, hidden or taken out of the tree sends no mouse_exited, so the inspector watches its source while open.
+	if _subject_in_tree and subject is CanvasItem and not ((subject as CanvasItem).is_inside_tree() and (subject as CanvasItem).is_visible_in_tree()):
+		_hide_now(); return
 	match state:
 		"pending":
 			_timer -= dt
@@ -232,8 +239,7 @@ func _tick(dt: float) -> void:
 			if _enter_t < 1.0:
 				_enter_t = minf(1.0, _enter_t + dt / ENTER_S)
 				_apply_motion()
-			else:
-				set_process(false)
+			# HOVER-STUCK-001: keep processing while open, so a removed or hidden source closes it.
 		"grace":
 			_timer -= dt
 			if _timer <= 0.0:

@@ -131,17 +131,11 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — CA
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — GHOST-BUILD-001: ten Ghostware effects built (Claude Code).
 
-## 2026-11-28 — GHOST-BUILD-001 interpretations confirmed; icon status corrected (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — GHOST-BUILD-001 interpretations confirmed; icon status corrected (Claude Code).
 
-Designer confirmed the three GHOST-BUILD-001 interpretations (Master Design). Correction: the earlier note that all 13 Ghostware for sale show initials was wrong. The designer's 30 icons were imported on 2026-11-27 (`15b281b`, `godot/assets/concept/ghostware/`), and all ten new Ghostware have one; an Uplink capture shows BURNOUT CHIP and LONG MEMORY painted. Only HEARTBEAT, MINIMAL INSTALL and ONE-TRICK lack an icon among those for sale (also missing: DEDUPLICATOR, AD BLOCKER and the IRONWATCH and LUCIDA sets). HANDOFF and the playtest guide corrected. Documentation only.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — BLACK MIRROR stays for sale (Claude Code).
 
-## 2026-11-28 — BLACK MIRROR stays for sale (Claude Code)
-
-Designer: sell BLACK MIRROR in Playtest 14 even though its TRACE drawback can't trigger with one corporation. Recorded in Master Design and HANDOFF; no code change.
-
-## 2026-11-28 — CRED-RESERVE-001: reserves rolled per run (Claude Code)
-
-Designer approved a reserve formula: round(base × 0.8–1.2) per layer, rolled once per run when the map is built (`IceDB.RESERVE`, `Game._roll_reserves`, seeded by the run seed and map, not the gameplay RNG). Bases from ICE Corp 1 §8.2 with PACE-008: Opening 23 fixed, Tier 1 15 / 23, Tier 2 23 / 30 (corrects the 15 / 20 built earlier today, which missed PACE-008's +50%), Mini-Boss and boss stand-ins 53 shared across their layers. Measured over all routes of the 20 maps (10 seeds each): average route reserves about 285 CRED per corporation (249–342), up from about 220. Tests: test_map_tier 266/0 (reserves in range on every layer of all 20 maps; same seed same reserves; different seeds differ; slice map fixed; a ±50% mutation failed 21 checks). Docs: Master Design, ICE Corp 1 amendment row, ARCHITECTURE, HANDOFF, playtest guide.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — CRED-RESERVE-001: reserves rolled per run (Claude Code).
 
 ## 2026-11-28 — UPLINK-CAPS-001: CAPS in the painted vials (Claude Code)
 
@@ -365,3 +359,6 @@ Build commit `54b40be` (0.19.0-playtest.19). `architecture-v2` CI passed ([run 4
 
 The designer created the tag `playtest-19` with the GitHub pre-release [HALCYON PLAYTEST 19](https://github.com/Punkwork/REDLINE/releases/tag/playtest-19) (agent sessions can't create tags: the API refused it and the tag push was cut off). Verified: `playtest-19` → `54b40be11dd561d99807530103a51f5527d53ad5`, equal to `release` and the build commit; pre-release, not draft.
 
+## 2026-12-01 — HOVER-STUCK-001: the hover closes when its card's screen goes away (Claude Code)
+
+Designer, Playtest 19: a card hover (TUMBLER ICEPICK) stayed over the Rustler select screen after quitting a game. Reproduced headlessly: once open, `KeyInspector` stopped processing and closed only on `mouse_exited`, which a freed or hidden screen never sends. It now watches its source while open (`_subject_in_tree`, checked in `_tick`). `test_ui_inspector_001.gd` 67/0 (new: four source-gone cases, 4 failures without the fix). Full CI list on the fix: all 32 test scripts exit 0 with no errors (`test_game` 1527/0, also `SIM=1`); Python checks pass; all 9 CI screenshot fixtures pass with their expected counts. On `claude/kind-albattani-hpbosl`; not merged or built.
