@@ -4,6 +4,10 @@
 
 Still the **core-loop test** on the 16-row HALCYON map with the Generalist, ECHO and RIOT. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`, including the Tier 2 attack checks. The earlier playtest notes follow.
 
+**New in 18: fewer CAPS (CAPS-004).** An ICE Node's full clear now gives a random CAP only **1 time in 5** (it was every clear), and there is **no CAP after a BREACH** any more. The SENTRY's package and THE HEARTH still always give one. *(This replaces the Playtest 16 CAPS line below.)*
+
+**Fix in 18:** with three ICE on screen (for example after HOUSE CALL joins), each avatar now stands on the status strip instead of floating above it.
+
 **New in 17: the cards.**
 - **Every card has art** (all 123), and the starter art is lighter (JPEG).
 - **One card look everywhere:** the card reward, choice windows and a pinned card now use the same card as your hand. Hover any of them for the full text; a pinned card shows it beside the card.

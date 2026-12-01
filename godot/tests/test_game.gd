@@ -1243,25 +1243,37 @@ func test_caps() -> void:
 	g.caps = [{"uid": 3, "id": "BULWARK"}]
 	g.phase = "RESPONSE"
 	check(not g.use_cap(3) and g.caps.size() == 1, "CAPS: not during the Corporation Response")
-	# CAPS-002 (designer 2026-11-29; supersedes CAPS-TEST-001's CAPTCHA-only common CAP): every full ICE Node clear gives a
-	# random CAP, rarity weighted, alongside the card reward.
+	# CAPS-004 (designer 2026-11-30; amends CAPS-002): an ordinary ICE Node's full clear has a 20% chance of a random
+	# CAP, rarity weighted, alongside the card reward (no longer one every time).
 	var seen := {}
-	for seed in range(1, 41):
+	var given := 0
+	var trials := 400
+	for seed in range(1, trials + 1):
 		g = _cap_game(seed)
 		g.enc.breached = true
 		g.end_turn()
 		check(g.phase == "REWARD" and g.reward_options.size() == 3, "full clear seed %d: card reward still offered" % seed)
-		check(g.caps.size() == 1 and g.reward_cap == g.caps[0].id, "full clear seed %d: one random CAP added" % seed)
-		if not g.caps.is_empty(): seen[CardDB.CAPS[g.caps[0].id].rarity] = true
+		check(g.caps.size() <= 1 and g.reward_cap == ("" if g.caps.is_empty() else String(g.caps[0].id)), "full clear seed %d: at most one random CAP" % seed)
+		if not g.caps.is_empty():
+			given += 1
+			seen[CardDB.CAPS[g.caps[0].id].rarity] = true
+		var had := g.caps.size()
 		g.choose_reward(g.reward_options[0])
-		check(g.caps.size() == 1, "full clear seed %d: the CAP stays after the card is taken" % seed)
-	check(seen.has("COMMON") and seen.has("UNCOMMON"), "completion CAPS come from more than one rarity across 40 seeds (%s)" % [seen.keys()])
-	# Full slots: the CAP waits for the Rustler's choice (CAPS-002).
-	g = _cap_game(11)
-	g.caps = [{"uid": 1, "id": "FLUSH"}, {"uid": 2, "id": "FLUSH"}, {"uid": 3, "id": "FLUSH"}]
-	g.enc.breached = true
-	g.end_turn()
-	check(g.caps.size() == 3 and g.cap_offer != "" and g.reward_cap == g.cap_offer, "full slots: the completion CAP waits to replace one")
+		check(g.caps.size() == had, "full clear seed %d: the CAP stays after the card is taken" % seed)
+	check(given > 48 and given < 112, "a full clear gives a CAP about 20%% of the time (%d of %d)" % [given, trials])
+	check(seen.has("COMMON") and seen.has("UNCOMMON"), "Node CAPS come from more than one rarity (%s)" % [seen.keys()])
+	# Full slots: a given CAP waits for the Rustler's choice (CAPS-002).
+	var offered := false
+	for seed in range(11, 111):
+		g = _cap_game(seed)
+		g.caps = [{"uid": 1, "id": "FLUSH"}, {"uid": 2, "id": "FLUSH"}, {"uid": 3, "id": "FLUSH"}]
+		g.enc.breached = true
+		g.end_turn()
+		if g.reward_cap == "": continue
+		offered = true
+		check(g.caps.size() == 3 and g.cap_offer != "" and g.reward_cap == g.cap_offer, "full slots: the Node CAP waits to replace one")
+		break
+	check(offered, "full slots: a Node CAP was given in 100 seeds")
 	# A layer BREACH that isn't the Node's last gives no CAP.
 	g = Game.new(12)
 	g.new_run("GENERALIST")

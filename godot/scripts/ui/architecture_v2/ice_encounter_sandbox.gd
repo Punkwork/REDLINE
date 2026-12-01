@@ -798,8 +798,6 @@ func _handle_events() -> void:
 			_rise("GUARD  −%d" % int(e.get("vitae_lost", 0)) if int(e.get("vitae_lost", 0)) > 0 else "GUARD  SHIELD −%d" % int(e.get("shield_lost", 0)),
 				_key_center(ref, int(e.sub)), Color("#FF6A4A"), "GuardFeedback")
 			if not reduced_motion: _flash(0.30)
-		if t == "CAP_DROP":   # CAPS-003: a CAP after a BREACH (the window asks when the rack is full)
-			_rise("CAP: %s" % String(CardDB.CAPS[String(e.cap)].name), stage.global_position + (CAPS.get_center() + Vector2(0, CAPS.size.y)) * stage.scale, Color("#FFD27A"), "CapDropFeedback")
 		if t == "BREACH_HEAL" and int(e.get("amount", 0)) > 0:
 			_rise("+%d VITAE" % int(e.amount), (meters.VITAE as Control).get_global_rect().get_center(), Color("#7FE08A"), "HealFeedback")
 	_on_events(last_events)

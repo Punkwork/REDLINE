@@ -117,13 +117,9 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MA
 
 LOG-001 moved the oldest dated entries to the archive unchanged: 2026-11-28 — MAP-TIER-001b follow-up answers recorded (Claude Code); 2026-11-28 — MAP-003a map visibility built (Claude Code).
 
-## 2026-11-28 — MAP-003a answers: BOSS and Mini-Boss always shown (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MAP-003a answers: BOSS and Mini-Boss always shown (Claude Code).
 
-Designer: "Boss and mini boss always shown"; full-drain on every layer and reveal timing confirmed. `Game.map_visible` now also always shows the Mini-Boss (category only). Recorded in Master Design and HANDOFF. Tests: test_uplink_map 341/0 (BOSS and Mini-Boss shown on all 20 maps), test_map_uplink_ui 21/0, test_map_tier 242/0, test_game 453/0, app 33/0; shot_node_map 6.
-
-## 2026-11-28 — SIGNAL-002a recorded: the Signal plays Colonel Bogey (Claude Code)
-
-Designer answered #27 question 1: the overlaid Signal is a hidden 1950s program that prints a song's notes; Colonel Bogey March; medium puzzle; each barcode alone decodes to one title word. Recorded in Master Design (SIGNAL-002a) and HANDOFF. Not built: reading the melody from a public-domain score was blocked in this session (a personal REDLINE environment allowing en.wikipedia.org, abcnotation.com and www.mutopiaproject.org was created and approved, but the fetch itself was denied by the session's permission check). The melody will not be transcribed from memory. Documentation only.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — SIGNAL-002a recorded: the Signal plays Colonel Bogey (Claude Code).
 
 ## 2026-11-28 — #27 questions 2–4 answered (Claude Code)
 
@@ -360,3 +356,11 @@ Godot 4.3 gameplay suite: 445 passed, 0 failed.
 The first architecture-v2 CI run (46554782432) found stale flat-value expectations in the Tier 2 roster spec test. Updated the fixture to assert the approved subroutine modes, values and riders. Local map-tier test: 195 passed, 0 failed.
 
 HALCYON Playtest 18 was packaged from 775b30d. Architecture-v2 CI passed in run 46555402921. Release CI passed in [run 46556314609](https://github.com/Punkwork/REDLINE/actions/runs/46556314609), and the [Windows ZIP](https://github.com/Punkwork/REDLINE/actions/runs/46556314609/artifacts/15443772614) was verified against the archive checksum, build commit and executable checksum. Guide and both checklists are present. Designer launch and tag are pending.
+
+## 2026-11-30 — CAPS-004: a CAP from 20% of ICE Nodes (Claude Code)
+
+Designer: "the caps seems to be rewarded after every ice encounter, it is supposed to be a random cap rewarded 20% of the encounters"; then chose one 20% roll per ICE Node, the SENTRY and THE HEARTH keeping a guaranteed CAP. `Game._finish_node` now rolls `NODE_CAP_CHANCE` (0.2) at an ordinary ICE Node's full clear; the BREACH roll (CAPS-003) and the sandbox's "CAP: name" notice are removed. Core Rules §9.3 (and its amendments table), Uplink and CAPS §1, checklist G4 and the encounter coverage note updated; Master Design records CAPS-004. Tests rewritten for the rate and for THE HEARTH. Checks: see the commit message.
+
+## 2026-11-30 — AVATAR-FOOT-001: three-ICE avatars on the strip (Claude Code)
+
+Designer's Playtest 17 screenshot: with HOUSE CALL joined (three ICE) each avatar's painted counter floated above the status strip. Compact avatar 392 → 448 px (top unchanged at y 76, bottom 524 inside the strip, as with two ICE). Captures `docs/visual/fixtures/avatar-foot-001/`. The same report's HOUSE CALL point was reproduced headlessly: it sets up, the player BREACHes, and its revealed S1 (PULP 5) fires in the PARTING SHOT; the designer confirmed it fired, so no rules change. Checks: see the commit message.

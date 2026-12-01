@@ -21,7 +21,7 @@ Every element the Build 12 encounter shows, and where it lives on the V2 encount
 | H02 | Turn counter | build_node_plate / TURN plate | `Turn` | BUILT | — |  |
 | H03 | Whose turn (phase) | main phase label | `Phase` | BUILT | — | Half width (ARCH-V2-005). |
 | H04 | TRACE counter and bar | build_trace_plate | `Trace` | BUILT | — | Half width; 10 cells of 2 TRACE (ARCH-V2-005). |
-| H05 | CAPS slots (3) | build_cap_rack | `CapRack` | BUILT | Uncommon and rare CAPS; Uplink purchase; BREACH drop (UPL-001) | Common CAPS from game.caps with the designer vials; click injects, CRACKER aims (CAPS-TEST-001). |
+| H05 | CAPS slots (3) | build_cap_rack | `CapRack` | BUILT | Uncommon and rare CAPS; Uplink purchase (the BREACH drop was superseded by CAPS-004) | Common CAPS from game.caps with the designer vials; click injects, CRACKER aims (CAPS-TEST-001). |
 | H06 | Active PROTOCOLS (paperclip note) | ticker rack text | `ProtocolNote` | BUILT | — | UI-PROTOCOL-001: one icon per card in game.rack, any number, scrolls vertically; hover opens the shared inspector. Supersedes the 3 header slots (ARCH-V2-005). |
 | H07 | Ghostware rail (any number, ORIGIN first) | build_ghost_rail | `GhostReel` | BUILT | — | One visible, up/down arrows; hover shows text and art (ARCH-V2-006b). |
 | H08 | Strike lamps (0-3) and LOCKDOWN | build_strike / strike lamps | `Eye` | BUILT | — | Three lamps under the eye; LOCKDOWN all red with a lock (ARCH-V2-006h). Flyout: R06. |
