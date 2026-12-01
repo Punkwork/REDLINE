@@ -310,7 +310,7 @@ func enter_node(index: int) -> void:
 	if node.kind == "SAFEHOUSE":
 		phase = "SAFEHOUSE"
 		_event("EV-28")
-		_say("SAFEHOUSE. Choose: heal %d VITAE, or a PATCHWORK upgrade (not in this slice)." % SAFEHOUSE_HEAL)
+		_say("SAFEHOUSE. Choose: heal %d VITAE, or a PATCHWORK upgrade (not in this slice)." % safehouse_heal_amount())
 		return
 	_puzzle_node(r)
 	_start_ice_node()
@@ -388,11 +388,20 @@ func begin_corporation() -> void:
 	if ghostware.has("BLACK_MIRROR"):
 		trace = 10
 		_say("BLACK MIRROR: this corporation starts at 10 TRACE.")
+	# GHOST-BUILD-002: STREET CRED, +30 CRED as each corporation starts. Like BLACK MIRROR, a copy gained mid-run waits for
+	# the next corporation (a run's first corporation starts in new_run, before any Ghostware is owned).
+	if ghostware.has("STREET_CRED"):
+		cred += 30
+		_say("STREET CRED: +30 CRED.")
+
+## GHOST-BUILD-002: FIELD MEDIC heals 5 extra VITAE at every SAFEHOUSE.
+func safehouse_heal_amount() -> int:
+	return SAFEHOUSE_HEAL + (5 if ghostware.has("FIELD_MEDIC") else 0)
 
 func safehouse_heal() -> void:
 	if phase != "SAFEHOUSE":
 		return
-	heal(SAFEHOUSE_HEAL)
+	heal(safehouse_heal_amount())
 	_complete_map_step()
 
 func _complete_map_step() -> void:
@@ -473,6 +482,11 @@ func _start_encounter() -> void:
 	# GHOST-BUILD-001: FIRST CONTACT, the first ICE you meet in each Node (layer 1's leftmost) gets −2 STR.
 	if layer == 0 and not enc.ice.is_empty() and ghostware.has("FIRST_CONTACT"):
 		enc.ice[0].str_mod -= 2
+	# GHOST-BUILD-002: HEARTH KEY, every FORTRESS gets −1 STR at the start of each encounter (each layer). STR floors
+	# still hold (_sync_strengths). ICE that joins later (Black ICE) isn't affected.
+	if ghostware.has("HEARTH_KEY"):
+		for x in enc.ice:
+			if String(ice_definition(x).type) == "FORTRESS": x.str_mod -= 1
 	# TRACE-002: TRACE that reached its maximum outside an encounter overloads as the encounter starts.
 	if trace >= MAX_TRACE: _trace_overload()
 	for ice in enc.ice:
@@ -767,6 +781,8 @@ func _start_turn() -> void:
 	var n := draw_size()
 	if enc.turn == 1 and ghost_draw_enabled and footprint_band() == "GHOST":
 		n += 1
+	if enc.turn == 1 and ghostware.has("SIXTH_SENSE"):   # GHOST-BUILD-002: +1 card on each encounter's first turn
+		n += 1
 	if enc.turn == 1 and _rack_has("READY_STANCE"):
 		n += _rack_count("READY_STANCE") * CardDB.param("READY_STANCE", "draw")
 	# TURN-001: after the first turn, the hand was already drawn before the Corporation Response.
@@ -982,7 +998,7 @@ func _play_card(uid: int, target: int, mode: String) -> bool:
 			installed.append({"inst": inst, "boost": 0, "free_used": false})
 			_on_program_installed()
 			if d.has("extract_on_install"):
-				extract(d.extract_on_install)
+				extract(extractor_amount(d.extract_on_install))
 			if d.get("ram_bonus", 0) > 0:
 				_event("EV-26")
 		"PROTOCOL":
@@ -1367,12 +1383,12 @@ func _end_turn_effects() -> void:
 			var amt: int = d.extract + amp
 			if d.has("extract_quiet") and enc.trace_gained_enc == 0:
 				amt = d.extract_quiet + amp
-			extract(amt + long_game)
+			extract(extractor_amount(amt + long_game))
 			if d.get("extract_trace", 0) > 0 and trace < d.get("extract_trace_below", 9999):
 				add_trace(d.extract_trace, false)
 		elif p.inst.id == "SILENT_PARTNER":
 			if enc.cloak_turn > 0:
-				extract(2 * enc.cloak_turn + amp + long_game)
+				extract(extractor_amount(2 * enc.cloak_turn + amp + long_game))
 	# TRACE-002 (designer 2026-11-29): each TRACER in hand: +3 TRACE; then Black ICE joins if there is none (not after BREACH).
 	var tracers := hand.filter(func(c): return c.id == "TRACER").size()
 	for _t in tracers:
@@ -1771,7 +1787,12 @@ func _apply_effect(e: Dictionary) -> void:
 		"INSERT":
 			for i in e.v:
 				var inst := _new_inst(e.card)
-				if not enc.spam_filter_used and _rack_has("SPAM_FILTER"):
+				# GHOST-BUILD-002: AD BLOCKER, Bloatware the corporation INSERTs always goes to the discard pile. Every
+				# corporation INSERT comes through here (ICE subroutines, REBOOT SPAM, FOND MEMORIES); TRACE overload's
+				# TRACER doesn't (_trace_overload).
+				if ghostware.has("AD_BLOCKER") and String(CardDB.def(e.card).type) == "BLOATWARE":
+					discard.append(inst)
+				elif not enc.spam_filter_used and _rack_has("SPAM_FILTER"):
 					enc.spam_filter_used = true
 					discard.append(inst)
 				elif e.to == "draw":
@@ -2086,6 +2107,9 @@ func _do_break(i: int, s: int) -> bool:
 			vitae = max_vitae
 			_say("THE HEARTH falls silent: VITAE restored to %d." % max_vitae)
 			_event("BREACH_HEAL", {"amount": healed, "vitae": vitae})
+		if ghostware.has("DASHCAM_FEED"):   # GHOST-BUILD-002: heal 3 VITAE whenever you BREACH a layer
+			heal(3)
+			_say("DASHCAM FEED: +3 VITAE.")
 		# CAPS-004 (designer 2026-11-30): no CAP roll at BREACH any more; the 20% chance is once per ICE Node (_finish_node).
 		_say("BREACH. Press END TURN: unbroken subroutines fire a parting shot." if CORE_LOOP else "BREACH. Press END TURN: the Corporation Response is skipped.")
 	if d.get("passive", "") == "TRIPWIRE":
@@ -2298,7 +2322,9 @@ func _roll_rewards(cleared: int, force_rarity := "") -> Array:
 	var odds := {1: [60, 30, 10], 2: [45, 40, 15], 3: [30, 45, 25]}
 	var o: Array = reward_odds(cleared)
 	var out := []
-	for pool in ["SHARED", "SHARED", rustler]:
+	# GHOST-BUILD-002: LUCKY STRIKE, card rewards offer 4 cards; the extra one is from the SHARED pool.
+	var pools: Array = ["SHARED", "SHARED", rustler] + (["SHARED"] if ghostware.has("LUCKY_STRIKE") else [])
+	for pool in pools:
 		var roll := rng.randi_range(1, 100)
 		var rar := "COMMON"
 		if force_rarity != "":
@@ -2668,6 +2694,10 @@ func _reactive_cloak() -> void:
 # =====================================================================
 # Extraction (Core Rules §9.2)
 # =====================================================================
+
+## GHOST-BUILD-002: MONEY MULE, an Extractor's payout is 25% more, rounded up (still only what the reserve holds).
+func extractor_amount(n: int) -> int:
+	return ceili(n * 1.25) if ghostware.has("MONEY_MULE") and n > 0 else n
 
 func extract(n: int) -> void:
 	if enc.is_empty():

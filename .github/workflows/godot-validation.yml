@@ -96,6 +96,8 @@ jobs:
           "$GODOT" --headless --path godot --script res://tests/test_map_tier.gd 2>&1 | tee -a /tmp/rules.log
           # GHOST-BUILD-001: ten general Ghostware effects.
           "$GODOT" --headless --path godot --script res://tests/test_spec_ghostware.gd 2>&1 | tee -a /tmp/rules.log
+          # GHOST-BUILD-002: eight more Ghostware (HEARTH KEY, AD BLOCKER, DASHCAM FEED, LUCKY STRIKE, MONEY MULE, FIELD MEDIC, SIXTH SENSE, STREET CRED).
+          "$GODOT" --headless --path godot --script res://tests/test_spec_ghostware_002.gd 2>&1 | tee -a /tmp/rules.log
           # MEMORY-LANE-001: HALCYON's mini-boss, FOND MEMORIES and MEMORY.
           "$GODOT" --headless --path godot --script res://tests/test_spec_memory_lane.gd 2>&1 | tee -a /tmp/rules.log
           # HALCYON-REVEAL-001: MEMORY LANE and THE HEARTH encounter reveals (one EncounterReveal).

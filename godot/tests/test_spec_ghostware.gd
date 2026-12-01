@@ -196,7 +196,7 @@ func burnout() -> void:
 	check(game_with(["CAPTCHA"]).pulp_taken(3) == 3, "no Ghostware: PULP unchanged")
 
 func uplink() -> void:
-	check(CardDB.ghostware_for_sale().size() == 13, "13 Ghostware for sale (3 + the ten)")
+	check(CardDB.ghostware_for_sale().size() == 15, "15 Ghostware for sale (3 + the ten + LUCKY STRIKE and MONEY MULE, GHOST-BUILD-002)")
 	var g := Game.new(8)
 	g.new_run("GENERALIST")
 	g.cred = 2000

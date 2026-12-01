@@ -3390,12 +3390,13 @@
 			"price": 100,
 			"status": {
 				"design": "approved",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
 				"P5-003",
 				"P5-004",
-				"P5-008"
+				"P5-008",
+				"GHOST-BUILD-002"
 			]
 		},
 		"SIGNAL_BOOSTER": {
@@ -3552,12 +3553,13 @@
 			"price": 100,
 			"status": {
 				"design": "approved",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
 				"P5-003",
 				"P5-004",
-				"P5-008"
+				"P5-008",
+				"GHOST-BUILD-002"
 			]
 		},
 		"FIRST_CONTACT": {
@@ -3629,10 +3631,11 @@
 			"price": 100,
 			"status": {
 				"design": "approved",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
-				"P5-004"
+				"P5-004",
+				"GHOST-BUILD-002"
 			]
 		},
 		"FIELD_MEDIC": {
@@ -3642,10 +3645,11 @@
 			"price": 100,
 			"status": {
 				"design": "approved",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
-				"P5-004"
+				"P5-004",
+				"GHOST-BUILD-002"
 			],
 			"note": "NODE-AUTHORITY-001: no longer at the DEAD DROP."
 		},
@@ -3656,10 +3660,11 @@
 			"price": 100,
 			"status": {
 				"design": "approved",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
-				"P5-004"
+				"P5-004",
+				"GHOST-BUILD-002"
 			]
 		},
 		"PATCH_CABLE": {
@@ -3738,10 +3743,11 @@
 			"text": "At the start of each encounter, every FORTRESS gets −1 STR.",
 			"status": {
 				"design": "approved",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
-				"P5-005"
+				"P5-005",
+				"GHOST-BUILD-002"
 			],
 			"note": "HALCYON's master key to every door."
 		},
@@ -3763,10 +3769,11 @@
 			"text": "Bloatware the corporation INSERTs always goes to your discard pile, never your hand or draw pile.",
 			"status": {
 				"design": "approved",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
-				"P5-005"
+				"P5-005",
+				"GHOST-BUILD-002"
 			]
 		},
 		"KEVLAR_WEAVE": {
@@ -3800,10 +3807,11 @@
 			"text": "Whenever you BREACH a layer, heal 3 VITAE.",
 			"status": {
 				"design": "approved",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
-				"ICE2-007"
+				"ICE2-007",
+				"GHOST-BUILD-002"
 			]
 		},
 		"LUCID_DREAM": {

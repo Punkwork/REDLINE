@@ -86,3 +86,7 @@ Designer: "cut a build". Step 1: `config/version` 0.14.0-playtest.14; the select
 ## 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 14 cut (Claude Code)
 
 CI passed on the prep commit `18692e2` ([run 748](https://github.com/Punkwork/REDLINE/actions/runs/46208483651)); `release` fast-forwarded a6f4476 → 18692e2; the release run passed ([run 749](https://github.com/Punkwork/REDLINE/actions/runs/46209349548)) and uploaded `PANOPTICON-HALCYON-PLAYTEST-14-0.14.0-playtest.14-Windows-x86_64` (6 files; [artifact](https://github.com/Punkwork/REDLINE/actions/runs/46209349548/artifacts/15289365994), expires 2026-12-13). Tag `playtest-14` created by the designer as a GitHub release; verified on `18692e2` (= `release`).
+
+## 2026-11-29 — PT14-FB-001: Playtest 14 interface fixes (Claude Code)
+
+Designer feedback on Playtest 14. (1) `card.gd`: the HOVER-001 view uses an absolute z (350) so it draws above the app's dialogs (overlay 300, pinned inspector 310); the reward cards drop their tooltip and show changed key-card estimates under the card (`main.gd`). (2) `main.gd` `_overlay_select`: settings and the ad in a 560 px column beside the Rustler portraits. (3) `ice_panel.gd`: the LETHAL lens starts right-aligned under the name plate and, once the key rows settle, slides left of any key or reel it would cross (`key_rects`, `_place_lens`). New `test_pt14_feedback` (in CI). CORTEX display (4) and the stall fix (6) recorded as proposals for the designer; SKELETON KEY (5) follows as SKELETON-KEY-001. No rules change.

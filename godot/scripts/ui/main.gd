@@ -1778,7 +1778,7 @@ func _overlay_reward() -> void:
 	var sub := "Choose 1 card to add to your deck, or skip. Odds after %d layer%s (common / uncommon / rare): %s." % [g.layers_cleared, "" if g.layers_cleared == 1 else "s", "%d / %d / %d" % odds]
 	if g.reward_note != "":
 		sub += "\n" + g.reward_note
-	var v := _dim_box("CARD REWARD", sub, 900)
+	var v := _dim_box("CARD REWARD", sub, 900 if g.reward_options.size() <= 3 else 1200)   # GHOST-BUILD-002: LUCKY STRIKE's 4th card
 	if g.reward_cap != "":
 		# CAPS-002/CAPS-004: the Node's CAP when one is given (random, rarity weighted): the vial and its effect.
 		var cap_row := HBoxContainer.new()
@@ -1849,7 +1849,7 @@ func _overlay_reward() -> void:
 func _overlay_safehouse() -> void:
 	var v := _dim_box("DEAD DROP" if g.phase == "DEAD_DROP" else "SAFEHOUSE", "Choose one. VITAE %d / %d." % [g.vitae, g.max_vitae], 700)
 	var a := Button.new()
-	a.text = "Heal %d VITAE" % Game.SAFEHOUSE_HEAL
+	a.text = "Heal %d VITAE" % g.safehouse_heal_amount()
 	a.custom_minimum_size = Vector2(0, 52)
 	a.pressed.connect(func(): g.safehouse_heal(); refresh())
 	v.add_child(a)
