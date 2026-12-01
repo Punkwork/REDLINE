@@ -16,7 +16,7 @@
 | **RIOT** | Loud. Gets stronger at high TRACE, flirts with TRACERs | **SLEDGE** (FORTRESS) | TUMBLER, VOID | **REDLINER** | ★★★ |
 | **VECTOR** | Viruses. Weakens every ICE over time | **STINGER** (VOID) | FORTRESS, TUMBLER (until infected) | **PATIENT ZERO** | ★★☆ |
 
-**Shared starting stats:** 30 VITAE (Max 30), 4 BW, DRAW 6 (DRAW-001), 4 RAM, TRACE 0 of 40. Rustlers differ through their decks and ORIGIN Ghostware, not their base stats, so the core numbers stay easy to learn.
+**Shared starting stats:** 30 VITAE (Max 30), **50 CRED** *(CRED-START-001, designer 2026-12-01; was 0)*, 4 BW, DRAW 6 (DRAW-001), 4 RAM, TRACE 0 of 40. Rustlers differ through their decks and ORIGIN Ghostware, not their base stats, so the core numbers stay easy to learn.
 
 **Fallback rule (from Core Rules §12):** every Rustler except the Generalist has one **fallback** card that can break a subroutine on **any** ICE type, at a cost that fits their style: BW for ECHO, TRACE for RIOT, virus setup for VECTOR.
 

@@ -14,6 +14,7 @@ const BASE_DRAW := 6   # DRAW-001 (was 5)
 const MAX_HAND := 10   # HAND-MAX-001: draws stop at 10; the card stays on the draw pile
 const BASE_RAM := 4
 const START_VITAE := 30
+const START_CRED := 50   # CRED-START-001 (designer 2026-12-01): "Rustler starts the game with 50 CRED"
 const SAFEHOUSE_HEAL := 10
 const CLEAN_NODE_BONUS := 5
 
@@ -140,7 +141,7 @@ func new_run(who: String = "GENERALIST") -> void:
 		run_deck.append(_new_inst(id))
 	vitae = START_VITAE
 	max_vitae = START_VITAE
-	cred = 0
+	cred = START_CRED
 	trace = 0
 	cortex = 0
 	row = -1
