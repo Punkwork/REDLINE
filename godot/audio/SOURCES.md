@@ -53,4 +53,4 @@ The registry [`godot/data/node_music.json`](../data/node_music.json) holds these
 | DEAD DROP | RH-008 | Dark and quiet (lowest peak) |
 | SIGNAL UNCLEAR | RH-003 | Mid-bright, slow pulse |
 
-The EASTER EGG isn't in the brief and uses the map loop (registry alias). Loudness: all ten measure −16.2 to −16.9 LUFS integrated, and each entry's `gain_db` brings it to −17 LUFS. The archives themselves (`PANOPTICON_OGG_Loops.zip`, `PANOPTICON_WAV_Loops.zip`) aren't in the repository or this workspace. Their extracted members are, verified by the SHA-256 values above.
+The EASTER EGG isn't in the brief and uses the map loop (registry alias; confirmed by the designer 2026-12-01). Loudness: all ten measure −16.2 to −16.9 LUFS integrated, and each entry's `gain_db` brings it to −17 LUFS. The archives themselves (`PANOPTICON_OGG_Loops.zip`, `PANOPTICON_WAV_Loops.zip`) aren't in the repository or this workspace. Their extracted members are, verified by the SHA-256 values above.
