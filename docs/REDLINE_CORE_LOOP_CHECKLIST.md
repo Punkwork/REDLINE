@@ -80,6 +80,13 @@ Rustler played: Generalist / ECHO / RIOT (circle one per run).
 8. (ECHO) The game didn't freeze when I picked a card to CACHE. If it did: which card, and what was already CACHED? ______
 9. Bugs or anything hard to read: one line each.
 
+## Playtest 19: CAPS, three-ICE screen, known freeze (1–5, 5 = strongly yes)
+Rustler played: Generalist / ECHO / RIOT (circle one per run).
+1. CAPS at 1 in 5 full ICE Node clears (no CAP after a BREACH) felt about right. How many did you get this run? ______
+2. With three ICE on screen (for example after HOUSE CALL joined), each avatar stood on the status strip, with no gap under it.
+3. Known issue (not fixed in 19): did the game freeze in a Tier 2 encounter beside MOTION SENSOR, or anywhere else? If so: the Node's ICE (left to right), the turn, what you had just done; keep `godot.log`. ______
+4. Bugs or anything hard to read: one line each.
+
 
 ## Tier 2 attack checks (ICE-SUB-EXP-001b)
 

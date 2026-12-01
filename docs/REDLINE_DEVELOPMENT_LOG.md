@@ -121,9 +121,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — MA
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — SIGNAL-002a recorded: the Signal plays Colonel Bogey (Claude Code).
 
-## 2026-11-28 — #27 questions 2–4 answered (Claude Code)
-
-Designer accepted the recommendations: overlaid hint strip in the eye hover, full Signal on a holder page, small views texture only, the encoded string printed under the overlaid Signal (single barcodes keep their mark). Recorded in Master Design (SIGNAL-002a) and HANDOFF; built with the SIGNAL-002a encoding. Documentation only.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-28 — #27 questions 2–4 answered (Claude Code).
 
 ## 2026-11-28 — MAP-003a answers; HALCYON playtest guide updated (Claude Code)
 
@@ -364,3 +362,8 @@ Designer: "the caps seems to be rewarded after every ice encounter, it is suppos
 ## 2026-11-30 — AVATAR-FOOT-001: three-ICE avatars on the strip (Claude Code)
 
 Designer's Playtest 17 screenshot: with HOUSE CALL joined (three ICE) each avatar's painted counter floated above the status strip. Compact avatar 392 → 448 px (top unchanged at y 76, bottom 524 inside the strip, as with two ICE). Captures `docs/visual/fixtures/avatar-foot-001/`. The same report's HOUSE CALL point was reproduced headlessly: it sets up, the player BREACHes, and its revealed S1 (PULP 5) fires in the PARTING SHOT; the designer confirmed it fired, so no rules change. Checks: see the commit message.
+
+## 2026-12-01 — RELEASE-002: HALCYON PLAYTEST 19 prepared (Claude Code)
+
+Designer: merge PR Punkwork/REDLINE#32 and prepare the next Windows playtest build. PR #32 (CAPS-004, AVATAR-FOOT-001, the LOG-001 archive repair) merged into `architecture-v2` as `bdff442` after both CI runs passed on its head `065ed94`. Step 1 of RELEASE-002: `config/version` 0.19.0-playtest.19; the selection screen reads HALCYON PLAYTEST 19; the bundled guide's CAPS-004 and avatar lines move from "New in 18" to "New in 19" (Playtest 18, cut from `775b30d`, did not have them) and it gains the known issue; the core-loop checklist gains a Playtest 19 section. Known issue, not fixed: the Playtest 18 freeze in a Tier 2 encounter on the ICE pair beside MOTION SENSOR (designer report; no fix in this build). No other changes.
+

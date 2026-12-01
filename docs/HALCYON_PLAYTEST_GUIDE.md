@@ -1,12 +1,22 @@
-# PANOPTICON — HALCYON PLAYTEST 18
+# PANOPTICON — HALCYON PLAYTEST 19
 
-**Build:** HALCYON PLAYTEST 18, `0.18.0-playtest.18`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 18 · CORE LOOP · 0.18.0-playtest.18**.
+**Build:** HALCYON PLAYTEST 19, `0.19.0-playtest.19`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 19 · CORE LOOP · 0.19.0-playtest.19**.
 
-Still the **core-loop test** on the 16-row HALCYON map with the Generalist, ECHO and RIOT. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`, including the Tier 2 attack checks. The earlier playtest notes follow.
+Still the **core-loop test** on the 16-row HALCYON map with the Generalist, ECHO and RIOT. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md` (the Playtest 19 questions and the Tier 2 attack checks). The earlier playtest notes follow.
 
-**New in 18: fewer CAPS (CAPS-004).** An ICE Node's full clear now gives a random CAP only **1 time in 5** (it was every clear), and there is **no CAP after a BREACH** any more. The SENTRY's package and THE HEARTH still always give one. *(This replaces the Playtest 16 CAPS line below.)*
+**New in 19: fewer CAPS (CAPS-004).** An ICE Node's full clear now gives a random CAP only **1 time in 5** (it was every clear), and there is **no CAP after a BREACH** any more. The SENTRY's package and THE HEARTH still always give one. *(This replaces the Playtest 16 CAPS line below.)*
 
-**Fix in 18:** with three ICE on screen (for example after HOUSE CALL joins), each avatar now stands on the status strip instead of floating above it.
+**Fix in 19:** with three ICE on screen (for example after HOUSE CALL joins), each avatar now stands on the status strip instead of floating above it (AVATAR-FOOT-001).
+
+**Known issue in 19 (not fixed):** Playtest 18 froze in a Tier 2 encounter on the ICE pair beside **MOTION SENSOR**. This build does not fix it. If it freezes, note the Node's ICE (left to right), the turn and what you had just done, and copy `%APPDATA%\Godot\app_userdata\PANOPTICON\logs\godot.log` before you start the game again.
+
+Please note: did CAPS at 1 in 5 full clears feel too rare, about right, or still too common?
+
+---
+
+# Playtest 18 and 17 notes (still apply, except where 19 changed them)
+
+**Playtest 18** tested the new Tier 2 attacks (ICE-SUB-EXP-001b: STR, charge, DEADLOCK and program-choice PULP; Threshold and Spoofable TRACE); the Tier 2 attack checks are at the end of `REDLINE_CORE_LOOP_CHECKLIST.md`.
 
 **New in 17: the cards.**
 - **Every card has art** (all 123), and the starter art is lighter (JPEG).
