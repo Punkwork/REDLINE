@@ -436,3 +436,7 @@ Designer approved shuffling the threshold-generated TRACER into the existing dra
 ## 2026-12-02 — TRACE-003: persistent exposure and corporate TRACER pools (ChatGPT)
 
 Designer approved no automatic reset at 40, random corporate TRACERs on threshold and further penetrating attempts at maximum, corporation-long persistence and corporate identities. Updated Core Rules §7, Master Design (18 experimental concepts) and HANDOFF. Card data and runtime unchanged; implementation, dependency reconciliation and tests pending.
+
+## 2026-12-02 — DESIGN-PHILOSOPHY-001: deep game, simple foundations (ChatGPT)
+
+Designer approved the permanent guiding principle and supporting mechanical design guidelines. Recorded in Master Design §1 and linked from HANDOFF. Documentation only; no gameplay or card changes.

@@ -1066,3 +1066,7 @@ Designer decision 2026-12-02 (record: Master Design DEADLOCK-PAIN-001; rules: Co
 ## TRACE-003 — Persistent Exposure & TRACER Pool (2026-12-02)
 
 **Design approved; implementation pending (Claude Code).** Implement Core Rules §7 and reconcile all consumers of TRACE-002, Node cleanup, corporation transition, NEW IDENTITY, existing TRACER insertion sources, ICE and UI previews, tests and playtest guide. Master Design TRACE-003 records 18 experimental card concepts; specify activation timings, values and IDs with designer before changing canonical cards. Test threshold crossing, repeated positive penetration at 40, zero penetration, active reduction/re-crossing, corporation-specific sampling and draw-pile shuffle, Node persistence, transition cleanup, and consequence-before-passive timing. Confirm unresolved pool weights/replacement, outside-encounter repeated attempts, TRACER feedback loop, RAM handling and HOUSE CALL collision. No card data changes by ChatGPT.
+
+## DESIGN-PHILOSOPHY-001 — Permanent mechanical design guidance (2026-12-02)
+
+**Approved and recorded.** Apply Master Design §1, DESIGN-PHILOSOPHY-001, to future mechanical reviews and playtest proposals. No separate implementation task or rules/card change authorized.

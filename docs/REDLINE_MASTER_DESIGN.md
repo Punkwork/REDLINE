@@ -15,6 +15,21 @@ PANOPTICON is a cyberpunk rustler-versus-corporation, card-driven game with ICE 
 
 **Production direction (LOCKED):** **Godot 4** is the target production engine. The existing **Python/Pygame** build remains the gameplay reference and regression baseline; migration must preserve tested behaviour rather than inventing replacement rules.
 
+### DESIGN-PHILOSOPHY-001 — Deep game, simple foundations (APPROVED, 2026-12-02)
+
+**The objective is not a simple game. It is a deep game with simple foundations.**
+
+Permanent guiding principles for mechanical design and review:
+
+- **Fix the cause, not the symptom.** Before introducing a rule, determine why the existing system produces undesirable behaviour.
+- **Complexity belongs in encounters and cards, not in global rules.** Individual ICE configurations and card interactions should create interesting decisions without unnecessary universal exceptions.
+- **Danger should be understandable.** Players should recognize why something is dangerous and what they can do about it.
+- **Preserve meaningful counterplay.** Punishment should encourage better decisions, not simply make the game harder.
+- **Every mechanic should earn its existence.** If removing a rule improves the game without sacrificing strategic depth, remove it.
+- **Mechanical systems should reinforce each other.** TRACE, CRED, STR, BW, RAM and VITAE should interact naturally rather than operate as isolated systems.
+
+DEADLOCK-PAIN-001 and TRACE-003 are examples of addressing structural problems rather than adding compensating rules. Evaluate future proposals against these principles and validate their effects through playtesting. This design philosophy does not itself authorize changes to existing approved mechanics or card data.
+
 ### Atomic Deco Punk — DIRECTION (2026-11-17)
 
 **Atomic Deco Punk** is the designer’s term for PANOPTICON’s artistic language. Raygun Gothic is a visual reference for the corporate world. Atomic Deco Punk brings together the exuberance and faith in progress of the Atomic Age, the streamlined industrial design of Art Deco, and punk’s defiance and do-it-yourself craft. Engineers build and repair their own elektronix alongside the monolithic buildings and standardized processes of the great industrial corporations. Both groups inherit the same technological optimism and put it to different uses.
