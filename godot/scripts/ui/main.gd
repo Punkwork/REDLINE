@@ -1786,6 +1786,12 @@ func _overlay_payload() -> void:
 func _overlay_reward() -> void:
 	var odds := g.reward_odds(g.layers_cleared)
 	var sub := "Choose 1 card to add to your deck, or skip. Odds after %d layer%s (common / uncommon / rare): %s." % [g.layers_cleared, "" if g.layers_cleared == 1 else "s", "%d / %d / %d" % odds]
+	# PT23-FB-001 (designer 2026-12-02): with no cards on offer, say why instead of "Choose 1 card".
+	if g.reward_options.is_empty():
+		if g.ghostware.has("ONE_TRICK") and g.footprint() >= g.footprint_cap() - 4:
+			sub = "No cards offered: ONE-TRICK stops your deck growing past %d cards (it has %d). DECOMPILE a card or skip." % [g.footprint_cap() - 4, g.footprint()]
+		else:
+			sub = "No cards offered this time. DECOMPILE a card or skip."
 	if g.reward_note != "":
 		sub += "\n" + g.reward_note
 	var v := _dim_box("CARD REWARD", sub, 900 if g.reward_options.size() <= 3 else 1200)   # GHOST-BUILD-002: LUCKY STRIKE's 4th card
