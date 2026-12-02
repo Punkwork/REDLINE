@@ -1,8 +1,30 @@
-# PANOPTICON — HALCYON PLAYTEST 20
+# PANOPTICON — HALCYON PLAYTEST 21
 
-**Build:** HALCYON PLAYTEST 20, `0.20.0-playtest.20`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 20 · CORE LOOP · 0.20.0-playtest.20**.
+**Build:** HALCYON PLAYTEST 21, `0.21.0-playtest.21`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 21 · CORE LOOP · 0.21.0-playtest.21**.
 
-Still the **core-loop test** on the 16-row HALCYON map with the Generalist, ECHO and RIOT. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`: the Playtest 20 questions, the ICE PUZZLE 01 questions and the Tier 2 attack checks. The earlier playtest notes follow.
+Still the **core-loop test** on the 16-row HALCYON map with the Generalist, ECHO and RIOT. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`: the Playtest 21 and Playtest 20 questions, the ICE PUZZLE 01 questions and the Tier 2 attack checks. **Playtest 21 replaces Playtest 20**, which missed the 2026-12-01 morning work below; everything listed under "New in 20" is in 21 too.
+
+**New in 21: starting points (OPEN-003).** Row 1 now offers **2 or 3 starting points** and you choose one: your Rustler's **own start**, the easiest encounter of the game (the Generalist's WELCOME MAT, ECHO's PORCH LIGHT, RIOT's GARDEN GATE: a STR 2 FORTRESS with a small threat and a DEADLOCK), **COOKIE BANNER**, and on some maps **another Rustler's start**. They aren't named on the map. The three starts have no avatar art yet.
+
+**New in 21: you start with 50 CRED** (CRED-START-001; it was 0).
+
+**New in 21: the SENTRY is on every route** (MAP-005). Row 9 is always the Mini-Boss now; the two-layer Tier 2 ICE Nodes are in rows 10–15.
+
+**New in 21: every VOID starts with its first subroutine revealed** (VOID-002): you can break it before it fires; the rest stay face-down. That includes THE HEARTH.
+
+**New in 21: RECHARGING warns a turn ahead** (RECHARGE-002): on your turn before the response in which an ICE recharges, it already shows RECHARGING, and its keys are left out of the incoming forecast and the rail.
+
+**New in 21: effect pops** (UI-TYPO-003, proposed, for your review). When TRACE, PULP, VITAE, SHIELD, CORTEX, CRED, an ICE's STR or an Icepick's STR changes, a short word pops ("TRACE +4", "PULP −3", "ICE STR −2"). The fill colour says what changed. The halo says who caused it: vermilion for the Corporation, cyan for you. A Corporation pop rises from the key that fired; the others rise from the readout. Breaking AMPLIFY in the puzzles now pops "ICE STR −2". SUSPEND's "PAUSED" / "ACTIVE AGAIN" / "×2 NEXT" stay as they were.
+
+**Fixes in 21:** a card hover no longer stays on screen after you quit to the Rustler select screen; the card reward window no longer runs off the right edge when the CAP is JACK OUT.
+
+**Known issue in 21 (still not fixed):** Playtest 18 froze in a Tier 2 encounter on the ICE pair beside **MOTION SENSOR**. If it freezes, note the Node's ICE (left to right), the turn and what you had just done, and copy `%APPDATA%\Godot\app_userdata\PANOPTICON\logs\godot.log` before you start the game again.
+
+Please note: did choosing your own start make the opening better? Did 50 CRED change your first Uplink? Were the effect pops readable and not too busy?
+
+---
+
+# Playtest 20 notes (in 21 too; Playtest 20 itself was replaced)
 
 **New in 20: ICE PUZZLE 01, "Strength as a weapon" (ICE-PUZZLE-001, experimental).** The first three ordinary Tier 1 ICE Nodes you enter become **PUZZLE 01A, 01B and 01C**, in that order. They give no card or CAP reward.
 - **01A:** one FORTRESS whose PULP equals its current STR, so weakening it lowers the hit.
@@ -21,7 +43,7 @@ The names are placeholders and there's no portrait art: the panel shows the ICE'
 
 **New in 20: art.** All 142 cards have art, the SUSPEND cards included. Every HALCYON ICE now has its own cheery, wary and lethal avatar: SMART LOCK, PANIC ROOM, FIRMWARE UPDATE, NANNY CAM, HOME ASSISTANT, DEADBOLT, ALARM PANEL, MOTION SENSOR, PANIC BUTTON, REPO DRONE, RECURRING DREAM and all three of HOUSE CALL's. The art is compressed, so the download is much smaller; tell us if any picture looks blotchy.
 
-**Known issue in 20 (still not fixed):** Playtest 18 froze in a Tier 2 encounter on the ICE pair beside **MOTION SENSOR**. If it freezes, note the Node's ICE (left to right), the turn and what you had just done, and copy `%APPDATA%\Godot\app_userdata\PANOPTICON\logs\godot.log` before you start the game again.
+**Known issue in 20 (still not fixed in 21):** Playtest 18 froze in a Tier 2 encounter on the ICE pair beside **MOTION SENSOR**. If it freezes, note the Node's ICE (left to right), the turn and what you had just done, and copy `%APPDATA%\Godot\app_userdata\PANOPTICON\logs\godot.log` before you start the game again.
 
 Please note: did SUSPEND feel different from breaking, and worth a card? Did any Node's music feel wrong for it, or too loud against the sound effects? Did BURNED lasting the whole Node feel too harsh?
 
@@ -75,7 +97,7 @@ Notes written for Playtest 16. Changed in 17: BORROWED CREDENTIALS's cost, and t
 
 **New in 16: CAPS (CAPS-002, CAPS-003).** All **twelve** CAPS are in: JACK OUT, REFRESH, MEMORY SPIKE, STABILIZER, ZERO-DAY, SYSTEM RESTORE and NEW IDENTITY (TRACE to 0 and every TRACER removed) join the five commons. You now get CAPS: **a random CAP for every full Node clear**, and a **20% chance after every BREACH**; random, 60% common / 30% uncommon / 10% rare (the Uplink shelf too). With your 3 slots full, the **CAP RACK FULL** window asks which to replace, or LEAVE IT.
 
-**New in 16: THE HEARTH (the boss, row 16).** One encounter, three ICE: **SMART SPEAKER** (SPAM, TRACE 2), **THERMOSTAT** (PULP 2 and **GUARD 3**), **THE HEARTH** (concealed: TRACE 3 ▸ DISCARD, PULP 3, two DEADLOCKs). **GUARD**: breaking THE HEARTH's 4th key while THERMOSTAT's GUARD is still up costs **PULP 3 at once**; break the GUARD first to avoid it. Breaching it **restores your VITAE to full**; survive the parting shot and you get **+100 CRED**, HALCYON's Signal barcode, a **payload** (choose 1 of 3 Ghostware: one HALCYON, two general; HALCYON's three don't do anything yet), a CAP and the card reward.
+**New in 16: THE HEARTH (the boss, row 16).** One encounter, three ICE: **SMART SPEAKER** (SPAM, TRACE 2), **THERMOSTAT** (PULP 2 and **GUARD 3**), **THE HEARTH** (concealed: TRACE 3 ▸ DISCARD, PULP 3, two DEADLOCKs; *changed in 21, VOID-002: its first subroutine starts revealed*). **GUARD**: breaking THE HEARTH's 4th key while THERMOSTAT's GUARD is still up costs **PULP 3 at once**; break the GUARD first to avoid it. Breaching it **restores your VITAE to full**; survive the parting shot and you get **+100 CRED**, HALCYON's Signal barcode, a **payload** (choose 1 of 3 Ghostware: one HALCYON, two general; HALCYON's three don't do anything yet), a CAP and the card reward.
 
 **New in 16: the map.** Paths no longer cross: each path runs left, straight or right, so your route choice locks you in (like Slay the Spire). Only ICE can follow its own type. At most 2 Uplinks before the **SENTRY** (the Mini-Boss, MEMORY LANE). Row 10 is an **EASTER EGG**: a free random Ghostware you must take (in HALCYON's friendly room). The boss is the **CENTRAL INTELLIGENCE**. No row counter; one Uplink name, BLACK MARKET UPLINK.
 
@@ -117,7 +139,7 @@ Please note: how often did recharge give you a breather, and did you start to le
 This build is still the **core-loop test** (STRIP-001: the Generalist only; break, defend, build) on the Playtest 13 encounter screen, now with **a full 16-row HALCYON map**. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md` (one row per encounter) and note anything about the map, the Uplink and Tier 2 ICE.
 
 **New in 14: the HALCYON map (MAP-003f).**
-- **16 rows on every route:** the Opening Node (COOKIE BANNER), 14 more Nodes, then the boss. Each run uses one of 20 pre-generated maps. There is no escape: beating the boss ends the run.
+- **16 rows on every route:** the Opening Node (COOKIE BANNER) *(changed in 21, OPEN-003: row 1 offers 2 or 3 starting points)*, 14 more Nodes, then the boss. Each run uses one of 20 pre-generated maps. There is no escape: beating the boss ends the run.
 - **What you can see (MAP-003a):** the map shows only the **next row's** Node icons, plus the **boss**, which is always shown. *(Changed in 17, MAP-UI-004: the Mini-Boss is no longer shown from the start; it appears when the next row or a reveal reaches it.)* **Extract every CRED from an ICE Node** (every layer's reserve) and the map reveals every Node up to **3 Nodes ahead** of it, for the rest of the corporation. Leaving a Node early reveals nothing. Hover a Node for its type; a Node you haven't entered doesn't show its ICE.
 - **Node types:** ICE, **Black Market Uplink**, SAFEHOUSE (heal 10 VITAE), DEAD DROP, Console Lab and SIGNAL UNCLEAR. Every route has 2–3 Uplinks and at least one of each of the others. DEAD DROP, Console Lab and SIGNAL UNCLEAR open their painted room with a LEAVE button only; their services aren't built yet.
 - **Black Market Uplink (UPLINK-SPEC-001):** 8 cards (5 common, 2 uncommon, 1 rare; one at half price), 3 CAPS and up to 3 Ghostware from the 13 now for sale (HEARTBEAT, MINIMAL INSTALL, ONE-TRICK, and new in 14: EXPANDED MEMORY, OVERCLOCKED BUS, BLEEDING EDGE, NEURAL BUFFER, COLD STORAGE, LONG MEMORY, FIRST CONTACT, CHAOS ENGINE, BLACK MIRROR, BURNOUT CHIP; 100 CRED, or 75 for those with a drawback). Hover a medallion for its effect. HEARTBEAT, MINIMAL INSTALL and ONE-TRICK show initials (no icon yet); the rest show their painted icons. Ghostware lasts the run and works at once. BLACK MIRROR's 10-TRACE drawback waits for the next corporation, which this build doesn't reach. Click an offer you can afford to buy it; cards join your deck. The **Clinic** removes CORTEX (30 CRED per counter, 25% off for 2 or more). Stock is set when you arrive and doesn't refresh.
@@ -125,7 +147,7 @@ This build is still the **core-loop test** (STRIP-001: the Generalist only; brea
 
 **New in 14: ICE tiers by row (MAP-TIER-001).**
 - **Rows 2–8: Tier 1**, the familiar HALCYON encounters (CAPTCHA, CONSENT WALL, DOORBELL, TERMS & CONDITIONS), one layer each.
-- **Row 9:** the **Mini-Boss**, or an ordinary **Tier 2** ICE Node with **2 layers**. The Mini-Boss shows only as its category on the map; enter it and you must fight.
+- **Row 9:** the **Mini-Boss** *(changed in 21, MAP-005: always the Mini-Boss; the 2-layer Tier 2 ICE Nodes are in rows 10–15)*, or an ordinary **Tier 2** ICE Node with **2 layers**. The Mini-Boss shows only as its category on the map; enter it and you must fight.
 - **New in 14: MEMORY LANE**, HALCYON's Mini-Boss, the family photo album in the cloud. One FORTRESS, STR 8: PULP 3 · TRACE 2 + SPAM (one key) · HARDEN 1 · PULP 4 · DEADLOCK ×2 (break it twice). Its signature attack **FOND MEMORIES** can't be broken: after every 2nd Corporation Response, 2 **MEMORY** cards are shuffled into your draw pile. MEMORY can't be played; each one in your hand at END TURN removes 2 SHIELD (the dashed blue −N beside your SHIELD meter shows what's coming). DEFRAG discards one; UNINSTALLER burns one. The two album lamps on its panel count the responses: when one is lit, the next response brings memories. Beat it for a choice of 3 rare cards plus a Ghostware and a CAP. Please note: did you rush the DEADLOCKs or stay to extract, and did MEMORY change a decision?
 - **Rows 10–15: Tier 2**, with 1 or 2 layers. Tier 2 ICE: SMART LOCK, PANIC ROOM, LOYALTY PROGRAM, FIRMWARE UPDATE, NANNY CAM, HOME ASSISTANT, REPO DRONE, FREE TRIAL, ALARM PANEL, MOTION SENSOR, DEADBOLT, PANIC BUTTON. In a 2-layer Node, layer 2 adds a Tier 1 ICE beside the Tier 2 one. Card rewards use the Tier 2 odds (better rares). New effects: **PURGE ALL** (FIRMWARE UPDATE removes every virus counter) and DEADBOLT's "STR can't be reduced below 3". The plate reads TIER 1 / TIER 2.
 - **Tier 2 values are working values** (the designer's quickest method: the design table plus the core-loop +2 STR and FORM-002). They have fewer subroutines than today's Tier 1, so **Tier 2 may feel easier than Tier 1**: please note how it compares.

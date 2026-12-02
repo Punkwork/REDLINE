@@ -88,6 +88,17 @@ Rustler played: Generalist / ECHO / RIOT (circle one per run).
 4. Bugs or anything hard to read: one line each.
 
 
+## Playtest 21: starting points, CRED, VOID, RECHARGING, effect pops (1–5, 5 = strongly yes)
+Rustler played: Generalist / ECHO / RIOT (circle one per run). Answer the Playtest 20 questions below too.
+1. Row 1: how many starting points did you get (2 or 3), and which did you take? ______ Choosing your own start felt like a good first encounter.
+2. Starting with 50 CRED changed what you did at your first Uplink. What did you buy? ______
+3. Meeting the SENTRY on every route felt right (not too early, not unavoidable in a bad way).
+4. A VOID's first subroutine, revealed from the start, let you plan your first turn.
+5. RECHARGING showing a turn ahead was clear, and the forecast leaving that ICE out matched what happened.
+6. Effect pops: I could read what changed and who caused it (vermilion halo = Corporation, cyan = you) without it getting busy. Any pop that covered something you needed? ______
+7. The card hover never stayed on screen after its card was gone (for example after quitting to the Rustler select screen).
+8. Bugs or anything hard to read: one line each.
+
 ## Playtest 20: SUSPEND, BURNED, music, art (1–5, 5 = strongly yes)
 Rustler played: Generalist / ECHO / RIOT (circle one per run).
 1. (ECHO) I could tell a SUSPENDed subroutine from a broken one at a glance (steel-blue pause bars, "PAUSED", then "ACTIVE AGAIN").

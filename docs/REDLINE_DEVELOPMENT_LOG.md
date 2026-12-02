@@ -185,9 +185,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — RE
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 16 cut (Claude Code).
 
-## 2026-11-30 — PT16 ECHO crash investigation; MAP-UI-003; CACHE-002 (Claude Code)
-
-Designer, playtesting HALCYON PLAYTEST 16 with ECHO: the game freezes and then closes when, after an earlier DEAD AIR, a second or third DEAD AIR (dragged up out of the hand) has its card picked in the CACHE window; on the Opening Node. **Not reproduced:** scripted runs through the real app in the Linux editor with rendering (Xvfb), mouse drag of DEAD AIR, hover over the CACHE window's cards and a click with a small move, picking the first, last and middle options (another DEAD AIR included), a CACHE held over a turn, and playing a CACHED DEAD AIR all passed, with no frame slower than about 65 ms. Open in HANDOFF; the designer's Windows `godot.log` from a crashed run is needed. **CACHE-002** (found on the way): a played ∞-CACHED card kept its CACHED flag and came back CACHED when redrawn; now any card leaving the hand loses its CACHE (Core Rules §3, "stays until played"). **MAP-UI-003** (designer): the unvisited Opening Node's map hover shows its type only (ICE Node), not COOKIE BANNER or its ICE. Checks: see the commit message.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — PT16 ECHO crash investigation; MAP-UI-003; CACHE-002 (Claude Code).
 
 ## 2026-11-30 — MAP-UI-004: SENTRY and EASTER EGG hidden until revealed; ECHO crash log (Claude Code)
 
@@ -394,4 +392,14 @@ Designer: "Ok build this version for playtesting." Step 1 of RELEASE-002: `confi
 ## 2026-12-01 — RELEASE-002: HALCYON PLAYTEST 20 cut (Claude Code)
 
 Build commit `66c3e6e` (0.20.0-playtest.20). `architecture-v2` CI passed ([run 46793097193](https://github.com/Punkwork/REDLINE/actions/runs/46793097193)). The local clone was shallow, so the ancestry check first failed; after unshallowing, `54b40be` was confirmed an ancestor of `66c3e6e` and `release` was fast-forwarded `54b40be` → `66c3e6e` (`main` still `21922ad`). Release CI passed with the Windows export ([run 46794051019](https://github.com/Punkwork/REDLINE/actions/runs/46794051019)). Artifact `PANOPTICON-HALCYON-PLAYTEST-20-0.20.0-playtest.20-Windows-x86_64` ([15563501390](https://github.com/Punkwork/REDLINE/actions/runs/46794051019/artifacts/15563501390)) is 92,945,718 bytes, zip SHA-256 `b02593a9…a3bf17b` per the upload log. Playtest 19's was 273,794,630 bytes; the drop comes from CARD-ART-003 and ART-COMPRESS-001. **Download not verified:** Actions served it from `productionresultssa15.blob.core.windows.net`, which the session network refuses (403, policy; not retried). From the job log: checkout at `66c3e6e`; the export step (bash `-e -o pipefail`) wrote `BUILD_COMMIT.txt` from `git rev-parse HEAD`, copied the guide as `README.md` and both checklists from that checkout, and wrote `SHA256SUMS.txt` for the `.exe`; 6 files uploaded. The byte comparison and `sha256sum -c` wait until the host is allowed. The designer's first launch remains the hands-on check.
+
+## 2026-12-01 — BRANCH-MERGE-001 and RELEASE-002: HALCYON PLAYTEST 21 prepared (Claude Code)
+
+The designer reported that the morning's effect pops were missing from Playtest 20. The 2026-12-01 morning session (HOVER-STUCK-001, UI-TYPO-003, VOID-002, CRED-START-001, RECHARGE-002, MAP-005, OPEN-003) had stayed on `claude/kind-albattani-hpbosl` and was never merged, so `66c3e6e` didn't have it. Also unmerged: three commits on `claude/dazzling-einstein-yrlx6h` from 2026-11-30. Of those, only PT17-FB-001 was still needed: its PT17-FB-002 is covered by HOVER-STUCK-001, and its first RECHARGE-002 by the morning's.
+
+Merged as `074e301`. Conflicts: `main.gd`, `visible_state_adapter.gd`, the CI list and six docs. Both sides were kept; the log and archive were checked for no lost or duplicated entries. PT17-FB-001 was cherry-picked as `d7ac733`.
+
+The merged tree then had a parse error: tonight's AMPLIFY and SUSPEND code called `_rise()`, which UI-TYPO-003 had replaced. Four suites failed where the two sessions' rules met. Reconciled in `91e6c37` (Master Design BRANCH-MERGE-001), including a real display bug: the CRED ledger animated the 50 starting CRED as an extraction. All 38 CI rules suites and 12 screenshot fixtures pass, as do the data, map and python checks.
+
+Prep: `config/version` 0.21.0-playtest.21, label, guide and checklist. Playtest 20 is superseded and not to be tagged.
 
