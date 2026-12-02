@@ -88,13 +88,26 @@ Rustler played: Generalist / ECHO / RIOT (circle one per run).
 4. Bugs or anything hard to read: one line each.
 
 
+## Playtest 20: SUSPEND, BURNED, music, art (1–5, 5 = strongly yes)
+Rustler played: Generalist / ECHO / RIOT (circle one per run).
+1. (ECHO) I could tell a SUSPENDed subroutine from a broken one at a glance (steel-blue pause bars, "PAUSED", then "ACTIVE AGAIN").
+2. (ECHO) SUSPEND was worth a card compared with breaking. Which of PROCESS INTERRUPT, DEFERRED EXECUTION and CROSS SIGNAL did you use most? ______
+3. (ECHO) DEFERRED EXECUTION's double hit (the coral ×2) was clear before it fired, and the risk felt fair.
+4. BURNED cards staying out for the whole Node (not just the layer) felt fair.
+5. Each Node's music suited it, and it didn't restart inside a Node. Note any loop that felt wrong: ______
+6. The Music, Sound effects and NUL/REM voice settings did what they said and were remembered after a restart.
+7. With LUCKY STRIKE, card rewards offered 4 cards; with MONEY MULE, Extractors took more CRED. (Only if you bought one.)
+8. The new ICE avatars (cheery, wary, lethal) matched how dangerous each ICE felt. Did any picture look blotchy or badly cut out? ______
+9. Known issue (still not fixed in 20): did the game freeze beside MOTION SENSOR, or anywhere else? If so: the Node's ICE (left to right), the turn, what you had just done; keep `godot.log`. ______
+10. Bugs or anything hard to read: one line each.
+
 ## Tier 2 attack checks (ICE-SUB-EXP-001b)
 
 - [ ] STR, charge, DEADLOCK and program-choice PULP behave as printed.
 - [ ] Threshold TRACE fires its rider above 20 and resolves before a 40 TRACE rollover.
 - [ ] Spoofable TRACE offers the full reduced cost and skips its rider when paid.
 
-## ICE PUZZLE 01: Strength as a weapon (ICE-PUZZLE-001, experimental; next build) (1–5, 5 = strongly yes)
+## ICE PUZZLE 01: Strength as a weapon (ICE-PUZZLE-001, experimental; new in Playtest 20) (1–5, 5 = strongly yes)
 On the map, the first three ordinary ICE Nodes after the Opening Node are PUZZLE 01A, 01B and 01C, in that order. They give no card or CAP reward. Rustler played: Generalist / ECHO / RIOT (circle one per run).
 1. 01A (one FORTRESS): I noticed its PULP equals its current STR, and that weakening it lowered the hit.
 2. 01B (AMPLIFIER + FORTRESS): I could tell which ICE the AMPLIFY key boosts without reading long text (link badge, the +2 on the STR medallion, hovering the FORTRESS's chip).

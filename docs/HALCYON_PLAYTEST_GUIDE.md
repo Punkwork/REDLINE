@@ -1,8 +1,33 @@
-# PANOPTICON — HALCYON PLAYTEST 19
+# PANOPTICON — HALCYON PLAYTEST 20
 
-**Build:** HALCYON PLAYTEST 19, `0.19.0-playtest.19`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 19 · CORE LOOP · 0.19.0-playtest.19**.
+**Build:** HALCYON PLAYTEST 20, `0.20.0-playtest.20`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 20 · CORE LOOP · 0.20.0-playtest.20**.
 
-Still the **core-loop test** on the 16-row HALCYON map with the Generalist, ECHO and RIOT. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md` (the Playtest 19 questions and the Tier 2 attack checks). The earlier playtest notes follow.
+Still the **core-loop test** on the 16-row HALCYON map with the Generalist, ECHO and RIOT. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`: the Playtest 20 questions, the ICE PUZZLE 01 questions and the Tier 2 attack checks. The earlier playtest notes follow.
+
+**New in 20: ICE PUZZLE 01, "Strength as a weapon" (ICE-PUZZLE-001, experimental).** The first three ordinary Tier 1 ICE Nodes you enter become **PUZZLE 01A, 01B and 01C**, in that order. They give no card or CAP reward.
+- **01A:** one FORTRESS whose PULP equals its current STR, so weakening it lowers the hit.
+- **01B:** adds an **AMPLIFIER**, whose AMPLIFY key gives the FORTRESS +2 STR (a link badge, the +2 on the STR medallion, and an AMPLIFIED note on the FORTRESS's chip). Breaking AMPLIFY shows "STR −2".
+- **01C:** adds a **GUARD**.
+
+The names are placeholders and there's no portrait art: the panel shows the ICE's id. Some routes meet only two Tier 1 ICE Nodes, so you may not see 01C.
+
+**New in 20: SUSPEND (ECHO).** ECHO now starts with **15 cards**: the old 12 plus **PROCESS INTERRUPT**, **DEFERRED EXECUTION** and **CROSS SIGNAL**. SUSPEND pauses one revealed subroutine **without breaking it**: it doesn't fire in the next Corporation Response, then it's active again. It doesn't count as a break (no GUARD hit, no BREACH progress), and DEADLOCK, GUARD and AMPLIFY keys can't be suspended. DEFERRED EXECUTION's subroutine skips the next response and then fires **twice** in the one after, unless you break it first. All three SUSPEND cards are BURNED. A paused key shows steel-blue pause bars ("PAUSED", then "ACTIVE AGAIN"); a deferred one shows a coral ×2. The other eleven SUSPEND cards aren't in rewards or the Uplink yet.
+
+**Changed in 20: BURNED lasts the Node.** A BURNED card is out until you leave the Node, no longer just the encounter: it doesn't come back for the next layer.
+
+**New in 20: music.** Each kind of Node has its own Reverend Hammer loop: the map, ICE, Tier 2 ICE, the SENTRY, THE HEARTH, the Uplink and the other rooms. The EASTER EGG plays the map loop. The loop carries on through a Node's layers and rewards, and crossfades when you move to another Node. The Rustler select screen has **Music**, **Sound effects** and **NUL/REM voice** settings; they're remembered.
+
+**New in 20: Ghostware.** **LUCKY STRIKE** (card rewards offer 4 cards) and **MONEY MULE** (Extractors take 25% more CRED) now work and are for sale in the Uplink. HALCYON's **HEARTH KEY** and **AD BLOCKER** now work too, but only come in THE HEARTH's payload at the end of the run.
+
+**New in 20: art.** All 142 cards have art, the SUSPEND cards included. Every HALCYON ICE now has its own cheery, wary and lethal avatar: SMART LOCK, PANIC ROOM, FIRMWARE UPDATE, NANNY CAM, HOME ASSISTANT, DEADBOLT, ALARM PANEL, MOTION SENSOR, PANIC BUTTON, REPO DRONE, RECURRING DREAM and all three of HOUSE CALL's. The art is compressed, so the download is much smaller; tell us if any picture looks blotchy.
+
+**Known issue in 20 (still not fixed):** Playtest 18 froze in a Tier 2 encounter on the ICE pair beside **MOTION SENSOR**. If it freezes, note the Node's ICE (left to right), the turn and what you had just done, and copy `%APPDATA%\Godot\app_userdata\PANOPTICON\logs\godot.log` before you start the game again.
+
+Please note: did SUSPEND feel different from breaking, and worth a card? Did any Node's music feel wrong for it, or too loud against the sound effects? Did BURNED lasting the whole Node feel too harsh?
+
+---
+
+# Playtest 19 notes (still apply, except where 20 changed them)
 
 **New in 19: fewer CAPS (CAPS-004).** An ICE Node's full clear now gives a random CAP only **1 time in 5** (it was every clear), and there is **no CAP after a BREACH** any more. The SENTRY's package and THE HEARTH still always give one. *(This replaces the Playtest 16 CAPS line below.)*
 
@@ -116,7 +141,7 @@ This build is still the **core-loop test** (STRIP-001: the Generalist only; brea
 **Other changes since Playtest 13**
 - **Signal barcodes (SIGNAL-002):** the First Signal punch cards are now barcodes. Beating the boss gives HALCYON's barcode; hover the eye for "Signal barcodes n / 3". The barcode art is a proposal under designer review.
 - **CORTEX (CORTEX-001):** each CORTEX point now also discards a random card from your hand at once (CACHED cards included), as well as −1 DRAW.
-- **Cards:** PROBE is choose-one (−2 STR, or reveal every hidden subroutine on a VOID), each extra PROBE on the same ICE in a turn costing 1 BW more. BURNED cards are out for the rest of the encounter, then return to your discard pile. PIVOT breaks a subroutine whenever its target is at 0 STR. NULL POINTER and GHOST SIGNAL cost 1 BW. VOID ICEPICK reveals the next hidden subroutine after each break; TASER's breaks switch off that ICE's PARTING SHOT for the encounter; STACK SMASH hits every ICE; REPRISE repeats your previous SCRIPT with a fresh target. Ten new playtest cards are in the reward pool, and PROTOCOLS now last the encounter, then go to your discard pile.
+- **Cards:** PROBE is choose-one (−2 STR, or reveal every hidden subroutine on a VOID), each extra PROBE on the same ICE in a turn costing 1 BW more. BURNED cards are out for the rest of the Node, then return to your discard pile *(changed in 20, BURNED-002; it was the rest of the encounter)*. PIVOT breaks a subroutine whenever its target is at 0 STR. NULL POINTER and GHOST SIGNAL cost 1 BW. VOID ICEPICK reveals the next hidden subroutine after each break; TASER's breaks switch off that ICE's PARTING SHOT for the encounter; STACK SMASH hits every ICE; REPRISE repeats your previous SCRIPT with a fresh target. Ten new playtest cards are in the reward pool, and PROTOCOLS now last the encounter, then go to your discard pile.
 - **Screen:** the shared hover inspector, new event banners and typography, CRED-cost chips on cards that cost CRED, 83 new card illustrations, and the Playtest 13 feedback fixes (ledger box, voice lines no longer overlap, undimmed card art in the inspector).
 
 ---

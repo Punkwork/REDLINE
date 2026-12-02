@@ -1876,7 +1876,7 @@ func _overlay_select() -> void:
 	# ECHO-SELECT-001: three or more portraits beside the settings column need a wider dialog and narrower cards.
 	var card_w := 320 if roster.size() <= 2 else 280
 	var v := _dim_box("CHOOSE YOUR RUSTLER", "Same stats for all: 30 VITAE, 4 BW, DRAW 6, 4 RAM. They differ by deck and ORIGIN Ghostware.", 1360 if roster.size() <= 2 else 1500)
-	v.add_child(_lbl("HALCYON PLAYTEST 19 · CORE LOOP · " + str(ProjectSettings.get_setting("application/config/version", "")), 12, DIM))
+	v.add_child(_lbl("HALCYON PLAYTEST 20 · CORE LOOP · " + str(ProjectSettings.get_setting("application/config/version", "")), 12, DIM))
 	# PT14-FB-001 (2): settings (and the ad that knows you) in a column beside the Rustler portraits, not stacked
 	# above and below them: with an ad the stacked screen ran past the bottom of the window.
 	var body := HBoxContainer.new(); body.name = "SelectBody"
