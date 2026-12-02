@@ -403,3 +403,7 @@ The merged tree then had a parse error: tonight's AMPLIFY and SUSPEND code calle
 
 Prep: `config/version` 0.21.0-playtest.21, label, guide and checklist. Playtest 20 is superseded and not to be tagged.
 
+## 2026-12-01 — RELEASE-002: HALCYON PLAYTEST 21 cut (Claude Code)
+
+Build commit `7a1970d` (0.21.0-playtest.21). `architecture-v2` CI passed ([run 46802814151](https://github.com/Punkwork/REDLINE/actions/runs/46802814151)). `release` fast-forwarded `66c3e6e` → `7a1970d` (`main` still `21922ad`). Release CI passed with the Windows export ([run 46803908641](https://github.com/Punkwork/REDLINE/actions/runs/46803908641)). Artifact `PANOPTICON-HALCYON-PLAYTEST-21-0.21.0-playtest.21-Windows-x86_64` is 92,958,833 bytes, zip SHA-256 `d8168fdb…a0a9e13` per the upload log. The download host is blocked for this session (one attempt, policy 403), so it was checked from the job log: checkout at `7a1970d`, 6 files. Playtest 20 is superseded; the designer tags `playtest-21`.
+

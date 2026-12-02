@@ -64,3 +64,4 @@ PR activity (native links): none.
 To-dos (native issue links): none filed. Open (HANDOFF): the MOTION SENSOR freeze (known issue in 20); download verification of the Playtest 20 artifact.
 Blockers / unverified results: the Playtest 20 artifact was not downloaded or hash-checked here.
 Recommended priorities: designer tags `playtest-20` and launches it; allow the artifact host (or the `*.blob.core.windows.net` Actions hosts) so the next verification can download.
+Addendum (22:50 Toronto): CC-2026-12-01-5: Playtest 20 missed the morning session's work. `claude/kind-albattani-hpbosl` was never merged, and the release prep didn't check for unmerged session branches. Merged under BRANCH-MERGE-001 and cut as Playtest 21 (`7a1970d`, release [run 46803908641](https://github.com/Punkwork/REDLINE/actions/runs/46803908641)); Playtest 20 superseded. Recommended: before each build prep, list session branches with commits not in `architecture-v2`. release now at `7a1970d`.
