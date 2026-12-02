@@ -157,6 +157,7 @@ A passive or subtype is paid for out of this budget (see the budget cost scale i
 
 The common thread: every encounter should offer more good breaks than the Rustler can afford.
 
+0. **The DEADLOCK is the pain (DEADLOCK-PAIN-001, designer 2026-12-02).** Every DEADLOCK shares its key with its ICE's **main threat**, so the lock hurts every response until it breaks and there is never a safe state once the side threats are gone. Make locks expensive to reach or break (STR, DEADLOCK ×N, TUMBLER rotation, VOID reveal, AMPLIFY on the lock's ICE), and give the threat something SHIELD alone doesn't answer: PULP that scales (PULP = STR, a curve) or CORTEX, DISCARD or TRACE. Other keys are side threats or support. *Subroutine values and the puzzles: the designer (HALCYON redesign pending).*
 1. **Should, not could.** Each encounter needs at least one turn where the Rustler must choose between two good breaks (the DEADLOCK vs the big PULP, this ICE vs its neighbour). If there's an obvious best line every turn, change the ICE.
 2. **Read the type at a glance.** Type icon, frame for role and chip colours carry the type (LOCKED, ICE Design doc). A FORTRESS should look heavy; a TUMBLER should show its hidden pool; a VOID shows face-down subroutines.
 3. **One identity per ICE.** Pick the one thing it does (hits, rotates, hides, taxes) and keep everything else plain.

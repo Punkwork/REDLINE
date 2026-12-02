@@ -232,3 +232,11 @@ Designer: "prepare the next build". Step 1 of RELEASE-002: `config/version` 0.17
 ## 2026-11-30 — CARD-TEMPLATE-001 fix: CI regression in shot_hearth (Claude Code)
 
 CI on PR Punkwork/REDLINE#31 failed: after `shot_hearth.gd` (4 shots, 0 failures) two script errors, `response_preview` on a null game in `FriendlyEncounter.incoming`, called from `main.gd` `_end_turn_label` after a BREACH. CARD-TEMPLATE-001 had removed the FriendlyCard builders that also set `friendly.game = g`; `_end_turn_label` now sets it itself. Reproduced locally and confirmed absent at `283ac8b`; after the fix every CI screenshot fixture passes locally with CI's expected counts (arch_v2_ice 42, cred_cost 4/0, ui_protocol_001 6, uplink_room 4, node_map 6, signal_barcodes 4, memory_lane 4, halcyon_reveal 33, hearth 4, UI-TYPO-002 32 PASS). I hadn't run the CI screenshot fixtures before opening the PR; they're now part of the pre-PR check.
+
+## 2026-11-30 — ICE-SUB-EXP-001 (Codex)
+
+Recorded the designer’s three TRACE forms and three PULP playtest candidates, with boundary examples and the open TRACE reset interaction. See [TRACE and PULP subroutine variants](PANOPTICON_DESIGN_EXPERIMENTATION_BIBLE.md#ice-sub-exp-001--trace-and-pulp-subroutine-variants).
+
+## 2026-11-30 — ICE-SUB-EXP-001a (Codex)
+
+Recorded the designer’s subroutine timing clarification in Core Rules §7, updated the 37 + 4 example in the Design Experimentation Bible and closed the timing question in HANDOFF.

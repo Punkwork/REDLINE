@@ -217,13 +217,9 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — RE
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — CARD-TEMPLATE-001 fix: CI regression in shot_hearth (Claude Code).
 
-## 2026-11-30 — ICE-SUB-EXP-001 (Codex)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — ICE-SUB-EXP-001 (Codex).
 
-Recorded the designer’s three TRACE forms and three PULP playtest candidates, with boundary examples and the open TRACE reset interaction. See [TRACE and PULP subroutine variants](PANOPTICON_DESIGN_EXPERIMENTATION_BIBLE.md#ice-sub-exp-001--trace-and-pulp-subroutine-variants).
-
-## 2026-11-30 — ICE-SUB-EXP-001a (Codex)
-
-Recorded the designer’s subroutine timing clarification in Core Rules §7, updated the 37 + 4 example in the Design Experimentation Bible and closed the timing question in HANDOFF.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — ICE-SUB-EXP-001a (Codex).
 
 ## 2026-11-30 — ICE-SUB-EXP-001b (Codex)
 
@@ -420,3 +416,8 @@ Tests: all 40 `test_*.gd` suites match the pre-change run (the only non-zero exi
 ## 2026-12-02 — EXPOSED-001: EXPOSED replaces DEADLOCK calls home (Claude)
 
 Designer session on the stall problem: with only DEADLOCKs unbroken, "the player doesn't have anything to fear." We weighed calls home on a 1, 2, 3… ladder against a damaging effect on every DEADLOCK (stall cost over five responses for every HALCYON ICE; flat PULP is shielded almost every turn), then traced the cause to the design: extraction rewards staying while breaks only lower the threat. Designer's rule, named EXPOSED: while the only revealed, unbroken subroutines are DEADLOCKs, each CRED extracted also adds 1 TRACE. Calls home is retired. Recorded in Master Design, Core Rules (§5.1, §5.2, §7, §9.2, amendments), UI Design Bible and ICE Corp 1; build items and interpretations in HANDOFF. EXPOSED-001a (same session): EXPOSED is checked at the end of the turn, right after Extractors pay; Extractors pay on the BREACH turn too, then the encounter ends. The playtest report of no extraction on a BREACH turn is handed to Claude Code to reproduce (the engine already pays before the BREACH branch).
+
+## 2026-12-02 — DEADLOCK-PAIN-001: the DEADLOCK is the pain (Claude)
+
+Same session as EXPOSED-001. The designer judged EXPOSED, the PARTING SHOT and LETHAL to be three patches on one design gap (the lock and the danger on different keys) and chose one structural change instead: every DEADLOCK shares its key with its ICE's main threat, and BREACH ends the encounter at END TURN with nothing firing. PARTING SHOT (BREACH-001), LETHAL's doubling (FORM-001) and EXPOSED (EXPOSED-001, never built) are retired; EXPOSED-001a's end-of-turn order stays. Recorded in Master Design, Core Rules, ICE Rules Bible, UI Design Bible and ICE Corp 1. The designer redesigns the HALCYON ICE and puzzles; engine, UI and test work and the TASER question are in HANDOFF.
+

@@ -172,7 +172,7 @@ HALCYON's home-assistant AI, the voice in every house. A three-ICE boss encounte
 - **Threat per Corporation Response:** at most PULP 5, TRACE 5 and 1 SPAM once THE HEARTH's first two keys are revealed.
 - **The fight's question:** rush THE HEARTH's DEADLOCKs through THERMOSTAT's GUARD (PULP 3), or break GUARD first; and how much TRACE to let SMART SPEAKER and THE HEARTH's S1 through.
 - **CRED reserve:** baseline 80, rolled 64–96 *(HEARTH-001; was 35)*.
-- **Reward:** +100 CRED after the PARTING SHOT, the Signal barcode, choose 1 of 3 Ghostware (one HALCYON, two general) and the card reward (Core Rules §10.2).
+- **Reward:** +100 CRED when the encounter ends, the Signal barcode, choose 1 of 3 Ghostware (one HALCYON, two general) and the card reward (Core Rules §10.2).
 
 ---
 

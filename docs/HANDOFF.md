@@ -1031,10 +1031,27 @@ Designer decision 2026-12-02 (record: Master Design EXPOSED-001; rules: Core Rul
 |---|---|---|
 | Docs: Core Rules §5.1, §5.2, §7, §9.2 and amendment table; UI Design Bible; ICE Corp 1 §7 | Claude | **DONE** (this commit) |
 | Engine: remove calls home (`game.gd` DEADLOCK effect, `deadlock_key` / call counts, the `calls` value in the effect preview, LETHAL doubling of `calls`) | Claude Code | **TO BUILD** |
-| Engine: EXPOSED. True while the encounter's revealed, unbroken subroutines are all DEADLOCK keys (a key holding DEADLOCK counts) and there is at least one; suspended, GUARD and AMPLIFY keys block it; face-down keys are ignored. Each CRED extracted while it is true adds 1 TRACE through the normal TRACE path (reductions apply). Covers end-of-turn and instant extraction; false once BREACHED. **EXPOSED-001a:** checked once in `_end_turn_effects`, right after Extractors pay and before TRACERs; TRACE = all CRED extracted this turn | Claude Code | **TO BUILD** |
-| UI: EXPOSED event flyout (PARTING SHOT family); +N TRACE shown with each taxed extraction; DEADLOCK key text and the `visible_state_adapter` / sandbox strings without calls home; incoming-TRACE forecast includes the next extraction's EXPOSED TRACE | Claude Code | **TO BUILD** |
+| *(Superseded by DEADLOCK-PAIN-001: not to be built)* Engine: EXPOSED. True while the encounter's revealed, unbroken subroutines are all DEADLOCK keys (a key holding DEADLOCK counts) and there is at least one; suspended, GUARD and AMPLIFY keys block it; face-down keys are ignored. Each CRED extracted while it is true adds 1 TRACE through the normal TRACE path (reductions apply). Covers end-of-turn and instant extraction; false once BREACHED. **EXPOSED-001a:** checked once in `_end_turn_effects`, right after Extractors pay and before TRACERs; TRACE = all CRED extracted this turn | Claude Code | **TO BUILD** |
+| *(Superseded by DEADLOCK-PAIN-001: not to be built)* UI: EXPOSED event flyout (PARTING SHOT family); +N TRACE shown with each taxed extraction; DEADLOCK key text and the `visible_state_adapter` / sandbox strings without calls home; incoming-TRACE forecast includes the next extraction's EXPOSED TRACE | Claude Code | **TO BUILD** |
 | Tests: retire the calls-home checks (`test_spec_rules_20261129.gd`, `test_spec_suspend.gd` line 256 arithmetic); add EXPOSED checks (all six designer answers, the BREACH turn, an empty reserve) | Claude Code | **TO BUILD** |
 | Playtest guide and core-loop checklist: replace the calls-home lines at the next build | Claude Code | **AT NEXT BUILD** |
 | Interpretations (a)–(d) in Master Design EXPOSED-001: LETHAL, flyout repeats, phone-ring sound, VOID reveal wording | Designer | **WAITING** |
 | EXPOSED-001a / BREACH turn: the designer saw no extraction on a BREACH turn in playtest. The engine pays Extractors before the BREACH branch, so reproduce it first (presentation of the payout before the PARTING SHOT and reward screen? a specific Extractor or reserve?) and add a test that the BREACH turn extracts | Claude Code | **TO INVESTIGATE** |
+
+## DEADLOCK-PAIN-001 — the DEADLOCK is the pain; PARTING SHOT, LETHAL, EXPOSED retired (Claude, 2026-12-02)
+
+Designer decision 2026-12-02 (record: Master Design DEADLOCK-PAIN-001; rules: Core Rules §4, §5.2, §5.3a, §10.2, §3.1 lifecycle note, amendments; ICE Rules Bible design rule 0). Supersedes the EXPOSED-001 build items above; the calls-home removal still stands.
+
+| Item | Owner | Status |
+|---|---|---|
+| Docs: Core Rules, ICE Rules Bible, UI Design Bible, ICE Corp 1 | Claude | **DONE** (this commit) |
+| HALCYON ICE redesign: every DEADLOCK key carries its ICE's main threat; Puzzle 01 fixtures | Designer | **WAITING** (designer: "i will determine the ice subroutines and the puzzles") |
+| TASER: its only effect disables the PARTING SHOT; new effect or retire | Designer | **WAITING** |
+| Engine: remove the PARTING SHOT (`_begin_parting_shot` and its `response_finish` path); after BREACH, END TURN runs end-of-turn effects (Extractors first) and ends the encounter. Keep the BREACH-turn extraction (EXPOSED-001a) | Claude Code | **TO BUILD** |
+| Engine: remove FORM-001's LETHAL doubling (`effect_value`) and the `lethal` rules flag / `ICE_LETHAL` announcement; keep the faces as presentation if the designer confirms (Master Design interpretation a) | Claude Code | **TO BUILD** |
+| Engine: remove calls home (from EXPOSED-001 above) | Claude Code | **TO BUILD** |
+| UI: retire the PARTING SHOT and LETHAL flyouts/lens, the parting-shot preview in `visible_state_adapter` and the encounter rail, the calls-home key text; DEADLOCK keys show their threat | Claude Code | **TO BUILD** |
+| Tests: remove or rewrite parting-shot, LETHAL-doubling and calls-home checks (about 20 suites mention the PARTING SHOT); add: BREACH turn extracts and ends with nothing firing; a DEADLOCK key's threat fires each response until broken | Claude Code | **TO BUILD** |
+| Playtest guide and checklists at the next build | Claude Code | **AT NEXT BUILD** |
+| BREACH-turn extraction report (EXPOSED-001a item above) still to reproduce | Claude Code | **TO INVESTIGATE** |
 
