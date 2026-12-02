@@ -76,7 +76,7 @@ jobs:
           "$GODOT" --headless --path godot --script res://tests/test_spec_pivot.gd 2>&1 | tee -a /tmp/rules.log
           # CORTEX-001 (designer 2026-11-28): random discard + counter per unprevented point; TURN-001 timing.
           "$GODOT" --headless --path godot --script res://tests/test_spec_cortex.gd 2>&1 | tee -a /tmp/rules.log
-          # CARD-REVIEW-001: VOID ICEPICK reveal, TASER parting-shot suppression, STACK SMASH every ICE.
+          # CARD-REVIEW-001: VOID ICEPICK reveal, TASER (no PARTING SHOT left to disable, DEADLOCK-PAIN-001), STACK SMASH every ICE.
           "$GODOT" --headless --path godot --script res://tests/test_spec_card_review.gd 2>&1 | tee -a /tmp/rules.log
           # UI-TYPO-002 (M06): event typography and motion treatments, expectations from the approved table.
           "$GODOT" --headless --path godot --script res://tests/test_ui_typo_002.gd 2>&1 | tee -a /tmp/rules.log
@@ -114,8 +114,10 @@ jobs:
           "$GODOT" --headless --path godot --script res://tests/test_pt14_feedback.gd 2>&1 | tee -a /tmp/rules.log
           # SKELETON-KEY-001: SKELETON KEY, the general Icepick (card, starters, rules, CRT key).
           "$GODOT" --headless --path godot --script res://tests/test_spec_skeleton_key.gd 2>&1 | tee -a /tmp/rules.log
-          # 2026-11-29 rules: DEADLOCK calls home, RECHARGE, BOOST-002, Icepick type, CORTEX readout.
+          # 2026-11-29 rules: DEADLOCK calls home (retired: no TRACE), RECHARGE, BOOST-002, Icepick type, CORTEX readout.
           "$GODOT" --headless --path godot --script res://tests/test_spec_rules_20261129.gd 2>&1 | tee -a /tmp/rules.log
+          # DEADLOCK-PAIN-001: the BREACH turn extracts, then nothing fires and the encounter ends; DEADLOCK + threat keys.
+          "$GODOT" --headless --path godot --script res://tests/test_spec_deadlock_pain.gd 2>&1 | tee -a /tmp/rules.log
           # HEARTH-001: THE HEARTH, HALCYON's Central Node (GUARD, BREACH heal, victory CRED, payload).
           "$GODOT" --headless --path godot --script res://tests/test_spec_hearth.gd 2>&1 | tee -a /tmp/rules.log
           # ICE-PUZZLE-001 / EXP-X014: Puzzle 01 fixtures (AMPLIFY-001, GUARD, strength-dependent PULP, map placement).
@@ -184,7 +186,7 @@ jobs:
             --rendering-driver opengl3 --path godot res://tests/visual/ui_typo_event_fixture.tscn \
             2>&1 | tee /tmp/ui_typo_fixture.log
           if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed|FIXTURE FAIL' /tmp/ui_typo_fixture.log; then exit 1; fi
-          grep -q 'UI-TYPO-002 event fixture: 32 screenshots · PASS' /tmp/ui_typo_fixture.log
+          grep -q 'UI-TYPO-002 event fixture: 28 screenshots · PASS' /tmp/ui_typo_fixture.log   # DEADLOCK-PAIN-001: PARTING SHOT's 4 retired
       - name: Verify screenshot states and large-hand interaction
         shell: bash
         env:

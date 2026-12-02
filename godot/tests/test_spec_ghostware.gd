@@ -8,8 +8,8 @@ extends SceneTree
 ##   Node gets −2 STR." (layer 1's leftmost) · CHAOS ENGINE "Whenever you play your 4th card in a turn, draw 1."
 ##   (PROGRAM installs count) · BLACK MIRROR "+1 BW every turn. Start each corporation at 10 TRACE." (bought
 ##   mid-run: waits for the next corporation) · BURNOUT CHIP "Your Icepicks have +2 STR. Whenever you take PULP
-##   damage, take 2 more." (+2 per PULP source after every other calculation; SHIELD blocks it; LETHAL doesn't
-##   double it). Base values: BW-001 3 BW a turn, DRAW 6, RAM 4, 30 VITAE.
+##   damage, take 2 more." (+2 per PULP source after every other calculation; SHIELD blocks it; a LETHAL ICE's PULP is
+##   as printed, DEADLOCK-PAIN-001). Base values: BW-001 3 BW a turn, DRAW 6, RAM 4, 30 VITAE.
 
 var passed := 0
 var failed := 0
@@ -188,7 +188,7 @@ func burnout() -> void:
 	ice["lethal"] = true
 	g.acting_ice = ice
 	g._apply_effect(g.effect_value(ice, {"k": "PULP", "v": 4}))
-	check(g.vitae == 15, "BURNOUT CHIP: LETHAL PULP 4 deals 8 + 2 = 10, the 2 not doubled (%d)" % (25 - g.vitae))
+	check(g.vitae == 19, "BURNOUT CHIP: a LETHAL ICE's PULP 4 deals 4 + 2 = 6 (DEADLOCK-PAIN-001: no doubling) (%d)" % (25 - g.vitae))
 	var two := game_with(["CAPTCHA"], ["BURNOUT_CHIP"])
 	two.vitae = 30; two.shield = 0
 	two._apply_effect({"k": "PULP", "v": 1}); two._apply_effect({"k": "PULP", "v": 1})

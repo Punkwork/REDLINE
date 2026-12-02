@@ -178,7 +178,7 @@ static func key_model(game: Game, ctrl: EncounterController, i: int, s: int, ord
 	elif deferred == 2:
 		rules.append({"kind": "SUSPEND", "text": "DEFERRED: resolves %d times, separately, in the next Corporation Response unless you break it first (a BREACH also cancels it). It can't be suspended again." % times})
 	elif suspended:
-		rules.append({"kind": "SUSPEND", "text": "SUSPENDED: it won't resolve in the next Corporation Response (or the PARTING SHOT), and is active again after it. It isn't broken and doesn't count toward BREACH."})
+		rules.append({"kind": "SUSPEND", "text": "SUSPENDED: it won't resolve in the next Corporation Response, and is active again after it. It isn't broken and doesn't count toward BREACH."})
 	m.rules = rules
 	m["suspended"] = suspended
 	m["deferred"] = deferred
@@ -200,13 +200,10 @@ static func response_model(game: Game, ctrl: EncounterController) -> Array:
 		for st in game.response_queue:
 			if ctrl.is_firing(st.ref, st.sub) and not steps.is_empty() and is_same(steps[-1].ref, st.ref) and steps[-1].sub == st.sub: continue
 			steps.append({"ref": st.ref, "sub": st.sub, "done": false})
-	else:
-		var breached: bool = game.enc.get("breached", false)
+	elif not game.enc.get("breached", false):   # DEADLOCK-PAIN-001: after a BREACH nothing fires, so the rail is empty
 		for st in game.response_preview():
 			if st.skipped or game._inert(st.effects): continue   # HEARTH-001: GUARD never fires in a response
 			if recharges_next(game, int(st.ice)): continue   # RECHARGE-002: it recharges: none of its keys fire
-			# After a BREACH the rail previews the parting shot: no DEADLOCKs, no hidden steps (BREACH-001).
-			if breached and (st.hidden or game._has_deadlock(st.effects)): continue
 			steps.append({"ref": game.enc.ice[st.ice], "sub": st.sub, "done": false})
 	var biggest := biggest_hit(game)
 	for st in steps:
@@ -225,7 +222,7 @@ static func response_model(game: Game, ctrl: EncounterController) -> Array:
 ## RECHARGE-002 (designer 2026-12-01): on the Rustler's turn, an ICE that will recharge on the next Corporation
 ## Response already shows RECHARGING, so the Rustler can plan the turn. Same schedule as Game._begin_response
 ## (its Nth, 2Nth… response). False during the response (the rules' own flag shows it then), after a BREACH
-## (the PARTING SHOT isn't a response) and with BLACKOUT played (the response is skipped). A hidden PURGE can
+## (no Corporation Response follows it, DEADLOCK-PAIN-001) and with BLACKOUT played (the response is skipped). A hidden PURGE can
 ## still delay it: the PURGE limit is never shown, so the screen doesn't account for it.
 static func recharges_next(game: Game, i: int) -> bool:
 	if game.enc.is_empty() or i < 0 or i >= game.enc.ice.size() or game.phase == "RESPONSE": return false
@@ -236,10 +233,10 @@ static func recharges_next(game: Game, i: int) -> bool:
 	return per > 0 and (int(ice.get("corp_turns", 0)) + 1) % per == 0
 
 ## PULP the next Corporation Response will deal from subroutines the Rustler can see (hidden steps
-## are not counted, so the readout discloses nothing). Before SHIELD.
+## are not counted, so the readout discloses nothing). Before SHIELD. 0 after a BREACH (nothing fires, DEADLOCK-PAIN-001).
 static func incoming_pulp(game: Game) -> int:
 	var total := 0
-	if game.enc.is_empty(): return 0
+	if game.enc.is_empty() or game.enc.get("breached", false): return 0
 	for step in game.response_preview():
 		if step.skipped or step.hidden or recharges_next(game, int(step.ice)): continue   # RECHARGE-002
 		for source in step.effects:
@@ -249,6 +246,7 @@ static func incoming_pulp(game: Game) -> int:
 
 static func biggest_hit(game: Game) -> int:
 	var biggest := 0
+	if game.enc.get("breached", false): return 0   # DEADLOCK-PAIN-001: nothing fires after a BREACH
 	for step in game.response_preview():
 		if step.skipped or step.hidden or recharges_next(game, int(step.ice)): continue   # RECHARGE-002
 		for source in step.effects:
@@ -318,7 +316,7 @@ static func effect_rule(e: Dictionary) -> String:
 			if e.get("trace_mode", "") == "SPOOF":
 				t = "Pay 3 CRED per point of TRACE after reductions to cancel the entire attempt. Otherwise, " + t.to_lower()
 
-		"DEADLOCK": t = "Blocks BREACH until broken. Calls home: each Corporation Response it fires in adds TRACE: none the first time, then 1, 2, 3…" + ((" Next: +%d TRACE." % int(e.calls) if int(e.calls) > 0 else " Next: no TRACE yet.") if e.has("calls") else "")   # DEADLOCK-CALLS-HOME-001
+		"DEADLOCK": t = "Blocks BREACH until broken. Break every DEADLOCK to BREACH; breaking this key also stops the rest of it."   # DEADLOCK-PAIN-001
 		"DISCARD": t = "Discard %d card%s at the start of your next turn." % [v, "" if v == 1 else "s"]
 		"INSERT": t = "Put %d %s into your %s." % [v, e.get("card", ""), String(e.get("to", "draw pile")).replace("_", " ")]
 		"BW_DRAIN": t = "You have %d less BW next turn." % v
@@ -424,20 +422,18 @@ static func place_line(game: Game) -> String:
 	var lay := " · LAYER %d / %d" % [game.layer + 1, layers.size()] if layers.size() > 0 else ""
 	return "%s · %s · NODE %s %s%s" % [game.corporation, tier, String(n.get("id", "?")), String(n.get("name", "")), lay]
 
-## PT11-UI / R03: what the next response deals, or after a BREACH what the parting shot deals at
-## END TURN (DEADLOCKs never fire in the parting shot). Visible steps only. PULP includes RETALIATE.
+## PT11-UI / R03: what the next response deals. Visible steps only. PULP includes RETALIATE. After a BREACH nothing
+## fires (DEADLOCK-PAIN-001, Core Rules §4 BREACH): everything is 0 and "breached" is true.
 static func incoming(game: Game) -> Dictionary:
-	var out := {"pulp": 0, "trace": 0, "cortex": 0, "parting": bool(game.enc.get("breached", false))}
-	if game.enc.is_empty(): return out
+	var out := {"pulp": 0, "trace": 0, "cortex": 0, "breached": bool(game.enc.get("breached", false))}
+	if game.enc.is_empty() or out.breached: return out
 	for step in game.response_preview():
 		if step.skipped or step.hidden or recharges_next(game, int(step.ice)): continue   # RECHARGE-002
-		if out.parting and game._has_deadlock(step.effects): continue
 		for source in step.effects:
 			var e := game.effect_value(game.enc.ice[step.ice], source)
 			if e.k == "PULP": out.pulp += game.pulp_taken(int(e.get("v", 0)))   # GHOST-BUILD-001: BURNOUT CHIP +2 per source
 			elif e.k == "RETALIATE": out.pulp += game.pulp_taken(int(e.get("dmg", 0)))
 			elif e.k == "TRACE": out.trace += int(e.get("v", 0))
-			elif e.k == "DEADLOCK": out.trace += int(e.get("calls", 0))   # DEADLOCK-CALLS-HOME-001
 			elif e.k == "CORTEX": out.cortex += int(e.get("v", 0))   # CORTEX-UI-001
 			if e.k == "TRACE":   # CORTEX-UI-001: a rider's CORTEX counts too (it lands if any of the TRACE does)
 				for rider in e.get("then", []):

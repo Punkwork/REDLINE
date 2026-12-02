@@ -1,8 +1,9 @@
 extends SceneTree
-## UI-TYPO-002 (M06): headless checks for the eight designer-approved event treatments (2026-11-27).
+## UI-TYPO-002 (M06): headless checks for the designer-approved event treatments (2026-11-27).
 ## Expected values come from the designer's approved table (UI Design Bible §2b), not from the
-## implementation: wording, target durations, 85% PARTING SHOT scale, LETHAL with no global
-## announcement. Drives the production EventFlyout, LethalLens and IceEncounterSandbox with the real
+## implementation: wording, target durations, LETHAL with no global announcement. DEADLOCK-PAIN-001
+## (designer 2026-12-02) retired the PARTING SHOT and its flyout (Corner Slingshot): it is no longer a token, and its
+## event no longer exists. Drives the production EventFlyout, LethalLens and IceEncounterSandbox with the real
 ## Game; events the rules take many turns to reach are emitted directly. Drawing never changes Game.
 
 var passed := 0
@@ -15,13 +16,11 @@ const APPROVED := {
 	"breached": {"text": "DEADLOCK BREACHED", "s": 1.5, "treatment": "kinetic_breakthrough"},
 	"lockdown": {"text": "LOCKDOWN", "s": 1.7, "treatment": "surveillance_convergence"},
 	"mask_off": {"text": "MASK OFF", "s": 1.7, "treatment": "masked_revelation"},
-	"parting_shot": {"text": "PARTING SHOT", "s": 1.15, "treatment": "corner_slingshot"},
 	"full_extraction": {"text": "RESERVE EXTRACTED", "s": 1.7, "treatment": "atomic_ascension"},
 	# TRACE-002 (designer 2026-11-29: notify the player when a TRACER goes into the draw pile; wording and treatment are
 	# interpretations to confirm). LOCKDOWN and MASK OFF stay as approved components but are no longer triggered.
 	"tracer_inserted": {"text": "TRACER INSERTED", "s": 1.3, "treatment": "institutional_transmission"},
 }
-const ORIGINAL_FLYOUT_PX := 76   # the original proposed flyout scale PARTING SHOT is 85% of
 const DARK := Color(0.04, 0.03, 0.03)
 
 func check(ok: bool, what: String) -> void:
@@ -69,6 +68,7 @@ func run() -> void:
 func test_tokens() -> void:
 	check(VasTokens.FLYOUT.size() == APPROVED.size(), "%d flyouts (LETHAL is not a flyout)" % APPROVED.size())
 	check(not VasTokens.FLYOUT.has("ice_lethal"), "no global LETHAL flyout")
+	check(not VasTokens.FLYOUT.has("parting_shot"), "DEADLOCK-PAIN-001: no PARTING SHOT flyout")
 	for k in APPROVED:
 		var a: Dictionary = APPROVED[k]
 		check(VasTokens.FLYOUT.has(k), "%s has tokens" % k)
@@ -81,7 +81,6 @@ func test_tokens() -> void:
 		var tm: Dictionary = s.timing
 		check(float(tm.enter) > 0.0 and float(tm.reveal) > 0.0 and float(tm.hold) > 0.0 and float(tm.exit) > 0.0, "%s has all four phases" % k)
 		check(s.font is Font and int(s.px) > 0 and s.has("ease_in") and s.has("ease_out"), "%s type and easing are tokens" % k)
-	check(int(VasTokens.FLYOUT.parting_shot.px) == roundi(ORIGINAL_FLYOUT_PX * 0.85), "PARTING SHOT at 85%% of the original scale")
 	check(VasTokens.FLYOUT.corp_countermeasure.lines == ["CORP", "COUNTERMEASURE"], "B2: CORP above COUNTERMEASURE")
 	check(VasTokens.FLYOUT.breached.lines == ["DEADLOCK", "BREACHED"], "DEADLOCK and BREACHED as separate lines")
 	check(String(VasTokens.LETHAL_LENS.text) == "LETHAL", "LETHAL lens wording")
@@ -198,10 +197,10 @@ func test_sequencing() -> void:
 	f.announce("lockdown")
 	f.announce("mask_off")
 	f.announce("lockdown")            # duplicate of the playing one: dropped
-	f.announce("parting_shot")
+	f.announce("tracer_inserted")
 	f.announce("full_extraction")
 	f.announce("breached")            # queue full (QUEUE_MAX): dropped
-	check(f.queued() == ["mask_off", "parting_shot", "full_extraction"], "arrivals queue in order, capped at %d" % EventFlyout.QUEUE_MAX)
+	check(f.queued() == ["mask_off", "tracer_inserted", "full_extraction"], "arrivals queue in order, capped at %d" % EventFlyout.QUEUE_MAX)
 	var clock := 0.0
 	var ends := {}
 	var last := f.kind
@@ -209,7 +208,7 @@ func test_sequencing() -> void:
 		f.advance(1.0 / 120.0); clock += 1.0 / 120.0
 		if f.kind != last or not f.playing:
 			ends[last] = clock; last = f.kind
-	check(started == ["lockdown", "mask_off", "parting_shot", "full_extraction"], "each run starts once, in order (%s)" % [started])
+	check(started == ["lockdown", "mask_off", "tracer_inserted", "full_extraction"], "each run starts once, in order (%s)" % [started])
 	check(done == started, "each run finishes once, in order")
 	var expect := 0.0
 	var n := 0
@@ -260,16 +259,16 @@ func test_triggering() -> void:
 	check(sb.flyout.kind == "rustler_turn", "RUSTLER TURN opens the encounter")
 	check(sb.flyout.mask_art == CorporationLook.room(g.corporation, "HOSTILE"), "MASK OFF gets this corporation's artwork")
 	sb.flyout.advance(10.0)
-	# DEADLOCK BREACHED, PARTING SHOT (only when something fires), RESERVE EXTRACTED.
-	var cases := [["EV-07", {}, "breached"], ["PARTING_SHOT", {"fired": 2}, "parting_shot"]]
+	# DEADLOCK BREACHED, RESERVE EXTRACTED. (DEADLOCK-PAIN-001: the PARTING SHOT and its flyout are retired.)
+	var cases := [["EV-07", {}, "breached"]]
 	for c in cases:
 		var before := snapshot(g)
 		g._event(String(c[0]), c[1]); sb.refresh()
 		check(sb.flyout.kind == String(c[2]) and sb.flyout.playing, "%s announces %s" % [c[0], c[2]])
 		check(snapshot(g) == before, "%s presentation leaves the rules state unchanged" % c[0])
 		sb.flyout.advance(10.0)
-	g._event("PARTING_SHOT", {"fired": 0}); sb.refresh()
-	check(not sb.flyout.playing, "an empty parting shot is not announced")
+	g._event("PARTING_SHOT", {"fired": 2}); sb.refresh()
+	check(not sb.flyout.playing, "DEADLOCK-PAIN-001: a stray PARTING_SHOT event announces nothing")
 	if int(g.enc.get("reserve", 0)) > 0:
 		var cred0 := g.cred
 		g.extract(int(g.enc.reserve)); sb.refresh()

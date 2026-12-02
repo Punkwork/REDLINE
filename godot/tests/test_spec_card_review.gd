@@ -2,8 +2,10 @@ extends SceneTree
 ## CARD-REVIEW-001 spec test (designer 2026-11-28; built 2026-11-28). Approved texts and boundaries:
 ##   VOID ICEPICK: "Whenever you break a subroutine, reveal one remaining concealed subroutine on that ICE."
 ##     The next concealed subroutine in resolution order on the same ICE; nothing if none remain.
-##   TASER: "If TASER breaks at least one subroutine on an ICE, disable that ICE's PARTING SHOT." This
-##     encounter only; ordinary Corporation Responses unaffected; other ICE unaffected; no stacking.
+##   TASER: "If TASER breaks at least one subroutine on an ICE, disable that ICE's PARTING SHOT." DEADLOCK-PAIN-001
+##     (designer 2026-12-02) retired the PARTING SHOT, so this has nothing left to disable: TASER still breaks, nothing
+##     fires after a BREACH on any ICE, and ordinary Corporation Responses are unaffected. Its new effect (or retirement)
+##     is the designer's call; the card data is unchanged.
 ##   STACK SMASH: "Each ICE −1 STR per EXPLOIT played this turn, including itself." No target.
 ## Expectations are literals from these texts.
 
@@ -62,33 +64,34 @@ func void_icepick() -> void:
 	check(not tice.seen[1], "another VOID Icepick (TASER) doesn't reveal")
 
 func taser() -> void:
-	# Two VOIDs; TASER breaks one subroutine on the first; both have unbroken PULP when BREACHED.
+	# Two VOIDs; TASER breaks one subroutine on the first; S1 (PULP 4) and S2 (TRACE 2) stay unbroken on ICE 2.
 	var g := game_with(["DOORBELL_CAM", "DOORBELL_CAM"])
 	for ice in g.enc.ice:
 		for s in ice.seen.size(): ice.seen[s] = true
 	var tz := install(g, "TASER")
 	check(g.break_sub(0, 0, int(tz.uid)), "TASER breaks a subroutine on ICE 1")
-	g._do_break(0, 1)   # another break on that ICE: still the same single suppression
-	check(g.enc.ice[0].get("no_parting_shot", false) == true, "the suppression is a flag, not a count (no stacking)")
-	# BREACH: break the DEADLOCKs directly; PULP 4 (S1) stays unbroken on both.
+	# BREACH: break the DEADLOCKs directly.
 	for i in 2:
 		while not g.enc.ice[i].broken[3]: g._do_break(i, 3)
 	check(g.enc.breached, "BREACH")
+	var v := g.vitae
+	var tr := g.trace
+	g.shield = 0
 	g.animate = true
 	g.end_turn()
-	var firing := g.response_queue.map(func(st): return g.enc.ice.find(st.ref))
-	check(not firing.has(0), "ICE 1 (broken by TASER) fires no PARTING SHOT")
-	check(firing.has(1), "ICE 2 still fires its PARTING SHOT")
-	# Ordinary Corporation Responses are unaffected: the flag changes nothing in a normal response.
+	check(g.phase != "RESPONSE" and g.response_queue.is_empty(), "DEADLOCK-PAIN-001: nothing fires after the BREACH, on either ICE (phase %s)" % g.phase)
+	check(g.vitae == v and g.trace == tr, "DEADLOCK-PAIN-001: ICE 2's unbroken PULP 4 and TRACE don't fire (VITAE %d → %d, TRACE %d → %d)" % [v, g.vitae, tr, g.trace])
+	# Ordinary Corporation Responses are unaffected by TASER's breaks: that ICE's other subroutines still fire.
 	var r := game_with(["DOORBELL_CAM"])
 	for k in r.enc.ice[0].seen.size(): r.enc.ice[0].seen[k] = true
-	var before := r.response_preview().size()
-	r.enc.ice[0]["no_parting_shot"] = true
+	var rt := install(r, "TASER")
+	check(r.break_sub(0, 0, int(rt.uid)), "TASER breaks S1")
 	r.animate = true
-	r.end_turn()
-	check(r.phase == "RESPONSE" and r.response_queue.size() > 0 and r.response_preview().size() == before, "a normal Corporation Response still fires that ICE's subroutines")
-	# Encounter only: a new encounter starts without it.
-	check(not r._new_ice("DOORBELL_CAM").has("no_parting_shot"), "a new ICE (next encounter) has its PARTING SHOT")
+	r.end_turn()   # response 1: a VOID fires S1 only (§5.6), which TASER broke
+	while not r.response_queue.is_empty(): r.response_step()
+	r.response_finish()
+	r.end_turn()   # response 2: S1 and S2
+	check(r.phase == "RESPONSE" and r.response_queue.size() > 0, "a normal Corporation Response still fires that ICE's other subroutines")
 
 func stack_smash() -> void:
 	var g := game_with(["COOKIE_WALL", "AUTO_RENEW"])

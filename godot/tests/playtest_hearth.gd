@@ -4,7 +4,8 @@ extends SceneTree
 ##   1 RUSH   PROBE-reveal THE HEARTH and break both DEADLOCKs as soon as they can be, straight through live GUARD.
 ##   2 SAFE   break THERMOSTAT's GUARD (S2) first, then reveal and break the DEADLOCKs.
 ##   3 TRACE  JAMMER and break the TRACE keys first (SMART SPEAKER S2, THE HEARTH S1 once seen), then GUARD, then the locks.
-## Each run records BW spent, VITAE before / after the BREACH heal and after the PARTING SHOT, TRACE, extracted CRED and
+## Each run records BW spent, VITAE before / after the BREACH heal and when the encounter ends (DEADLOCK-PAIN-001: nothing
+## fires after the BREACH), TRACE, extracted CRED and
 ## the victory payout. Run: Godot --headless --path godot --script res://tests/playtest_hearth.gd
 
 const Fixture := preload("res://tests/hearth_fixture.gd")
@@ -66,7 +67,7 @@ func play(seed: int, policy: String) -> Dictionary:
 	var start := {"vitae": g.vitae, "trace": g.trace, "cred": g.cred}
 	Fixture.enter(g)
 	var out := {"seed": seed, "turns": 0, "bw": 0, "guard_hits": 0, "guard_vitae": 0, "vitae_pre_heal": -1, "vitae_post_heal": -1,
-		"vitae_after_parting": -1, "trace_at_breach": -1, "extracted": 0, "victory": 0, "result": "", "reserve": int(g.enc.reserve)}
+		"vitae_at_end": -1, "trace_at_breach": -1, "extracted": 0, "victory": 0, "result": "", "reserve": int(g.enc.reserve)}
 	var guard := 0
 	while guard < 30 and g.phase == "PLAYER":
 		guard += 1
@@ -109,7 +110,7 @@ func play(seed: int, policy: String) -> Dictionary:
 		if g.phase == "PLAYER": g.end_turn()
 		if g.phase == "CHOICE": _resolve_choice(g)
 		if g.phase in ["PAYLOAD", "REWARD", "SLICE_DONE"]:
-			out.vitae_after_parting = g.vitae
+			out.vitae_at_end = g.vitae
 	out.result = g.phase
 	out.extracted = int(out.reserve) - int(g.enc.get("reserve", out.reserve)) if not g.enc.is_empty() else -1
 	var victory := g.events.filter(func(e): return e.t == "VICTORY_CRED")
@@ -124,6 +125,6 @@ func report(policy: String, rows: Array) -> void:
 	var won := 0
 	for r in rows:
 		if r.result in ["PAYLOAD", "REWARD", "SLICE_DONE"]: won += 1
-		print("  seed %d: %s in %d turns; BW %d; GUARD hits %d (VITAE −%d); VITAE before heal %d → after heal %d → after PARTING SHOT %d; TRACE at BREACH %d (run +%d); extracted %d of %d; victory +%d; CRED +%d; payload %s" %
-			[r.seed, r.result, r.turns, r.bw, r.guard_hits, r.guard_vitae, r.vitae_pre_heal, r.vitae_post_heal, r.vitae_after_parting, r.trace_at_breach, r.trace, r.extracted, r.reserve, r.victory, r.cred, r.payload])
+		print("  seed %d: %s in %d turns; BW %d; GUARD hits %d (VITAE −%d); VITAE before heal %d → after heal %d → at the end %d; TRACE at BREACH %d (run +%d); extracted %d of %d; victory +%d; CRED +%d; payload %s" %
+			[r.seed, r.result, r.turns, r.bw, r.guard_hits, r.guard_vitae, r.vitae_pre_heal, r.vitae_post_heal, r.vitae_at_end, r.trace_at_breach, r.trace, r.extracted, r.reserve, r.victory, r.cred, r.payload])
 	print("  %s: %d / %d cleared" % [policy, won, rows.size()])

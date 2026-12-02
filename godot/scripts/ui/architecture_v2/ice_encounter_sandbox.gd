@@ -80,7 +80,7 @@ const KEY_LEGEND := [
 	["DISCARD", "DISCARD: discard cards from your hand."],
 	["CORTEX", "CORTEX: each point discards a random card now and adds a counter; each counter is −1 DRAW."],   # CORTEX-001
 	["BW_DRAIN", "BW DRAIN: less BANDWIDTH next turn."],
-	["DEADLOCK", "DEADLOCK: break every DEADLOCK to BREACH. Unbroken, it calls home: +0, then +1, +2, +3… TRACE each response."],   # DEADLOCK-CALLS-HOME-001
+	["DEADLOCK", "DEADLOCK: break every DEADLOCK to BREACH. The rest of its key fires each response until it breaks."],   # DEADLOCK-PAIN-001
 	["INSERT", "INSERT: Bloatware goes into your deck."],
 	["BOOTING", "BOOTING: locked now, opens on a later turn."],
 	["PASSIVE", "PASSIVE: the ICE's standing ability."],
@@ -161,8 +161,8 @@ var _pop_flashes: Array = []
 ## its Cold Recognition lens shows on the affected ICE from the ICE model.
 ## TRACE-002 (designer 2026-11-29): EV-14 is TRACE maxing out (a TRACER goes into the draw pile): TRACER INSERTED
 ## and the card flying to DECK. EV-15 is Black ICE joining (a red wash). The strike flyouts are no longer triggered.
-const EVENT_FLYOUT := {"EV-14": "tracer_inserted", "EV-07": "breached",
-	"PARTING_SHOT": "parting_shot", "EV-09": "full_extraction"}
+## DEADLOCK-PAIN-001 (designer 2026-12-02): the PARTING SHOT flyout is retired with the PARTING SHOT.
+const EVENT_FLYOUT := {"EV-14": "tracer_inserted", "EV-07": "breached", "EV-09": "full_extraction"}
 const FLASH_EVENTS := {"EV-14": 0.30, "EV-15": 0.38}
 var ghost_reel: HudWidgets.GhostReel
 var cap_rack: HudWidgets.SlotRack
@@ -737,7 +737,7 @@ func refresh() -> void:
 		memory_forecast.set_forecast(mem, loss)
 		memory_forecast.title = "MEMORY: −%d SHIELD AT END TURN" % loss
 		memory_forecast.lines = ["%d MEMORY in your hand (CACHED ones too) × 2 SHIELD, but never more than your SHIELD (%d)." % [mem, game.shield],
-			"It comes off before the Corporation Response or PARTING SHOT, so incoming PULP then hits what's left. It deals no VITAE damage itself.",
+			"It comes off before the Corporation Response, so incoming PULP then hits what's left. It deals no VITAE damage itself.",
 			"Discard it (DEFRAG) or burn it (UNINSTALLER) to keep your SHIELD."]
 	var inc := VisibleStateAdapter.incoming(game)
 	# CORTEX-UI-001: counters now (each −1 DRAW) and the next response's CORTEX.
@@ -753,11 +753,12 @@ func refresh() -> void:
 		cortex_incoming.lines = ["The next Corporation Response can deal up to %d CORTEX (subroutines you can see, unbroken)." % int(inc.cortex),
 			"Each point: a random discard from your hand and a CORTEX counter (−1 DRAW each). Break those subroutines to stop it."]
 	var incoming: int = inc.pulp
-	if inc.parting:
-		meters.PULP.set_value(incoming, maxi(1, game.vitae), 10, str(incoming), "PARTING SHOT: PULP %d · TRACE %d" % [inc.pulp, inc.trace])
-		meters.PULP.lines = ["After a BREACH, the unbroken subroutines you can see fire once when you press END TURN. DEADLOCKs don't."]
+	if inc.breached:
+		# DEADLOCK-PAIN-001 (Core Rules §4 BREACH): after a BREACH nothing fires; END TURN pays the Extractors and ends it.
+		meters.PULP.set_value(0, maxi(1, game.vitae), 10, "0", "PULP INCOMING 0 · BREACHED")
+		meters.PULP.lines = ["BREACHED: nothing fires. END TURN: your Extractors pay, then the encounter ends."]
 		end_key.title = "END TURN"
-		end_key.lines = ["Parting shot: PULP %d, TRACE %d." % [inc.pulp, inc.trace]] if inc.pulp + inc.trace > 0 else ["Parting shot: nothing (everything showing is broken)."]
+		end_key.lines = ["BREACHED: your Extractors pay, then the encounter ends. Nothing fires."]
 	else:
 		meters.PULP.set_value(incoming, maxi(1, game.vitae), 10, str(incoming), "PULP INCOMING %d" % incoming)
 		meters.PULP.lines = []
@@ -798,13 +799,12 @@ func _handle_events() -> void:
 	game.events.clear()
 	for e in last_events:
 		var t := String(e.get("t", ""))
-		if t == "PARTING_SHOT" and int(e.get("fired", 0)) == 0: continue
 		if EVENT_FLYOUT.has(t): flyout.announce(EVENT_FLYOUT[t])
 		if FLASH_EVENTS.has(t) and not reduced_motion: _flash(FLASH_EVENTS[t])
 		if t in ["EV-14", "EV-15"]: music.play_strike()
 		if t == "EV-14": _tracer_arrives()
 		if t == "PUNCH_CARD": _punch_arrives(String(e.get("corp", game.corporation)))
-		# HEARTH-001: the GUARD hit rises from the GUARD key in PULP red (distinct from the PARTING SHOT forecast, which
+		# HEARTH-001: the GUARD hit rises from the GUARD key in PULP red (distinct from the PULP INCOMING forecast, which
 		# never includes it), with a short red wash; the BREACH heal rises from the VITAE meter in VITAE green.
 		if t == "GUARD_HIT":
 			var ref: Dictionary = {}

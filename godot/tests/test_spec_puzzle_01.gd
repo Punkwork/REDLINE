@@ -9,7 +9,9 @@ extends SceneTree
 ##       main · S2 DEADLOCK) + FORTRESS STR 6 (S1 PULP = current STR · S2 DEADLOCK). Main 8, 6 once AMPLIFY breaks.
 ##   AMPLIFY: bonus applied once while unbroken, removed at once on break, never accumulates per response, never fires.
 ##   GUARD: breaking the protected AMPLIFY key while GUARD is live = one immediate PULP 3 (SHIELD first); GUARD broken
-##       first = none; never in a response or PARTING SHOT; a fatal hit ends the run with no completion.
+##       first = none; never in a response or after the BREACH; a fatal hit ends the run with no completion.
+##   DEADLOCK-PAIN-001 (designer 2026-12-02): the PARTING SHOT is retired; after the BREACH, END TURN fires nothing and the
+##       encounter ends. The fixtures themselves are unchanged (the designer is redesigning the puzzles).
 ##   Designer fixture answers: reserve 15; supports show both keys (2 of 2 slots); recharge FORTRESS 3, 01B AMPLIFY 2,
 ##       01C GUARD 3 / AMPLIFY 2; RECHARGE doesn't suspend AMPLIFY; reduction below 0 while amplified isn't banked;
 ##       on a generated map, the first three ordinary Tier 1 ICE Nodes entered (rows 2–8) are 01A, 01B, 01C;
@@ -30,7 +32,7 @@ func _initialize() -> void:
 	puzzle_a()
 	puzzle_b()
 	puzzle_c()
-	breach_and_parting_shot()
+	breach_ends_encounter()
 	fatal_outcomes()
 	sequential_carryover()
 	map_placement()
@@ -191,8 +193,8 @@ func puzzle_c() -> void:
 		check(evs(r, "GUARD_HIT").is_empty() and r.ice_str(idx(r, "PZ01C_FORTRESS")) == 8, "01C: response %d: no GUARD, main still 8" % (k + 1))
 		if r.phase != "PLAYER": break
 
-func breach_and_parting_shot() -> void:
-	# 01B: break both DEADLOCKs with AMPLIFY live, then the PARTING SHOT: PULP = current STR 9; AMPLIFY never fires.
+func breach_ends_encounter() -> void:
+	# 01B: break both DEADLOCKs with AMPLIFY and the main's PULP = STR (9) live, then END TURN: nothing fires.
 	var g := fight(1)
 	g._do_break(0, 1)
 	g._do_break(1, 1)
@@ -200,20 +202,12 @@ func breach_and_parting_shot() -> void:
 	g.vitae = 30; g.shield = 0
 	g.events.clear()
 	g.end_turn()
-	check(30 - g.vitae == 9, "01B: PARTING SHOT deals the main's current STR (9), AMPLIFY adds no hit of its own (took %d)" % (30 - g.vitae))
+	check(30 - g.vitae == 0, "01B: nothing fires after the BREACH, not the main's PULP 9 nor AMPLIFY (took %d)" % (30 - g.vitae))
 	# ICE-PUZZLE-001b (designer 2026-12-01): a cleared puzzle Node ends like any ICE Node, with the card reward.
 	check(evs(g, "PUZZLE_DONE").size() == 1 and g.phase == "REWARD" and g.reward_options.size() == 3, "01B: completion recorded; the card reward screen (3 cards) follows (phase %s)" % g.phase)
 	g.choose_reward("")
 	check(g.phase == "SLICE_DONE", "01B alone: after the reward, the controlled run ends (phase %s)" % g.phase)
-	# 01B with AMPLIFY broken first: PARTING SHOT 7.
-	var h := fight(1)
-	h._do_break(0, 0)
-	h._do_break(0, 1)
-	h._do_break(1, 1)
-	h.vitae = 30; h.shield = 0
-	h.end_turn()
-	check(30 - h.vitae == 7, "01B: AMPLIFY broken first → PARTING SHOT 7 (took %d)" % (30 - h.vitae))
-	# 01C: GUARD never fires in the PARTING SHOT.
+	# 01C: GUARD never fires after the BREACH, and nor does the main's PULP 8.
 	var c := fight(2)
 	c._do_break(0, 1)
 	c._do_break(1, 1)
@@ -222,7 +216,7 @@ func breach_and_parting_shot() -> void:
 	c.vitae = 30; c.shield = 0
 	c.events.clear()
 	c.end_turn()
-	check(evs(c, "GUARD_HIT").is_empty() and 30 - c.vitae == 8, "01C: PARTING SHOT = PULP 8, no GUARD (took %d)" % (30 - c.vitae))
+	check(evs(c, "GUARD_HIT").is_empty() and 30 - c.vitae == 0, "01C: nothing fires after the BREACH, no GUARD (took %d)" % (30 - c.vitae))
 
 func fatal_outcomes() -> void:
 	# Fatal GUARD hit: no completion.
@@ -231,12 +225,13 @@ func fatal_outcomes() -> void:
 	g._do_break(1, 0)
 	check(g.phase == "DEAD", "01C: a fatal GUARD hit ends the run")
 	check(evs(g, "PUZZLE_DONE").is_empty() and not g.enc.get("breached", false), "01C: no completion after a fatal GUARD hit")
-	# Fatal PARTING SHOT: no completion.
+	# DEADLOCK-PAIN-001 (was the fatal PARTING SHOT case): 01A's PULP 7 stays unbroken at 3 VITAE; nothing fires after the
+	# BREACH, so the Node completes.
 	var p := fight(0)
 	p._do_break(0, 1)
 	p.vitae = 3; p.shield = 0
 	p.end_turn()
-	check(p.phase == "DEAD" and evs(p, "PUZZLE_DONE").is_empty(), "01A: a fatal PARTING SHOT (PULP 7) gives no completion")
+	check(p.phase == "REWARD" and p.vitae == 3 and evs(p, "PUZZLE_DONE").size() == 1, "01A: nothing fires after the BREACH; the Node completes at 3 VITAE (%s)" % p.phase)
 
 func sequential_carryover() -> void:
 	var g := Game.new(21)

@@ -5,7 +5,7 @@ extends SceneTree
 ##   protocol_03_overflow_top    23 active Protocols, scrolled to the top (scroll bar showing)
 ##   protocol_03b_overflow_end   the same, scrolled to the end
 ##   protocol_04_inspect         keyboard focus on an icon: the shared inspector
-##   protocol_05_reset           after BREACH and the PARTING SHOT: the note is empty again
+##   protocol_05_reset           after BREACH and END TURN (nothing fires, DEADLOCK-PAIN-001): the note is empty again
 ## Each full screenshot has a 4× crop of the note (`*_note.png`) beside it.
 
 var out := ""
@@ -70,7 +70,7 @@ func run() -> void:
 	await shot("protocol_04_inspect")
 	ic.release_focus()
 	sb.inspector.clear()
-	# BREACH, END TURN, PARTING SHOT: the encounter ends and the Protocols expire.
+	# BREACH, END TURN (DEADLOCK-PAIN-001: nothing fires): the encounter ends and the Protocols expire.
 	for c in g.hand.duplicate(): g.discard.append(g._take_from(g.hand, c.uid))
 	for i in g.enc.ice.size():
 		var subs: Array = g.ice_definition(g.enc.ice[i]).subs

@@ -216,7 +216,7 @@ func run() -> void:
 		shots += 1
 
 	# 10e. ARCH-V2-006 Batch 3: extraction ants on the rail ledger (frozen mid-run), the log pinned
-	# from the rail, and the parting shot after a BREACH (PULP meter and END TURN hover).
+	# from the rail, and after a BREACH (DEADLOCK-PAIN-001: nothing fires; PULP meter and END TURN hover say so).
 	await fresh()
 	quiet()
 	sb.game.extract(5); sb.refresh()
@@ -229,7 +229,7 @@ func run() -> void:
 	sb.toggle_log()
 	sb.game.enc.breached = true; sb.refresh()
 	sb.end_key.grab_focus()
-	await shot("v2_23_parting_shot")
+	await shot("v2_23_breached_end_turn")
 	sb.end_key.release_focus(); sb.inspector.close()
 
 	# 10f. R06/I10: LOCKDOWN flyout mid-hold over the console (third strike), and virus chips.

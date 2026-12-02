@@ -28,7 +28,7 @@ func _initialize() -> void:
 	empty_and_short_hand()
 	cache_and_discard()
 	shield_and_vitae()
-	parting_shot_and_next_encounter()
+	breach_and_next_encounter()
 	print("SPEC CORTEX: %d passed, %d failed" % [passed, failed])
 	quit(int(failed > 0))
 
@@ -190,14 +190,17 @@ func shield_and_vitae() -> void:
 	check(g.cortex == 1 and drawn.filter(func(u): return not uids(g.hand).has(u)).size() == 1, "SHIELD doesn't stop CORTEX")
 	check(g.vitae == v, "CORTEX costs no VITAE")
 
-func parting_shot_and_next_encounter() -> void:
+## DEADLOCK-PAIN-001 (designer 2026-12-02; Core Rules §4 BREACH): nothing fires after a BREACH (the PARTING SHOT is
+## retired), so CORTEX comes only from responses; counters carry into the next encounter's first draw.
+func breach_and_next_encounter() -> void:
 	var g := game_with(CORTEX_2, 2)
-	for c in g.hand.duplicate(): g.discard.append(g._take_from(g.hand, c.uid))
-	for k in 3: g.hand.append(g._new_inst("PULP_SHIELD"))
+	end_turn_held(g)
+	finish_response(g)   # one Corporation Response: CORTEX 2
+	check(g.cortex == 2, "a response's CORTEX 2 adds two counters")
 	while not g.enc.ice[0].broken[1]: g._do_break(0, 1)   # BREACH; CORTEX 2 stays unbroken
 	check(g.enc.breached, "BREACH")
-	g.end_turn()   # PARTING SHOT fires CORTEX 2 at the hand still held
-	check(g.cortex == 2, "the PARTING SHOT's CORTEX 2 adds two counters")
+	g.end_turn()
+	check(g.cortex == 2, "nothing fires after the BREACH: the unbroken CORTEX 2 adds no counters (%d)" % g.cortex)
 	check(g.phase == "DEEPER", "the encounter ends")
 	g.go_deeper()
 	check(g.layer == 1 and g.hand.size() == 4, "the next encounter's first draw is DRAW 6 − 2 = 4 (%d)" % g.hand.size())

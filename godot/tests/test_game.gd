@@ -950,7 +950,7 @@ func sim_rustler(who: String) -> void:
 	var measured_turns := 0
 	var measured_encounters := 0
 	var clear_turns := 0
-	var cs := {"turns": 0, "unspent_bw": 0, "playable_left": 0, "playable_left_real": 0, "parting_vitae": 0, "parting_fired": 0, "threat_breaks": 0, "breaches": 0, "max_bw": 0}
+	var cs := {"turns": 0, "unspent_bw": 0, "playable_left": 0, "playable_left_real": 0, "threat_breaks": 0, "breaches": 0, "max_bw": 0}
 	for seed in range(100, 130):
 		var g := Game.new(seed)
 		g.new_run(who)
@@ -1008,7 +1008,7 @@ func sim_rustler(who: String) -> void:
 	var en: float = max(1, ps.encounters)
 	print("  pulp %s: per encounter %.1f incoming (%.1f from Black ICE), %.1f absorbed by SHIELD, %.1f to VITAE, %.1f hits" % [who, ps.incoming / en, ps.black / en, ps.absorbed / en, (ps.incoming - ps.absorbed) / en, ps.hits / en])
 	if Game.CORE_LOOP:
-		print("  core-loop %s: per turn %.2f unspent BW, %.2f playable cards left (%.2f without Basic Extractor / CORTEX BUFFER); per BREACH %.2f threat subs broken first, parting shot %.2f subs and %.2f VITAE; highest BW from BURST %d" % [who, float(cs.unspent_bw) / maxi(1, cs.turns), float(cs.playable_left) / maxi(1, cs.turns), float(cs.playable_left_real) / maxi(1, cs.turns), float(cs.threat_breaks) / maxi(1, cs.breaches), float(cs.parting_fired) / maxi(1, cs.breaches), float(cs.parting_vitae) / maxi(1, cs.breaches), cs.max_bw])
+		print("  core-loop %s: per turn %.2f unspent BW, %.2f playable cards left (%.2f without Basic Extractor / CORTEX BUFFER); per BREACH %.2f threat subs broken first; highest BW from BURST %d" % [who, float(cs.unspent_bw) / maxi(1, cs.turns), float(cs.playable_left) / maxi(1, cs.turns), float(cs.playable_left_real) / maxi(1, cs.turns), float(cs.threat_breaks) / maxi(1, cs.breaches), cs.max_bw])
 	print("  sim %s: %d/30 cleared; deaths by node %s; survivors' avg end VITAE %.1f; turns per non-stalled encounter %.2f; avg cleared-run turns %.1f" % [who, done, str(rows), avg / max(1, vit.size()), float(measured_turns) / maxi(1, measured_encounters), float(clear_turns) / maxi(1, done)])
 
 func needed_types(g: Game) -> Array:

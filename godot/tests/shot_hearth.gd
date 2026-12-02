@@ -4,7 +4,8 @@ extends SceneTree
 ##                           THERMOSTAT's GUARD key hovered (it protects a concealed key, unnamed)
 ##   hearth_02_guard_link    THE HEARTH revealed (PROBE): GUARD hovered, naming THE HEARTH's S4; link badges on both keys
 ##   hearth_03_breach_heal   S3 then S4 broken through live GUARD: the GUARD hit and the BREACH heal rising
-##   hearth_04_payout        after the PARTING SHOT: the payload (1 of 3 Ghostware) with the victory CRED
+##   hearth_04_payout        after END TURN (nothing fires after the BREACH, DEADLOCK-PAIN-001): the payload (1 of 3
+##                           Ghostware) with the victory CRED
 ## Checks: GUARD's inspector wording before and after the reveal; the hit and heal feedback exist; the payout state.
 
 const Fixture := preload("res://tests/hearth_fixture.gd")
@@ -99,13 +100,13 @@ func run() -> void:
 	check(app.v2.find_child("GuardFeedback", true, false) != null, "the GUARD hit feedback shows")
 	check(app.v2.find_child("HealFeedback", true, false) != null, "the BREACH heal feedback shows")
 	await shot("hearth_03_breach_heal")
-	# END TURN: the PARTING SHOT (headless), then the payout.
+	# END TURN: nothing fires after the BREACH (DEADLOCK-PAIN-001); the encounter ends and the payout follows.
 	var cred0 := g.cred
 	g.animate = false
 	g.end_turn()
 	app.refresh()
 	await frames()
-	check(g.phase == "PAYLOAD" and g.cred - cred0 >= 100, "after the PARTING SHOT: payload, +%d CRED" % (g.cred - cred0))
+	check(g.phase == "PAYLOAD" and g.cred - cred0 >= 100, "after END TURN: payload, +%d CRED" % (g.cred - cred0))
 	check(labels(app).contains("PAYLOAD"), "the payload screen shows")
 	await shot("hearth_04_payout")
 	print("HEARTH screenshots: %d written, %d failures" % [shots, failures])

@@ -5,10 +5,11 @@ extends SceneTree
 ##   STR 6: S1 TRACE 3 ▸ DISCARD 1 · S2 PULP 3 · S3 DEADLOCK · S4 DEADLOCK). Supports start with both keys visible; THE
 ##   HEARTH starts concealed. Reserve baseline 80, rolled ×0.8–1.2 (64–96).
 ##   GUARD: a successful break of S4 while THERMOSTAT S2 is active and unbroken = one immediate PULP 3 (SHIELD first);
-##   breaking S2 first avoids it, S1 doesn't; never on reveal, S3, a failed break, a response or the PARTING SHOT; follows
+##   breaking S2 first avoids it, S1 doesn't; never on reveal, S3, a failed break, a response or after the BREACH; follows
 ##   S4 after Black ICE joins. Final DEADLOCK: GUARD first; survive → BREACHED and VITAE = max (raised max included), once.
-##   Victory: +100 CRED once after the PARTING SHOT, on top of extraction (25 extracted → 125), barcode at completion,
-##   payload 1 of 3 Ghostware (1 HALCYON, 2 general), active at once. Fatal GUARD / PARTING SHOT: no rewards.
+##   Victory: +100 CRED once when the encounter ends after the BREACH, on top of extraction (25 extracted → 125), barcode
+##   at completion, payload 1 of 3 Ghostware (1 HALCYON, 2 general), active at once. Fatal GUARD: no rewards.
+##   DEADLOCK-PAIN-001 (designer 2026-12-02): the PARTING SHOT is retired; after the BREACH, END TURN fires nothing.
 
 var passed := 0
 var failed := 0
@@ -28,7 +29,7 @@ func _initialize() -> void:
 	trace_rider()
 	heal()
 	fatal_guard()
-	fatal_parting_shot()
+	breach_fires_nothing()
 	victory_and_rewards()
 	print("SPEC HEARTH: %d passed, %d failed" % [passed, failed])
 	quit(int(failed > 0))
@@ -129,7 +130,7 @@ func guard_never_independent() -> void:
 		if g.phase != "PLAYER": break
 	var q := g.response_preview().filter(func(st): return st.ice == 1 and st.sub == 1)
 	check(q.size() == 1 and Game._inert(q[0].effects), "THERMOSTAT S2 is in the preview but inert (never queued)")
-	# PARTING SHOT: BREACH with S4 first under live GUARD (one hit), then END TURN: no second hit.
+	# BREACH with S4 first under live GUARD (one hit), then END TURN: no second hit, and nothing else fires.
 	var p := fight()
 	p._probe_reveal_all(2)
 	p._do_break(2, 3)
@@ -138,9 +139,9 @@ func guard_never_independent() -> void:
 	p.events.clear()
 	var v: int = p.vitae
 	p.end_turn()
-	check(hits(p).is_empty(), "the PARTING SHOT never fires GUARD")
-	check(p.response_queue.is_empty(), "the PARTING SHOT has finished (headless)")
-	check(v - p.vitae >= 0, "PARTING SHOT damage after the heal is normal damage (%d)" % (v - p.vitae))
+	check(hits(p).is_empty(), "END TURN after the BREACH never fires GUARD")
+	check(p.response_queue.is_empty() and p.phase != "RESPONSE", "no response after the BREACH")
+	check(p.vitae == v, "DEADLOCK-PAIN-001: nothing fires after the BREACH (VITAE %d → %d)" % [v, p.vitae])
 
 func guard_black_ice() -> void:
 	var g := fight()
@@ -197,15 +198,19 @@ func fatal_guard() -> void:
 	check(not g.enc.breached and g.events.filter(func(e): return e.t == "BREACH_HEAL").is_empty(), "no BREACH, no heal after a fatal GUARD hit")
 	check(g.punch_cards.is_empty() and g.payload_options.is_empty(), "no rewards after a fatal GUARD hit")
 
-func fatal_parting_shot() -> void:
+## DEADLOCK-PAIN-001 (was the fatal PARTING SHOT case): at 1 VITAE with THERMOSTAT S1 PULP 2 and THE HEARTH S2 PULP 3 live,
+## END TURN after the BREACH fires nothing, so the Rustler survives and the victory follows.
+func breach_fires_nothing() -> void:
 	var g := fight()
 	g._probe_reveal_all(2)
 	g._do_break(1, 1); g._do_break(2, 2); g._do_break(2, 3)
+	g.trace_gained_node = 1   # not a clean Node (keeps the +5 clean bonus out of the sum)
 	var cred0: int = g.cred
+	var t0: int = g.trace
 	g.vitae = 1; g.shield = 0   # after the heal: THERMOSTAT S1 PULP 2 and THE HEARTH S2 PULP 3 are live
 	g.end_turn()
-	check(g.phase == "DEAD", "a fatal PARTING SHOT ends the run")
-	check(g.cred == cred0 and g.punch_cards.is_empty() and g.payload_options.is_empty() and g.reward_options.is_empty(), "no victory CRED, barcode, payload or card reward after a fatal PARTING SHOT")
+	check(g.phase == "PAYLOAD" and g.vitae == 1 and g.trace == t0, "nothing fires after the BREACH: the Rustler survives at 1 VITAE (%s, VITAE %d)" % [g.phase, g.vitae])
+	check(g.cred - cred0 == 100 and g.punch_cards == ["HALCYON"] and g.payload_options.size() == 3, "the victory CRED, barcode and payload follow")
 
 func clear(g: Game) -> void:
 	g._probe_reveal_all(2)
@@ -222,7 +227,7 @@ func victory_and_rewards() -> void:
 		clear(g)
 		check(g.enc.breached and g.punch_cards.is_empty(), "%d extracted: BREACH grants no barcode yet" % extracted)
 		g.end_turn()
-		check(g.phase == "PAYLOAD", "%d extracted: surviving the PARTING SHOT opens the payload" % extracted)
+		check(g.phase == "PAYLOAD", "%d extracted: the encounter ends after the BREACH and opens the payload" % extracted)
 		check(g.cred - cred0 == extracted + 100, "%d extracted: %d CRED from extraction and the victory bonus" % [extracted, extracted + 100])
 		check(g.punch_cards == ["HALCYON"], "%d extracted: the HALCYON Signal barcode at completion" % extracted)
 		var po: Array = g.payload_options

@@ -6,7 +6,7 @@ var t   # the test_game.gd runner (check, uid_of, put_in_hand)
 func run(runner) -> void:
 	t = runner
 	test_turn_and_costs()
-	test_parting_shot()
+	test_breach_turn()
 	test_turn_001_draw()
 	test_void_probe_reveal()
 	test_void_first_revealed()
@@ -55,7 +55,9 @@ func test_turn_and_costs() -> void:
 	var p3: int = t.put_in_hand(g, "PROBE")
 	t.check(g.card_cost("PROBE", p3, 1) == 0, "PROBE-003: the count resets each turn")
 
-func test_parting_shot() -> void:
+func test_breach_turn() -> void:
+	## DEADLOCK-PAIN-001 (designer 2026-12-02; Core Rules §4 BREACH, replaces BREACH-001's PARTING SHOT): after a BREACH,
+	## END TURN resolves the end-of-turn effects and the encounter ends; nothing fires, even unbroken PULP that is showing.
 	var g := opening(2)
 	# REJECT ALL: 1 slot; its first PULP 2 guards the DEADLOCK. Break the guard, then the DEADLOCK.
 	g.bw = 20
@@ -63,6 +65,7 @@ func test_parting_shot() -> void:
 	t.check(g.active_subs(1) == [1], "TUMBLE-001: the DEADLOCK tumbles into the slot at once")
 	t.check(g.break_sub(1, 1) and g.enc.breached, "break the DEADLOCK: BREACH")
 	var v := g.vitae
+	var tr := g.trace
 	g.shield = 0
 	var showing := 0
 	for st in g.response_preview():
@@ -70,8 +73,8 @@ func test_parting_shot() -> void:
 			for e in st.effects:
 				if e.k == "PULP": showing += int(e.v)
 	g.end_turn()
-	t.check(showing > 0 and v - g.vitae == showing, "BREACH-001: every unbroken showing PULP (%d) fires as a parting shot (lost %d)" % [showing, v - g.vitae])
-	t.check(g.phase in ["REWARD", "DEEPER", "MAP"], "encounter ends after the parting shot")
+	t.check(showing > 0 and g.vitae == v and g.trace == tr, "DEADLOCK-PAIN-001: showing PULP %d, but nothing fires at END TURN (VITAE %d → %d, TRACE %d → %d)" % [showing, v, g.vitae, tr, g.trace])
+	t.check(g.phase in ["REWARD", "DEEPER", "MAP"], "the encounter ends at END TURN (%s)" % g.phase)
 
 func test_turn_001_draw() -> void:
 	var g := opening(3)
@@ -162,6 +165,7 @@ func test_pool_and_data() -> void:
 
 func test_forms() -> void:
 	## FORM-001: WARY below half STR; LETHAL below half STR with half the subroutines broken (rounded up).
+	## DEADLOCK-PAIN-001 (designer 2026-12-02): the forms stay as presentation; LETHAL no longer doubles anything.
 	var g := opening(5)
 	g.bw = 20
 	t.check(g.ice_form(1) == "CHEERY", "FORM-001: REJECT ALL starts CHEERY")
@@ -172,16 +176,18 @@ func test_forms() -> void:
 	t.check(g.ice_form(1) == "WARY", "one of three broken: still WARY")
 	# Break ACCEPT ALL to 2 of 3 without reducing its STR: it stays WARY-free (STR is full)
 	t.check(g.break_sub(1, 1) and g.ice_form(1) == "LETHAL", "FORM-001: two of three broken below half STR: LETHAL")
+	t.check(g.enc.ice[1].get("lethal", false), "FORM-001: a LETHAL ICE carries the lens flag (presentation)")
 	var e: Dictionary = g.effect_value(g.enc.ice[1], {"k": "PULP", "v": 3})
-	t.check(e.v == 6, "FORM-001: LETHAL doubles PULP (3 → %d)" % e.v)
+	t.check(e.v == 3, "DEADLOCK-PAIN-001: LETHAL doesn't double PULP (3 → %d)" % e.v)
 	var tr: Dictionary = g.effect_value(g.enc.ice[1], {"k": "TRACE", "v": 3})
-	t.check(tr.v == 6, "FORM-001: LETHAL doubles TRACE")
+	t.check(tr.v == 3, "DEADLOCK-PAIN-001: LETHAL doesn't double TRACE (3 → %d)" % tr.v)
+	t.check(not g.log.any(func(l): return String(l).contains("double")), "DEADLOCK-PAIN-001: the log never says LETHAL deals double")
 	g.enc.ice.push_front(g._new_ice("HOUSE_CALL"))
 	g.enc.ice[0].str_mod = -9
 	g.enc.ice[0].broken[0] = true
 	g._sync_strengths()
 	t.check(g.ice_form(0) == "LETHAL" and not g.enc.ice[0].get("lethal", false), "Black ICE show the LETHAL form")
-	t.check(g.effect_value(g.enc.ice[0], {"k": "PULP", "v": 5}).v == 5, "Black ICE never deal double")
+	t.check(g.effect_value(g.enc.ice[0], {"k": "PULP", "v": 5}).v == 5, "Black ICE in the LETHAL form deal PULP as printed")
 	
 
 func test_sub_001() -> void:
@@ -214,11 +220,11 @@ func test_sub_001() -> void:
 	var r: Dictionary = g.effect_value(ice, {"k": "RETALIATE", "v": 2})
 	t.check(r.dmg == 2, "SUB-001: RETALIATE 2 with one broken = PULP 2")
 	ice["lethal"] = true
-	t.check(g.effect_value(ice, {"k": "RETALIATE", "v": 2}).dmg == 4, "LETHAL doubles RETALIATE")
+	t.check(g.effect_value(ice, {"k": "RETALIATE", "v": 2}).dmg == 2, "DEADLOCK-PAIN-001: LETHAL doesn't double RETALIATE")
 	var v := g.vitae
 	g.shield = 0
 	g._apply_effect(g.effect_value(ice, {"k": "RETALIATE", "v": 2}))
-	t.check(v - g.vitae == 4, "RETALIATE deals its PULP")
+	t.check(v - g.vitae == 2, "RETALIATE deals its PULP (2, not doubled)")
 
 func test_defrag_amend() -> void:
 	var g := opening(8)

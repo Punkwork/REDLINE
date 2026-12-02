@@ -312,12 +312,12 @@
   {
    "id": "R03",
    "area": "Response",
-   "element": "PARTING SHOT after BREACH (PT11-UI 1)",
+   "element": "Forecast after BREACH (PT11-UI 1; DEADLOCK-PAIN-001)",
    "prototype": "PULP INCOMING row",
    "v2": "MeterPULP",
    "status": "BUILT",
    "next": "",
-   "note": "PULP meter reads PARTING SHOT after BREACH; END TURN hover states it; rail drops DEADLOCKs."
+   "note": "DEADLOCK-PAIN-001: nothing fires after a BREACH (the PARTING SHOT is retired). PULP meter reads 0 and says BREACHED; END TURN hover says the Extractors pay and the encounter ends; the rail is empty; the DEEPER / PAYLOAD / REWARD screen states the BREACH turn's payout."
   },
   {
    "id": "R04",
@@ -347,7 +347,7 @@
    "v2": "EventFlyout",
    "status": "BUILT",
    "next": "",
-   "note": "RUSTLER TURN, CORP COUNTERMEASURE, DEADLOCK BREACHED, LOCKDOWN, MASK OFF, PARTING SHOT, RESERVE EXTRACTED, each with its UI-TYPO-002 treatment (1.15–1.7 s targets, UI Bible §2b); queued, max 3. LETHAL is a lens on the affected ICE, not a flyout. Wording APPROVED."
+   "note": "RUSTLER TURN, CORP COUNTERMEASURE, DEADLOCK BREACHED, LOCKDOWN, MASK OFF, RESERVE EXTRACTED, each with its UI-TYPO-002 treatment (1.15–1.7 s targets, UI Bible §2b); queued, max 3. The PARTING SHOT flyout is retired (DEADLOCK-PAIN-001). LETHAL is a lens on the affected ICE, not a flyout (presentation only). Wording APPROVED."
   },
   {
    "id": "G01",

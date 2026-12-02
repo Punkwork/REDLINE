@@ -57,11 +57,11 @@ Every element the Build 12 encounter shows, and where it lives on the V2 encount
 |---|---|---|---|---|---|---|
 | R01 | NEXT RESPONSE | per-ICE plates | `ResponseRail` | BUILT | — | Shared rail, provisional (ARCH-V2-003e). |
 | R02 | Step-by-step Corporation Response | main._play_response | `ResponseSequencer` | BUILT | — | C03 ported: Build 12 pacing (5 s shared), holds for strike/LOCKDOWN flyouts, one call per step, cancel-safe; effect sounds and PULP shake. |
-| R03 | PARTING SHOT after BREACH (PT11-UI 1) | PULP INCOMING row | `MeterPULP` | BUILT | — | PULP meter reads PARTING SHOT after BREACH; END TURN hover states it; rail drops DEADLOCKs. |
+| R03 | Forecast after BREACH (PT11-UI 1; DEADLOCK-PAIN-001) | PULP INCOMING row | `MeterPULP` | BUILT | — | DEADLOCK-PAIN-001: nothing fires after a BREACH (the PARTING SHOT is retired). PULP meter reads 0 and says BREACHED; END TURN hover says the Extractors pay and the encounter ends; the rail is empty; the DEEPER / PAYLOAD / REWARD screen states the BREACH turn's payout. |
 | R04 | Encounter log | log_text | `RailLog` | BUILT | — | Hover the rail for the latest lines; click pins the full log; Esc closes (ARCH-V2-006i). |
 | R05 | Phase flyouts | none | `EventFlyout` | BUILT | — |  |
 | R07 | Effect pops (UI-TYPO-003, PROPOSED) | `_rise` labels (I11, HEARTH-001) | `EffectPop`, `EffectPopRules` | BUILT | Designer review | TRACE, PULP, VITAE, SHIELD, CORTEX, CRED, ICE STR, ICEPICK STR; halo by who caused it. |
-| R06 | Event flyouts from Game.events (EV-xx) | toasts, punch arrival | `EventFlyout` | BUILT | — | RUSTLER TURN, CORP COUNTERMEASURE, DEADLOCK BREACHED, LOCKDOWN, MASK OFF, PARTING SHOT, RESERVE EXTRACTED, each with its UI-TYPO-002 treatment (1.15–1.7 s targets, UI Bible §2b); queued, max 3. LETHAL is a lens on the affected ICE, not a flyout. Wording APPROVED. |
+| R06 | Event flyouts from Game.events (EV-xx) | toasts, punch arrival | `EventFlyout` | BUILT | — | RUSTLER TURN, CORP COUNTERMEASURE, DEADLOCK BREACHED, LOCKDOWN, MASK OFF, RESERVE EXTRACTED, each with its UI-TYPO-002 treatment (1.15–1.7 s targets, UI Bible §2b); queued, max 3. The PARTING SHOT flyout is retired (DEADLOCK-PAIN-001). LETHAL is a lens on the affected ICE, not a flyout (presentation only). Wording APPROVED. |
 
 ## Rig
 

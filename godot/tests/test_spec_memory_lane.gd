@@ -3,10 +3,11 @@ extends SceneTree
 ##   MEMORY LANE: FORTRESS, printed STR 8; S1 PULP 3 · S2 TRACE 2 + INSERT 1 SPAM → draw (one key; SPAM whether or not
 ##   the TRACE lands) · S3 HARDEN 1 · S4 PULP 4 · S5 DEADLOCK ×2. HALCYON's row-9 mini-boss: one layer, sole ICE,
 ##   mini-boss reserve base 53 (±20%). FOND MEMORIES: after the 2nd, 4th, 6th… completed Corporation Response, 2 MEMORY
-##   into the draw pile (batches 0, 2, 0, 2, 0, 2); PURGE, BLACKOUT and the PARTING SHOT don't count; once per response,
+##   into the draw pile (batches 0, 2, 0, 2, 0, 2); PURGE and BLACKOUT don't count; once per response,
 ##   animated or headless. MEMORY: unplayable Bloatware; each in hand at END TURN (CACHED too) removes 2 SHIELD, floored
 ##   at 0, no VITAE damage, before incoming damage. DEFRAG discards it (can return); UNINSTALLER burns it for good; Node
-##   exit purges it. Rewards: choose 1 of 3 rare cards + 1 Ghostware + 1 CAP, once; none after a fatal PARTING SHOT.
+##   exit purges it. Rewards: choose 1 of 3 rare cards + 1 Ghostware + 1 CAP, once. DEADLOCK-PAIN-001 (designer
+##   2026-12-02): after the BREACH, END TURN fires nothing (the PARTING SHOT is retired) and the encounter ends.
 
 var passed := 0
 var failed := 0
@@ -263,23 +264,21 @@ func breach_and_rewards() -> void:
 	check(g.enc.breached and g.phase == "PLAYER", "after the final DEADLOCK break: BREACHED, and you can still act")
 	g.animate = true
 	g.end_turn()
-	check(g.shield == 4, "at END TURN MEMORY's loss resolves before the PARTING SHOT")
-	while not g.response_queue.is_empty(): g.response_step()
-	g.response_finish()
-	check(g.phase == "REWARD" and g.reward_options.size() == 3, "surviving the PARTING SHOT: a choice of 3 cards (%s)" % [g.reward_options])
+	check(g.shield == 4, "at END TURN MEMORY's loss resolves (an end-of-turn effect, on the BREACH turn too)")
+	check(g.response_queue.is_empty() and g.phase == "REWARD" and g.reward_options.size() == 3, "the encounter ends at END TURN: a choice of 3 cards (%s)" % [g.reward_options])
 	check(g.reward_options.all(func(id): return String(CardDB.def(id).rarity) == "RARE"), "all 3 are rare (%s)" % [g.reward_options])
 	check(g.ghostware.size() == gw + 1 and g.reward_ghostware != "", "plus 1 Ghostware (%s)" % g.reward_ghostware)
 	check(g.caps.size() == caps + 1, "plus 1 CAP")
 	g._miniboss_rewards()
 	check(g.ghostware.size() == gw + 1 and g.caps.size() == caps + 1, "the package is given once")
-	# A fatal PARTING SHOT: no rewards.
+	# DEADLOCK-PAIN-001 (was the fatal PARTING SHOT case): S1 PULP 3 and S4 PULP 4 still live at 3 VITAE; nothing fires.
 	var f := fight()
 	f._do_break(0, 1); f._do_break(0, 2); f._do_break(0, 4); f._do_break(0, 4)
 	check(f.enc.breached, "both locks broken: BREACHED with S1 and S4 still live")
 	f.vitae = 3; f.shield = 0
 	var fgw := f.ghostware.size()
 	f.end_turn()
-	check(f.phase == "DEAD" and f.reward_options.is_empty() and f.ghostware.size() == fgw, "defeat in the PARTING SHOT: no completion rewards")
+	check(f.phase == "REWARD" and f.vitae == 3 and f.ghostware.size() == fgw + 1, "nothing fires after the BREACH: the Rustler survives at 3 VITAE and gets the package (%s, VITAE %d)" % [f.phase, f.vitae])
 
 func cleanup() -> void:
 	var g := fight()

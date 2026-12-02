@@ -160,7 +160,8 @@ const STARTS := {
 const MINIBOSS := {"HALCYON": "MEMORY_LANE"}
 ## HEARTH-001: each corporation's Central Node (row 16): one layer, its ICE left to right. Only HALCYON's is built.
 const BOSS := {"HALCYON": {"name": "THE HEARTH", "ice": ["SMART_SPEAKER", "THERMOSTAT", "THE_HEARTH"]}}
-## HEARTH-001: CRED for surviving the boss's PARTING SHOT, once, on top of extraction and the normal rewards.
+## HEARTH-001: CRED for beating the boss (the encounter ends after its BREACH; DEADLOCK-PAIN-001), once, on top of
+## extraction and the normal rewards.
 const BOSS_VICTORY_CRED := {"HALCYON": 100}
 ## FOND MEMORIES (MINIBOSS-002 working values): every FOND_EVERY-th completed Corporation Response, FOND_CARDS
 ## MEMORY cards go into the draw pile. MEMORY in hand at the end of your turn: −MEMORY_SHIELD SHIELD each.

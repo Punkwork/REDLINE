@@ -6,7 +6,8 @@ extends RefCounted
 const MAX_TRACE := 40
 const OVERLOAD_TRACE := 20   # TRACE-002: TRACE after an overload adds a TRACER
 ## STRIP-001 (2026-11-21): the stripped core-loop test build. When true, the rules below apply:
-## BW-001 3 BW, PROBE-001/003, BREACH-001 parting shot, TURN-001 draw before the response, BURST-001,
+## BW-001 3 BW, PROBE-001/003, DEADLOCK-PAIN-001 BREACH (replaced BREACH-001's parting shot), TURN-001 draw before the
+## response, BURST-001,
 ## CACHE-001 (CACHE ends with the encounter), no bloat tax and no FORTRESS PULP rolls. See docs/REDLINE_CORE_LOOP.md.
 const CORE_LOOP := true
 const BW_PER_TURN := 3 if CORE_LOOP else 4
@@ -24,7 +25,7 @@ var rng := RandomNumberGenerator.new()
 var pulp_stats := {"incoming": 0, "absorbed": 0, "hits": 0, "black": 0, "encounters": 0}   # playtest stats
 var played := {}            # playtest stats: card id → times played
 ## STRIP-001 playtest stats for the bot sims (docs/REDLINE_CORE_LOOP.md §5).
-var core_stats := {"turns": 0, "unspent_bw": 0, "playable_left": 0, "playable_left_real": 0, "parting_vitae": 0, "parting_fired": 0, "threat_breaks": 0, "breaches": 0, "max_bw": 0}
+var core_stats := {"turns": 0, "unspent_bw": 0, "playable_left": 0, "playable_left_real": 0, "threat_breaks": 0, "breaches": 0, "max_bw": 0}
 var resolving_subroutine := false
 var acting_ice: Dictionary = {}   # the ICE whose subroutine is resolving (HARDEN)
 var purges_run := 0          # PURGE-001: run total, for playtest stats
@@ -774,7 +775,7 @@ func _suspend(i: int, s: int, deferred: int = 0, card: String = "") -> void:
 	_say("%s: %s's S%d is SUSPENDED for the next Corporation Response%s." % [card, ice_definition(ice).name, s + 1, ("; in the one after, it resolves %d times" % deferred) if deferred > 0 else ""])
 	_event("SUSPENDED", {"ice": ice.id, "sub": s, "deferred": deferred > 0, "card": card})
 
-## End of a Corporation Response (or PARTING SHOT): suspensions end; a deferral moves from "suspended" to "due", and a due one
+## End of a Corporation Response: suspensions end; a deferral moves from "suspended" to "due", and a due one
 ## is spent (it fired twice, or its ICE recharged).
 func _expire_suspensions() -> void:
 	for ice in enc.get("ice", []):
@@ -807,7 +808,7 @@ func guard_live(gd: Dictionary) -> bool:
 	return gi >= 0 and not gd.ice.broken[gd.sub] and is_active(gi, gd.sub)
 
 ## HEARTH-001: a successful break of a GUARDed key while its GUARD is live costs one immediate PULP hit (normal damage:
-## SHIELD first), with the ICE's runtime PULP modifiers. Never blocks the break; never fires in a response or PARTING SHOT.
+## SHIELD first), with the ICE's runtime PULP modifiers. Never blocks the break; never fires in a response.
 func _guard_check(target: Dictionary, s: int) -> void:
 	var gd := guard_for(target, s)
 	if not guard_live(gd): return
@@ -1607,8 +1608,10 @@ func end_turn() -> void:
 	_end_turn_effects()
 
 func _end_turn_effects() -> void:
-	# §4.3 end of turn: Extractors pay out; TRACER in hand adds TRACE.
+	# §4.3 end of turn (EXPOSED-001a order, kept by DEADLOCK-PAIN-001): Extractors pay out first, on the BREACH turn too;
+	# then the other end-of-turn effects (TRACER in hand adds TRACE, MEMORY, temporary CACHE).
 	var long_game: int = 2 * _rack_count("LONG_GAME") if trace < 10 else 0
+	var cred_before := cred
 	for p in installed:
 		var d := CardDB.def(p.inst.id)
 		if d.has("extract"):
@@ -1621,6 +1624,11 @@ func _end_turn_effects() -> void:
 		elif p.inst.id == "SILENT_PARTNER":
 			if enc.cloak_turn > 0:
 				extract(extractor_amount(2 * enc.cloak_turn + amp + long_game))
+	# DEADLOCK-PAIN-001 / EXPOSED-001a: what the Extractors paid this END TURN, for the log and, on the BREACH turn, for the
+	# screen the encounter ends on (presentation only; rules never read it).
+	enc["turn_payout"] = cred - cred_before
+	if int(enc.turn_payout) > 0:
+		_say("Extractors pay %d CRED." % int(enc.turn_payout))
 	# TRACE-002 (designer 2026-11-29): each TRACER in hand: +3 TRACE; then Black ICE joins if there is none (not after BREACH).
 	var tracers := hand.filter(func(c): return c.id == "TRACER").size()
 	for _t in tracers:
@@ -1628,7 +1636,7 @@ func _end_turn_effects() -> void:
 	if tracers > 0 and not enc.is_empty() and not enc.get("breached", false) and not _black_ice_present():
 		_add_black_ice()
 	# MEMORY-LANE-001: each MEMORY in hand (CACHED included) removes 2 SHIELD, floored at 0, before cleanup, the next
-	# draw, the response and any PARTING SHOT. It deals no VITAE damage.
+	# draw and the response. It deals no VITAE damage.
 	var lost := memory_shield_loss()
 	if memory_in_hand() > 0:
 		shield -= lost
@@ -1647,10 +1655,10 @@ func _end_turn_effects() -> void:
 	if enc.turn >= 6 and enc.breaks_turn == 0 and not enc.breached:
 		_event("EV-10")
 	if enc.breached:
-		if CORE_LOOP:
-			_begin_parting_shot()   # BREACH-001: played like a short response; finishes in response_finish()
-			return
-		_say("BREACHED: Corporation Response skipped.")
+		# DEADLOCK-PAIN-001 (designer 2026-12-02; Core Rules §4 BREACH, replaces BREACH-001's PARTING SHOT): the end-of-turn
+		# effects above have resolved (Extractors paid first); the Corporation Response is skipped, nothing fires, and the
+		# encounter ends.
+		_say("BREACHED: Corporation Response skipped. Nothing fires.")
 		_cleanup()
 		_after_breach()
 		return
@@ -1658,29 +1666,6 @@ func _end_turn_effects() -> void:
 		_cleanup()
 		draw_cards(draw_size())
 	_begin_response()
-
-func _begin_parting_shot() -> void:
-	## BREACH-001: every unbroken subroutine that is active (TUMBLER slot, FORTRESS) or revealed (VOID)
-	## fires once, left to right, top to bottom, through the response queue so the UI can show it.
-	## Not a Corporation Response: nothing rotates, reveals or advances.
-	phase = "RESPONSE"
-	response_queue = []
-	enc["resp_void"] = []
-	enc["parting"] = true
-	enc["parting_vitae"] = vitae
-	for st in response_preview():
-		if st.skipped or st.hidden or _has_deadlock(st.effects) or _inert(st.effects):
-			continue
-		if enc.ice[st.ice].get("no_parting_shot", false):
-			continue   # TASER broke a subroutine on this ICE (CARD-REVIEW-001)
-		st["ref"] = enc.ice[st.ice]
-		response_queue.append(st)
-	core_stats.parting_fired += response_queue.size()
-	if not response_queue.is_empty():
-		_say("PARTING SHOT: %d unbroken subroutine(s) fire as you leave." % response_queue.size())
-	_event("PARTING_SHOT", {"fired": response_queue.size()})
-	if not animate:
-		_continue_response()
 
 func _probe_extra(target: int) -> int:
 	## PROBE-003: +1 BW for each PROBE already played on that ICE this turn. No target: the cheapest ICE.
@@ -1764,7 +1749,7 @@ func response_preview() -> Array:
 		var ice: Dictionary = enc.ice[i]
 		var d := ice_definition(ice)
 		for s in active_subs(i):
-			# SUSPEND-001 (Core Rules §5.3a): a suspended key sits this response (or PARTING SHOT) out; a deferred one that is
+			# SUSPEND-001 (Core Rules §5.3a): a suspended key sits this response out; a deferred one that is
 			# due resolves twice, as two separate steps.
 			var sus: bool = ice.get("suspended", {}).has(s) and not ice.broken[s]
 			var st := {"ice": i, "sub": s, "name": d.name, "effects": d.subs[s], "skipped": ice.broken[s] or sus, "hidden": not ice.seen[s], "suspended": sus}
@@ -1876,8 +1861,6 @@ func _resolve_subroutine(st: Dictionary, first: int) -> void:
 				_apply_effect(value)
 		var key := escalation_key(st.ref, e)
 		if key != "": st.ref.escalation[key] = int(st.ref.escalation.get(key, 0)) + 1
-		var dl := deadlock_key(st.ref, e)
-		if dl != "": st.ref.escalation[dl] = int(st.ref.escalation.get(dl, 0)) + 1
 		if phase == "DEAD":
 			break
 	resolving_subroutine = false
@@ -1910,13 +1893,6 @@ func response_finish() -> void:
 		ice.erase("recharging")   # RECHARGE-001: back online for the next response
 	_expire_suspensions()
 	enc.erase("jammer")   # JAMMER lasts one response
-	if enc.get("parting", false):
-		enc.parting = false
-		core_stats.parting_vitae += int(enc.parting_vitae) - vitae
-		_say("BREACHED.")
-		_cleanup()
-		_after_breach()
-		return
 	for ice in enc.get("resp_void", []):
 		ice.responses += 1
 	# HARDENING: +1 STR after each Corporation Response, up to +3 (a PURGE or BLACKOUT turn isn't a response).
@@ -1927,8 +1903,8 @@ func response_finish() -> void:
 		if ice_definition(ice).get("passive", "") == "HARDENING" and ice.get("harden", 0) < 3:
 			ice["harden"] = ice.get("harden", 0) + 1
 	_sync_strengths()
-	# MEMORY-LANE-001: a completed Corporation Response counts once (a PURGE or BLACKOUT turn isn't one; the PARTING
-	# SHOT returned above), then FOND MEMORIES may fire, after the response and before the next Rustler turn.
+	# MEMORY-LANE-001: a completed Corporation Response counts once (a PURGE or BLACKOUT turn isn't one), then FOND
+	# MEMORIES may fire, after the response and before the next Rustler turn.
 	if enc.get("resp_open", false):
 		enc.resp_open = false
 		if not enc.skipped:
@@ -1987,13 +1963,9 @@ func _apply_effect(e: Dictionary) -> void:
 				for rider in e.get("then", []):
 					_apply_effect(effect_value(acting_ice, rider))
 		"CORTEX": add_cortex(e.v)
-		"DEADLOCK":
-			# DEADLOCK-CALLS-HOME-001 (designer 2026-11-29): an unbroken DEADLOCK calls home when it fires in a
-			# Corporation Response: +TRACE equal to the times it has fired before this encounter (0, 1, 2, 3…).
-			var calls := int(e.get("calls", 0))
-			if calls > 0:
-				_say("DEADLOCK calls home: +%d TRACE." % calls)
-				add_trace(calls, true)
+		# DEADLOCK-PAIN-001 (designer 2026-12-02; Core Rules §5.2): a DEADLOCK does nothing when it fires; any other effect on
+		# its key resolves normally. (Calls home, DEADLOCK-CALLS-HOME-001, was retired by EXPOSED-001.)
+		"DEADLOCK": pass
 		"BW_DRAIN": enc.bw_drain += e.v
 		"GUARD": pass   # HEARTH-001 / GUARD-001: never fires on its own (only a break of its linked key, _guard_check)
 		"AMPLIFY": pass   # AMPLIFY-001: continuous (amplify_bonus); not a Corporation Response effect
@@ -2289,7 +2261,9 @@ func break_sub(i: int, s: int, pick_uid: int = -1) -> bool:
 	# CARD-REVIEW-001 (designer 2026-11-28): card-specific break riders.
 	match String(p.inst.id):
 		"VOID_ICEPICK": _reveal_next(ice)          # reveal the next concealed subroutine on that ICE
-		"TASER": ice["no_parting_shot"] = true     # that ICE's PARTING SHOT is off for this encounter
+		# DEADLOCK-PAIN-001: nothing reads this flag since the PARTING SHOT was retired, so TASER has no effect beyond its
+		# break; its new effect (or retirement) is the designer's call (HANDOFF). Card data unchanged.
+		"TASER": ice["no_parting_shot"] = true
 	if pk.get("rot_per_break", 0) > 0:
 		var v: Dictionary = ice.virus
 		infect(enc.ice.find(ice), "ROT", pk.rot_per_break)
@@ -2360,7 +2334,8 @@ func _do_break(i: int, s: int) -> bool:
 			heal(3)
 			_say("DASHCAM FEED: +3 VITAE.")
 		# CAPS-004 (designer 2026-11-30): no CAP roll at BREACH any more; the 20% chance is once per ICE Node (_finish_node).
-		_say("BREACH. Press END TURN: unbroken subroutines fire a parting shot." if CORE_LOOP else "BREACH. Press END TURN: the Corporation Response is skipped.")
+		# DEADLOCK-PAIN-001: END TURN resolves the end-of-turn effects (Extractors pay), then the encounter ends; nothing fires.
+		_say("BREACH. Press END TURN: your Extractors pay, then the encounter ends. Nothing fires.")
 	if d.get("passive", "") == "TRIPWIRE":
 		add_trace(1, false)
 	return true
@@ -2404,8 +2379,7 @@ func deadlock_count() -> Vector2i:
 				done += deadlock_steps(d.subs[s]) if ice.broken[s] else int(ice.break_progress[s])
 	return Vector2i(done, total)
 
-## HEARTH-001: a key that never fires on its own (GUARD; AMPLIFY-001: AMPLIFY is continuous): left out of responses and
-## PARTING SHOTS.
+## HEARTH-001: a key that never fires on its own (GUARD; AMPLIFY-001: AMPLIFY is continuous): left out of responses.
 static func _inert(effects: Array) -> bool:
 	return not effects.is_empty() and effects.all(func(e): return e.k in ["GUARD", "AMPLIFY"])
 
@@ -2420,8 +2394,8 @@ static func _has_deadlock(effects: Array) -> bool:
 # =====================================================================
 
 func _after_breach() -> void:
-	# PROTOCOL-DURATION-001/a/b, UI-PROTOCOL-001 (Core Rules §3.1): BREACH, END TURN and PARTING SHOT have
-	# resolved and the Rustler survived. Deployed Protocols expire to the discard pile exactly once, before
+	# PROTOCOL-DURATION-001/a/b, UI-PROTOCOL-001 (Core Rules §3.1): BREACH and END TURN (DEADLOCK-PAIN-001: nothing fires)
+	# have resolved and the Rustler survived. Deployed Protocols expire to the discard pile exactly once, before
 	# progression (go deeper, forced LOCKDOWN, leave early) or completion rewards.
 	_expire_protocols()
 	layers_cleared = layer + 1
@@ -2511,10 +2485,10 @@ func _miniboss_rewards() -> void:
 		got.append("%d CRED" % MINIBOSS_CRED)
 	reward_note = "SENTRY: choose a rare card. Also: %s." % ", ".join(got)   # MAP-UI-002: the player reads SENTRY
 
-## HEARTH-001 (Core Rules §10.2): a survived Central Node clear (BREACH, END TURN, PARTING SHOT) gives, once: the victory
+## HEARTH-001 (Core Rules §10.2): a survived Central Node clear (BREACH, then END TURN; DEADLOCK-PAIN-001) gives, once: the victory
 ## CRED (IceDB.BOSS_VICTORY_CRED, on top of everything extracted), the corporation's Signal barcode, and the payload,
 ## choose 1 of 3 Ghostware (one of the corporation's own, two general; active at once). The card reward follows.
-## A fatal GUARD hit or PARTING SHOT never reaches here (phase DEAD).
+## A fatal GUARD hit never reaches here (phase DEAD).
 func _central_rewards() -> void:
 	if node.get("rewarded", false): return
 	node["rewarded"] = true
@@ -2658,8 +2632,8 @@ func abandon() -> void:
 	_say("Run ended. The Rustler failed.")
 	_event("EV-35")
 
-## GHOST-BUILD-001: BURNOUT CHIP adds 2 to each PULP source after every other calculation (LETHAL, AMEND,
-## RETALIATE included, and not doubled); SHIELD can block it.
+## GHOST-BUILD-001: BURNOUT CHIP adds 2 to each PULP source after every other calculation (AMEND and
+## RETALIATE included); SHIELD can block it.
 func pulp_taken(n: int) -> int:
 	return n + 2 if n > 0 and ghostware.has("BURNOUT_CHIP") else n
 
@@ -3286,7 +3260,7 @@ func virus_total(i: int) -> int:
 	return t
 
 func effect_value(ice: Dictionary, e: Dictionary) -> Dictionary:
-	## FORM-001: a LETHAL ICE's PULP and TRACE subroutines deal double (core-loop build).
+	## DEADLOCK-PAIN-001 (designer 2026-12-02): FORM-001's LETHAL doubling is retired; no form changes any value.
 	var out := _effect_value_base(ice, e)
 	if out.k == "PULP" and int(ice.get("amend", 0)) > 0:
 		out = out.duplicate()
@@ -3294,16 +3268,12 @@ func effect_value(ice: Dictionary, e: Dictionary) -> Dictionary:
 	if out.k == "RETALIATE":   # SUB-001: PULP X for each subroutine already broken on this ICE
 		out = out.duplicate()
 		out["dmg"] = int(out.v) * int(ice.get("broken", []).count(true))
-	if CORE_LOOP and ice.get("lethal", false) and out.k in ["PULP", "TRACE", "RETALIATE", "DEADLOCK"]:
-		out = out.duplicate()
-		if out.k == "RETALIATE": out.dmg = int(out.dmg) * 2
-		elif out.k == "DEADLOCK": out.calls = int(out.get("calls", 0)) * 2   # its TRACE, doubled like any TRACE
-		else: out.v = int(out.v) * 2
 	return out
 
 func ice_form(i: int) -> String:
 	## FORM-001: CHEERY, WARY (STR below half its printed STR) or LETHAL (below half STR and at least
-	## half its subroutines broken, rounded up; lasts the encounter). Black ICE show the forms but never deal double.
+	## half its subroutines broken, rounded up; lasts the encounter). DEADLOCK-PAIN-001 (designer 2026-12-02): the forms
+	## are presentation only (avatar, mood, lens); no form changes any value. Black ICE show the forms but get no lens.
 	var ice: Dictionary = enc.ice[i]
 	if ice.get("lethal", false) or ice.get("lethal_form", false):
 		return "LETHAL"
@@ -3317,18 +3287,13 @@ func _update_form(i: int) -> void:
 	var need := int(ceil(d.subs.size() / 2.0))
 	if ice_str(i) * 2 < int(d.str) and ice.broken.count(true) >= need:
 		if d.get("black", false):
-			ice["lethal_form"] = true   # the look only: Black ICE never deal double
+			ice["lethal_form"] = true   # the form only: Black ICE show no LETHAL lens
 			return
-		ice["lethal"] = true
-		_say("%s turns LETHAL: its PULP and TRACE now deal double." % d.name)
+		ice["lethal"] = true   # presentation: the LETHAL lens (DEADLOCK-PAIN-001: no doubling)
+		_say("%s turns LETHAL." % d.name)
 		_event("ICE_LETHAL", {"ice": ice.id})
 
 func _effect_value_base(ice: Dictionary, e: Dictionary) -> Dictionary:
-	if e.k == "DEADLOCK":   # DEADLOCK-CALLS-HOME-001: the TRACE its next call adds
-		var dl := deadlock_key(ice, e)
-		e = e.duplicate()
-		e["calls"] = int(ice.get("escalation", {}).get(dl, 0)) if dl != "" else 0
-		return e
 	var key := escalation_key(ice, e)
 	if e.k == "PULP":
 		for roll in ice.get("pulp_rolls", []):
@@ -3551,15 +3516,6 @@ static func deadlock_steps(effects: Array) -> int:
 	for e in effects:
 		if e.k == "DEADLOCK": return maxi(1, int(e.get("v", 1)))
 	return 1
-
-## DEADLOCK-CALLS-HOME-001: the per-encounter call count of one DEADLOCK effect ("DL:sub:effect").
-func deadlock_key(ice: Dictionary, e: Dictionary) -> String:
-	if e.k != "DEADLOCK": return ""
-	var subs: Array = ice_definition(ice).subs
-	for si in subs.size():
-		for ei in subs[si].size():
-			if is_same(subs[si][ei], e): return "DL:%d:%d" % [si, ei]
-	return ""
 
 func escalation_key(ice: Dictionary, e: Dictionary) -> String:
 	if not e.get("escalate", false) or not e.k in ["TRACE", "DISCARD", "FORGET"]: return ""

@@ -5,10 +5,10 @@ extends SceneTree
 ##   Core Rules §3.1 / UI-PROTOCOL-001: a played PROTOCOL pays its BW, leaves the hand for the active
 ##     RACK, uses no RAM, has no maximum; active cards are outside hand, draw and discard and can't be
 ##     retrieved; each copy has its own effect.
-##   PROTOCOL-DURATION-001/a/b: active through BREACH, END TURN and PARTING SHOT; then, the Rustler
+##   PROTOCOL-DURATION-001/a/b: active through BREACH and END TURN; then, the Rustler
 ##     alive, every Protocol expires to the discard pile exactly once, before progression or rewards,
-##     on normal progression, forced LOCKDOWN and early exit; fatal PARTING SHOT: no rewards. Programs
-##     and RAM persist within the Node.
+##     on normal progression, forced LOCKDOWN and early exit. Programs and RAM persist within the Node.
+##     DEADLOCK-PAIN-001 (designer 2026-12-02): the PARTING SHOT is retired; nothing fires after a BREACH.
 ##   SYNERGY-PLAYTEST-002/002a: REACTIVE ARMOUR 1 BW +1 SHIELD per card played; COUNTERINTELLIGENCE
 ##     1 BW −1 TRACE per CLOAK; OVERCLOCK 2 BW third card each turn: draw 2, +1 BW (once per turn per
 ##     copy); FEEDBACK LOOP 1 BW +1 BW per ZERO; SALVAGE 2 BW first DEADLOCK broken each turn: return a
@@ -41,7 +41,7 @@ func _initialize() -> void:
 	lifecycle_two_layers()
 	lifecycle_three_layers()
 	early_exit()
-	fatal_parting_shot()
+	breach_fires_nothing()
 	rewards_and_fixture()
 	print("UI-PROTOCOL-001: %d passed, %d failed" % [passed, failed])
 	quit(int(failed > 0))
@@ -357,13 +357,10 @@ func lifecycle_two_layers() -> void:
 	var p1 := deploy(g, "REACTIVE_ARMOUR")
 	var p2 := deploy(g, "REACTIVE_ARMOUR")
 	var p3 := deploy(g, "PROXY_CHAIN")
-	breach(g, [0])   # leave PULP 2 unbroken: the PARTING SHOT fires it
+	breach(g, [0])   # leave PULP 2 unbroken: nothing fires after the BREACH (DEADLOCK-PAIN-001)
 	check(g.enc.breached and g.rack.size() == 3, "BREACH: Protocols still active")
 	g.animate = true
 	g.end_turn()
-	check(g.enc.get("parting", false) and g.rack.size() == 3, "PARTING SHOT: Protocols still active while it resolves")
-	while not g.response_queue.is_empty(): g.response_step()
-	g.response_finish()
 	check(g.phase == "DEEPER", "two-layer Node: after the first BREACH, go deeper or leave")
 	check(g.rack.is_empty(), "the RACK is empty after the encounter")
 	for c in [p1, p2, p3]:
@@ -416,15 +413,17 @@ func early_exit() -> void:
 	g.leave_node()
 	check(g.phase == "MAP" and g.rack.is_empty(), "leaving early: RACK empty, no reward")
 
-func fatal_parting_shot() -> void:
+## DEADLOCK-PAIN-001 (was the fatal PARTING SHOT case): at 1 VITAE with PULP 3 unbroken, END TURN after the BREACH fires
+## nothing, so the Rustler survives and the Protocol expires as normal.
+func breach_fires_nothing() -> void:
 	var g := node_game(2)
-	deploy(g, "REACTIVE_ARMOUR")
+	var p := deploy(g, "REACTIVE_ARMOUR")
 	breach(g, [1])   # PULP 3 stays unbroken (COOKIE WALL S2 since ICE-TYPE-002)
 	g.vitae = 1
 	g.shield = 0
 	g.end_turn()
-	check(g.phase == "DEAD", "the PARTING SHOT is fatal")
-	check(g.reward_options.is_empty() and g.phase != "REWARD" and g.phase != "DEEPER", "a fatal PARTING SHOT gives no completion reward or progression")
+	check(g.phase == "DEEPER" and g.vitae == 1, "nothing fires after the BREACH: alive at 1 VITAE, go deeper or leave (%s)" % g.phase)
+	check(g.rack.is_empty() and where(g, p) == "discard" and count_uid(g, p.uid) == 1, "the Protocol expires to the discard pile once")
 
 func rewards_and_fixture() -> void:
 	var ten := ["REACTIVE_ARMOUR", "COUNTERINTELLIGENCE", "OVERCLOCK", "FEEDBACK_LOOP", "SALVAGE", "ADAPTIVE_DEFENCE",

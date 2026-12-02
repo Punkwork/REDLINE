@@ -29,7 +29,7 @@ func run() -> void:
 	root.size = Vector2i(1600, 1000)
 	print("- header: eye, legend, Ghostware reel")
 	await test_header()
-	print("- rail: LAYER, CRED and extraction ants, log, parting shot")
+	print("- rail: LAYER, CRED and extraction ants, log, after a BREACH")
 	await test_rail()
 	print("- events: flyouts, TRACER inserted, Black ICE wash, break feedback, virus chips")
 	await test_events()
@@ -128,13 +128,14 @@ func test_rail() -> void:
 	sb._unhandled_input(esc)
 	check(not sb.log_panel.visible, "Esc closes the log")
 	check(sb.find_child("Ticker", true, false) == null, "no log ticker")
-	# Parting shot: after a BREACH the PULP meter and END TURN say what fires; the rail drops DEADLOCKs.
+	# DEADLOCK-PAIN-001 (designer 2026-12-02; was the parting shot preview): after a BREACH nothing fires, so the PULP meter
+	# reads 0 and says BREACHED, END TURN says the Extractors pay and the encounter ends, and the rail is empty.
+	check(not sb.rail.steps().is_empty(), "before the BREACH the rail shows the next response")
 	g.enc.breached = true; sb.refresh()
-	check(sb.meters.PULP.title.begins_with("PARTING SHOT"), "PULP meter becomes PARTING SHOT after BREACH")
-	check(sb.end_key.lines.size() == 1 and String(sb.end_key.lines[0]).begins_with("Parting shot"), "END TURN hover states the parting shot")
-	var dl := false
-	for c in sb.rail.steps(): dl = dl or String(c.model.kind) == "DEADLOCK"
-	check(not dl, "parting-shot rail has no DEADLOCK")
+	check(sb.meters.PULP.title.contains("BREACHED") and sb.meters.PULP.title.begins_with("PULP INCOMING 0"), "PULP meter reads 0 · BREACHED after BREACH (%s)" % sb.meters.PULP.title)
+	check(sb.end_key.lines.size() == 1 and String(sb.end_key.lines[0]).contains("Extractors pay") and String(sb.end_key.lines[0]).contains("Nothing fires"), "END TURN hover: the Extractors pay, then the encounter ends; nothing fires")
+	check(not " ".join(sb.meters.PULP.lines + sb.end_key.lines).to_lower().contains("parting"), "no PARTING SHOT wording")
+	check(sb.rail.steps().is_empty(), "the rail is empty after a BREACH (nothing fires)")
 	sb.queue_free(); await frames()
 
 func test_events() -> void:
