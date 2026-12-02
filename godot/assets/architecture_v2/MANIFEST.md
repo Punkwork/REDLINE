@@ -54,7 +54,7 @@ Conversation 1 (§6b) complete. Conversation 2 (§6c) complete (13 parts). Conve
 
 ## Revised ICE avatars (ARCH-V2-003p, 2026-11-26)
 
-`avatars/<ICE_ID>_<cheery|wary|lethal>.png`: the designer's revised ChatGPT avatars (source folder on the designer's PC, `PANOPTICON art`), downscaled to 576 px with Lanczos, transparent backgrounds. The 11 HALCYON ICE in `ice.gd`; 30 files (TERMS_OF_SERVICE wary and HOUSE_CALL cheery/wary missing in the source). Older `assets/concept/mascots/` art is the fallback.
+`avatars/<ICE_ID>_<cheery|wary|lethal>.png`: the designer's revised ChatGPT avatars (source folder on the designer's PC, `PANOPTICON art`), downscaled to 576 px with Lanczos, transparent backgrounds. The 11 HALCYON ICE in `ice.gd`; 30 files (TERMS_OF_SERVICE wary and HOUSE_CALL cheery/wary missing in the source; added by HALCYON-AVATAR-001, below). Older `assets/concept/mascots/` art is the fallback.
 
 `ice/V2_SPEECH_BUBBLE.png`: the source's "Blank cream comic speech bubble" (tail lower left), trimmed and downscaled to 640 px.
 
@@ -78,3 +78,47 @@ The designer's avatars for HALCYON's mini-boss and Central Node ICE, replacing t
 | `avatars/MEMORY_LANE_{cheery,wary,lethal}.png` | 576 × 576 | MEMORY LANE | designer art, chat attachment 2, source SHA-256 0a5273a194af, padded bottom-left to square, Lanczos | b7a30692f571 | PROVIDED BY THE DESIGNER |
 | `avatars/SMART_SPEAKER_{cheery,wary,lethal}.png` | 576 × 576 | SMART SPEAKER | designer art, chat attachment 3, source SHA-256 0568ddc15768, padded bottom-left to square, Lanczos | b3cb17cc82e6 | PROVIDED BY THE DESIGNER |
 | `avatars/THE_HEARTH_{cheery,wary,lethal}.png` | 576 × 576 | THE HEARTH | designer art, chat attachment 4, source SHA-256 317bc7993433, padded bottom-left to square, Lanczos | ccedec2832f8 | PROVIDED BY THE DESIGNER |
+
+## HALCYON ICE avatars, remaining set (HALCYON-AVATAR-001, designer 2026-12-01)
+
+The designer's mood avatars for the HALCYON ICE that had none, plus TERMS OF SERVICE `wary` and the new HOUSE CALL set, staged from the designer's folder `C:\DocYou\vc\PanOpticon\PANOPTICON art\Halcyon Ice` (1254 × 1254, transparent). Downscaled to 576 px with Lanczos; imported lossy (ART-COMPRESS-001). Every HALCYON ICE now has all three moods (`test_art_compress.gd`).
+
+| File | Size | ICE | Source and processing | SHA-256 (12) | Status |
+|---|---|---|---|---|---|
+| `avatars/ALARM_PANEL_cheery.png` | 576 × 576 | ALARM PANEL | designer art, `PANOPTICON art\Halcyon Ice\ALARM_PANEL_cheery.png`, source SHA-256 eff226999812, square, Lanczos | 27f8feff2405 | PROVIDED BY THE DESIGNER |
+| `avatars/ALARM_PANEL_wary.png` | 576 × 576 | ALARM PANEL | designer art, `PANOPTICON art\Halcyon Ice\ALARM_PANEL_wary.png`, source SHA-256 6f0dfffdb3b4, square, Lanczos | 90f662f773d1 | PROVIDED BY THE DESIGNER |
+| `avatars/ALARM_PANEL_lethal.png` | 576 × 576 | ALARM PANEL | designer art, `PANOPTICON art\Halcyon Ice\ALARM_PANEL_lethal.png`, source SHA-256 bdfa1e54e4fc, square, Lanczos | 0a545aca01b1 | PROVIDED BY THE DESIGNER |
+| `avatars/DEADBOLT_cheery.png` | 576 × 576 | DEADBOLT | designer art, `PANOPTICON art\Halcyon Ice\DEADBOLT_cheery.png`, source SHA-256 9351b6242b5a, square, Lanczos | a65aaec4bae4 | PROVIDED BY THE DESIGNER |
+| `avatars/DEADBOLT_wary.png` | 576 × 576 | DEADBOLT | designer art, `PANOPTICON art\Halcyon Ice\DEADBOLT_wary.png`, source SHA-256 6559b5f285a2, square, Lanczos | 02ecd47a50c8 | PROVIDED BY THE DESIGNER |
+| `avatars/DEADBOLT_lethal.png` | 576 × 576 | DEADBOLT | designer art, `PANOPTICON art\Halcyon Ice\DEADBOLT_lethal.png`, source SHA-256 2efa237fbbbc, square, Lanczos | 206ad2362d3a | PROVIDED BY THE DESIGNER |
+| `avatars/FIRMWARE_UPDATE_cheery.png` | 576 × 576 | FIRMWARE UPDATE | designer art, `PANOPTICON art\Halcyon Ice\FIRMWARE_UPDATE_cheery.png`, source SHA-256 86afb1351172, square, Lanczos | 0dc4536b2649 | PROVIDED BY THE DESIGNER |
+| `avatars/FIRMWARE_UPDATE_wary.png` | 576 × 576 | FIRMWARE UPDATE | designer art, `PANOPTICON art\Halcyon Ice\FIRMWARE_UPDATE_wary.png`, source SHA-256 8169427ff5dd, square, Lanczos | ec35dd5df25b | PROVIDED BY THE DESIGNER |
+| `avatars/FIRMWARE_UPDATE_lethal.png` | 576 × 576 | FIRMWARE UPDATE | designer art, `PANOPTICON art\Halcyon Ice\FIRMWARE_UPDATE_lethal.png`, source SHA-256 1d106416834e, square, Lanczos | d475c6870c59 | PROVIDED BY THE DESIGNER |
+| `avatars/HOME_ASSISTANT_cheery.png` | 576 × 576 | HOME ASSISTANT | designer art, `PANOPTICON art\Halcyon Ice\HOME_ASSISTANT_cheery.png`, source SHA-256 d8dd6db3e69e, square, Lanczos | f3da309452b8 | PROVIDED BY THE DESIGNER |
+| `avatars/HOME_ASSISTANT_wary.png` | 576 × 576 | HOME ASSISTANT | designer art, `PANOPTICON art\Halcyon Ice\HOME_ASSISTANT_wary.png`, source SHA-256 e51f01aeea6d, square, Lanczos | 2c96eadee493 | PROVIDED BY THE DESIGNER |
+| `avatars/HOME_ASSISTANT_lethal.png` | 576 × 576 | HOME ASSISTANT | designer art, `PANOPTICON art\Halcyon Ice\HOME_ASSISTANT_lethal.png`, source SHA-256 d6ec9ea65bae, square, Lanczos | 24857288c44c | PROVIDED BY THE DESIGNER |
+| `avatars/HOUSE_CALL_cheery.png` | 576 × 576 | HOUSE CALL | designer art, `PANOPTICON art\Halcyon Ice\HOUSE_CALL_cheery.png`, source SHA-256 134fa33c3b10, square, Lanczos | f62de82309de | PROVIDED BY THE DESIGNER |
+| `avatars/HOUSE_CALL_wary.png` | 576 × 576 | HOUSE CALL | designer art, `PANOPTICON art\Halcyon Ice\HOUSE_CALL_wary.png`, source SHA-256 3fba2e92481f, square, Lanczos | bab9cf8a99ab | PROVIDED BY THE DESIGNER |
+| `avatars/HOUSE_CALL_lethal.png` | 576 × 576 | HOUSE CALL | designer art, `PANOPTICON art\Halcyon Ice\HOUSE_CALL_lethal.png`, source SHA-256 1a60336ccbb4, square, Lanczos; replaces the earlier lethal (designer: "use the new one") | e4c058c4d5c4 | PROVIDED BY THE DESIGNER |
+| `avatars/MOTION_SENSOR_cheery.png` | 576 × 576 | MOTION SENSOR | designer art, `PANOPTICON art\Halcyon Ice\MOTION_SENSOR_cheery.png`, source SHA-256 c5190da9393e, square, Lanczos | 99d94010407c | PROVIDED BY THE DESIGNER |
+| `avatars/MOTION_SENSOR_wary.png` | 576 × 576 | MOTION SENSOR | designer art, `PANOPTICON art\Halcyon Ice\MOTION_SENSOR_wary.png`, source SHA-256 824755a9b1da, square, Lanczos | 96535d9fdcb4 | PROVIDED BY THE DESIGNER |
+| `avatars/MOTION_SENSOR_lethal.png` | 576 × 576 | MOTION SENSOR | designer art, `PANOPTICON art\Halcyon Ice\MOTION_SENSOR_lethal.png`, source SHA-256 0e5c7d7e5c6c, square, Lanczos | c6761f6c2315 | PROVIDED BY THE DESIGNER |
+| `avatars/NANNY_CAM_cheery.png` | 576 × 576 | NANNY CAM | designer art, `PANOPTICON art\Halcyon Ice\NANNY_CAM_cheery.png`, source SHA-256 27f7cdffcd05, square, Lanczos | 5388250370ca | PROVIDED BY THE DESIGNER |
+| `avatars/NANNY_CAM_wary.png` | 576 × 576 | NANNY CAM | designer art, `PANOPTICON art\Halcyon Ice\NANNY_CAM_wary.png`, source SHA-256 f4682db5f0d4, square, Lanczos | 55afa6496621 | PROVIDED BY THE DESIGNER |
+| `avatars/NANNY_CAM_lethal.png` | 576 × 576 | NANNY CAM | designer art, `PANOPTICON art\Halcyon Ice\NANNY_CAM_lethal.png`, source SHA-256 ceefe2ffca1e, square, Lanczos | bf2a46232f43 | PROVIDED BY THE DESIGNER |
+| `avatars/PANIC_BUTTON_cheery.png` | 576 × 576 | PANIC BUTTON | designer art, `PANOPTICON art\Halcyon Ice\PANIC_BUTTON_cheery.png`, source SHA-256 8821f1b088cf, square, Lanczos | dd349c1c43e9 | PROVIDED BY THE DESIGNER |
+| `avatars/PANIC_BUTTON_wary.png` | 576 × 576 | PANIC BUTTON | designer art, `PANOPTICON art\Halcyon Ice\PANIC_BUTTON_wary.png`, source SHA-256 c391d5638eb6, square; faint white haze in the cut-out background cleared (alpha below 70 → 0, rest rescaled), Lanczos | 38011da8276f | PROVIDED BY THE DESIGNER |
+| `avatars/PANIC_BUTTON_lethal.png` | 576 × 576 | PANIC BUTTON | designer art, `PANOPTICON art\Halcyon Ice\PANIC_BUTTON_lethal.png`, source SHA-256 1d2bbbefbeba, square, Lanczos | 907e579cd879 | PROVIDED BY THE DESIGNER |
+| `avatars/PANIC_ROOM_cheery.png` | 576 × 576 | PANIC ROOM | designer art, `PANOPTICON art\Halcyon Ice\PANIC_ROOM_cheery.png`, source SHA-256 e04852a2b666, square, Lanczos | 9dc1bef215b5 | PROVIDED BY THE DESIGNER |
+| `avatars/PANIC_ROOM_wary.png` | 576 × 576 | PANIC ROOM | designer art, `PANOPTICON art\Halcyon Ice\PANIC_ROOM_wary.png`, source SHA-256 ab7be27ff3b7, square, Lanczos | 5764e72d274d | PROVIDED BY THE DESIGNER |
+| `avatars/PANIC_ROOM_lethal.png` | 576 × 576 | PANIC ROOM | designer art, `PANOPTICON art\Halcyon Ice\PANIC_ROOM_lethal.png`, source SHA-256 b48fca5a44ce, square, Lanczos | 01476e1aa11f | PROVIDED BY THE DESIGNER |
+| `avatars/REPO_DRONE_cheery.png` | 576 × 576 | REPO DRONE | designer art, `PANOPTICON art\Halcyon Ice\REPO_DRONE_cheery.png`, source SHA-256 8d2741076d0c, square, Lanczos | 583b00aa47a4 | PROVIDED BY THE DESIGNER |
+| `avatars/REPO_DRONE_wary.png` | 576 × 576 | REPO DRONE | designer art, `PANOPTICON art\Halcyon Ice\REPO_DRONE_wary.png`, source SHA-256 3b2162a4daa8, square, Lanczos | 085af36c896a | PROVIDED BY THE DESIGNER |
+| `avatars/REPO_DRONE_lethal.png` | 576 × 576 | REPO DRONE | designer art, `PANOPTICON art\Halcyon Ice\REPO_DRONE_lethal.png`, source SHA-256 a3eb173c72ea, square, Lanczos | efcee64ecf97 | PROVIDED BY THE DESIGNER |
+| `avatars/SMART_LOCK_cheery.png` | 576 × 576 | SMART LOCK | designer art, `PANOPTICON art\Halcyon Ice\SMART_LOCK_cheery.png`, source SHA-256 830c95124f58, square, Lanczos | 92346031747c | PROVIDED BY THE DESIGNER |
+| `avatars/SMART_LOCK_wary.png` | 576 × 576 | SMART LOCK | designer art, `PANOPTICON art\Halcyon Ice\SMART_LOCK_wary.png`, source SHA-256 f63a5fdf548d, square, Lanczos | 2838840794a6 | PROVIDED BY THE DESIGNER |
+| `avatars/SMART_LOCK_lethal.png` | 576 × 576 | SMART LOCK | designer art, `PANOPTICON art\Halcyon Ice\SMART_LOCK_lethal.png`, source SHA-256 997c2a680e7f, square, Lanczos | 7c9214e97041 | PROVIDED BY THE DESIGNER |
+| `avatars/RECURRING_DREAM_cheery.png` | 576 × 576 | RECURRING DREAM | designer art, `PANOPTICON art\Halcyon Ice\RECURRING_DREAM_cheery.png`, source SHA-256 4645cb048278, square, Lanczos; the underscore-named set (the space-named set in the folder is the earlier version) | cb50483d8fcc | PROVIDED BY THE DESIGNER |
+| `avatars/RECURRING_DREAM_wary.png` | 576 × 576 | RECURRING DREAM | designer art, `PANOPTICON art\Halcyon Ice\RECURRING_DREAM_wary.png`, source SHA-256 74b4ba880d76, square, Lanczos; the underscore-named set (the space-named set in the folder is the earlier version) | 5191848bdf40 | PROVIDED BY THE DESIGNER |
+| `avatars/RECURRING_DREAM_lethal.png` | 576 × 576 | RECURRING DREAM | designer art, `PANOPTICON art\Halcyon Ice\RECURRING_DREAM_lethal.png`, source SHA-256 355be80ee984, square, Lanczos; the underscore-named set (the space-named set in the folder is the earlier version) | 793420910da2 | PROVIDED BY THE DESIGNER |
+| `avatars/TERMS_OF_SERVICE_wary.png` | 576 × 576 | TERMS OF SERVICE | designer art, `PANOPTICON art\Halcyon Ice\TERMS_OF_SERVICE_wary.png`, source SHA-256 c61bf40f4655, square, Lanczos | 80ef4bf1ecc0 | PROVIDED BY THE DESIGNER |

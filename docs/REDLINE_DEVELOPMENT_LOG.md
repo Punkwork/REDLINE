@@ -165,13 +165,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — RA
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — UPLINK-UI-001, MAP-004, MAP-UI-002, EASTER-EGG-001 coded, untested (Claude Code).
 
-## 2026-11-29 — HEARTH-001 built; Playtest 15 Uplink and map work tested (Claude Code)
-
-Designer brief: THE HEARTH replaces the row-16 stand-in (Master Design HEARTH-001). Built: `ice.gd` (SMART SPEAKER, THERMOSTAT, THE HEARTH; `IceDB.BOSS`, `BOSS_VICTORY_CRED`; boss reserve 80), `game.gd` (one-layer boss Node; GUARD: `_link_guards`, `guard_for`, `guard_live`, `_guard_check`, `_inert`; every break path stops on a fatal GUARD hit; BREACH heal; `_central_rewards`, `_payload_offer`, `choose_payload`, PAYLOAD phase; barcode moved from BREACH to survived completion; completion runs once), presentation (`visible_state_adapter.gd` GUARD rules and link badges, `ice_key.gd` shield glyph and link badge, `ice_encounter_sandbox.gd` GUARD hit / heal rising feedback, `main.gd` payload screen). Found and fixed while testing: a repeated completion call re-rolled the card reward and could pay the clean-Node bonus twice.
-
-The designer's brief asked for the required checks, so the UPLINK-UI-001 / MAP-004 / MAP-UI-002 / EASTER-EGG-001 work (coded untested earlier today) was tested with it: maps regenerated with `gen6` (50 of 50 generated maps pass `v6_check`; 20 exported). Tests updated for the new boss and map: `test_map_tier`, `test_uplink_map`, `test_map_uplink_ui` (EASTER EGG visible from the start), `memory_lane_fixture.gd` (map 0's Sentry is now r9n3), `test_arch_v2_ice` (copy guard exempts the MAP-UI-002 "SENTRY" label only; conflict with NAME-001 flagged in Master Design).
-
-Results: all 31 headless test scripts in the CI list pass with no script errors (e.g. `test_game` 449/0, parity 4531/0, `test_spec_hearth` 125/0, `test_spec_memory_lane` 247/0, `test_map_tier` 247/0, `test_uplink_map` 341/0); Python: card validation, generated docs, map export check, 88 unit tests OK; `shot_hearth` 4 written, 0 failures. Playtest (`playtest_hearth.gd`, fixture `hearth_fixture.gd`, seeds 9201–9206): RUSH clears in 4 turns taking one GUARD hit (−3 VITAE); SAFE in 5–6 with none; TRACE in 6–8, lowest VITAE before the heal (8–14); all 18 runs clear, +100 victory CRED each. Gaps and interpretations: HANDOFF (HEARTH-001).
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — HEARTH-001 built; Playtest 15 Uplink and map work tested (Claude Code).
 
 ## 2026-11-29 — HEARTH-001 committed; RIOT-SELECT-001 (Claude Code)
 
@@ -384,4 +378,8 @@ The designer sent the last seven SUSPEND images: PROCESS INTERRUPT, ZERO SIGNAL,
 ## 2026-12-01 — ART-COMPRESS-001: illustrations compressed for the build (Claude Code)
 
 Designer: "yes lets compress the illustrations in the game. leave the small icons alone." Eleven art folders (181 PNGs) now import lossy at 0.5, the CARD-ART-003 standard. The source PNGs are unchanged; small icons, plates and CAP art stay lossless. Imported game files: about 194 MB → about 63 MB (the largest folders were backgrounds 46 → 3 MB, V2 controls 28 → about 3 MB, chrome 19 → 2 MB, avatars 15 → 2 MB, mascots 11 → 1 MB). Check: all 11 CI screenshot fixtures were captured before and after (122 images). The median difference is about 38 dB PSNR. The one outlier, `suspend_05_due`, is a different card draw, not compression. 1:1 crops of avatars, map paper, the header, the rail and the meter rack show no visible change; the map paper loses a little fine grain. New `test_art_compress.gd` (36 checks, mutation-checked) added to CI.
+
+## 2026-12-01 — HALCYON-AVATAR-001: the remaining ICE avatars (Claude Code)
+
+The designer connected the folder `PANOPTICON art\Halcyon Ice` on their PC, and I pulled the images through the desktop app. 37 avatars installed, downscaled from 1254 px to 576 px with Lanczos and imported lossy: three moods for 11 ICE that had none, HOUSE CALL (cheery, wary and the new lethal) and TERMS OF SERVICE wary. All 24 HALCYON ICE now have all three moods. A contact sheet confirmed the moods read correctly. PANIC BUTTON wary had a semi-opaque white haze in its background; it was cleared, with a before/after check. `test_art_compress.gd` now also checks every HALCYON ICE avatar (present, 576 px, transparent); a mutation check (one avatar's import moved aside) fails it. The folder's `DUPES` subfolder and the older space-named RECURRING DREAM set were not used.
 

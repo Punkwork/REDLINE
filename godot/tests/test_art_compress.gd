@@ -40,5 +40,19 @@ func _initialize() -> void:
 		for f in DirAccess.get_files_at(dir):
 			if f.ends_with(".png") and FileAccess.get_file_as_string(dir + f + ".import").contains("\ncompress/mode=1\n"): lossy.append(f)
 		check(lossy.is_empty(), "small icons in %s keep their lossless import (ART-COMPRESS-001) (lossy: %s)" % [dir, lossy])
+	# HALCYON-AVATAR-001 (designer 2026-12-01): every HALCYON ICE has its three mood avatars, the designer's own art,
+	# 576 px with a transparent background: the tier rosters, the Mini-Boss and boss ICE, HOUSE CALL and RECURRING DREAM.
+	var roster: Array = IceDB.TIER1 + IceDB.TIER2 + [IceDB.MINIBOSS["HALCYON"]] + IceDB.BOSS["HALCYON"]["ice"] + ["HOUSE_CALL", "RECURRING_DREAM"]
+	var missing := []
+	for id in roster:
+		check(IceDB.DEFS.has(id), "%s is an ICE in IceDB" % id)
+		for mood in ["cheery", "wary", "lethal"]:
+			var path := "res://assets/architecture_v2/avatars/%s_%s.png" % [id, mood]
+			if not ResourceLoader.exists(path): missing.append("%s_%s" % [id, mood]); continue
+			var img := (load(path) as Texture2D).get_image()
+			var clear := 0
+			for x in range(0, 576, 16): if img.get_pixel(x, 2).a < 0.05: clear += 1
+			if img.get_width() != 576 or img.get_height() != 576 or clear < 6: missing.append("%s_%s (size or background)" % [id, mood])
+	check(roster.size() == 24 and missing.is_empty(), "all 24 HALCYON ICE have cheery, wary and lethal avatars, 576 px, transparent (HALCYON-AVATAR-001) (not: %s)" % [missing])
 	print("ART COMPRESS: %d passed, %d failed" % [passed, failed])
 	quit(int(failed > 0))

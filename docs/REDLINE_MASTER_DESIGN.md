@@ -4440,3 +4440,15 @@ Interpretations awaiting designer confirmation are listed in HANDOFF SUSPEND-001
 ## ART-COMPRESS-001 — illustrations compressed for the build (designer, 2026-12-01)
 
 **Designer:** "yes lets compress the illustrations in the game. leave the small icons alone." The painted illustrations and Architecture V2 parts are imported lossy (Godot `compress/mode=1`, `lossy_quality=0.5`, WebP), the standard CARD-ART-003 set for card art. Folders: `concept/backgrounds`, `concept/mascots`, `concept/rustlers`, `concept/ghostware`, `architecture_v2/avatars`, `architecture_v2/chassis`, `architecture_v2/controls`, `architecture_v2/ice`, `architecture_v2/crt`, `friendly_lie/chrome`, `friendly_lie/cartridges` (181 images). The source PNGs are unchanged, so the repo isn't smaller but the art can be re-imported at any quality. The small icons and plates (`concept/ui`, `architecture_v2/icons`) and the CAP art (`architecture_v2/caps`, also sampled pixel by pixel in the Uplink) keep their lossless import. Imported game files go from about 194 MB to about 63 MB. Before-and-after captures of all 11 CI screenshot fixtures (122 images) show no visible change at play size; the V2 controls were checked separately at 1:1 before being included, because they are painted at 2–4× and drawn smaller. `godot/tests/test_art_compress.gd` (in CI) checks each folder's import settings.
+
+## HALCYON-AVATAR-001 — the remaining HALCYON ICE avatars (designer, 2026-12-01)
+
+**Designer:** gave the folder `C:\DocYou\vc\PanOpticon\PANOPTICON art\Halcyon Ice` for "the remainder of the ice avatar images", and "there is a new HOUSE_CALL_lethal.png version so please use the new one". Presentation only. Installed 37 avatars as `avatars/<ICE_ID>_<mood>.png` (576 px, transparent, lossy import per ART-COMPRESS-001):
+- three moods each for ALARM PANEL, DEADBOLT, FIRMWARE UPDATE, HOME ASSISTANT, MOTION SENSOR, NANNY CAM, PANIC BUTTON, PANIC ROOM, REPO DRONE, SMART LOCK and RECURRING DREAM;
+- HOUSE CALL's `cheery` and `wary`, and its new `lethal`, which replaces the old one;
+- TERMS OF SERVICE `wary`.
+
+All 24 HALCYON ICE now have their three moods: the Tier 1 and Tier 2 rosters, MEMORY LANE, SMART SPEAKER, THERMOSTAT, THE HEARTH, HOUSE CALL and RECURRING DREAM. `test_art_compress.gd` checks this. Provenance is in `godot/assets/architecture_v2/MANIFEST.md`. *Interpretations to confirm:*
+1. RECURRING DREAM uses the underscore-named files. The space-named set in the same folder is older and taken to be an earlier draft.
+2. PANIC BUTTON `wary` had a faint white haze (about 20% opaque) across its cut-out background. It was cleared (alpha below 70 → 0, the rest rescaled); the robot and its glow are unchanged.
+3. The existing avatars were not re-pulled from the folder.
