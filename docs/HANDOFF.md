@@ -1048,7 +1048,7 @@ Designer decision 2026-12-02 (record: Master Design DEADLOCK-PAIN-001; rules: Co
 | HALCYON ICE redesign: every DEADLOCK key carries its ICE's main threat; Puzzle 01 fixtures | Designer | **WAITING** (designer: "i will determine the ice subroutines and the puzzles") |
 | TASER: its only effect disables the PARTING SHOT; new effect or retire | Designer | **WAITING** |
 | Engine: remove the PARTING SHOT (`_begin_parting_shot` and its `response_finish` path); after BREACH, END TURN runs end-of-turn effects (Extractors first) and ends the encounter. Keep the BREACH-turn extraction (EXPOSED-001a) | Claude Code | **TO BUILD** |
-| Engine: remove FORM-001's LETHAL doubling (`effect_value`) and the `lethal` rules flag / `ICE_LETHAL` announcement; keep the faces as presentation if the designer confirms (Master Design interpretation a) | Claude Code | **TO BUILD** |
+| Engine: remove FORM-001's LETHAL doubling (`effect_value`). **Keep** the WARY / LETHAL form tracking (`_update_form`, `ice_form`) as presentation: avatars still change with STR and breaks (designer, 2026-12-02); change the "now deal double" log and announcement wording | Claude Code | **TO BUILD** |
 | Engine: remove calls home (from EXPOSED-001 above) | Claude Code | **TO BUILD** |
 | UI: retire the PARTING SHOT and LETHAL flyouts/lens, the parting-shot preview in `visible_state_adapter` and the encounter rail, the calls-home key text; DEADLOCK keys show their threat | Claude Code | **TO BUILD** |
 | Tests: remove or rewrite parting-shot, LETHAL-doubling and calls-home checks (about 20 suites mention the PARTING SHOT); add: BREACH turn extracts and ends with nothing firing; a DEADLOCK key's threat fires each response until broken | Claude Code | **TO BUILD** |
