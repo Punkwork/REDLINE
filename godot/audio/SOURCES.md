@@ -43,9 +43,9 @@ The registry [`godot/data/node_music.json`](../data/node_music.json) holds these
 | Context | Loop | Why (measured) |
 |---|---|---|
 | Network map | RH-004 | The longest loop (36.6 s), so it repeats least on the screen heard most; bright, medium density |
-| Standard ICE Node (Opening, Tier 1, ICE-PUZZLE-001) | RH-001 | Brightest, medium density |
+| Standard ICE Node (Opening, Tier 1, ICE-PUZZLE-001) | ~~RH-001~~ the Natty Adams pool (AUDIO-PLAYTEST-002, below) | Brightest, medium density |
 | Advanced ICE Node (Tier 2) | ~~RH-006~~ the Alpha 60 pool (AUDIO-PLAYTEST-002, below) | Bright, busier (5.4 onsets/s), long (34 s) |
-| Mini-boss (SENTRY) | RH-009 | Heaviest low end, dark |
+| Mini-boss (SENTRY) | ~~RH-009~~ NA-11 (AUDIO-PLAYTEST-002, below) | Heaviest low end, dark |
 | Corporation boss (CENTRAL INTELLIGENCE) | ~~RH-010~~ A60-11 (AUDIO-PLAYTEST-002, below) | Dark, the densest and most dynamic |
 | BLACK MARKET UPLINK | RH-005 | Darkest, dense, few highs: murky |
 | CONSOLE LAB | RH-002 | Bright, fast pulse |
@@ -82,4 +82,28 @@ The six loops placed are in `godot/audio/music/alpha60/`. The other six are kept
 |---|---|---|
 | Advanced ICE Node (Tier 2) | pool A60-03, A60-04, A60-06, A60-07, A60-09 | The five combat loops (cue sheet: Standard ICE, Escalating ICE, Encounter buildup, High pressure combat, Combat / breach). Each Tier 2 Node picks one on entry, never the previous Tier 2 Node's |
 | Corporation boss (THE HEARTH) | A60-11 | Cue sheet: "Boss / climax" |
+
+## PANOPTICON · Natty Adams loop pack (AUDIO-PLAYTEST-002)
+
+Twelve OGG Vorbis loops (44.1 kHz stereo) supplied by the designer on 2026-12-01 as `PANOPTICON_NATTY_ADAMS_OGG_LOOPS.zip` (SHA-256 `b624dd65ea781c5fbda92776f6b8b8b7442c5cf0b1a0b6fc68f8f93012566620`), "for the tier 1 encounters and the sentry", with the cue sheet inside the zip (kept unchanged at [`assets/audio/natty_adams/loop_manifest.csv`](../../assets/audio/natty_adams/loop_manifest.csv)). OGG only, so `master` is empty. Same checks as the Alpha 60 pack: sample counts equal the cue sheet (651,078 / 1,302,156), whole-file loops, clean seams. Loudness ranges from −20.1 to −16.2 LUFS, and `gain_db` brings each placed loop to −17. The six placed loops are in `godot/audio/music/natty_adams/`.
+
+| File | Track | SHA-256 (12) |
+|---|---|---|
+| `01_NATTY_BOOT_SEQUENCE.ogg` | — (not placed yet) | `280131b02cb5` |
+| `02_NATTY_CORPORATE_UPLINK.ogg` | — (not placed yet) | `f846c1319d43` |
+| `03_NATTY_ICE_CONTACT.ogg` | NA-03 | `de928c0a756d` |
+| `04_NATTY_COUNTERMEASURE.ogg` | NA-04 | `41420011566b` |
+| `05_NATTY_DEAD_DROP.ogg` | — (not placed yet) | `ac4fe833a1e5` |
+| `06_NATTY_REACTIVATION.ogg` | NA-06 | `69b156d4ab16` |
+| `07_NATTY_LOCKDOWN.ogg` | NA-07 | `d4739a8a1773` |
+| `08_NATTY_SIGNAL_UNCLEAR.ogg` | — (not placed yet) | `b22d506e62a7` |
+| `09_NATTY_BREACH_PROTOCOL.ogg` | NA-09 | `b0435767bef2` |
+| `10_NATTY_SAFEHOUSE.ogg` | — (not placed yet) | `5016fd34fdb8` |
+| `11_NATTY_ADAMS.ogg` | NA-11 | `b2994a5aca74` |
+| `12_NATTY_AFTERIMAGE.ogg` | — (not placed yet) | `acbbc8baa880` |
+
+| Context | Loops | Why |
+|---|---|---|
+| Standard ICE Node (Opening, Rustler starts, Tier 1, ICE-PUZZLE-001) | pool NA-03, NA-04, NA-06, NA-07, NA-09 | The five combat loops, mirroring the Tier 2 pool |
+| Mini-boss (SENTRY) | NA-11 | Cue sheet: "Boss / climax" |
 

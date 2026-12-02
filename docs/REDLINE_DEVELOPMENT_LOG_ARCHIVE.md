@@ -192,3 +192,11 @@ Designer: COUNTERINTELLIGENCE broke mid-word on the reward card. `FriendlyCard` 
 ## 2026-11-30 — CARD-TEMPLATE-001: one card template everywhere (Claude Code)
 
 Designer: "Change all of them to the new card template." `main.gd` gains `_app_card` (a CardView from `VisibleStateAdapter.card_model`) and an app-level `KeyInspector`; the reward screen, `_overlay_options` and `_show_inspect` use them, so `main.gd` no longer builds a FriendlyCard. A pinned card opens the inspector beside it with the full text. The shared inspector's T1 title now shrinks so its longest word fits on one line (COUNTERINTELLIGENCE wrapped mid-word there too). `test_pt14_feedback.gd` rewritten for the CardView reward (CardView cards, inspector above the dialog and beside the card, the long title on one line, clicking a card takes it). Captures in `docs/visual/fixtures/card-template-001/`. Checks: see the commit message.
+
+## 2026-11-30 — TRACE-CHIP-001: TRACE chip on the card face (Claude Code)
+
+Designer approved a TRACE chip with the value in red. `CardView` draws a cream chip with the card's `trace` in #B3121B (6.4:1) and the HUD's TRACE icon tinted red, after BW and any CRED / RAM chip; the rules text is unchanged. Capture `docs/visual/fixtures/trace-chip-001/trace_chip_cards.png` (BORROWED CREDENTIALS 3, STIM PATCH 2, FLASHPOINT 5, HUSH with RAM only). Checks: see the commit message.
+
+## 2026-11-30 — CARD-ART-002: starter card art to JPEG (Claude Code)
+
+Designer approved converting the card-art PNGs. The ten starter images were re-encoded at the folder's standard (600×520, JPEG q92, 4:4:4; 6.0 → 1.9 MB); their PNG and `.png.import` files removed and Godot's `.jpg.import` files generated (same import settings as the other JPEGs). The four `CARD_FRAME_*` PNGs stay: they have transparency and the legacy card uses them. Tests: `test_csa04_consumers.gd` (93 JPEGs; PROBE's art is JPEG; the PNG fallback checked on a card without art), PROBE paths in `test_arch_v2_batch3.gd` and `test_ui_inspector_001.gd`, the CANONICAL_SOURCE_ARCHITECTURE example, the art README. Checks: see the commit message.

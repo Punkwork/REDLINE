@@ -197,13 +197,9 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — CA
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — CARD-TEMPLATE-001: one card template everywhere (Claude Code).
 
-## 2026-11-30 — TRACE-CHIP-001: TRACE chip on the card face (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — TRACE-CHIP-001: TRACE chip on the card face (Claude Code).
 
-Designer approved a TRACE chip with the value in red. `CardView` draws a cream chip with the card's `trace` in #B3121B (6.4:1) and the HUD's TRACE icon tinted red, after BW and any CRED / RAM chip; the rules text is unchanged. Capture `docs/visual/fixtures/trace-chip-001/trace_chip_cards.png` (BORROWED CREDENTIALS 3, STIM PATCH 2, FLASHPOINT 5, HUSH with RAM only). Checks: see the commit message.
-
-## 2026-11-30 — CARD-ART-002: starter card art to JPEG (Claude Code)
-
-Designer approved converting the card-art PNGs. The ten starter images were re-encoded at the folder's standard (600×520, JPEG q92, 4:4:4; 6.0 → 1.9 MB); their PNG and `.png.import` files removed and Godot's `.jpg.import` files generated (same import settings as the other JPEGs). The four `CARD_FRAME_*` PNGs stay: they have transparency and the legacy card uses them. Tests: `test_csa04_consumers.gd` (93 JPEGs; PROBE's art is JPEG; the PNG fallback checked on a card without art), PROBE paths in `test_arch_v2_batch3.gd` and `test_ui_inspector_001.gd`, the CANONICAL_SOURCE_ARCHITECTURE example, the art README. Checks: see the commit message.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — CARD-ART-002: starter card art to JPEG (Claude Code).
 
 ## 2026-11-30 — CARD-FRAME-001: card border by type (Claude Code)
 
@@ -412,4 +408,6 @@ The designer sent 12 OGG loops and their cue sheet for Tier 2 and THE HEARTH, wa
 `NodeMusic` now accepts a pool per context (`pool_for`, `track_for(ctx, node_key)`, `node_key`). Each Node picks on entry and never repeats the previous Node's pick; the randomness is presentation-only. Tier 2 gets the five combat loops and THE HEARTH gets ALPHA 60. The six quiet loops are not placed.
 
 Tests: `test_audio_node_music` 175/0, with new pool checks (stable within a Node, no back-to-back repeats over 40 Nodes, all five used, failed loops skipped, through `follow`) and the cue-sheet length check. A mutation that allows repeats fails it. No build cut.
+
+AUDIO-PLAYTEST-002 continued: the designer's Natty Adams pack (12 OGG loops, cue sheet in the zip) for Tier 1 and the SENTRY. All 12 have sample-exact counts against the cue sheet and clean seams, with loudness from −20.1 to −16.2 LUFS. The Tier 1 pool is 03, 04, 06, 07, 09; the SENTRY gets 11. `test_audio_node_music` 206/0: both cue sheets are checked, and the loop-length floor is now 10 s (the 8-bar Natty loops are 14.8 s; exact lengths are checked against the cue sheets).
 

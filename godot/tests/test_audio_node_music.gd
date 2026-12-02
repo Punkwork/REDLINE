@@ -48,14 +48,18 @@ func registry() -> void:
 	check(shared.is_empty(), "no loop is shared between contexts (%s)" % str(shared))
 	check(ctx.ICE_ADVANCED is Array and ctx.ICE_ADVANCED == ["A60-03", "A60-04", "A60-06", "A60-07", "A60-09"], "Tier 2 ICE: a pool of the five Alpha 60 combat loops (03, 04, 06, 07, 09)")
 	check(String(ctx.BOSS) == "A60-11", "THE HEARTH: Alpha 60 loop 11 (ALPHA 60)")
+	check(ctx.ICE_STANDARD is Array and ctx.ICE_STANDARD == ["NA-03", "NA-04", "NA-06", "NA-07", "NA-09"], "Tier 1 ICE: a pool of the five Natty Adams combat loops (03, 04, 06, 07, 09)")
+	check(String(ctx.MINIBOSS) == "NA-11", "SENTRY: Natty Adams loop 11 (NATTY ADAMS)")
 	for c in ctx:
 		for id in (ctx[c] if ctx[c] is Array else [ctx[c]]):
 			check(r.tracks.has(String(id)), "%s: track %s is in the registry" % [c, id])
 	# The Alpha 60 pack's cue sheet (the designer's LOOP_MANIFEST.csv): each runtime loop's length matches it.
 	var cue := FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://").path_join("../assets/audio/alpha60/loop_manifest.csv"))
 	check(cue.contains("11_ALPHA_60") and cue.contains("09_BREACH_PROTOCOL"), "Alpha 60 cue sheet kept at assets/audio/alpha60/loop_manifest.csv")
+	var cue_na := FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://").path_join("../assets/audio/natty_adams/loop_manifest.csv"))
+	check(cue_na.contains("11_NATTY_ADAMS") and cue_na.contains("09_NATTY_BREACH_PROTOCOL"), "Natty Adams cue sheet kept at assets/audio/natty_adams/loop_manifest.csv")
 	var cue_len := {}
-	for line in cue.split("\n"):
+	for line in (cue + "\n" + cue_na).split("\n"):
 		var f := line.split(",")
 		if f.size() > 6 and f[0] != "filename": cue_len[f[0]] = float(f[6])
 	var target := float(r.target_lufs)
@@ -64,7 +68,7 @@ func registry() -> void:
 		var t: Dictionary = r.tracks[id]
 		check(String(t.path).ends_with(".ogg") and ResourceLoader.exists(t.path), "%s: runtime OGG exists (%s)" % [id, t.path])
 		var s := load(t.path) as AudioStreamOggVorbis
-		check(s != null and s.loop and s.get_length() > 15.0, "%s: loads as a looping OGG stream (%.1f s)" % [id, s.get_length() if s else 0.0])
+		check(s != null and s.loop and s.get_length() > 10.0, "%s: loads as a looping OGG stream (%.1f s; the packs' loops are 8 bars or more)" % [id, s.get_length() if s else 0.0])
 		if String(t.master) != "":
 			check(FileAccess.file_exists(root.path_join(String(t.master))), "%s: WAV master kept at %s" % [id, t.master])
 		else:   # AUDIO-PLAYTEST-002: the Alpha 60 pack came as OGG only; its length is checked against its cue sheet
@@ -164,16 +168,16 @@ func controller() -> void:
 	check(m.starts == 1 and m.levels[m.active] == mid, "the same track again: no restart")
 	m.advance(1.0)
 	m.request(m.track_for("ICE_STANDARD"))
-	check(m.playing_count() == 2 and m.audible() == "RH-001" and m.starts == 2, "entering a Node: crossfade starts (two players)")
+	check(m.playing_count() == 2 and m.audible() == "NA-03" and m.starts == 2, "entering a Node: crossfade starts (two players)")
 	m.advance(1.0)
 	check(m.playing_count() == 2 and m.levels[m.active] > 0.45 and m.levels[m.active] < 0.55, "half way through a 2 s fade")
 	m.advance(1.01)
-	check(m.playing_count() == 1 and m.audible() == "RH-001", "after 2 s only the new loop plays")
+	check(m.playing_count() == 1 and m.audible() == "NA-03", "after 2 s only the new loop plays")
 	# Reversal mid-fade reuses the fading player (no restart).
 	m.request(m.track_for("MAP"))
 	m.advance(0.5)
 	m.request(m.track_for("ICE_STANDARD"))
-	check(m.starts == 3 and m.audible() == "RH-001" and m.playing_count() == 2, "back before the fade ends: the old loop fades back in, not restarted")
+	check(m.starts == 3 and m.audible() == "NA-03" and m.playing_count() == 2, "back before the fade ends: the old loop fades back in, not restarted")
 	m.advance(3.0)
 	check(m.playing_count() == 1, "never more than one loop once fades settle")
 	# Duck: the loop keeps playing, silently, then comes back without a restart.
@@ -222,7 +226,8 @@ func run_walk() -> void:
 	# Row 1 → the Opening Node (standard ICE).
 	g.enter_node(0)
 	m.follow(g)
-	check(m.audible() == "RH-001" and m.starts == 2, "entering the Opening Node: standard ICE loop")
+	var t1 := m.audible()
+	check(m.pool_for("ICE_STANDARD").has(t1) and m.starts == 2, "entering the Opening Node: a loop from the Tier 1 pool (%s)" % t1)
 	var s0: int = m.starts
 	# Several turns, responses, BREACH, the PARTING SHOT and the reward: no restart.
 	var guard := 0
@@ -240,7 +245,7 @@ func run_walk() -> void:
 		if g.phase == "PLAYER": g.end_turn()
 		m.follow(g); m.advance(0.3)
 	check(g.phase in ["REWARD", "MAP"], "Opening Node cleared (%s)" % g.phase)
-	check(m.starts == s0 and m.audible() == "RH-001", "turns, responses, BREACH and the reward: one continuous loop (starts %d)" % m.starts)
+	check(m.starts == s0 and m.audible() == t1, "turns, responses, BREACH and the reward: one continuous loop (starts %d)" % m.starts)
 	if g.phase == "REWARD": g.choose_reward(g.reward_options[0])
 	m.follow(g)
 	check(g.phase == "MAP" and m.audible() == "RH-004", "back on the map: map loop (crossfade)")
@@ -280,7 +285,7 @@ func run_walk() -> void:
 		g.row = 7; g.available = [mb]; g.phase = "MAP"
 		g.enter_node(mb)
 		m.follow(g)
-		check(m.audible() == "RH-009", "SENTRY (MEMORY LANE): mini-boss loop")
+		check(m.audible() == "NA-11", "SENTRY (MEMORY LANE): the NATTY ADAMS loop")
 		g._end_ice_node()
 	g.row = 14; g.available = [0]; g.phase = "MAP"
 	g.enter_node(0)
@@ -310,7 +315,7 @@ func run_walk() -> void:
 			seen[NodeMusic.context_for(g2)] = m.audible()
 			if g2.node.has("puzzle"): puzzle_music.append(m.audible())
 			g2._end_ice_node()
-	check(puzzle_music.size() >= 1 and puzzle_music.all(func(x): return x == "RH-001"), "ICE-PUZZLE-001 Nodes play the standard ICE loop (%s)" % str(puzzle_music))
+	check(puzzle_music.size() >= 1 and puzzle_music.all(func(x): return m.pool_for("ICE_STANDARD").has(x)), "ICE-PUZZLE-001 Nodes play Tier 1 pool loops (%s)" % str(puzzle_music))
 	for c in ["SAFEHOUSE", "DEAD_DROP", "CONSOLE_LAB", "SIGNAL_UNCLEAR", "UPLINK"]:
 		if seen.has(c): check(seen[c] == m.track_for(c), "%s room plays %s" % [c, m.track_for(c)])
 	print("rooms met on map 0 rows 2–8: %s" % str(seen.keys()))
@@ -344,7 +349,7 @@ func app() -> void:
 	check(nm.audible() == "RH-004", "app run start: map loop")
 	a.g.enter_node(a.g.available[0]); a.refresh()
 	await frames(3)
-	check(nm.audible() == "RH-001", "app: entering the Opening Node")
+	check(nm.pool_for("ICE_STANDARD").has(nm.audible()), "app: entering the Opening Node plays a Tier 1 pool loop (%s)" % nm.audible())
 	check(a.v2 == null or not a.v2.music.stems.playing, "the V2 screen's placeholder stems stay silent in the app")
 	check(not a.friendly.music.stems.playing, "the legacy screen's stems stay silent")
 	var total := 0

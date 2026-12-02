@@ -1,7 +1,7 @@
 {
   "decision": "AUDIO-PLAYTEST-001, AUDIO-PLAYTEST-002",
   "status": "experimental",
-  "note": "Node music registry. The track assignments are experimental: change them here without touching code. Runtime OGGs are in godot/audio/music/reverend_hammer; WAV production masters are in assets/audio/reverend_hammer/masters (not exported). gain_db brings each loop to target_lufs (integrated loudness measured with ffmpeg ebur128 on the runtime OGG, 2026-12-01). A context that names no track, or a track that fails to load, plays silence. AUDIO-PLAYTEST-002: a context may name a list of tracks (a pool); each Node picks one on entry, not the previous Node's pick, and keeps it. The Alpha 60 pack (A60-*) came as OGG only, so its master is \"\" (none supplied); its cue sheet is assets/audio/alpha60/loop_manifest.csv.",
+  "note": "Node music registry. The track assignments are experimental: change them here without touching code. Runtime OGGs are in godot/audio/music/reverend_hammer; WAV production masters are in assets/audio/reverend_hammer/masters (not exported). gain_db brings each loop to target_lufs (integrated loudness measured with ffmpeg ebur128 on the runtime OGG, 2026-12-01). A context that names no track, or a track that fails to load, plays silence. AUDIO-PLAYTEST-002: a context may name a list of tracks (a pool); each Node picks one on entry, not the previous Node's pick, and keeps it. The Alpha 60 pack (A60-*) came as OGG only, so its master is \"\" (none supplied); its cue sheet is assets/audio/alpha60/loop_manifest.csv. The Natty Adams pack (NA-*) likewise: OGG only, cue sheet assets/audio/natty_adams/loop_manifest.csv.",
   "crossfade_seconds": 2.0,
   "duck_seconds": 0.4,
   "target_lufs": -17.0,
@@ -22,13 +22,19 @@
     "A60-06": {"path": "res://audio/music/alpha60/06_REACTIVATION.ogg", "master": "", "lufs": -17.9, "gain_db": 0.9},
     "A60-07": {"path": "res://audio/music/alpha60/07_LOCKDOWN.ogg", "master": "", "lufs": -17.2, "gain_db": 0.2},
     "A60-09": {"path": "res://audio/music/alpha60/09_BREACH_PROTOCOL.ogg", "master": "", "lufs": -17.9, "gain_db": 0.9},
-    "A60-11": {"path": "res://audio/music/alpha60/11_ALPHA_60.ogg", "master": "", "lufs": -16.6, "gain_db": -0.4}
+    "A60-11": {"path": "res://audio/music/alpha60/11_ALPHA_60.ogg", "master": "", "lufs": -16.6, "gain_db": -0.4},
+    "NA-03": {"path": "res://audio/music/natty_adams/03_NATTY_ICE_CONTACT.ogg", "master": "", "lufs": -16.7, "gain_db": -0.3},
+    "NA-04": {"path": "res://audio/music/natty_adams/04_NATTY_COUNTERMEASURE.ogg", "master": "", "lufs": -16.4, "gain_db": -0.6},
+    "NA-06": {"path": "res://audio/music/natty_adams/06_NATTY_REACTIVATION.ogg", "master": "", "lufs": -17.6, "gain_db": 0.6},
+    "NA-07": {"path": "res://audio/music/natty_adams/07_NATTY_LOCKDOWN.ogg", "master": "", "lufs": -16.4, "gain_db": -0.6},
+    "NA-09": {"path": "res://audio/music/natty_adams/09_NATTY_BREACH_PROTOCOL.ogg", "master": "", "lufs": -16.6, "gain_db": -0.4},
+    "NA-11": {"path": "res://audio/music/natty_adams/11_NATTY_ADAMS.ogg", "master": "", "lufs": -16.2, "gain_db": -0.8}
   },
   "contexts": {
     "MAP": "RH-004",
-    "ICE_STANDARD": "RH-001",
+    "ICE_STANDARD": ["NA-03", "NA-04", "NA-06", "NA-07", "NA-09"],
     "ICE_ADVANCED": ["A60-03", "A60-04", "A60-06", "A60-07", "A60-09"],
-    "MINIBOSS": "RH-009",
+    "MINIBOSS": "NA-11",
     "BOSS": "A60-11",
     "UPLINK": "RH-005",
     "CONSOLE_LAB": "RH-002",
