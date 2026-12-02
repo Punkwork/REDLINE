@@ -71,7 +71,8 @@ const DEFS := {
 	"ALARM_PANEL": {"name": "ALARM PANEL", "type": "TUMBLER", "str": 5, "tier": "T2", "recharge": 4,
 		"subs": [[{"k": "TRACE", "v": 4, "trace_mode": "THRESHOLD", "then": [{"k": "PULP", "v": 3}]}], [{"k": "DEADLOCK"}]]},
 	"MOTION_SENSOR": {"name": "MOTION SENSOR", "type": "VOID", "str": 5, "tier": "T2", "recharge": 5,
-		"subs": [[{"k": "PULP", "v": 4, "pulp_mode": "PROGRAM"}, {"k": "DEADLOCK"}]]},
+		# PT23-FB-003 (designer 2026-12-02: "motion sensor should have a cortex subroutine added to it"): S2 CORTEX 1.
+		"subs": [[{"k": "PULP", "v": 4, "pulp_mode": "PROGRAM"}, {"k": "DEADLOCK"}], [{"k": "CORTEX", "v": 1}]]},
 	"DEADBOLT": {"name": "DEADBOLT", "type": "FORTRESS", "str": 12, "tier": "T2", "recharge": 4, "str_floor": 3,
 		"ability_text": "Its STR can't be reduced below 3.",
 		"subs": [[{"k": "PULP", "v": 2, "pulp_mode": "DEADLOCK"}], [{"k": "DEADLOCK"}]]},

@@ -30,7 +30,7 @@ const ROSTER := {
 	"REPO_DRONE": ["VOID", 5, [[["PULP", 4, "PROGRAM"]], [["PULP", 2, "DEADLOCK"], ["DEADLOCK", 0]]]],
 	"FREE_TRIAL": ["TUMBLER", 4, [[["TRACE", 2, "STANDARD"]], [["DEADLOCK", 0]], [["PULP", 3, "CHARGE"]], [["DEADLOCK", 0]]]],
 	"ALARM_PANEL": ["TUMBLER", 5, [[["TRACE", 4, "THRESHOLD", [{"k": "PULP", "v": 3}]]], [["DEADLOCK", 0]]]],
-	"MOTION_SENSOR": ["VOID", 5, [[["PULP", 4, "PROGRAM"], ["DEADLOCK", 0]]]],
+	"MOTION_SENSOR": ["VOID", 5, [[["PULP", 4, "PROGRAM"], ["DEADLOCK", 0]], [["CORTEX", 1]]]],   # PT23-FB-003
 	"DEADBOLT": ["FORTRESS", 12, [[["PULP", 2, "DEADLOCK"]], [["DEADLOCK", 0]]]],
 	"PANIC_BUTTON": ["TUMBLER", 4, [[["INSERT", 1]], [["DEADLOCK", 0]]]],
 }

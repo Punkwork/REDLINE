@@ -124,9 +124,11 @@ func test_void_first_revealed() -> void:
 	var pv := g.response_preview().filter(func(st): return int(st.ice) == 0)
 	t.check(not pv.is_empty() and not bool(pv[0].hidden), "VOID-002: the response preview shows S1, not '? (hidden)'")
 	t.check(g.play_modes("PROBE", 0).has("reveal"), "PROBE can still reveal a VOID's other hidden subroutines")
-	# Not every VOID key: a one-key VOID has nothing left to reveal.
+	# PT23-FB-003: MOTION SENSOR has two keys now (S2 CORTEX 1), so it starts like any VOID; with nothing
+	# hidden left, PROBE offers no reveal.
 	var m := encounter(["MOTION_SENSOR"])
-	t.check(m.enc.ice[0].seen == [true], "VOID-002: MOTION SENSOR's only key starts revealed")
+	t.check(m.enc.ice[0].seen == [true, false], "VOID-002: MOTION SENSOR starts with S1 revealed, its CORTEX key face-down")
+	m._probe_reveal_all(0)
 	t.check(not m.play_modes("PROBE", 0).has("reveal"), "PROBE offers no reveal on a VOID with nothing hidden")
 	# FORTRESS and TUMBLER are unchanged; THE HEARTH (VOID) starts with S1 only.
 	t.check(g.enc.ice[1].seen.all(func(x): return x), "a FORTRESS still shows every key")

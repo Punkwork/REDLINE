@@ -137,7 +137,7 @@ ICE-SUB-EXP-001b sets the playtest attack mix. Standard, Threshold and Spoofable
 | REPO DRONE | VOID | 5 | Program-choice PULP · DEADLOCK PULP + DEADLOCK |
 | FREE TRIAL | TUMBLER | 4 | TRACE 2 · DEADLOCK · Charge PULP · DEADLOCK |
 | ALARM PANEL | TUMBLER | 5 | THRESHOLD TRACE 4 with PULP 3 · DEADLOCK |
-| MOTION SENSOR | VOID | 5 | Program-choice PULP + DEADLOCK |
+| MOTION SENSOR | VOID | 5 | Program-choice PULP + DEADLOCK · CORTEX 1 *(PT23-FB-003)* |
 | DEADBOLT | FORTRESS | 12 | DEADLOCK PULP · DEADLOCK. STR floor 3. |
 | PANIC BUTTON | TUMBLER | 4 | INSERT 1 TRACER into draw · DEADLOCK |
 
