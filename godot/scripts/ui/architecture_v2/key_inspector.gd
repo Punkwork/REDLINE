@@ -47,6 +47,21 @@ var _pending: Callable
 var _pointer_inside := false
 var _subject_in_tree := false   # HOVER-STUCK-001: the source was on screen when the inspector opened
 
+## PT23-FB-002 (designer 2026-12-02: "instead of hover bringing up the hover screen, it should be right mouse
+## click"): hovering a source only arms it; a right-click on it opens the inspector, and a second right-click
+## closes it. Leaving the source, a left-click elsewhere and Escape close it too. Keyboard focus still opens it
+## at once (accessibility), but a mouse click that takes focus no longer does: that kept the panel open after
+## the pointer left an installed program, onto the next screen (Playtest 23 safehouse / SLICE COMPLETE).
+## Programmatic opens (a source not under the pointer, e.g. a pinned card) are unchanged.
+static var right_click_only := true
+## Returns true while a right-click belongs to something else (cancelling an aim or a target).
+var right_click_blocked: Callable
+var _armed: Variant = null
+var _armed_build: Callable
+var _armed_at := Rect2()
+var _by_pointer := false   # opened by a right-click: closes as soon as the pointer is off the source and the panel
+var _clicked := false      # the last input was a mouse button (focus from a click, not the keyboard)
+
 func _init() -> void:
 	name = "KeyInspector"
 	mouse_filter = Control.MOUSE_FILTER_STOP   # the pointer over the inspector keeps it open
@@ -140,6 +155,7 @@ func show_rich(heading: String, title: String, lines: Array, rows: Array, at: Re
 
 ## The source stops being hovered or focused: the grace period starts (or a pending open is dropped).
 func close(who: Variant = null) -> void:
+	if who != null and is_same(who, _armed): _armed = null
 	if who != null and not is_same(who, subject): return
 	match state:
 		"pending": _hide_now()
@@ -161,7 +177,16 @@ func _request(who: Variant, build: Callable, at := Rect2()) -> void:
 	var live: bool = who != null and is_instance_valid(who) and who is Control
 	if src.size == Vector2.ZERO and live: src = (who as Control).get_global_rect()
 	var focused: bool = live and (who as Control).has_focus()
+	if right_click_only:
+		# PT23-FB-002: hover (or a click's focus) arms the source; only keyboard focus or a programmatic call
+		# opens here. A source already open just refreshes its content.
+		if _is_hovered(who) and not (focused and not _clicked):
+			_armed = who; _armed_build = build; _armed_at = at
+			if state in ["open", "grace", "exiting"] and is_same(subject, who): _build(build)
+			return
+		if focused and _clicked: return
 	subject = who
+	_by_pointer = false
 	anchor = src
 	if state in ["open", "grace", "exiting"] or focused:
 		# Already open (rapid scanning) or keyboard focus: replace or open at once.
@@ -214,6 +239,7 @@ func _hide_now() -> void:
 	_pending = Callable()
 	_pointer_inside = false
 	_subject_in_tree = false
+	_by_pointer = false
 	set_process(false)
 	modulate.a = 1.0
 	hide()
@@ -240,6 +266,9 @@ func _tick(dt: float) -> void:
 				_enter_t = minf(1.0, _enter_t + dt / ENTER_S)
 				_apply_motion()
 			# HOVER-STUCK-001: keep processing while open, so a removed or hidden source closes it.
+			# PT23-FB-002: a right-click panel closes once the pointer is off both the source and the panel, even
+			# when no mouse_exited arrives (focus kept by a click, a screen opened on top).
+			if _by_pointer and not _pointer_inside and not _is_hovered(subject): _begin_grace()
 		"grace":
 			_timer -= dt
 			if _timer <= 0.0:
@@ -257,9 +286,45 @@ func _apply_motion() -> void:
 	global_position = _home - _dir * TRAVEL * (1.0 - k)
 
 func _input(e: InputEvent) -> void:
+	if e is InputEventKey or e is InputEventJoypadButton:
+		_clicked = false
+	elif e is InputEventMouseButton:
+		_clicked = true
 	if visible and e is InputEventKey and e.pressed and e.keycode == KEY_ESCAPE:
 		_hide_now()
 		get_viewport().set_input_as_handled()
+		return
+	if right_click_only and e is InputEventMouseButton and e.pressed:
+		if e.button_index == MOUSE_BUTTON_RIGHT:
+			right_click(e)
+		elif e.button_index == MOUSE_BUTTON_LEFT and visible and _by_pointer and not _pointer_inside:
+			_hide_now()   # a left-click elsewhere closes it (and still does what it was for)
+
+## PT23-FB-002: a right-click over an armed source opens it; over the open source it closes it.
+func right_click(e: InputEvent = null) -> bool:
+	if right_click_blocked.is_valid() and bool(right_click_blocked.call()): return false
+	if state in ["open", "grace", "exiting"] and (_pointer_inside or _is_hovered(subject)):
+		_hide_now()
+		if e != null and is_inside_tree(): get_viewport().set_input_as_handled()
+		return true
+	if _armed == null or (typeof(_armed) == TYPE_OBJECT and not is_instance_valid(_armed)) or not _is_hovered(_armed):
+		return false
+	var who: Variant = _armed
+	var src := _armed_at
+	if src.size == Vector2.ZERO: src = (who as Control).get_global_rect()
+	subject = who
+	anchor = src
+	_build(_armed_build)
+	_open(state == "hidden" or state == "pending")
+	_by_pointer = true
+	if e != null and is_inside_tree(): get_viewport().set_input_as_handled()
+	return true
+
+func _is_hovered(who: Variant) -> bool:
+	if not (who is Control) or not is_instance_valid(who) or not (who as Control).is_inside_tree(): return false
+	if not (who as Control).is_visible_in_tree(): return false
+	var h := (who as Control).get_viewport().gui_get_hovered_control()
+	return h != null and (h == who or (who as Control).is_ancestor_of(h))
 
 # ----- Content
 

@@ -86,6 +86,8 @@ jobs:
           "$GODOT" --headless --path godot --script res://tests/test_effect_pops_app.gd 2>&1 | tee -a /tmp/rules.log
           # UI-INSPECTOR-001: the shared hover/rollover inspector, expectations from the approved specification.
           "$GODOT" --headless --path godot --script res://tests/test_ui_inspector_001.gd 2>&1 | tee -a /tmp/rules.log
+          # PT23-FB-002: the inspector opens on a right-click; a pointer-opened panel never outlives the pointer.
+          "$GODOT" --headless --path godot --script res://tests/test_pt23_feedback.gd 2>&1 | tee -a /tmp/rules.log
           # Playtest 13 notes: ledger inset, queued voice clips on one shared channel.
           "$GODOT" --headless --path godot --script res://tests/test_pt13_feedback.gd 2>&1 | tee -a /tmp/rules.log
           # CSA-04: canonical card records reach their consumers (Inspector contract, Uplink contract).

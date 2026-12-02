@@ -264,6 +264,7 @@ func _build() -> void:
 	stage = Control.new(); stage.name = "Stage"; stage.size = REF; stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(stage)
 	inspector = KeyInspector.new()
+	inspector.right_click_blocked = func() -> bool: return aiming_uid >= 0 or aiming_cap   # PT23-FB-002: a right-click cancels the aim first
 	_build_header()
 	_build_left_rail()
 	_build_enclosure()

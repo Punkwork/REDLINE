@@ -334,6 +334,7 @@ func _build_layout() -> void:
 	# CARD-TEMPLATE-001: the shared hover inspector (UI-INSPECTOR-001) for the app's own cards, above its dialogs.
 	card_inspector = KeyInspector.new(); card_inspector.name = "CardInspector"
 	card_inspector.z_index = 320
+	card_inspector.right_click_blocked = func() -> bool: return targeting >= 0   # PT23-FB-002: a right-click cancels targeting first
 	add_child(card_inspector)
 
 func _new_run() -> void:
