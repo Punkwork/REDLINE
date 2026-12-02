@@ -80,6 +80,8 @@ jobs:
           "$GODOT" --headless --path godot --script res://tests/test_spec_card_review.gd 2>&1 | tee -a /tmp/rules.log
           # UI-TYPO-002 (M06): event typography and motion treatments, expectations from the approved table.
           "$GODOT" --headless --path godot --script res://tests/test_ui_typo_002.gd 2>&1 | tee -a /tmp/rules.log
+          # UI-TYPO-003 (PROPOSED): effect pops: wording, who caused it, timing, contrast, reduced motion.
+          "$GODOT" --headless --path godot --script res://tests/test_ui_typo_003.gd 2>&1 | tee -a /tmp/rules.log
           # UI-INSPECTOR-001: the shared hover/rollover inspector, expectations from the approved specification.
           "$GODOT" --headless --path godot --script res://tests/test_ui_inspector_001.gd 2>&1 | tee -a /tmp/rules.log
           # Playtest 13 notes: ledger inset, queued voice clips on one shared channel.
@@ -155,7 +157,8 @@ jobs:
           # HEARTH-001: THE HEARTH's opening board, GUARD link, BREACH heal and payout.
           # ICE-PUZZLE-001: Puzzle 01's AMPLIFY and GUARD links, STR changes and feedback.
           # SUSPEND-004: the suspended and deferred key states, the SUSPEND choice and the doubled response step.
-          for script in shot_uplink_room shot_node_map shot_signal_barcodes shot_memory_lane shot_halcyon_reveal shot_hearth shot_puzzle_01 shot_suspend; do
+          # UI-TYPO-003 (PROPOSED): effect pops, Rustler and Corporation, timeline and palette.
+          for script in shot_uplink_room shot_node_map shot_signal_barcodes shot_memory_lane shot_halcyon_reveal shot_hearth shot_puzzle_01 shot_suspend shot_ui_typo_003; do
             xvfb-run -a -s '-screen 0 2600x1500x24' timeout 180 \
               "Godot_v${GODOT_VERSION}-stable_linux.x86_64" --audio-driver Dummy \
               --rendering-driver opengl3 --path godot --script "res://tests/${script}.gd" \
@@ -170,6 +173,7 @@ jobs:
           grep -q 'HEARTH screenshots: 4 written, 0 failures' /tmp/shot_hearth.log
           grep -q 'PUZZLE 01 screenshots: 7 written, 0 failures' /tmp/shot_puzzle_01.log
           grep -q 'SUSPEND screenshots: 5 written, 0 failures' /tmp/shot_suspend.log
+          grep -q 'UI-TYPO-003 screenshots: 4 written' /tmp/shot_ui_typo_003.log
           # UI-TYPO-002 (M06): the typography fixture on the production EventFlyout, lens and sandbox.
           xvfb-run -a -s '-screen 0 2600x1500x24' timeout 180 \
             "Godot_v${GODOT_VERSION}-stable_linux.x86_64" --audio-driver Dummy \

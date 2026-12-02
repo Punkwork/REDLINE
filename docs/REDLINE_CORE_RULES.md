@@ -27,7 +27,7 @@ You are a **Rustler**, a hacker for hire, with your AI companion **NUL/REM**. A 
 | **VITAE** | Your health. 0 = run over | 30 | **[CHANGED]** Max VITAE starts at 30. Healing can't exceed Max VITAE. Cards and Ghostware can raise Max VITAE; raising it also adds the same amount to current VITAE (as in Slay the Spire) |
 | **SHIELD** | Blocks incoming PULP | 0 | **[CHANGED]** One pool. Expires at the start of your next turn |
 | **TRACE** | How close the corporation is to finding you | 0 of 40 | Resets when you enter a new corporation |
-| **CRED** | Money, spent at the Black Market Uplink | 0 | Kept all run |
+| **CRED** | Money, spent at the Black Market Uplink | **50** *(CRED-START-001, designer 2026-12-01; was 0)* | Kept all run |
 
 **Screen rule [NEW]:** BW, VITAE, SHIELD, TRACE and CRED are always visible. RAM appears when you install something. DRAW shows as "Next draw: X" beside the deck.
 
@@ -123,10 +123,10 @@ WHITE PICKET FENCE — FORTRESS — STR 3
 - **Types** *(ICEBIBLE-001; see the ICE Rules Bible)*:
   - **FORTRESS** — **high STR and 2–3 subroutines, a DEADLOCK counting as one** *(ICE-TYPE-002, designer 2026-11-29; the HALCYON FORTRESSES were revised to match: `REDLINE_ICE_CORP1.md` Later amendments)*. Almost all PULP (the odd other effect; TRACE rare). Everything is visible and fires every response.
   - **TUMBLER** — where the quirks and puzzles happen. Its subroutines rotate through a few slots (§5.4), which is what lets a TUMBLER carry **more than two subroutines**. *(Replaced SIGYL, ROT-001.)*
-  - **VOID** — where the deadly happens: **more deadly, generally more than two subroutines, but lower STR than a FORTRESS** *(ICE-TYPE-002)*. Its subroutines start face-down (§5.6). VOID ICE are the main source of CORTEX damage, but any ICE can deal it.
+  - **VOID** — where the deadly happens: **more deadly, generally more than two subroutines, but lower STR than a FORTRESS** *(ICE-TYPE-002)*. Its first subroutine starts revealed and the rest face-down (§5.6, VOID-002). VOID ICE are the main source of CORTEX damage, but any ICE can deal it.
   - *(WALL, CODE GATE and SENTRY were renamed by NAME-001.)*
 - **STR** is the ICE's strength. Your Icepick needs equal or higher strength to break it.
-- **RECHARGE** *(RECHARGE-001, designer 2026-11-29; a general ICE attribute)*: every ICE recharges on its own fixed schedule, **once every N Corporation Responses** (its Nth, 2Nth, 3Nth… response). On that response **none of its subroutines fire** (DEADLOCKs don't call home either), giving the Rustler a chance to reset. Weak ICE (Opening and Tier 1) recharge every **2 or 3** responses; Tier 2 ICE (and Black ICE and the Mini-Boss) every **4 or 5**. N is fixed for each ICE, the same every run, so it looks random at first but a player who meets an ICE often can learn it. It is still a Corporation Response for everything else: TUMBLERs rotate, VOIDs advance, PULP curves and HARDENING step, FOND MEMORIES counts; a PURGE or BLACKOUT turn isn't a response and doesn't count. There is no countdown: the ICE shows **RECHARGING** only when it happens. Current values: the `recharge` field of each ICE in `godot/scripts/core/ice.gd`.
+- **RECHARGE** *(RECHARGE-001, designer 2026-11-29; a general ICE attribute)*: every ICE recharges on its own fixed schedule, **once every N Corporation Responses** (its Nth, 2Nth, 3Nth… response). On that response **none of its subroutines fire** (DEADLOCKs don't call home either), giving the Rustler a chance to reset. Weak ICE (Opening and Tier 1) recharge every **2 or 3** responses; Tier 2 ICE (and Black ICE and the Mini-Boss) every **4 or 5**. N is fixed for each ICE, the same every run, so it looks random at first but a player who meets an ICE often can learn it. It is still a Corporation Response for everything else: TUMBLERs rotate, VOIDs advance, PULP curves and HARDENING step, FOND MEMORIES counts; a PURGE or BLACKOUT turn isn't a response and doesn't count. There is no countdown, but **[CHANGED by RECHARGE-002, designer 2026-12-01]** on the Rustler's turn just before an ICE's recharge response, the ICE already shows **RECHARGING** (and its subroutines aren't counted as incoming), so the Rustler can plan the turn; it keeps showing it through that response. *(Was: shown only while it happened.)* Current values: the `recharge` field of each ICE in `godot/scripts/core/ice.gd`.
 - The **main ICE** is always the right-most; support ICE sit to its left.
 - Every encounter has at least one **DEADLOCK** somewhere.
 
@@ -200,9 +200,9 @@ SUSPEND temporarily disables one ICE subroutine **without breaking it**.
 
 ### 5.6 VOID reveal [NEW, VOID-001]
 
-- A VOID's subroutines start **face-down**. Its 1st Corporation Response fires subroutine 1 (revealed as it fires); the 2nd fires subroutines 1 and 2; and so on until all fire every response.
+- **[CHANGED by VOID-002, designer 2026-12-01]** A VOID starts **each encounter** with its **first subroutine revealed**, so it can be broken before it fires; its other subroutines start **face-down**. Its 1st Corporation Response fires subroutine 1; the 2nd fires subroutines 1 and 2 (subroutine 2 revealed as it fires); and so on until all fire every response. *(Was: every subroutine started face-down, subroutine 1 revealed as it first fired, VOID-001.)*
 - A revealed subroutine stays revealed for the encounter; face-down ones can't be broken.
-- The response preview shows a face-down firing as "? (hidden)". Black ICE HOUSE CALL is a VOID and follows the same rule from the moment it joins.
+- The response preview shows a face-down firing as "? (hidden)". Black ICE HOUSE CALL is a VOID and follows the same rule from the moment it joins, except that joining isn't the start of an encounter: it joins with every subroutine face-down and reveals its first when it sets up (§7, TRACE-002).
 
 ### 5.7 Virus counters and the corporation PURGE [NEW, RUSTLER-002 and PURGE-001]
 
@@ -337,17 +337,17 @@ Complete a Node without gaining any TRACE during it: **+5 CRED** (working value)
 
 | Row | Nodes | ICE tier [MAP-TIER-001] |
 |---|---|---|
-| 1 | The **Opening Node** only (§10.1a), the first of the route's ICE Nodes | Opening |
+| 1 | **2 or 3 starting points** (§10.1a, OPEN-003): the Rustler's own start, the **Opening Node** (COOKIE BANNER) and, on a three-start map, another Rustler's start. The Rustler chooses one; it is the first of the route's ICE Nodes. *(Was: the Opening Node only.)* | Opening |
 | 2–8 | 3–4 Nodes per row: ICE, or one of the five other Node types (§8.3) | **Tier 1** |
-| 9 | The **Mini-Boss** Node (the **SENTRY** to the player, MAP-UI-002; not on every route; MINIBOSS-001, `REDLINE_MINIBOSSES.md`); the other row-9 Nodes are ICE | Mini-Boss; the other ICE Nodes **Tier 2** (MAP-TIER-001a) |
+| 9 | The **Mini-Boss** Node **alone**, so **every route passes through it** (the **SENTRY** to the player, MAP-UI-002; MINIBOSS-001, `REDLINE_MINIBOSSES.md`) **[CHANGED by MAP-005, designer 2026-12-01; was: not on every route, beside ordinary Tier 2 ICE Nodes]** | Mini-Boss |
 | 10 | **[MAP-004, HALCYON]** The **EASTER EGG** only (§8.3), which every route passes through | — |
 | 11–15 | 3–4 Nodes per row: ICE, or one of the five other Node types (§8.3) | **Tier 2** |
 | 16 | The corporation's **boss** (the Central Node, §10.2) | Boss |
 
-**ICE tiers by row [MAP-TIER-001, MAP-TIER-001a, designer 2026-11-28]:** before the Mini-Boss (rows 2–8), ICE Nodes draw Tier 1 ICE; from the Mini-Boss row on (row 9's ordinary ICE Nodes and rows 10–15), Tier 2. The rule is by row, so it holds whatever the generated map puts in each row. What each tier means (STR, threat, layers, rosters): `REDLINE_ICE_CORP1.md`–`3.md` §2 and `REDLINE_PACING.md`.
+**ICE tiers by row [MAP-TIER-001, MAP-TIER-001a, designer 2026-11-28]:** before the Mini-Boss (rows 2–8), ICE Nodes draw Tier 1 ICE; from the Mini-Boss row on (rows 10–15; row 9 is the Mini-Boss alone since MAP-005), Tier 2. The rule is by row, so it holds whatever the generated map puts in each row. What each tier means (STR, threat, layers, rosters): `REDLINE_ICE_CORP1.md`–`3.md` §2 and `REDLINE_PACING.md`.
 
 **Every route [MAP-003b, MAP-003c, MAP-003f; CHANGED by MAP-004, designer 2026-11-29]:**
-- **8 encounters before the boss:** the Opening Node, 6 more ICE Nodes, and row 9 (the Mini-Boss or an ICE Node).
+- **8 encounters before the boss:** a starting point (row 1, OPEN-003), 6 more ICE Nodes, and row 9, the Mini-Boss (on every route since MAP-005; it was the Mini-Boss or an ICE Node).
 - **7 other Nodes:** the **EASTER EGG** (row 10) and 6 more: **1–2 Uplinks** and **at least 1 each** of SAFEHOUSE, DEAD DROP, Console Lab and SIGNAL UNCLEAR. The valid mixes of those 6 (Uplink, SAFEHOUSE, DEAD DROP, Console Lab, SIGNAL UNCLEAR) are (2,1,1,1,1), (1,2,1,1,1), (1,1,2,1,1), (1,1,1,2,1) and (1,1,1,1,2). Every Uplink has a Clinic (§8.3, MAP-003e). *(MAP-003f's 2–3 Uplinks per route is superseded.)*
 - **Uplinks map-wide [MAP-004]:** at most **2 Uplinks** on the whole map in rows 2–8 (before the Sentry), at most 5 in all.
 - **No repeats [MAP-004]:** a Node never leads straight to another Node of the same type, except ICE → ICE. (What a SIGNAL UNCLEAR event turns out to be doesn't count.)
@@ -357,7 +357,9 @@ Complete a Node without gaining any TRACE during it: **+5 CRED** (working value)
 
 MAP-002's rows 2–5 / 6–9 tier split and the `map.node_odds` ICE odds in `rules.json` belong to the retired 10-row map; MAP-TIER-001 replaces the split.
 
-### 10.1a The Opening Node [NEW, OPEN-001]
+### 10.1a Starting points and the Opening Node [NEW, OPEN-001; CHANGED by OPEN-003]
+**Starting points [OPEN-003, designer 2026-12-01]:** row 1 offers **2 or 3 starting points** (random per map) and the Rustler chooses one. The Rustler's **own start** is always offered, the corporation's **Opening Node** (below) is another, and a three-start map adds **another Rustler's start**; their places are shuffled. A Rustler's own start is the easiest encounter of the game: **one very basic FORTRESS** (STR 2, one small threat and one DEADLOCK, no BOOTING), on the Opening reserve. Each Rustler's start is different: Generalist **WELCOME MAT**, ECHO **PORCH LIGHT**, RIOT **GARDEN GATE** (values: `REDLINE_ICE_CORP1.md` §8.4a; *ICE PROPOSED, working values*). The BOOTING and 3-turn minimum below apply to the Opening Node, not to the basic starts. On the map the starting points show their type only, like every unvisited ICE Node (MAP-UI-003; designer 2026-12-01), so the choice is made blind. Every corporation uses the same Rustler starts (designer 2026-12-01); the Opening-Node option is that corporation's own (table below).
+
 Every corporation starts with the same designed encounter, so every run gets **one guaranteed card reward per corporation** and every corporation teaches its main lesson before the random rows begin.
 - **One layer, two ICE:** a **support** ICE with no DEADLOCK that supplies the pressure, and a **main** ICE that holds the only DEADLOCK.
 - **BOOTING:** the main ICE's DEADLOCK **can't be broken before your 3rd turn** of the encounter. Every Rustler needs **at least 3 turns**; turns 1–2 are for decisions: set up, extract (reserve **15 CRED**), defend, or break the support's subroutines.
@@ -517,7 +519,7 @@ Earlier decisions for this redesign (also 2026-11-12): damage is PULP + CORTEX o
 | FIX-002 | **Boost installed Icepicks** at any time on your turn; boosts last the encounter (§4.2). — **APPROVED 2026-11-13** |
 | TUNE-001 | ICE **STR +1** (Opening) / **+2** (Tier 1, Black ICE) and **PULP ×4/3** rounded up (values in `REDLINE_ICE_CORP1.md` §5.0). — **APPROVED 2026-11-13** |
 | DET-001 | **DETAINER** TUMBLER subtype: S1 −1 BW next turn; ~20% of TUMBLERS; max 1 per encounter (§5.5). — **APPROVED 2026-11-13** |
-| VOID-001 | **VOID reveal**: face-down subroutines fire progressively and are revealed as they fire (§5.6). — **APPROVED 2026-11-13** |
+| VOID-001 | **VOID reveal**: face-down subroutines fire progressively and are revealed as they fire (§5.6). — **APPROVED 2026-11-13** *(start state changed by VOID-002: the first subroutine starts revealed)* |
 | PLAY-001 | The Corporation Response **plays out over at least 5 seconds**, one subroutine at a time (§4.4). — **APPROVED 2026-11-13** |
 | ICEBIBLE-001 | **Type identities**: FORTRESS hits hard (highest STR, mostly PULP), TUMBLER is the puzzle, VOID is deadly (§5.1). — **APPROVED 2026-11-13** |
 | PASSIVE-001 | **Subtypes and passive abilities** on the slice ICE (§5.5). — **BUILT for playtest 2026-11-13** |
@@ -667,4 +669,8 @@ REPRISE is the first approved application; its card-specific eligibility and tar
 | CAPS-002 | The remaining UPL-002 CAPS built; NEW IDENTITY now reads "Set TRACE to 0 and remove every TRACER from your hand, draw pile and discard pile." Reward CAPS are random, rarity weighted 60/30/10; a full ICE Node clear gives one; a full rack asks which to replace (§9.3). JACK OUT loses its LOCKDOWN limit (§8.2). |
 | CAPS-003 | The 20% CAP drop after each BREACH is built (UPL-001), THE HEARTH's BREACH included; with a full rack it uses the CAP RACK FULL window instead of being skipped (§9.3). **Superseded by CAPS-004.** |
 | CAPS-004 | **20% of ICE Nodes give a CAP:** one 20% roll at an ICE Node's full clear replaces both the guaranteed completion CAP (CAPS-002) and the per-BREACH drop (CAPS-003). The SENTRY package and THE HEARTH's full clear still always give one. Random, rarity weighted 60/30/10; a full rack uses the CAP RACK FULL window (§9.3). |
-
+| VOID-002 | **A VOID starts each encounter with its first subroutine revealed** (and breakable before it fires); the rest start face-down and reveal as they fire, or by PROBE or VOID ICEPICK. Black ICE joining mid-encounter keeps its TRACE-002 setup (§5.6, §7). *(designer 2026-12-01)* |
+| CRED-START-001 | **The Rustler starts the game with 50 CRED** (was 0). Shared starting stats: `REDLINE_RUSTLERS.md`. *(designer 2026-12-01)* |
+| RECHARGE-002 | **RECHARGING is shown one turn ahead:** on the Rustler's turn before an ICE's recharge response, the ICE already shows RECHARGING and its subroutines are left out of the incoming forecast (§5.1). Not after a BREACH, and not with BLACKOUT played; a PURGE can still delay it (the PURGE limit stays hidden). *(designer 2026-12-01)* |
+| MAP-005 | **Every route passes through the Mini-Boss (SENTRY):** row 9 is the Mini-Boss alone, like row 10's EASTER EGG; rows 2–8 all lead to it. Row 9 has no ordinary Tier 2 ICE Node any more. Every route keeps 8 encounters and the same 7 other Nodes (§10.1). Maps: V7, `tools/map/export_maps.py`. *(designer 2026-12-01)* |
+| OPEN-003 | **2 or 3 starting points on row 1:** the Rustler's own start (one very basic FORTRESS, different for each Rustler), the Opening Node and, on three-start maps, another Rustler's start; the Rustler chooses (§10.1, §10.1a). Maps: V8. Start ICE PROPOSED (working values). *(designer 2026-12-01)* |

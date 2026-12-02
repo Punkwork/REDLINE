@@ -15,7 +15,7 @@
 | BURST-001 | **BURST** 3 BW: gain 5 BW. Each play costs that copy 1 more BW for the rest of the encounter. Per copy; resets each encounter; not BURNED; no BW cap. |
 | STR-001 | ICE STR **+2**; starter Icepicks all **STR 2, boost 1 BW → +1**; fallback STR limits +2; DEEP PROBE **−5**. |
 | CACHE-001 | CACHE shows a duration in a card corner: ∞ = the encounter, or N turns. |
-| STRIP-001 | This build: Generalist only; TUMBLER rotation with no waiting floor (no BOOTING); VOID subroutines start face-down and a **PROBE in its reveal mode reveals all of them** (PROBE-004); fixed PULP; no passives, curves, rolls, CORTEX, bloat tax, COMPILE, viruses or other Rustlers. Basic Extractor and CORTEX BUFFER stay as inert cards. Card removal: DECOMPILE on the reward screen. |
+| STRIP-001 | This build: Generalist only; TUMBLER rotation with no waiting floor (no BOOTING); VOID subroutines start face-down *(changed by VOID-002, 2026-12-01: the first starts revealed; Core Rules §5.6)* and a **PROBE in its reveal mode reveals all of them** (PROBE-004); fixed PULP; no passives, curves, rolls, CORTEX, bloat tax, COMPILE, viruses or other Rustlers. Basic Extractor and CORTEX BUFFER stay as inert cards. Card removal: DECOMPILE on the reward screen. |
 
 ## 1a. ICE forms (FORM-001) and threat (FORM-002), 2026-11-21
 - **WARY:** current STR below half the printed STR. **LETHAL:** below half STR and at least half the subroutines broken (rounded up: 2 → 1, 3 → 2, 4 → 2, 5 → 3). LETHAL lasts the encounter; its PULP and TRACE deal double, parting shot included. Black ICE show the forms but never double. The mascot mood follows the form in this build.

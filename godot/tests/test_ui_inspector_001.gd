@@ -45,6 +45,7 @@ func run() -> void:
 	await test_placement()
 	await test_content_and_type()
 	await test_cleanup_and_rules()
+	await test_source_gone()
 	print("UI-INSPECTOR-001: %d passed, %d failed" % [passed, failed])
 	quit(int(failed > 0))
 
@@ -194,6 +195,30 @@ func test_cleanup_and_rules() -> void:
 	sb.attach(g)
 	check(not sb.inspector.visible, "an encounter change clears the inspector")
 	sb.queue_free(); await frames()
+
+## HOVER-STUCK-001 (designer, Playtest 19: "i quit a game and the hover still is persistent when it is supposed to
+## not be"): a source whose screen is freed, hidden or taken out of the tree sends no mouse_exited; the open inspector
+## must close by itself on the next frames, with no further input.
+func test_source_gone() -> void:
+	for how in ["freed", "hidden", "screen removed", "screen hidden"]:
+		var k := inspector()
+		var screen := Control.new(); root.add_child(screen)
+		var src := Button.new(); src.position = Vector2(900, 600); src.size = Vector2(80, 80); screen.add_child(src)
+		open_on(k, src)
+		k.advance(0.3); k.advance(0.2); k.advance(0.01)   # fully open: the entrance has finished
+		check(k.visible and k.state == "open", "%s: open before" % how)
+		match how:
+			"freed": src.queue_free()
+			"hidden": src.hide()
+			"screen removed": root.remove_child(screen)
+			"screen hidden": screen.hide()
+		await frames(3)
+		check(not k.visible and k.state == "hidden", "%s: the hover closes by itself (state %s)" % [how, k.state])
+		k.queue_free()
+		if is_instance_valid(screen):
+			if screen.get_parent() == null: screen.free()
+			else: screen.queue_free()
+		await frames()
 
 func _words(k: KeyInspector) -> Array:
 	return k.find_children("*", "Label", true, false).map(func(l): return String(l.text))

@@ -51,7 +51,7 @@ To keep ICE comparable, each effect has a **threat value**. The total threat of 
 | Tier | Where | STR | Threat per Corporation Response | Reactive abilities |
 |---|---|---|---|---|
 | **Tier 1** | Rows 2–8, before the Mini-Boss (MAP-TIER-001, Core Rules §10.1) | 2–5 | 2–5 | At most 1, mild |
-| **Tier 2** | Row 9's ordinary ICE Nodes and rows 10–15 (MAP-TIER-001, Core Rules §10.1) | 3–6 | 4–8 | At most 1 |
+| **Tier 2** | Rows 10–15 (MAP-TIER-001, Core Rules §10.1; row 9's ordinary ICE Nodes until MAP-005 made row 9 the Mini-Boss alone) | 3–6 | 4–8 | At most 1 |
 | **Boss** | Central Node | 6+ | 10–15 (whole encounter) | Yes |
 
 ### 2.3 Type identities
@@ -107,7 +107,7 @@ These supersede the Tier 1 table below and the Opening Node ICE (§8.4) **for th
 | **AUTO-RENEW** *(new)* | FORTRESS · RATCHET | 5 *(ICE-AUDIT-001: was 4)* | [S1] PULP 1 · [S2] PULP 2 · [S3] PULP 3 · [S4] DEADLOCK | HARDENING |
 | **CONSENT FORM** | TUMBLER · SWITCHBOARD | 4 | 2 slots of 4: TRACE 2 · DEADLOCK · PULP 3 · DEADLOCK *(ICE-AUDIT-001: was PULP 4)* | ~~RELAY~~ none (DEPRECATE-001) |
 | **CAPTCHA** | TUMBLER · SNARE | 4 *(ICE-AUDIT-001: was 5)* | 2 slots of 5: DISCARD 1 (next turn) · DEADLOCK · TRACE 2 · DEADLOCK · TRACE 3 *(ICE-AUDIT-001: was PULP 6)* | TRIPWIRE |
-| **DOORBELL CAM** | VOID · WATCHER | 3 *(ICE-AUDIT-001: was 4)* | [S1] PULP 4 · [S2] CORTEX 1 · [S3] DEADLOCK (face-down until each fires) *(ICE-AUDIT-001: was [S1] TRACE 3 + DEADLOCK)* | WATCHER (CLOAK card → TRACE 1) |
+| **DOORBELL CAM** | VOID · WATCHER | 3 *(ICE-AUDIT-001: was 4)* | [S1] PULP 4 · [S2] CORTEX 1 · [S3] DEADLOCK (S1 revealed at the start, VOID-002; the rest face-down until each fires) *(ICE-AUDIT-001: was [S1] TRACE 3 + DEADLOCK)* | WATCHER (CLOAK card → TRACE 1) |
 | **HOUSE CALL** *(Black ICE)* | VOID | 7 | [S1] PULP 6 · [S2] PULP 6 (revealed as they fire) | — |
 
 **Slice route:** COOKIE BANNER (ACCEPT ALL + REJECT ALL) → CAPTCHA (AUTO-RENEW + CAPTCHA) or CONSENT WALL (COOKIE WALL, then CONSENT FORM) → SAFEHOUSE or DOORBELL (DOORBELL CAM, then CONSENT FORM + TERMS OF SERVICE) → TERMS & CONDITIONS (TERMS OF SERVICE, then CAPTCHA + DOORBELL CAM). The ICE Rules Bible audit (DOORBELL CAM not deadly, CAPTCHA's VOID-sized PULP 6, AUTO-RENEW's low STR) was applied on 2026-11-17 (ICE-AUDIT-001); the rows above show the new values.
@@ -226,6 +226,16 @@ HALCYON's consent banner: two buttons that look the same. Every route starts her
 - **The decisions (turns 1–2):** break ACCEPT ALL's SPAM before it clogs your deck, or spend the BW on an Extractor (reserve 15), PULP Shields or GHOST SIGNAL? Turn 3: break REJECT ALL's DEADLOCK, or stay to extract the rest?
 - **CRED reserve:** 15. Rewards as a normal 1-layer Node.
 - **Measured** (starter decks, rushing test bot): Generalist and ECHO 3 turns; RIOT about 4; VECTOR about 6.5 (no TUMBLER Icepick; RUNTIME ERROR needs INJECT first). Average about 4.
+
+### 8.4a The Rustlers' own starts (row 1, OPEN-003; PROPOSED)
+
+Designer (2026-12-01): each Rustler's own starting encounter is "the easiest encounter they'll ever face": a very straightforward FORTRESS at its most basic, different for each Rustler. Offered on row 1 beside COOKIE BANNER (Core Rules §10.1a). **ICE PROPOSED by Claude Code (working values, built for playtest; avatars not painted yet).** STR 2 so every starter deck can break it (FORTRESS ICEPICK, SLEDGE, or PROBE then HUSH with BORROWED CREDENTIALS; SKELETON KEY after PROBE). No BOOTING, no passive; recharge every 3rd response; one layer, the Opening reserve (23). Turn-1 clears are intended, and every corporation uses these same three starts (designer 2026-12-01).
+
+| Rustler | Start | ICE | Type | STR | Subroutines | Why |
+|---|---|---|---|---|---|---|
+| Generalist | **WELCOME MAT** | WELCOME MAT | FORTRESS | 2 | [S1] PULP 1 · [S2] DEADLOCK | The plainest lesson: break the DEADLOCK to BREACH. |
+| ECHO | **PORCH LIGHT** | PORCH LIGHT | FORTRESS | 2 | [S1] TRACE 1 · [S2] DEADLOCK | LOW PROFILE turns its TRACE 1 into 0. |
+| RIOT | **GARDEN GATE** | GARDEN GATE | FORTRESS | 2 | [S1] TRACE 2 · [S2] DEADLOCK | A little TRACE, which REDLINER likes. |
 
 ## 9. Every Rustler has a way through
 

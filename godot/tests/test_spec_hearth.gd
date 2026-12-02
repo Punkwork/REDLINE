@@ -80,7 +80,8 @@ func map_and_entry() -> void:
 	check(g.phase == "PLAYER" and g.enc.ice.map(func(x): return x.id) == ["SMART_SPEAKER", "THERMOSTAT", "THE_HEARTH"], "entering row 16 starts the three-ICE fight")
 	check([g.ice_str(0), g.ice_str(1), g.ice_str(2)] == [3, 3, 6], "printed STR 3 / 3 / 6, no tier increase")
 	check(g.active_subs(0) == [0, 1] and g.active_subs(1) == [0, 1] and g.enc.ice[0].seen == [true, true] and g.enc.ice[1].seen == [true, true], "both supports start with both keys visible and active")
-	check(g.enc.ice[2].seen == [false, false, false, false], "THE HEARTH starts with all four keys concealed")
+	# VOID-002 (designer 2026-12-01): a VOID starts each encounter with S1 revealed; THE HEARTH's other three stay concealed.
+	check(g.enc.ice[2].seen == [true, false, false, false], "THE HEARTH starts with S1 revealed, the other three keys concealed")
 	check(String(g.node.name) == "THE HEARTH" and g.node.layers.size() == 1, "the Node is THE HEARTH, one layer")
 
 func guard_basics() -> void:

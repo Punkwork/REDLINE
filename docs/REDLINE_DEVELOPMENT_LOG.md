@@ -169,37 +169,21 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — HE
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — HEARTH-001 committed; RIOT-SELECT-001 (Claude Code).
 
-## 2026-11-29 — Designer confirmations: RIOT rewards, SENTRY label, interpretations (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — Designer confirmations: RIOT rewards, SENTRY label, interpretations (Claude Code).
 
-Designer: (1) RIOT's own reward cards stay out of the core-loop reward list "not yet"; (2) "SENTRY" on screen only as the Node's label (copy guard as narrowed); (3) the UPLINK-UI-001 / MAP-004 / MAP-UI-002 / EASTER-EGG-001 and HEARTH-001 interpretations are correct. Recorded in Master Design and HANDOFF. No code change.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — ECHO-SELECT-001 coded, untested (Claude Code).
 
-## 2026-11-29 — ECHO-SELECT-001 coded, untested (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — ECHO-SELECT-001 tested and committed (Claude Code).
 
-Designer: "Add ECHO deck as well to the Roster of selectable Rustlers. Origin Ghostware is Low Profile." `main.gd` select roster Generalist, ECHO, RIOT (dialog 1500 wide, cards 280 with three); portrait `RUSTLER_ECHO.png` (561 × 701); `test_arch_v2_app` expects three portraits and checks ECHO's and RIOT's hover text. LOW PROFILE was already built (`Game.add_trace`). Per the designer, no tests run and nothing committed yet.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — TRACE-002 and CAPS-002 built (Claude Code).
 
-## 2026-11-29 — ECHO-SELECT-001 tested and committed (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — LOYALTY-AVATAR-001 (Claude Code).
 
-Designer: "Go ahead with ECHO-SELECT-001 testing and commit." Import clean; all 31 headless scripts in the CI list pass with no script errors (`test_arch_v2_app` 35/0); `SIM=1` 449/0 and `SIM=1 SIM_ONLY=ECHO` 449/0; Python checks (card validation, generated docs, map export check, Node-authority scan, 88 unit tests) pass; V2 screenshot fixtures in the CI list pass. Select screen captured with three portraits, with ECHO hovered and with the ad: the dialog spans 50–1550 px in a 1600 px window, each card 280 × 400, and every hover text ends inside its card.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — CAPS-003: the 20% CAP drop after BREACH (Claude Code).
 
-## 2026-11-29 — TRACE-002 and CAPS-002 built (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 16 prepared (Claude Code).
 
-Designer: retire TRACE strikes ("the mechanics are already in the tracer card and trace mechanic"), DEAD CODE and PERSISTENT approved, LOCKDOWN deprecated; build the remaining CAPS; reward CAPS random and rarity weighted; a full rack uses the Uplink's window (quotes in Master Design). Engine: `Game._trace_overload` (TRACE 40 in an encounter → TRACER into the draw pile, TRACE 20), TRACER end of turn (+3 TRACE each, Black ICE joins if none, not after BREACH), Black ICE setup on its first Corporation turn (reveals S1, fires from the next), `strikes` / `lockdown` / `pending_black` / `strikes_by_corp` removed (`tracers_by_corp` added), PERSISTENT blocks GARBAGE COLLECT and UNINSTALLER; seven CAP effects and `cap_blocked` (JACK OUT limits), `random_cap_id` (60/30/10), `grant_random_cap` (completion CAP on every full clear; full rack → `cap_offer` / `take_cap_offer`), Uplink shelf weighted. Data: TRACER (DEAD CODE, PERSISTENT, new text), MEMORY (DEAD CODE), seven CAP records. Presentation: TRACER INSERTED flyout and the card flying to DECK; strike lamps, MASK OFF / LOCKDOWN triggers and the strike pixel step removed; NUL/REM NR-206 / NR-208 retired; CAP RACK FULL window shared by the Uplink and the reward screen. Rules owners and references reconciled (HANDOFF lists them). Tests: new `test_spec_trace_caps` 64/0 (in CI); updated `test_game`, `test_csa_cards`, `test_uplink_map`, `test_arch_v2_batch3`/`batch4`, `test_arch_v2_parity`, `test_halcyon_reveal`, `test_spec_ghostware`, `test_spec_rules_20261129`, `test_ui_protocol_001`, `test_ui_typo_002`, `synergy_cases`, `tests/python/test_csa_cards.py`. All 32 headless scripts in the CI list pass with no script errors; `SIM=1` and `SIM=1 SIM_ONLY=RIOT` pass; Python checks (card validation, generated docs, map export, Node scan, 88 unit tests) pass. LOYALTY PROGRAM avatars (designer, same session): the images didn't reach the container; waiting for them.
-
-## 2026-11-29 — LOYALTY-AVATAR-001 (Claude Code)
-
-Designer: "add loyalty program ICE images to the build". Three WebP attachments (1254 / 1024 px, square) downscaled to 576 px (Lanczos) as `avatars/LOYALTY_PROGRAM_{cheery,wary,lethal}.png`; manifest rows with source and output hashes. A LOYALTY PROGRAM encounter shows the matching file at CHEERY, WARY and LETHAL. The headless suite and the V2 fixtures that show ICE avatars were run before the commit.
-
-## 2026-11-29 — CAPS-003: the 20% CAP drop after BREACH (Claude Code)
-
-Designer: "add the 20% drop, use the CAP RACK FULL window, include HEARTH." `Game` rolls `BREACH_CAP_DROP` (0.2) at every BREACH and gives a random weighted CAP (`grant_random_cap`); a full rack makes it an offer, and further offers queue (`cap_offer_queue`); END TURN leaves an unresolved offer behind. The V2 encounter shows the Uplink's CAP RACK FULL window when an offer is waiting, and a gold "CAP: name" notice at the rack (`CAP_DROP` event). Spec: `test_spec_trace_caps` 73/0 (rate about 20% over 1000 BREACHes, full-rack offer, THE HEARTH's drop then its completion CAP, the queue). Docs: Core Rules §9.3, Uplink and CAPS §1, Master Design, HANDOFF.
-
-## 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 16 prepared (Claude Code)
-
-Designer: "loyalty moods are correct, prepare the next build". Step 1 of RELEASE-002: `config/version` 0.16.0-playtest.16; the selection screen reads HALCYON PLAYTEST 16; the bundled guide gains a Playtest 16 section (Rustlers ECHO and RIOT, TRACE-002, the twelve CAPS and CAP rewards and drops, THE HEARTH, the V6 map and EASTER EGG, the Uplink, RAM on cards, LOYALTY PROGRAM avatars) and its older strike / LOCKDOWN / stand-in lines are marked as changed; the core-loop checklist gains a Playtest 16 section; the full playtest checklist's strike rows read TRACERs. LOYALTY-AVATAR-001 moods confirmed by the designer. Checks: `test_arch_v2_app` 35/0, `test_pt14_feedback` 47/0, `test_game` 409/0, `test_halcyon_reveal` 419/0; card data VALID, generated docs in step, Node scan 0 findings. The full suite passed on the previous commit (`c88e3d1`). The prep commit is on the session branch `claude/dazzling-einstein-yrlx6h` (PR Punkwork/REDLINE#29); the cut follows once it is merged into `architecture-v2` and CI passes there.
-
-## 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 16 cut (Claude Code)
-
-Designer: "Merge pull request #29 into architecture-v2", then "Cut the build". PR Punkwork/REDLINE#29 merged as `283ac8b`; CI passed there ([run 788](https://github.com/Punkwork/REDLINE/actions/runs/46289879357)); `release` fast-forwarded 76bc545 → 283ac8b; the release run passed ([run 789](https://github.com/Punkwork/REDLINE/actions/runs/46290854418)) and uploaded `PANOPTICON-HALCYON-PLAYTEST-16-0.16.0-playtest.16-Windows-x86_64` ([artifact](https://github.com/Punkwork/REDLINE/actions/runs/46290854418/artifacts/15322212510), 255 MB, expires 2026-12-13) with the guide, both checklists, BUILD_COMMIT.txt and SHA256SUMS.txt written by the workflow. Tag `playtest-16` is the designer's (optional). Route replay in THE HEARTH stays a to-do (issue Punkwork/REDLINE#30).
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 16 cut (Claude Code).
 
 ## 2026-11-30 — PT16 ECHO crash investigation; MAP-UI-003; CACHE-002 (Claude Code)
 
@@ -306,6 +290,30 @@ Build commit `54b40be` (0.19.0-playtest.19). `architecture-v2` CI passed ([run 4
 ## 2026-12-01 — RELEASE-002: playtest-19 tag verified (Claude Code)
 
 The designer created the tag `playtest-19` with the GitHub pre-release [HALCYON PLAYTEST 19](https://github.com/Punkwork/REDLINE/releases/tag/playtest-19) (agent sessions can't create tags: the API refused it and the tag push was cut off). Verified: `playtest-19` → `54b40be11dd561d99807530103a51f5527d53ad5`, equal to `release` and the build commit; pre-release, not draft.
+
+## 2026-12-01 — HOVER-STUCK-001: the hover closes when its card's screen goes away (Claude Code)
+
+Designer, Playtest 19: a card hover (TUMBLER ICEPICK) stayed over the Rustler select screen after quitting a game. Reproduced headlessly: once open, `KeyInspector` stopped processing and closed only on `mouse_exited`, which a freed or hidden screen never sends. It now watches its source while open (`_subject_in_tree`, checked in `_tick`). `test_ui_inspector_001.gd` 67/0 (new: four source-gone cases, 4 failures without the fix). Full CI list on the fix: all 32 test scripts exit 0 with no errors (`test_game` 1527/0, also `SIM=1`); Python checks pass; all 9 CI screenshot fixtures pass with their expected counts. On `claude/kind-albattani-hpbosl`; not merged or built.
+
+## 2026-12-01 — UI-TYPO-003 (PROPOSED): effect pops (Claude Code)
+
+Designer request with the *Event flyout titles* mockup: quick 0.5–0.75 s typographic animations for TRACE, PULP, CORTEX, ICE and icebreaker STR, SHIELD and similar, with rules for Corporation- and Rustler-generated effects; flash in, rise slowly from the source, fade quickly. Built for review: `EffectPopRules` (what changed, wording, who caused it, from before/after snapshots of what the screen shows), `EffectPop` (0.65 s: 0.08 s flash-in, 38 px rise, 0.18 s fade; halo by side, fill by effect), `VasTokens.EFFECT_POP`, and `EncounterController.last_intent` (the request behind each change). The GUARD hit, BREACH heal and break-cost labels now use the same pop. Pops step up when they would overlap. `test_ui_typo_003.gd` 54/0 (6 failures when the side rule is broken on purpose); `shot_ui_typo_003.gd` 4 captures in `docs/visual/fixtures/ui-typo-003/`; both added to CI. PROPOSED: UI Bible §2b, Master Design UI-TYPO-003, HANDOFF. Not merged or built.
+
+## 2026-12-01 — VOID-002: a VOID starts each encounter with S1 revealed (Claude Code)
+
+Designer: "core rules change: void ice start each encounter with their first subroutine revealed." `Game._start_encounter` marks each VOID's first subroutine seen (and revealed, so it is breakable before it fires); Black ICE joining later keeps its TRACE-002 setup. Core Rules §5.6/§5.1 and the amendments table updated; ICE Rules Bible, ICE Corp 1, ICE Effects, Core Loop and Mini-Bosses reconciled; Master Design VOID-002. Superseded test expectations rewritten (`test_core_loop.gd` "VOID starts face-down", `test_spec_hearth.gd` THE HEARTH concealed); new VOID-002 group (preview, breakable S1, MOTION SENSOR, next layer, Black ICE, PROBE modes): 7 failures without the rule. Noted for the designer: MOTION SENSOR can now be BREACHED on turn 1. Checks: see the commit message.
+
+## 2026-12-01 — CRED-START-001 and RECHARGE-002 (Claude Code)
+
+Designer: "Rustler starts the game with 50 CRED", and RECHARGING should show on the Rustler's turn just before the recharge so the turn can be planned; build both, don't test ("I will playtest in next build"). `Game.START_CRED` 50 in `new_run`; selection screen stats line. `VisibleStateAdapter.recharges_next` (the rules' own schedule) drives the RECHARGING plate a turn ahead and leaves that ICE's keys out of the incoming forecast and the rail. Core Rules, Rustlers, UI Bible, Master Design, HANDOFF updated. Only the Godot import (load check) was run; no tests, at the designer's direction. VOID-002 (built earlier today) goes into the same next build.
+
+## 2026-12-01 — MAP-005: every route passes through the SENTRY (Claude Code)
+
+Designer asked whether the SENTRY is on every path (it was on 1,958 of 6,064 routes, 32%; none of the 20 maps) and whether it grants a Ghostware (yes: the mini-boss package, `Game._miniboss_rewards`). Then: "ensure that all paths route through the sentry". Generator gen7 (V7): row 9 is the Sentry alone; rows 2–8 converge on it; otherwise MAP-004. `v6_check(sentry_all=True)` adds "row 9 is the Sentry alone" and "a route misses the Sentry". Maps regenerated: 4,381 of 4,381 routes through the SENTRY. Tests that encoded row-9 ICE Nodes updated. Docs: Core Rules §10.1, Mini-Bosses, ICE Corp 1, ARCHITECTURE, Master Design MAP-005, HANDOFF. Checks: see the commit message.
+
+## 2026-12-01 — OPEN-003: two or three starting points, one per Rustler (Claude Code)
+
+Designer: several starting points; each Rustler's own is the easiest encounter of the game, a basic FORTRESS, all different; choose from 2 or 3. Answers: own start always offered plus others, COOKIE BANNER one of the options, 2 or 3 random, Claude Code proposes the ICE. Built: generator gen8 (V8: row 1 has 2 or 3 starts, the walks grow from them; otherwise V7) and `v6_check(starts=True)`; maps regenerated (3969 routes, all 3969 through the SENTRY; 9 maps with 2 starts, 11 with 3); `Game._deal_starts` deals own start + COOKIE BANNER + another Rustler's start (seeded, shuffled) and opens every start; proposed ICE WELCOME MAT, PORCH LIGHT, GARDEN GATE (`IceDB.STARTS`). OPEN-002 was already taken (ICE Corp 1, 2026-11-13), hence OPEN-003. Docs and records updated. Checks: see the commit message.
 
 ## 2026-12-01 — AMPLIFY-001: continuous ICE relationship subroutine (ChatGPT)
 

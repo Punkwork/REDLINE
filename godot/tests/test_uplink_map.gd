@@ -170,7 +170,26 @@ func generated_map() -> void:
 	g.new_run("GENERALIST")
 	g.use_generated_map(3)
 	check(g.map_rows.size() == 16, "16 rows (MAP-003f)")
-	check(g.map_rows[0].size() == 1 and g.map_rows[0][0].kind == "ICE" and g.map_rows[0][0].name == "COOKIE BANNER", "row 1: the Opening Node")
+	# OPEN-003 (designer 2026-12-01): row 1 has 2 or 3 starting points: the Rustler's own start, COOKIE BANNER and, with
+	# three, another Rustler's start. All are open at the start of a run.
+	var names: Array = g.map_rows[0].map(func(n): return String(n.name))
+	check(g.map_rows[0].size() in [2, 3] and g.map_rows[0].all(func(n): return n.kind == "ICE" and n.get("opening", false)), "row 1: 2 or 3 starting points (%s)" % [names])
+	check(names.has("WELCOME MAT") and names.has("COOKIE BANNER"), "row 1 offers the Generalist's own start and COOKIE BANNER (%s)" % [names])
+	check(g.available == range(g.map_rows[0].size()), "every starting point can be chosen")
+	for who in [["GENERALIST", "WELCOME MAT"], ["ECHO", "PORCH LIGHT"], ["RIOT", "GARDEN GATE"]]:
+		var mine := 0
+		var thirds_ok := true
+		var same := true
+		for k in 20:
+			var s := Game.new(5 + k); s.new_run(who[0]); s.use_generated_map(k)
+			var ns: Array = s.map_rows[0].map(func(n): return String(n.name))
+			if ns.has(who[1]) and ns.has("COOKIE BANNER"): mine += 1
+			if ns.size() == 3 and not ns.any(func(x): return x != who[1] and x != "COOKIE BANNER" and x in ["WELCOME MAT", "PORCH LIGHT", "GARDEN GATE"]): thirds_ok = false
+			var s2 := Game.new(99 + k); s2.new_run(who[0]); s2.use_generated_map(k)
+			if s2.map_rows[0].map(func(n): return String(n.name)) != ns: same = false
+		check(mine == 20, "%s: its own start and COOKIE BANNER on every map (%d / 20)" % [who[0], mine])
+		check(thirds_ok, "%s: a third start is another Rustler's" % who[0])
+		check(same, "%s: a map offers the same starts in the same places on every run" % who[0])
 	check(g.map_rows[15].size() == 1 and g.map_rows[15][0].get("central", false), "row 16: the BOSS, the central Node")
 	var bad := []
 	for ri in 15:
@@ -180,7 +199,7 @@ func generated_map() -> void:
 			if n.next.is_empty(): bad.append(n.id + " (dead end)")
 	check(bad.is_empty(), "every Node links forward (%s)" % [bad])
 	check(g.map_rows.all(func(row): return row.all(func(n): return n.kind != "ICE" or not n.layers.is_empty())), "every ICE Node has an encounter")
-	# Layers (designer 2026-11-28): row 9's ICE Nodes have 2 layers, the BOSS 1 (HEARTH-001), rows 1–8 one;
+	# Layers (designer 2026-11-28): row 9's ICE Nodes have 2 layers (none since MAP-005: row 9 is the Sentry alone), the BOSS 1 (HEARTH-001), rows 1–8 one;
 	# rows 10–15 are Tier 2 Nodes with 1–2 layers (PACE-008, MAP-TIER-001).
 	var two := 0
 	var wrong := []
@@ -254,7 +273,8 @@ func visibility() -> void:
 	g.new_run("ECHO")
 	g.use_generated_map(6)
 	var start := shown(g)
-	var always := {String(g.map_rows[0][0].id): true, String(g.map_rows[15][0].id): true}
+	var always := {String(g.map_rows[15][0].id): true}
+	for n in g.map_rows[0]: always[String(n.id)] = true   # OPEN-003: every starting point on row 1
 	check(start == always, "a new run shows row 1 and the BOSS only (MAP-UI-004, designer 2026-11-30)")
 	var mb := Game.new(4)
 	mb.new_run("ECHO")
@@ -276,22 +296,27 @@ func visibility() -> void:
 	for r in range(4, 15):
 		for n in g.map_rows[r]: far = far or g.revealed.has(String(n.id))
 	check(not far, "nothing more than 3 Nodes ahead is revealed")
-	# A 2-layer Node: draining one layer is not every CRED.
+	# A 2-layer Node: draining one layer is not every CRED. MAP-005: row 9 is the Sentry alone, so the 2-layer Node is
+	# a Tier 2 Node in rows 11–15 (was row 9's ordinary ICE Nodes).
 	var h := Game.new(4)
 	h.new_run("ECHO")
-	h.use_generated_map(6)
 	var at := -1
-	for i in h.map_rows[8].size():
-		if h.map_rows[8][i].kind == "ICE" and h.map_rows[8][i].layers.size() == 2 and not h.map_rows[8][i].get("miniboss", false): at = i
+	var at_row := -1
+	for k in 20:
+		if at >= 0: break
+		h.use_generated_map(k)
+		for ri in range(10, 15):
+			for i in h.map_rows[ri].size():
+				if at < 0 and h.map_rows[ri][i].kind == "ICE" and h.map_rows[ri][i].layers.size() == 2: at = i; at_row = ri
 	if at >= 0:
-		h.row = 7; h.available = [at]; h.enter_node(at)
-		check(not h.enc.is_empty(), "in the row-9 encounter")
+		h.row = at_row - 1; h.available = [at]; h.enter_node(at)
+		check(not h.enc.is_empty(), "in the 2-layer encounter (row %d)" % (at_row + 1))
 		h.extract(999)
 		check(h.revealed.is_empty(), "a 2-layer Node: one drained layer reveals nothing")
 		h.enc.reserve = 20; h.extract(999)
-		check(h.revealed == ahead(h, 8, at, 3), "both layers drained: the route is revealed 3 Nodes ahead")
+		check(h.revealed == ahead(h, at_row, at, 3), "both layers drained: the route is revealed 3 Nodes ahead")
 	else:
-		check(false, "map 6 has a 2-layer ICE Node on row 9")
+		check(false, "a generated map has a 2-layer ICE Node in rows 11–15")
 	# Revealed Nodes stay revealed on the map; a new run clears them.
 	check(want.keys().all(func(id): return shown(g).has(id)), "revealed Nodes are shown on the map")
 	g.new_run("ECHO")

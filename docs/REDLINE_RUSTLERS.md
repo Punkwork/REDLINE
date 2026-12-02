@@ -18,7 +18,7 @@
 | **RIOT** | Loud. Gets stronger at high TRACE, flirts with TRACERs | **SLEDGE** (FORTRESS) | TUMBLER, VOID | **REDLINER** | ★★★ |
 | **VECTOR** | Viruses. Weakens every ICE over time | **STINGER** (VOID) | FORTRESS, TUMBLER (until infected) | **PATIENT ZERO** | ★★☆ |
 
-**Shared starting stats:** see [Core Rules — Resources and turn lifecycle](REDLINE_CORE_RULES.md#2-resources) and its approved turn rules. Rustlers differ through their decks and ORIGIN Ghostware rather than separate base-stat definitions. Resource authority reconciliation remains part of CSA A13.
+**Shared starting stats:** see [Core Rules — Resources and turn lifecycle](REDLINE_CORE_RULES.md#2-resources) and its approved turn rules. Rustlers differ through their decks and ORIGIN Ghostware rather than separate base-stat definitions. Resource authority reconciliation remains part of CSA A13. **Own starting point (OPEN-003, designer 2026-12-01; ICE PROPOSED):** each Rustler has its own easiest first encounter, always offered on row 1: Generalist WELCOME MAT, ECHO PORCH LIGHT, RIOT GARDEN GATE (`REDLINE_ICE_CORP1.md` §8.4a; Core Rules §10.1a).
 
 **Fallback design:** each specialized Rustler has a way to address off-type ICE. Consult the generated starter tables for the specific cards, costs, compatibility and restrictions; see [Core Rules §12](REDLINE_CORE_RULES.md#12-rustlers-new-structure) for the general design.
 

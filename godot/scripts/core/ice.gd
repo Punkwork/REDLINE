@@ -17,6 +17,15 @@ const DEFS := {
 	# new effects HARDEN, SHIELD_BREAK, RETALIATE, CORTEX back on VOIDs, DEADLOCK ×2 on two FORTRESSES.
 	"ACCEPT_ALL": {"name": "ACCEPT ALL", "type": "TUMBLER", "str": 6, "tier": "OPENING", "recharge": 3, "slots": 1,
 		"subs": [[{"k": "PULP", "v": 3}], [{"k": "PULP", "v": 2}, {"k": "INSERT", "card": "SPAM", "to": "draw", "v": 1}], [{"k": "PULP", "v": 3}]]},
+	# OPEN-003 (designer 2026-12-01; ICE PROPOSED by Claude Code, working values): each Rustler's own starting encounter,
+	# "the easiest encounter they'll ever face": one very basic FORTRESS, STR 2 (every starter deck can break it), one
+	# small threat and one DEADLOCK, no BOOTING, no passive. Recharge 3 (weak ICE, RECHARGE-001).
+	"WELCOME_MAT": {"name": "WELCOME MAT", "type": "FORTRESS", "str": 2, "tier": "OPENING", "recharge": 3,
+		"subs": [[{"k": "PULP", "v": 1}], [{"k": "DEADLOCK"}]]},
+	"PORCH_LIGHT": {"name": "PORCH LIGHT", "type": "FORTRESS", "str": 2, "tier": "OPENING", "recharge": 3,
+		"subs": [[{"k": "TRACE", "v": 1}], [{"k": "DEADLOCK"}]]},
+	"GARDEN_GATE": {"name": "GARDEN GATE", "type": "FORTRESS", "str": 2, "tier": "OPENING", "recharge": 3,
+		"subs": [[{"k": "TRACE", "v": 2}], [{"k": "DEADLOCK"}]]},
 	"REJECT_ALL": {"name": "REJECT ALL", "type": "TUMBLER", "str": 6, "tier": "OPENING", "recharge": 2, "slots": 1,
 		"subs": [[{"k": "PULP", "v": 2}, {"k": "TRACE", "v": 2, "then": [{"k": "DISCARD", "v": 1}]}], [{"k": "DEADLOCK"}], [{"k": "HARDEN", "v": 1}], [{"k": "PULP", "v": 3}]]},
 	# ICE-TYPE-002 (designer 2026-11-29): FORTRESSES have high STR and 2-3 subroutines, DEADLOCK included. Tier 1 ones
@@ -132,6 +141,19 @@ const MAP := [
 	[{"id": "N4", "kind": "ICE", "name": "TERMS & CONDITIONS",
 		"layers": [{"ice": ["CONSENT_FORM", "TERMS_OF_SERVICE"], "reserve": 15}], "next": []}],
 ]
+
+## OPEN-003 (designer 2026-12-01): each Rustler's own starting point on row 1, always offered to that Rustler beside
+## COOKIE BANNER and, on a three-start map, another Rustler's start. One layer, one basic FORTRESS, the Opening reserve.
+## Generalist WELCOME MAT (PULP 1), ECHO PORCH LIGHT (TRACE 1: LOW PROFILE makes it 0), RIOT GARDEN GATE (TRACE 2, which
+## REDLINER likes). VECTOR isn't playable in this build; it would use WELCOME MAT.
+const STARTS := {
+	"GENERALIST": {"id": "WELCOME_MAT", "kind": "ICE", "name": "WELCOME MAT", "opening": true,
+		"layers": [{"ice": ["WELCOME_MAT"], "reserve": 23}]},
+	"ECHO": {"id": "PORCH_LIGHT", "kind": "ICE", "name": "PORCH LIGHT", "opening": true,
+		"layers": [{"ice": ["PORCH_LIGHT"], "reserve": 23}]},
+	"RIOT": {"id": "GARDEN_GATE", "kind": "ICE", "name": "GARDEN GATE", "opening": true,
+		"layers": [{"ice": ["GARDEN_GATE"], "reserve": 23}]},
+}
 
 ## MEMORY-LANE-001: each corporation's row-9 mini-boss (one layer, its one ICE). Only HALCYON's is built.
 const MINIBOSS := {"HALCYON": "MEMORY_LANE"}

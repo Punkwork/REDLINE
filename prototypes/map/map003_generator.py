@@ -557,11 +557,16 @@ def v6_json(m):
     return {"version":"V6","decision":"MAP-004","seed":m["seed"],
             "rows":[[{"id":"r%dn%d"%(ri+1,i),"type":q["t"],"col":q["col"],"next":["r%dn%d"%(ri+2,j) for j in (m["edges"][ri][i] if ri<len(m["edges"]) else [])]}
                      for i,q in enumerate(row)] for ri,row in enumerate(m["rows"])]}
-def v6_check(m):
-    """Every rule MAP-004 promises, on every route and map-wide. Returns a list of problems (empty = valid)."""
+def v6_check(m,sentry_all=False,starts=False):
+    """Every rule MAP-004 promises, on every route and map-wide. Returns a list of problems (empty = valid).
+    sentry_all (MAP-005): row 9 is the Sentry alone, so every route passes through it.
+    starts (OPEN-003): row 1 has 2 or 3 starting points (else the one Opening Node)."""
     bad=[]; rows,edges=m["rows"],m["edges"]
+    if starts and not 2<=len(rows[0])<=3: bad.append("row 1 has %d starting points"%len(rows[0]))
+    single=(V6_EE,V5_MINI) if sentry_all else (V6_EE,)
     for ri in range(1,V6_LAST+1):
-        if ri!=V6_EE and not 3<=len(rows[ri])<=4: bad.append("row %d has %d Nodes"%(ri+1,len(rows[ri])))
+        if ri not in single and not 3<=len(rows[ri])<=4: bad.append("row %d has %d Nodes"%(ri+1,len(rows[ri])))
+    if sentry_all and (len(rows[V5_MINI])!=1 or rows[V5_MINI][0]["t"]!="MINIBOSS"): bad.append("row 9 is not the Sentry alone")
     if len(rows[V6_EE])!=1 or rows[V6_EE][0]["t"]!="EASTER EGG": bad.append("row 10 is not one EASTER EGG")
     if sum(q["t"]=="MINIBOSS" for q in rows[V5_MINI])!=1: bad.append("row 9 needs exactly one Sentry")
     for ri in range(len(edges)):
@@ -576,12 +581,102 @@ def v6_check(m):
     if sum(q["t"]=="UPLINK" for row in rows for q in row)>V6_UPLINK_MAX: bad.append("too many Uplinks")
     for p in paths(rows,edges):
         if not(len(p)==16 and p[0]=="ICE" and p[15]=="BOSS" and p[8] in("ICE","MINIBOSS") and p[9]=="EASTER EGG"): bad.append("route shape"); break
+        if sentry_all and p[8]!="MINIBOSS": bad.append("a route misses the Sentry"); break
         if p.count("ICE")+p.count("MINIBOSS")!=8: bad.append("route with %d encounters"%(p.count("ICE")+p.count("MINIBOSS"))); break
         if not 1<=p.count("UPLINK")<=2 or any(p.count(t)<1 for t in V6_OTHER_TYPES[1:]) or sum(p.count(t) for t in V6_OTHER_TYPES)!=V6_OTHER:
             bad.append("route mix %s"%[p.count(t) for t in V6_OTHER_TYPES]); break
         ks=["I" if t in("ICE","MINIBOSS") else "O" for t in p[:15]]
         if not all(len(set(ks[i:i+V5_MAX_RUN+1]))>1 for i in range(15-V5_MAX_RUN)): bad.append("spacing"); break
     return bad
+# --- MAP-005 v7: every route passes through the Sentry (designer, 2026-12-01) ---
+# Designer: "let's ensure that all paths route through the sentry". As v6, but row 9 is one Node, the Sentry (column 3),
+# like row 10's EASTER EGG: rows 2-8 grow from the Opening Node and every row-8 Node leads to the Sentry, which leads
+# to the EASTER EGG. Links converging on one Node never cross. Every route still has 8 encounters (row 1, 6 ICE in
+# rows 2-8 and 11-15, the Sentry) and the same 7 other Nodes; v6_check(sentry_all=True) checks it all.
+def _v7_layout(r):
+    a=_v6_segment(r,1,V5_MINI-1); b=_v6_segment(r,V6_EE+1,V6_LAST)
+    if not a or not b: return None
+    cols={0:[3],V5_MINI:[3],V6_EE:[3],V6_ROWS_LAST:[3]}; cols.update(a[0]); cols.update(b[0])
+    nxt={(0,3):set(cols[1]),(V5_MINI,3):{3},(V6_EE,3):set(cols[V6_EE+1])}
+    nxt.update(a[1]); nxt.update(b[1])
+    for c in cols[V5_MINI-1]: nxt[(V5_MINI-1,c)]={3}
+    for c in cols[V6_LAST]: nxt[(V6_LAST,c)]={3}
+    rows=[[{"col":c} for c in cols[i]] for i in range(V6_ROWS_LAST+1)]
+    edges=[[sorted(cols[i+1].index(d) for d in nxt[(i,q["col"])]) for q in rows[i]] for i in range(V6_ROWS_LAST)]
+    return rows,edges
+def gen7(seed):
+    """MAP-005 map for an integer seed: as gen6, with the Sentry alone on row 9."""
+    r=random.Random("MAP-005/V7/%d"%seed)
+    stats={"attempts":0,"type_steps":0}
+    for _ in range(V6_LIMITS["attempts"]):
+        stats["attempts"]+=1
+        lay=_v7_layout(r)
+        if lay is None: continue
+        rows,edges=lay
+        T=_v6_types(r,rows,edges,stats)
+        if T is None: continue
+        out=[[{"t":("MINIBOSS" if ri==V5_MINI else T[(ri,j)]),"col":q["col"]} for j,q in enumerate(row)] for ri,row in enumerate(rows)]
+        return {"status":"ok","seed":seed,"rows":out,"edges":edges,"stats":stats,"reason":None}
+    return {"status":"failed","seed":seed,"rows":None,"edges":None,"stats":stats,"reason":"no valid map within limits (constraints not relaxed)"}
+def v7_json(m):
+    """MAP-005 map as JSON-ready data (v6 format, version V7)."""
+    d=v6_json(m); d["version"]="V7"; d["decision"]="MAP-005"
+    return d
+# --- OPEN-003 v8: two or three starting points (designer, 2026-12-01) ---
+# Designer: the Rustler chooses from 2 or 3 starting points. As v7, but row 1 has 2 or 3 Nodes (random per map) in
+# distinct columns, the first two apart; the V6_PATHS walks start from them (each used at least once) and grow rows
+# 2-8 as before. Every route still starts with an encounter (each start is an ICE Node) and meets the Sentry.
+def _v8_segment(r,last,k):
+    """Rows 0..last walked from k starting columns. As _v6_segment, with row 0 holding exactly the k starts."""
+    for _ in range(V6_LIMITS["segment_attempts"]):
+        starts=[]
+        while len(starts)<k:
+            c=r.randrange(V6_COLS)
+            if c in starts or (len(starts)==1 and abs(c-starts[0])<2): continue
+            starts.append(c)
+        cells={i:set() for i in range(0,last+1)}; nxt={}; ok=True
+        for p in range(V6_PATHS):
+            c=starts[p%k]
+            cells[0].add(c)
+            for row in range(0,last):
+                used=[(a,b) for (rr,a),bs in nxt.items() if rr==row for b in bs]
+                opts=[d for d in (c-1,c,c+1) if 0<=d<V6_COLS and not _v6_cross(used,c,d)]
+                if not opts: ok=False; break
+                d=r.choice(opts); nxt.setdefault((row,c),set()).add(d); cells[row+1].add(d); c=d
+            if not ok: break
+        if ok and len(cells[0])==k and all(3<=len(cells[i])<=4 for i in range(1,last+1)):
+            return {i:sorted(v) for i,v in cells.items()},nxt
+    return None
+def _v8_layout(r):
+    k=r.choice((2,3))
+    a=_v8_segment(r,V5_MINI-1,k); b=_v6_segment(r,V6_EE+1,V6_LAST)
+    if not a or not b: return None
+    cols={V5_MINI:[3],V6_EE:[3],V6_ROWS_LAST:[3]}; cols.update(a[0]); cols.update(b[0])
+    nxt={(V5_MINI,3):{3},(V6_EE,3):set(cols[V6_EE+1])}
+    nxt.update(a[1]); nxt.update(b[1])
+    for c in cols[V5_MINI-1]: nxt[(V5_MINI-1,c)]={3}
+    for c in cols[V6_LAST]: nxt[(V6_LAST,c)]={3}
+    rows=[[{"col":c} for c in cols[i]] for i in range(V6_ROWS_LAST+1)]
+    edges=[[sorted(cols[i+1].index(d) for d in nxt[(i,q["col"])]) for q in rows[i]] for i in range(V6_ROWS_LAST)]
+    return rows,edges
+def gen8(seed):
+    """OPEN-003 map for an integer seed: as gen7, with 2 or 3 starting points on row 1."""
+    r=random.Random("OPEN-003/V8/%d"%seed)
+    stats={"attempts":0,"type_steps":0}
+    for _ in range(V6_LIMITS["attempts"]):
+        stats["attempts"]+=1
+        lay=_v8_layout(r)
+        if lay is None: continue
+        rows,edges=lay
+        T=_v6_types(r,rows,edges,stats)
+        if T is None: continue
+        out=[[{"t":("MINIBOSS" if ri==V5_MINI else T[(ri,j)]),"col":q["col"]} for j,q in enumerate(row)] for ri,row in enumerate(rows)]
+        return {"status":"ok","seed":seed,"rows":out,"edges":edges,"stats":stats,"reason":None}
+    return {"status":"failed","seed":seed,"rows":None,"edges":None,"stats":stats,"reason":"no valid map within limits (constraints not relaxed)"}
+def v8_json(m):
+    """OPEN-003 map as JSON-ready data (v6 format, version V8)."""
+    d=v6_json(m); d["version"]="V8"; d["decision"]="OPEN-003"
+    return d
 def v6_render(m):
     a=dict(ab,SIGNAL="SIG?"); a["EASTER EGG"]="EGG"
     lines=[]
