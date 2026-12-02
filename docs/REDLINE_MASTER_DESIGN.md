@@ -4598,3 +4598,34 @@ Designer confirmed that penetration must not be capped by the meter and that hig
 ## TRACE-002a — TRACER draw-pile shuffle (APPROVED, 2026-12-02, ChatGPT session)
 
 Designer considered top-of-draw-pile placement but chose to shuffle the TRACER into the draw pile to avoid predictable top-deck manipulation. Canonical rule: Core Rules §7. Applies to TRACER insertion from reaching 40 TRACE, including the existing deferred threshold at encounter start. Shuffle the existing draw pile with the added TRACER; other piles are untouched. No change to TRACER card text, effects, TRACE reset or timing. Other insertion sources retain their own rules; whether this shuffle counts as a REBOOT is not authorized by this decision and should be checked against existing REBOOT rules before implementation.
+
+## TRACE-003 — Persistent Exposure & TRACER Pool (APPROVED, 2026-12-02, ChatGPT session)
+
+Designer approved persistent exposure and corporation-specific TRACER pools and requested the full proposed roster be committed. Core Rules §7 owns the mechanic. No automatic reset at 40; reaching 40 and each subsequent penetrating attempt at maximum generates a random corporate TRACER, shuffled into the draw pile. TRACERs persist through the corporation, with DEAD CODE and PERSISTENT and card-specific activation. Supersedes the single TRACER and automatic reset portions of TRACE-002 and subsequent references to that reset. Existing prevention, penetration, consequence timing and Black ICE setup rules remain.
+
+### Experimental roster — 18 concepts for playtest, not canonical card data
+
+HALCYON: surveillance and control. IRONWATCH: force and suppression. LUCIDA: cognitive interference. Six concepts per corporation:
+
+| Corporation | TRACER concept | Experimental effect |
+|---|---|---|
+| HALCYON | IDENTITY CHECK | Lose 10 CRED. |
+| HALCYON | HOUSE CALL | Black ICE joins the encounter. |
+| HALCYON | ACTIVITY REPORT | Gain 3 TRACE. |
+| HALCYON | ACCOUNT FREEZE | Extractors do not pay this turn. |
+| HALCYON | ACCESS DENIED | Lose 1 BW next turn. |
+| HALCYON | PRIVACY UPDATE | Discard 2 random cards. |
+| IRONWATCH | ENFORCEMENT ORDER | Suffer 5 PULP. |
+| IRONWATCH | EMP BURST | Lose all SHIELD. |
+| IRONWATCH | EQUIPMENT SEIZURE | Unload a random Program. |
+| IRONWATCH | REINFORCEMENTS | Black ICE joins the encounter. |
+| IRONWATCH | FORTIFICATION | All ICE gain 1 STR. |
+| IRONWATCH | SUPPRESSION | Lose 2 BW next turn. |
+| LUCIDA | MEMORY LAPSE | Discard 2 random cards. |
+| LUCIDA | BRAIN FOG | Reduce next DRAW by 2. |
+| LUCIDA | SLEEP PARALYSIS | Reduce available BW next turn. |
+| LUCIDA | INTRUSIVE THOUGHT | Shuffle a MEMORY into your draw pile. |
+| LUCIDA | MEMORY LEAK | Temporarily reduce maximum RAM by 1. |
+| LUCIDA | NIGHT TERROR | Black ICE joins the encounter. |
+
+Values and activation timing require tuning and specification before implementation. HOUSE CALL naming collides with existing Black ICE; resolve distinct identity before assigning card IDs. Confirm RAM reduction handling, repeated outside-encounter exposure, pool selection weights/replacement, and whether TRACER-generated TRACE can generate further TRACERs. No new TAGGED state is approved. Designer cited Netrunner's tag-and-bag archetype as inspiration for future effects that exploit high exposure and accumulated TRACERs; any such extension requires separate approval. Claude Code owns card data and implementation.

@@ -432,3 +432,7 @@ Designer approved the clarification: penetration is independent of meter capacit
 ## 2026-12-02 — TRACE-002a: TRACER draw-pile shuffle (ChatGPT)
 
 Designer approved shuffling the threshold-generated TRACER into the existing draw pile rather than guaranteed top placement. Recorded in Core Rules §7, Master Design and HANDOFF. Documentation only; no engine/card changes or runtime tests.
+
+## 2026-12-02 — TRACE-003: persistent exposure and corporate TRACER pools (ChatGPT)
+
+Designer approved no automatic reset at 40, random corporate TRACERs on threshold and further penetrating attempts at maximum, corporation-long persistence and corporate identities. Updated Core Rules §7, Master Design (18 experimental concepts) and HANDOFF. Card data and runtime unchanged; implementation, dependency reconciliation and tests pending.
