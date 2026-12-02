@@ -211,13 +211,9 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — CA
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — CARD-ART-002: batch 4 (Claude Code).
 
-## 2026-11-30 — CARD-ART-002 complete: every card has art (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — CARD-ART-002 complete: every card has art (Claude Code).
 
-Designer's last zip: FEEDBACK LOOP, MEMORY, WARM BOOT, ZERO FOOTPRINT (180–260 KB), checked on their cards (`art_batch5.png`). 123 of 123 cards have art. `test_csa04_consumers.gd` now expects 123 JPEGs and requires art for every card (it used to check only that coverage didn't shrink). Checks: see the commit message.
-
-## 2026-11-30 — RELEASE-002: HALCYON PLAYTEST 17 prepared (Claude Code)
-
-Designer: "prepare the next build". Step 1 of RELEASE-002: `config/version` 0.17.0-playtest.17; the selection screen reads HALCYON PLAYTEST 17; the bundled guide gains a Playtest 17 section (card art complete, one card template, type borders, TRACE chip, long names, BORROWED CREDENTIALS 1 BW + 3 TRACE, the map's hidden SENTRY and EASTER EGG and type-only hover, the CACHE and Tweener fixes, a note on the unreproduced ECHO freeze) and its stale BORROWED CREDENTIALS and Mini-Boss lines are marked as changed; the core-loop checklist gains a Playtest 17 section. The cut follows once the pull request is merged into `architecture-v2` and CI passes there. Checks: see the commit message.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — RELEASE-002: HALCYON PLAYTEST 17 prepared (Claude Code).
 
 ## 2026-11-30 — CARD-TEMPLATE-001 fix: CI regression in shot_hearth (Claude Code)
 
@@ -415,3 +411,10 @@ Cut: `release` fast-forwarded `4df35c4` → `f9701d8`; release CI passed with th
 
 The designer added WELCOME MAT, PORCH LIGHT and GARDEN GATE (three moods each) to the connected `Halcyon Ice` folder. I staged them through the desktop app and resized them from 1254 to 576 px with Lanczos; the cut-outs are clean and there was no haze. They are imported lossy. A contact sheet confirmed the moods, and an app capture shows PORCH LIGHT on ECHO's start. `test_art_compress.gd` now requires all 27 HALCYON ICE, starts included (64/0). Not in a build yet (Playtest 23 shows the drawn fallback for the starts).
 
+## 2026-12-02 — PT23-FB-001..003: Playtest 23 feedback (Claude)
+
+Designer, playing Playtest 23: no card reward after PANIC ROOM or the next encounter; the card panel turning up where it shouldn't (Tumbler in the SAFEHOUSE, VOID ICEPICK over SLICE COMPLETE); asked for right-click instead of hover, and a CORTEX subroutine on MOTION SENSOR.
+
+Rewards: every reward pool has cards in the core-loop build (SHARED 16/15/3), so `_roll_rewards` can't come back empty; the only empty path is ONE-TRICK's approved drawback, and the designer confirmed having ONE-TRICK (deck 19, HALCYON cap 18). The screen now explains it. Panel: `CardView` and `Explained` sources keep the inspector open while focused, and a left-click focuses an installed program, so leaving it never closed the panel and the encounter screen stayed visible under the next overlay (HOVER-STUCK-001 only catches a hidden or freed source). The inspector now opens on a right-click, and a pointer-opened panel closes once the pointer is off the source and panel by Godot's hovered control. MOTION SENSOR has S2 CORTEX 1.
+
+Tests: all 40 `test_*.gd` suites match the pre-change run (the only non-zero exit, `test_core_loop.gd`, is a module run by `test_game.gd`, not a script); new `test_pt23_feedback.gd` 15/0 with real pointer events, in CI. Data checks: cards valid, card blocks and maps in step, python unittests OK. Master Design PT23-FB-001..003.
