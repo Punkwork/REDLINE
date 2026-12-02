@@ -1055,3 +1055,6 @@ Designer decision 2026-12-02 (record: Master Design DEADLOCK-PAIN-001; rules: Co
 | Playtest guide and checklists at the next build | Claude Code | **AT NEXT BUILD** |
 | BREACH-turn extraction report (EXPOSED-001a item above) still to reproduce | Claude Code | **TO INVESTIGATE** |
 
+## TRACE-TERM-001 — TRACE terminology (2026-12-02)
+
+**Documentation approved; implementation pending (Claude Code).** Use Core Rules §7 terminology for the three TRACE styles. Confirm zero-penetration rider behavior and pre-cap penetration measurement with the designer before implementing the revised consequence logic; then reconcile engine, UI, ICE definitions and independent tests with ICE-SUB-EXP-001b/c and DEADLOCK-PAIN-001. No card changes by ChatGPT.

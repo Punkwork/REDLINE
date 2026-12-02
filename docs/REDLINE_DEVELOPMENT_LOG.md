@@ -421,3 +421,6 @@ Designer session on the stall problem: with only DEADLOCKs unbroken, "the player
 
 Same session as EXPOSED-001. The designer judged EXPOSED, the PARTING SHOT and LETHAL to be three patches on one design gap (the lock and the danger on different keys) and chose one structural change instead: every DEADLOCK shares its key with its ICE's main threat, and BREACH ends the encounter at END TURN with nothing firing. PARTING SHOT (BREACH-001), LETHAL's doubling (FORM-001) and EXPOSED (EXPOSED-001, never built) are retired; EXPOSED-001a's end-of-turn order stays. Recorded in Master Design, Core Rules, ICE Rules Bible, UI Design Bible and ICE Corp 1. The designer redesigns the HALCYON ICE and puzzles; engine, UI and test work and the TASER question are in HANDOFF.
 
+## 2026-12-02 — TRACE-TERM-001: TRACE terminology (ChatGPT)
+
+Designer approved four TRACE terms; added the canonical definitions in Core Rules §7, approval record in Master Design and pending implementation/clarifications in HANDOFF. No engine or card changes; runtime not tested.

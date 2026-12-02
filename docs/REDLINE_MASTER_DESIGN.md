@@ -4587,3 +4587,6 @@ Evidence: all 38 CI rules suites pass, and all 12 CI screenshot fixtures pass af
 
 *Interpretations to confirm:* (b) **TASER** ("If TASER breaks at least one subroutine on an ICE, disable that ICE's PARTING SHOT") has no effect left: the designer to give it a new effect or retire it (card data change via the CSA checks). (c) THE HEARTH's BREACH heal stays; with no PARTING SHOT it now carries VITAE into the next corporation rather than protecting against a parting hit.
 
+## TRACE-TERM-001 — TRACE terminology (APPROVED, 2026-12-02, ChatGPT session)
+
+Designer approved the four terms Incoming TRACE, TRACE prevention, TRACE penetration and TRACE consequence for the Core Rules. Current definitions: `docs/REDLINE_CORE_RULES.md` §7. The designer wants successful TRACE to support consequences proportional to the amount that gets through, e.g. PULP equal to penetration. The exact zero-penetration rider reconciliation and pre-cap measurement interpretation remain to confirm before implementation; no card or balance change authorized by this terminology approval.

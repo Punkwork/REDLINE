@@ -233,6 +233,14 @@ SUSPEND temporarily disables one ICE subroutine **without breaking it**.
 
 ## 7. TRACE [NEW at 100%]
 
+**TRACE terminology (TRACE-TERM-001, designer 2026-12-02).**
+- **Incoming TRACE:** the original amount attempted by a TRACE effect, before prevention.
+- **TRACE prevention:** the amount of incoming TRACE neutralized by applicable reductions or prevention.
+- **TRACE penetration:** the amount of incoming TRACE that successfully gets through the Rustler's defences after prevention.
+- **TRACE consequence:** an effect triggered by successful TRACE penetration. A printed consequence may use a fixed value, a value proportional to penetration, or a condition on the resulting TRACE meter.
+
+Implementation clarification pending: reconcile zero-penetration rider behavior in the three TRACE styles below and confirm whether penetration is measured before the meter cap. These terminology definitions do not by themselves authorize a change to current runtime timing, pricing or card values.
+
 **Tier 2 TRACE subroutines (ICE-SUB-EXP-001b).** Standard TRACE gains the reduced amount, then resolves its printed rider. Threshold TRACE gains the reduced amount, then resolves its rider only if the meter is above 20. Spoofable TRACE (ICE-SUB-EXP-001c, which supersedes the original printed-value price) gives the Rustler a choice to cancel the whole TRACE attempt and its printed rider for 3 CRED per point of TRACE after reductions. Payment covers the full reduced amount, including 0 CRED when fully reduced. Declining resolves the gain and rider. Independent effects on the same key resolve separately.
 
 
