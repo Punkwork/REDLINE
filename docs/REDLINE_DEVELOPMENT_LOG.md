@@ -407,3 +407,4 @@ Designer after Playtest 21: AMPLIFY's pop should read "STR −2" (`d306682`). Pu
 
 Prep: `config/version` 0.22.0-playtest.22, label, guide ("Changed in 22"; 21's notes kept), checklist Playtest 22 section. The designer will send the three start avatars (WELCOME MAT, PORCH LIGHT, GARDEN GATE; three moods each).
 
+Cut: `release` fast-forwarded `7a1970d` → `4df35c4`; release CI passed with the Windows export ([run 46807630090](https://github.com/Punkwork/REDLINE/actions/runs/46807630090)); artifact `PANOPTICON-HALCYON-PLAYTEST-22-0.22.0-playtest.22-Windows-x86_64`, 92,959,167 bytes, 6 files per the job log (download host blocked for this session). The designer tags `playtest-22`.
