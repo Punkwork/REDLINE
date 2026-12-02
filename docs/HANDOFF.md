@@ -889,7 +889,7 @@ Designer notes 2026-11-29 (record: Master Design PT14-FB-001).
 | (2) Rustler select ran off the bottom (the ad that knows you was stacked under the portrait) | Claude Code | **BUILT**: settings and the ad sit in a column beside the portraits; fits 1600 × 1000 with the ad |
 | (3) LETHAL lens covered the ICE's face | Claude Code | **BUILT**: right side of the ICE window, just below the name frame; slides left beside the keys where a key is under it (never crosses one). UI Bible §2b updated |
 | (4) CORTEX: designer found no Core Rules reference and no indicator | Designer | **WAITING**: Core Rules §6 defines CORTEX (CORTEX-001; §5: VOIDs are the main source). On screen it is only a small unlabelled stamp on the paperclipped note once you have counters, and incoming CORTEX isn't forecast. Proposed: a CORTEX readout always shown with the meters (counters and the −DRAW they cause, explained on hover) plus incoming CORTEX beside incoming PULP |
-| (6) Stall flaw: break all but the DEADLOCKs, drain the reserve, then breach | Designer | **WAITING**: proposed fixes (no rule changed). **Recommended: "DEADLOCK calls home"**: each unbroken DEADLOCK adds escalating TRACE in each Corporation Response (0, 1, 2, 3…, like ESCALATE ↑), so stalling costs only while you choose not to break it, through the existing TRACE → strikes → LOCKDOWN track. Alternatives: a dwell sweep (escalating TRACE every response after turn 3, whatever is broken); noisy extraction (TRACE per Extractor payout); a bleeding reserve (the layer's reserve shrinks each response after BOOTING) |
+| (6) Stall flaw: break all but the DEADLOCKs, drain the reserve, then breach | Claude Code | **Superseded by EXPOSED-001 (2026-12-02):** calls home (built 2026-11-29) is retired; see EXPOSED-001 below |
 
 Tests: `test_pt14_feedback` (in CI). Captures: `docs/visual/fixtures/pt14-fb-001/`.
 
@@ -911,7 +911,7 @@ Designer decisions 2026-11-29 (records: Master Design; current rules: Core Rules
 
 | Item | Owner | Status |
 |---|---|---|
-| DEADLOCK-CALLS-HOME-001: an unbroken DEADLOCK adds TRACE each response it fires in: none, then 1, 2, 3… per DEADLOCK per encounter | Claude Code | **BUILT** (`Game.deadlock_key`, `_effect_value_base`, `_apply_effect`; incoming TRACE forecast and key text include it) |
+| DEADLOCK-CALLS-HOME-001: an unbroken DEADLOCK adds TRACE each response it fires in: none, then 1, 2, 3… per DEADLOCK per encounter | Claude Code | **BUILT** (`Game.deadlock_key`, `_effect_value_base`, `_apply_effect`; incoming TRACE forecast and key text include it) · **Retired by EXPOSED-001 (2026-12-02); removal TO BUILD** |
 | CORTEX-UI-001: CORTEX readout always shown beside VITAE; incoming CORTEX beside incoming PULP | Claude Code | **BUILT** (`CortexReadout` on the V2 screen; `VisibleStateAdapter.incoming().cortex`, riders included as "up to") |
 | BOOST-002: Icepick boosts last until uninstalled or the Node ends (supersedes BOOST-001) | Claude Code | **BUILT** (no per-turn or per-layer reset; SHATTER's SLEDGE penalty still ends with its encounter) |
 | RECHARGE-001: every ICE recharges every N responses and fires none of its subroutines that response | Claude Code | **BUILT** (`recharge` on every ICE; `_begin_response`; RECHARGING plate on the ICE panel while it happens) |
@@ -1022,3 +1022,19 @@ HALCYON Playtest 18 was packaged from 775b30d. Architecture-v2 CI passed in run 
 **DONE — transfer and remote verification** at [`c64a7d9f`](https://github.com/Punkwork/REDLINE/commit/c64a7d9f84cd6aca87044db5a57c9d0c0cec303b). [Binary transfer procedure](operations/ASSET-PIPELINE-001.md) and [ten paired soundtrack candidates](../godot/audio/SOURCES.md#reverend-hammer--experimental-loop-pack-v1). For listening review, audition RH-001 through RH-010 over repeated boundaries and record which IDs suit a scene.
 
 **Interpretations to confirm in listening tests.** The imported OGGs repeat from the beginning of each supplied cut. Filenames preserve the originals and the manifest maps them to the RH identifiers.
+
+## EXPOSED-001 — EXPOSED replaces DEADLOCK calls home (Claude, 2026-12-02)
+
+Designer decision 2026-12-02 (record: Master Design EXPOSED-001; rules: Core Rules §9.2, §5.2).
+
+| Item | Owner | Status |
+|---|---|---|
+| Docs: Core Rules §5.1, §5.2, §7, §9.2 and amendment table; UI Design Bible; ICE Corp 1 §7 | Claude | **DONE** (this commit) |
+| Engine: remove calls home (`game.gd` DEADLOCK effect, `deadlock_key` / call counts, the `calls` value in the effect preview, LETHAL doubling of `calls`) | Claude Code | **TO BUILD** |
+| Engine: EXPOSED. True while the encounter's revealed, unbroken subroutines are all DEADLOCK keys (a key holding DEADLOCK counts) and there is at least one; suspended, GUARD and AMPLIFY keys block it; face-down keys are ignored. Each CRED extracted while it is true adds 1 TRACE through the normal TRACE path (reductions apply). Covers end-of-turn and instant extraction; false once BREACHED. **EXPOSED-001a:** checked once in `_end_turn_effects`, right after Extractors pay and before TRACERs; TRACE = all CRED extracted this turn | Claude Code | **TO BUILD** |
+| UI: EXPOSED event flyout (PARTING SHOT family); +N TRACE shown with each taxed extraction; DEADLOCK key text and the `visible_state_adapter` / sandbox strings without calls home; incoming-TRACE forecast includes the next extraction's EXPOSED TRACE | Claude Code | **TO BUILD** |
+| Tests: retire the calls-home checks (`test_spec_rules_20261129.gd`, `test_spec_suspend.gd` line 256 arithmetic); add EXPOSED checks (all six designer answers, the BREACH turn, an empty reserve) | Claude Code | **TO BUILD** |
+| Playtest guide and core-loop checklist: replace the calls-home lines at the next build | Claude Code | **AT NEXT BUILD** |
+| Interpretations (a)–(d) in Master Design EXPOSED-001: LETHAL, flyout repeats, phone-ring sound, VOID reveal wording | Designer | **WAITING** |
+| EXPOSED-001a / BREACH turn: the designer saw no extraction on a BREACH turn in playtest. The engine pays Extractors before the BREACH branch, so reproduce it first (presentation of the payout before the PARTING SHOT and reward screen? a specific Extractor or reserve?) and add a test that the BREACH turn extracts | Claude Code | **TO INVESTIGATE** |
+

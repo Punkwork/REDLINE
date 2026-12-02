@@ -215,9 +215,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — CA
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — RELEASE-002: HALCYON PLAYTEST 17 prepared (Claude Code).
 
-## 2026-11-30 — CARD-TEMPLATE-001 fix: CI regression in shot_hearth (Claude Code)
-
-CI on PR Punkwork/REDLINE#31 failed: after `shot_hearth.gd` (4 shots, 0 failures) two script errors, `response_preview` on a null game in `FriendlyEncounter.incoming`, called from `main.gd` `_end_turn_label` after a BREACH. CARD-TEMPLATE-001 had removed the FriendlyCard builders that also set `friendly.game = g`; `_end_turn_label` now sets it itself. Reproduced locally and confirmed absent at `283ac8b`; after the fix every CI screenshot fixture passes locally with CI's expected counts (arch_v2_ice 42, cred_cost 4/0, ui_protocol_001 6, uplink_room 4, node_map 6, signal_barcodes 4, memory_lane 4, halcyon_reveal 33, hearth 4, UI-TYPO-002 32 PASS). I hadn't run the CI screenshot fixtures before opening the PR; they're now part of the pre-PR check.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — CARD-TEMPLATE-001 fix: CI regression in shot_hearth (Claude Code).
 
 ## 2026-11-30 — ICE-SUB-EXP-001 (Codex)
 
@@ -418,3 +416,7 @@ Designer, playing Playtest 23: no card reward after PANIC ROOM or the next encou
 Rewards: every reward pool has cards in the core-loop build (SHARED 16/15/3), so `_roll_rewards` can't come back empty; the only empty path is ONE-TRICK's approved drawback, and the designer confirmed having ONE-TRICK (deck 19, HALCYON cap 18). The screen now explains it. Panel: `CardView` and `Explained` sources keep the inspector open while focused, and a left-click focuses an installed program, so leaving it never closed the panel and the encounter screen stayed visible under the next overlay (HOVER-STUCK-001 only catches a hidden or freed source). The inspector now opens on a right-click, and a pointer-opened panel closes once the pointer is off the source and panel by Godot's hovered control. MOTION SENSOR has S2 CORTEX 1.
 
 Tests: all 40 `test_*.gd` suites match the pre-change run (the only non-zero exit, `test_core_loop.gd`, is a module run by `test_game.gd`, not a script); new `test_pt23_feedback.gd` 15/0 with real pointer events, in CI. Data checks: cards valid, card blocks and maps in step, python unittests OK. Master Design PT23-FB-001..003.
+
+## 2026-12-02 — EXPOSED-001: EXPOSED replaces DEADLOCK calls home (Claude)
+
+Designer session on the stall problem: with only DEADLOCKs unbroken, "the player doesn't have anything to fear." We weighed calls home on a 1, 2, 3… ladder against a damaging effect on every DEADLOCK (stall cost over five responses for every HALCYON ICE; flat PULP is shielded almost every turn), then traced the cause to the design: extraction rewards staying while breaks only lower the threat. Designer's rule, named EXPOSED: while the only revealed, unbroken subroutines are DEADLOCKs, each CRED extracted also adds 1 TRACE. Calls home is retired. Recorded in Master Design, Core Rules (§5.1, §5.2, §7, §9.2, amendments), UI Design Bible and ICE Corp 1; build items and interpretations in HANDOFF. EXPOSED-001a (same session): EXPOSED is checked at the end of the turn, right after Extractors pay; Extractors pay on the BREACH turn too, then the encounter ends. The playtest report of no extraction on a BREACH turn is handed to Claude Code to reproduce (the engine already pays before the BREACH branch).

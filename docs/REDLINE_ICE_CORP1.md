@@ -169,7 +169,7 @@ HALCYON's home-assistant AI, the voice in every house. A three-ICE boss encounte
 
 *HEARTH-001 (designer 2026-11-29): the table above is the first-playtest profile, printed values with no tier-wide increase. It replaces ICE-007's THERMOSTAT "THE HEARTH +1 STR" and THE HEARTH's automatic growth. Both supports start with both keys visible; THE HEARTH starts concealed (VOID reveal). S3 and S4 need one break each, in either order. Recharge periods (RECHARGE-001, an interpretation): SMART SPEAKER 4, THERMOSTAT 5, THE HEARTH 4. ICE-007's original table: git history.*
 
-- **Threat per Corporation Response:** at most PULP 5, TRACE 5 and 1 SPAM once THE HEARTH's first two keys are revealed (DEADLOCKs call home on top, DEADLOCK-CALLS-HOME-001).
+- **Threat per Corporation Response:** at most PULP 5, TRACE 5 and 1 SPAM once THE HEARTH's first two keys are revealed.
 - **The fight's question:** rush THE HEARTH's DEADLOCKs through THERMOSTAT's GUARD (PULP 3), or break GUARD first; and how much TRACE to let SMART SPEAKER and THE HEARTH's S1 through.
 - **CRED reserve:** baseline 80, rolled 64–96 *(HEARTH-001; was 35)*.
 - **Reward:** +100 CRED after the PARTING SHOT, the Signal barcode, choose 1 of 3 Ghostware (one HALCYON, two general) and the card reward (Core Rules §10.2).
