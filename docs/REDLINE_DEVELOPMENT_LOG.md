@@ -415,3 +415,4 @@ The pops seen: ICE STR −2, SHIELD +3, TRACE +2, ICEPICK STR +1 and +3 CRED as 
 
 Prep: version 0.23.0-playtest.23, label, guide (New in 23: the music pools; the pop check), checklist Playtest 23 section. All 39 CI rules suites, 12 screenshot fixtures, and the data, map and python checks pass.
 
+Cut: `release` fast-forwarded `4df35c4` → `f9701d8`; release CI passed with the Windows export ([run 46816667929](https://github.com/Punkwork/REDLINE/actions/runs/46816667929)); artifact `PANOPTICON-HALCYON-PLAYTEST-23-0.23.0-playtest.23-Windows-x86_64`, 98,364,348 bytes (+5.4 MB of loops), 6 files per the job log. The designer tags `playtest-23`.
