@@ -116,6 +116,8 @@ jobs:
           "$GODOT" --headless --path godot --script res://tests/test_spec_puzzle_01.gd 2>&1 | tee -a /tmp/rules.log
           # AUDIO-PLAYTEST-001: node music registry, continuity within a Node, crossfades, Music bus, persistence.
           "$GODOT" --headless --path godot --script res://tests/test_audio_node_music.gd 2>&1 | tee -a /tmp/rules.log
+          # ART-COMPRESS-001: illustrations and V2 parts imported lossy; small icons and CAP art stay lossless.
+          "$GODOT" --headless --path godot --script res://tests/test_art_compress.gd 2>&1 | tee -a /tmp/rules.log
           # TRACE-002 / CAPS-002: TRACER overload (no strikes), DEAD CODE / PERSISTENT, the twelve CAPS, weighted CAP rewards.
           "$GODOT" --headless --path godot --script res://tests/test_spec_trace_caps.gd 2>&1 | tee -a /tmp/rules.log
           if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed' /tmp/import.log /tmp/rules.log; then exit 1; fi

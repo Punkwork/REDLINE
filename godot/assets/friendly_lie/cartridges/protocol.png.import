@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/protocol.png-f53a2183ce54767c43ef396dd24c7b56
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.5
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

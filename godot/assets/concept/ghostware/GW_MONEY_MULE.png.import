@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/GW_MONEY_MULE.png-5c09c84d877f4a2315f3c79c9ab
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.5
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

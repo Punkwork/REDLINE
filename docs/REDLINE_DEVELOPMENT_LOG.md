@@ -161,13 +161,9 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — RE
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — RELEASE-002: HALCYON PLAYTEST 15 cut (Claude Code).
 
-## 2026-11-29 — RAM-UI-001: PROGRAM RAM on the card and in the inspector (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — RAM-UI-001: PROGRAM RAM on the card and in the inspector (Claude Code).
 
-Designer (Playtest 15): "The ram should be visible on both the card and the hover menu." Confirmed: the V2 card face (`card_view.gd`) drew only BW and CRED, and the inspector (`key_inspector.gd`) cost line only BW, CRED and TRACE; the Inspector contract (`CardDB.inspector_model`) didn't carry RAM. Built: `costs.ram` in the contract, `ram` in the V2 card model, a teal RAM chip on the card face and "· N RAM" in the inspector. `test_csa04_consumers` gains checks that every PROGRAM's record RAM reaches the card model, that the inspector names FORTRESS ICEPICK's 1 RAM and that a SCRIPT's names none. All 30 headless test scripts in the CI list pass (0 failed, no script errors; e.g. `test_game` 449/0, parity 4531/0); Python checks pass. Visually checked with a local render (FORTRESS ICEPICK, BASIC EXTRACTOR, RAM UPGRADE, PROBE and the inspector). Also confirmed for the designer, no change: the opening COOKIE BANNER has one DEADLOCK (REJECT ALL's; ACCEPT ALL has none, REJECT-001), and BREACH needs it broken. Interpretations to confirm: HANDOFF.
-
-## 2026-11-29 — UPLINK-UI-001, MAP-004, MAP-UI-002, EASTER-EGG-001 coded, untested (Claude Code)
-
-Designer's 11 Playtest 15 requests for the Uplink and the map (quoted in Master Design). Per the designer, no tests were run and nothing is committed until the go-ahead. Coded: `uplink_room.gd` (DECK key and deck viewer via `ChoiceOverlay`, `StatChip`, `CortexPips` and the Clinic result panel), `visible_state_adapter.gd` (`pile_models(…, "run")`, SENTRY / CENTRAL INTELLIGENCE in the place line), `choice_overlay.gd` (up to 10 cards a row for a whole deck), `map003_generator.py` (`gen6`, `v6_check`, `v6_json`), `export_maps.py` (exports V6), `game.gd` (Node grid column, EASTER EGG Node and `claim_easter_egg`, EASTER EGG always visible, SENTRY reward note), `node_map_screen.gd` (grid-column layout, wording, EASTER EGG pin), `node_room_screen.gd` and `main.gd` (EASTER EGG room), `encounter.gd` (legacy tier line). Core Rules §8.3 and §10.1, UI Bible, HANDOFF updated. The map file is not regenerated yet (that runs the generator). Interpretations to confirm: Master Design.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — UPLINK-UI-001, MAP-004, MAP-UI-002, EASTER-EGG-001 coded, untested (Claude Code).
 
 ## 2026-11-29 — HEARTH-001 built; Playtest 15 Uplink and map work tested (Claude Code)
 
@@ -384,3 +380,8 @@ Designer: "compress them as much as possible for the build", then "yes please do
 ## 2026-12-01 — CARD-ART-003: second batch of SUSPEND art (Claude Code)
 
 The designer sent the last seven SUSPEND images: PROCESS INTERRUPT, ZERO SIGNAL, SILENT FREQUENCY, STASIS, SIGNAL LOOP, SYSTEM LAG and TOTAL OUTAGE. They were centre-cropped from 1354×1161 to 600×520 and saved at JPEG quality 40 (48–65 KB) with lossy import. All 142 cards now have art. `test_csa04_consumers.gd` expects 137 JPEGs and no longer has an art-pending exception. SUSPEND captures were refreshed. The 123-image recompression is `f2080d3`.
+
+## 2026-12-01 — ART-COMPRESS-001: illustrations compressed for the build (Claude Code)
+
+Designer: "yes lets compress the illustrations in the game. leave the small icons alone." Eleven art folders (181 PNGs) now import lossy at 0.5, the CARD-ART-003 standard. The source PNGs are unchanged; small icons, plates and CAP art stay lossless. Imported game files: about 194 MB → about 63 MB (the largest folders were backgrounds 46 → 3 MB, V2 controls 28 → about 3 MB, chrome 19 → 2 MB, avatars 15 → 2 MB, mascots 11 → 1 MB). Check: all 11 CI screenshot fixtures were captured before and after (122 images). The median difference is about 38 dB PSNR. The one outlier, `suspend_05_due`, is a different card draw, not compression. 1:1 crops of avatars, map paper, the header, the rail and the meter rack show no visible change; the map paper loses a little fine grain. New `test_art_compress.gd` (36 checks, mutation-checked) added to CI.
+
