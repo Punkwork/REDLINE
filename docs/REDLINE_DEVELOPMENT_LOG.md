@@ -424,3 +424,7 @@ Same session as EXPOSED-001. The designer judged EXPOSED, the PARTING SHOT and L
 ## 2026-12-02 — TRACE-TERM-001: TRACE terminology (ChatGPT)
 
 Designer approved four TRACE terms; added the canonical definitions in Core Rules §7, approval record in Master Design and pending implementation/clarifications in HANDOFF. No engine or card changes; runtime not tested.
+
+## 2026-12-02 — TRACE-TERM-001a: uncapped penetration (ChatGPT)
+
+Designer approved the clarification: penetration is independent of meter capacity, zero penetration prevents TRACE-dependent consequences, and consequences precede the existing TRACER/reset passive effect. Reconciled Core Rules §7, Master Design decision record and HANDOFF implementation assignment. Documentation only; no card or engine changes, runtime validation pending.

@@ -4590,3 +4590,7 @@ Evidence: all 38 CI rules suites pass, and all 12 CI screenshot fixtures pass af
 ## TRACE-TERM-001 — TRACE terminology (APPROVED, 2026-12-02, ChatGPT session)
 
 Designer approved the four terms Incoming TRACE, TRACE prevention, TRACE penetration and TRACE consequence for the Core Rules. Current definitions: `docs/REDLINE_CORE_RULES.md` §7. The designer wants successful TRACE to support consequences proportional to the amount that gets through, e.g. PULP equal to penetration. The exact zero-penetration rider reconciliation and pre-cap measurement interpretation remain to confirm before implementation; no card or balance change authorized by this terminology approval.
+
+## TRACE-TERM-001a — Uncapped TRACE penetration and consequence eligibility (APPROVED, 2026-12-02, ChatGPT session)
+
+Designer confirmed that penetration must not be capped by the meter and that higher TRACE should become more dangerous, not protective. Approved the clarification for commit: penetration is independent of current meter capacity; all penetrating TRACE counts toward proportional consequences; zero penetration prevents TRACE-dependent consequences; printed consequences resolve before passive game effects; the existing 40-TRACE TRACER insertion and reset to 20 remain. Supersedes the pending interpretations in TRACE-TERM-001 and zero-penetration rider wording in ICE-SUB-EXP-001b/c. Current mechanics: Core Rules §7. No card assignments, pricing or engine implementation changed by this documentation decision.
