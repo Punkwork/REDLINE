@@ -13,77 +13,19 @@
 
 ## 1. PATCHWORK
 
+Current working specification: [PANOPTICON_CARD_UPGRADES.md](PANOPTICON_CARD_UPGRADES.md) (UPGRADE-AUTHORITY-001). The former §1 baseline is preserved there; this document retains Ghostware, events and historical decision records.
+
 ### 1.1 Rules
-- **One PATCHWORK per card.** A patched card shows its mod name and a marker on the card frame.
-- **How you apply it:** choose a card in your deck, then choose **1 of 3 mods** offered for that card. Only mods that make sense for that card are offered.
-- **Bloatware can't be patched.**
-- A PATCHWORK lasts for the whole run. If the card is removed from your deck, the PATCHWORK goes with it.
+See the Card Upgrades specification.
 
 ### 1.2 Where you get PATCHWORK
-| Source | How |
-|---|---|
-| **Console Lab** | The dedicated source of PATCHWORK; services and removal cost: Core Rules §8.3. |
-| **SIGNAL UNCLEAR** | The BLACK CLINIC event (§3; incidental overlap, Core Rules §8.3). |
+See Core Rules §8.3 and the Card Upgrades specification.
 
 ### 1.2a FUSE (APPROVED 2026-11-12, as part of P5-001)
-
-FUSE is a special PATCHWORK that combines **2 copies of the same SCRIPT** into **1 FUSED card** with about **1.5× the effect** and an **enhanced name**.
-
-- **SCRIPTs only.** FUSE can't be used on PROGRAMs (Icepicks, Extractors, Hardware), PROTOCOLs or Bloatware.
-- **Both copies are removed** and replaced by **1 fused card**, so your deck shrinks by one card.
-- The fused card **costs the same BW** as one copy.
-- **The main number(s) are multiplied by 1.5, rounded up:** SHIELD, STR reduction, CRED, TRACE removal, INFECT, cards drawn. **Costs are not multiplied** (BW, or TRACE the card adds).
-- **FUSE uses the card's one PATCHWORK slot:** a fused card can't take another mod. If either copy already had a PATCHWORK, it's lost when fused; the game warns you first.
-- **A fused card can't be fused again.**
-- **Where:** whenever you apply a PATCHWORK (Console Lab, BLACK CLINIC; Core Rules §8.3) and you own 2 copies of a SCRIPT, **FUSE is always offered as an extra option** alongside the usual 3 mods.
-- **Enhanced names:** each SCRIPT gets its own fused name, designed alongside the card. Until one is designed, it shows as **"[NAME] MK II"**.
-
-**Fused names for starter-deck duplicates:**
-| Card ×2 | Fused name | Fused effect |
-|---|---|---|
-| PULP Shield | **PULP BULWARK** | +5 SHIELD |
-| PROBE | **NEEDLE PROBE** | Target ICE −3 STR |
-| SMOKESCREEN (ECHO) | **BLACK FOG** | +3 SHIELD; the first TRACE in the next Corporation Response is reduced by 3 |
-| OVERLOAD (RIOT) | **MELTDOWN** | Target ICE −3 STR, +2 TRACE |
-| INJECT (VECTOR) | **MEGADOSE** | INFECT 3 ROT |
+See the Card Upgrades specification.
 
 ### 1.3 The mods (12)
-
-**Any card**
-| Mod | Effect |
-|---|---|
-| **OPTIMIZED** | Costs 1 less BW (minimum 0). *Not offered on 0-BW cards.* |
-| **SILENCED** | Adds 2 less TRACE (minimum 0). *Only offered on cards that add TRACE.* |
-| **HARDENED** | Also gives +2 SHIELD when played or installed. |
-| **LINKED** | Also draws 1 card when played or installed. *Not offered on cards that already draw.* |
-
-**PROGRAMS**
-| Mod | Effect |
-|---|---|
-| **COMPRESSED** | Uses 1 less RAM (minimum 0). |
-| **PRELOADED** | At the start of each ICE Node, this Program can be installed for free instead of being shuffled into your deck. *(Stacks with READY RIG: you can preload more than one.)* |
-
-**Icepicks**
-| Mod | Effect |
-|---|---|
-| **TUNED** | +1 base STR. |
-| **STREAMLINED** | Each boost gives +1 extra STR. |
-
-**Extractors**
-| Mod | Effect |
-|---|---|
-| **DEEP DIG** | Extracts +2 CRED each time. |
-
-**SCRIPTS**
-| Mod | Effect |
-|---|---|
-| **AMPLIFIED** | The card's main number is increased by half, rounded up: SHIELD, STR reduction, TRACE removal, CRED, or cards drawn. *E.g. PULP Shield +3 → +5; PROBE −2 → −3.* |
-| **STICKY** | When drawn, this card is automatically CACHED. |
-
-**VIRUS cards**
-| Mod | Effect |
-|---|---|
-| **VIRULENT** | INFECT 1 more counter of each strain the card places. |
+See the Card Upgrades specification.
 
 ---
 

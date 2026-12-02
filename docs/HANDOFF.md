@@ -1070,3 +1070,7 @@ Designer decision 2026-12-02 (record: Master Design DEADLOCK-PAIN-001; rules: Co
 ## DESIGN-PHILOSOPHY-001 — Permanent mechanical design guidance (2026-12-02)
 
 **Approved and recorded.** Apply Master Design §1, DESIGN-PHILOSOPHY-001, to future mechanical reviews and playtest proposals. No separate implementation task or rules/card change authorized.
+
+## TRIGGER-AUTHORITY-001 / UPGRADE-AUTHORITY-001 (2026-12-02)
+
+**Authority designation approved; reconciliation pending.** Use the two specialist specs linked from Master Design. Claude Code to complete CONSISTENCY-001/DOCS-MIG-001 inventory, resolve dependencies and validate links, historical precedence and current runtime coverage; no schema or gameplay changes authorized. Full consolidation is not closed.

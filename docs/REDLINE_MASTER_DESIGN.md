@@ -4644,3 +4644,7 @@ HALCYON: surveillance and control. IRONWATCH: force and suppression. LUCIDA: cog
 | LUCIDA | NIGHT TERROR | Black ICE joins the encounter. |
 
 Values and activation timing require tuning and specification before implementation. HOUSE CALL naming collides with existing Black ICE; resolve distinct identity before assigning card IDs. Confirm RAM reduction handling, repeated outside-encounter exposure, pool selection weights/replacement, and whether TRACER-generated TRACE can generate further TRACERs. No new TAGGED state is approved. Designer cited Netrunner's tag-and-bag archetype as inspiration for future effects that exploit high exposure and accumulated TRACERs; any such extension requires separate approval. Claude Code owns card data and implementation.
+
+## TRIGGER-AUTHORITY-001 / UPGRADE-AUTHORITY-001 — Dedicated canonical design specifications (APPROVED, 2026-12-02)
+
+Designer requested two separate master design documents and single sources of truth for triggered abilities and card upgrades. The designated working owners are [PANOPTICON_TRIGGERED_ABILITIES.md](PANOPTICON_TRIGGERED_ABILITIES.md) and [PANOPTICON_CARD_UPGRADES.md](PANOPTICON_CARD_UPGRADES.md). Earlier decision records remain historical provenance, not independent mutable specifications. Core Rules retains domain mechanics, timing and Node authority; CardDB retains individual card definitions. Authority designation is approved; full repository-wide dependency reconciliation and runtime validation remain pending. No new gameplay mechanic or card change authorized.

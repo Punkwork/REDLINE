@@ -1,4 +1,6 @@
 # PANOPTICON — DECK MANAGEMENT & SYNERGY
+
+**Specialist authorities:** Triggered Abilities and Card Upgrades are maintained in [PANOPTICON_TRIGGERED_ABILITIES.md](PANOPTICON_TRIGGERED_ABILITIES.md) and [PANOPTICON_CARD_UPGRADES.md](PANOPTICON_CARD_UPGRADES.md); older examples and decision records here are not competing specifications.
 **Version:** 1.1 (approved; foundation for Phase 7 pool redesign)
 **Date:** 2026-11-15
 **Status:** **APPROVED 2026-11-15** (designer: "Approve everything as written"), all decisions DSY-001 to DSY-014, **to be implemented in the next build**. Numbers stay **working values** to tune in playtest. Optional and conditional items stay optional or conditional as written (DSY-001b). Decision record in §12. Builds on the approved Core Rules, Rustlers, Card Pools, ICE (all three corporations), Uplink & CAPS, Upgrades, the Engines doc (ENG-001 to ENG-005) and the Pacing doc (PACE-001 to PACE-010).

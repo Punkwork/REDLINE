@@ -11,6 +11,8 @@
 
 ---
 
+**Specialist design authorities (2026-12-02):** [Triggered Abilities](PANOPTICON_TRIGGERED_ABILITIES.md) (TRIGGER-AUTHORITY-001) and [Card Upgrades](PANOPTICON_CARD_UPGRADES.md) (UPGRADE-AUTHORITY-001). Core Rules retains domain mechanics and Node services; these specifications own general trigger and upgrade design.
+
 ## 1. The game in one paragraph
 
 You are a **Rustler**, a hacker for hire, with your AI companion **NUL/REM**. A run takes you through the networks of **three corporations**. Each network is a map of **Nodes**. Most Nodes are guarded by **ICE**, defensive programs you get past by playing cards from your deck and using **Icepicks** to break their **subroutines**. Each corporation is a heist: infiltrate to its **Central Node**, a boss encounter, beat it and take the payload (there is no escape, MAP-003). Beat all three corporations to win the run. Reach 0 **VITAE** and the run is over.
