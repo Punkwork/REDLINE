@@ -74,6 +74,14 @@ func test_deadlock() -> void:
 	check(seen == [0, 1, 2, 3, 4], "one DEADLOCK: none, then 1, 2, 3, 4 TRACE (%s)" % [seen])
 	# The forecast shows the next call.
 	var inc := VisibleStateAdapter.incoming(g)
+	# RECHARGE-002 (merged 2026-12-01): an ICE that recharges in the next response fires nothing, so its call isn't forecast.
+	if VisibleStateAdapter.recharges_next(g, 0):
+		check(int(inc.trace) == 0, "RECHARGE-002: COOKIE WALL recharges next, so no DEADLOCK call is forecast (got %d)" % int(inc.trace))
+		# Step the recharge around, as respond_no_recharge does, without a response: the next call is then +5, as before.
+		ice.corp_turns = int(ice.corp_turns) + 1
+		ice["_shift"] = int(ice.get("_shift", 0)) + 1
+		check(not VisibleStateAdapter.recharges_next(g, 0), "RECHARGE-002: with the recharge stepped around, it no longer recharges next")
+		inc = VisibleStateAdapter.incoming(g)
 	check(int(inc.trace) == 5, "incoming TRACE shows the next call (+5, got %d)" % int(inc.trace))
 	# Breaking it stops the calls.
 	var d := g.ice_definition(ice)

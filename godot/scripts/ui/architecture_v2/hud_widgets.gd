@@ -975,6 +975,7 @@ class RailLedger extends Control:
 	var cred := 0
 	var reserve := 0
 	var shown_cred := 0.0     # what the CRED window shows (lags during the ants)
+	var _seeded := false      # set by the first set_values
 	var ants := 0.0           # seconds left of the ants run
 	var gained := 0
 	var reduced_motion := false
@@ -998,6 +999,10 @@ class RailLedger extends Control:
 		return c
 	func set_values(n_layers: int, cur: int, c: int, res: int) -> void:
 		layers = clampi(n_layers, 1, 3); current = clampi(cur, 0, layers - 1); reserve = res
+		# CRED-START-001 (merged 2026-12-01): the first value shown is the Rustler's CRED as it is (a run starts with 50),
+		# not a gain; only later rises run the ants and count up.
+		if not _seeded:
+			_seeded = true; cred = c; shown_cred = c
 		if c > cred and not reduced_motion and is_inside_tree():
 			gained = c - cred
 			ants = ANTS_S; _count_t = 0.0

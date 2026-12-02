@@ -287,7 +287,10 @@ func map_placement() -> void:
 			g.enter_node(pick)
 			var n: Dictionary = g.node
 			if r + 1 == 0:
-				check(not n.has("puzzle") and String(n.name) == "COOKIE BANNER", "map %d: the Opening Node is unchanged" % k)
+				# OPEN-003 (merged 2026-12-01): row 1 offers 2 or 3 starting points (the Rustler's own start, COOKIE BANNER,
+				# maybe another Rustler's); whichever is entered, it is a starting point, never a puzzle.
+				var starts := ["COOKIE BANNER"] + IceDB.STARTS.values().map(func(x): return String(x.name))
+				check(not n.has("puzzle") and starts.has(String(n.name)), "map %d: the row-1 starting point is unchanged (not a puzzle)" % k)
 			elif n.has("puzzle"):
 				seen.append(String(n.puzzle))
 				check(n.layers.size() == 1 and n.layers[0].ice == IceDB.PUZZLE_01[seen.size() - 1].ice and int(n.layers[0].reserve) == 15, "map %d: %s formation and reserve 15" % [k, n.puzzle])

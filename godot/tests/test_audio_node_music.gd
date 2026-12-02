@@ -179,18 +179,23 @@ func run_walk() -> void:
 	if g.phase == "REWARD": g.choose_reward(g.reward_options[0])
 	m.follow(g)
 	check(g.phase == "MAP" and m.audible() == "RH-004", "back on the map: map loop (crossfade)")
-	# A two-layer Node (row 9 ordinary ICE, Tier 2): layer 1 to layer 2 without restart.
+	# A two-layer Node (an ordinary Tier 2 ICE Node): layer 1 to layer 2 without restart. MAP-005 (merged 2026-12-01)
+	# made row 9 the SENTRY alone, so the two-layer Nodes are found in rows 10–15 now.
 	var r9 := -1
-	for k in g.map_rows[8].size():
-		if g.map_rows[8][k].kind == "ICE" and not g.map_rows[8][k].get("miniboss", false): r9 = k
+	var rr := -1
+	for r in range(9, g.map_rows.size() - 1):
+		for k in g.map_rows[r].size():
+			var nd: Dictionary = g.map_rows[r][k]
+			if r9 < 0 and nd.kind == "ICE" and not nd.get("miniboss", false) and not nd.get("central", false) and nd.get("layers", []).size() == 2: r9 = k; rr = r
+	check(r9 >= 0, "the map has an ordinary two-layer ICE Node (rows 10–15)")
 	if r9 >= 0:
-		g.row = 7; g.available = [r9]; g.phase = "MAP"
+		g.row = rr - 1; g.available = [r9]; g.phase = "MAP"
 		g.enter_node(r9)
 		if g.phase == "READY_RIG": g.skip_ready_rig()
 		m.follow(g)
-		check(m.audible() == "RH-006", "row 9 ordinary ICE Node: advanced loop")
+		check(m.audible() == "RH-006", "two-layer Tier 2 ICE Node: advanced loop")
 		var s1: int = m.starts
-		check(g.node.layers.size() == 2, "row 9 Node has two layers")
+		check(g.node.layers.size() == 2, "the Node has two layers")
 		for i in g.enc.ice.size():
 			for s in g.enc.ice[i].broken.size():
 				if g.phase == "PLAYER" and not g.enc.ice[i].broken[s]: g._do_break(i, s)

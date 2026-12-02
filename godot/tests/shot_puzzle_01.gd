@@ -25,6 +25,18 @@ func frames(n := 6) -> void:
 	for i in n: await process_frame
 	await RenderingServer.frame_post_draw
 
+## UI-TYPO-003 (merged 2026-12-01): stop the effect pops at 0.2 s into their life for the capture.
+func freeze_pops(app) -> void:
+	for p in app.v2.find_children("*", "EffectPop", true, false):
+		(p as EffectPop).set_process(false)
+		(p as EffectPop).t = 0.0
+		(p as EffectPop).advance(0.2)
+
+## The frozen pops would otherwise stay on screen into the next stage.
+func clear_pops(app) -> void:
+	for p in app.v2.find_children("*", "EffectPop", true, false): p.queue_free()
+	await frames(1)
+
 func shot(name: String) -> void:
 	await frames()
 	if out != "": root.get_texture().get_image().save_png(out.path_join(name + ".png"))
@@ -112,7 +124,9 @@ func run() -> void:
 	await frames(2)
 	check(app.v2.find_child("AmplifyFeedback", true, false) != null, "01B: the STR −2 feedback shows")
 	check(int(app.v2.lane.panel_for(g.enc.ice[1]).model.str) == 4 and VisibleStateAdapter.incoming_pulp(g) == 4, "01B after the break: STR 4, forecast 4")
+	freeze_pops(app)   # UI-TYPO-003 pops last 0.65 s; hold them at 0.2 s so the capture shows them (as shot_ui_typo_003 does)
 	await shot("puzzle_01b_broken")
+	await clear_pops(app)
 	# 01C
 	g = await enter(app, 2)
 	var gk := key(app, g, "PZ01C_GUARD", 0)
@@ -126,6 +140,8 @@ func run() -> void:
 	await frames(2)
 	check(app.v2.find_child("GuardFeedback", true, false) != null and app.v2.find_child("AmplifyFeedback", true, false) != null, "01C: GUARD hit and STR −2 both show")
 	check(g.vitae == 27 and int(app.v2.lane.panel_for(g.enc.ice[2]).model.str) == 6, "01C: PULP 3 taken, main STR 6")
+	freeze_pops(app)   # UI-TYPO-003 pops last 0.65 s; hold them at 0.2 s so the capture shows them (as shot_ui_typo_003 does)
 	await shot("puzzle_01c_guard_hit")
+	await clear_pops(app)
 	print("PUZZLE 01 screenshots: %d written, %d failures" % [shots, failures])
 	quit(int(failures > 0))

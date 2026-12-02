@@ -812,15 +812,15 @@ func _handle_events() -> void:
 			_pop("GUARD  −%d" % int(e.get("vitae_lost", 0)) if int(e.get("vitae_lost", 0)) > 0 else "GUARD  SHIELD −%d" % int(e.get("shield_lost", 0)),
 				"PULP", "corp", _key_center(ref, int(e.sub)), "GuardFeedback")
 			if not reduced_motion: _flash(0.30)
-		# AMPLIFY-001 (ICE-PUZZLE-001): breaking AMPLIFY rises "STR −X" from the boosted FORTRESS's STR medallion, in steel
-		# (the same numeric rise as GUARD; no new visual language); the medallion itself updates on refresh.
+		# AMPLIFY-001 (ICE-PUZZLE-001): breaking AMPLIFY pops "ICE STR −X" from below the boosted FORTRESS's STR medallion,
+		# an effect pop like GUARD's (UI-TYPO-003, merged 2026-12-01; was a steel rise); _update_pops skips the duplicate.
 		if t == "AMPLIFY_OFF":
 			var at := get_viewport_rect().size / 2.0
 			for x in game.enc.get("ice", []):
 				if x.id == String(e.target):
 					var tp = lane.panel_for(x)
 					if tp and tp.str_badge: at = tp.str_badge.get_global_rect().get_center() + Vector2(0, 96)   # starts below the badge and stays clear of the number
-			_rise("STR −%d" % int(e.get("v", 0)), at, Color("#B9C7D6"), "AmplifyFeedback")
+			_pop("ICE STR −%d" % int(e.get("v", 0)), "ICE_STR", "rustler", at, "AmplifyFeedback")
 		# SUSPEND-004: short rises from the key (the same rise as GUARD, in the suspended key's steel blue).
 		if t in ["SUSPENDED", "SUSPEND_ENDED", "DEFERRED_DUE"]:
 			var sref: Dictionary = {}
@@ -931,6 +931,8 @@ func _update_pops() -> void:
 	for c in EffectPopRules.changes(before, now):
 		if kinds.has("GUARD_HIT") and String(c.what) in ["PULP", "SHIELD"] and int(c.delta) < 0: continue
 		if kinds.has("BREACH_HEAL") and String(c.what) == "VITAE": continue
+		# AMPLIFY-001: the AMPLIFY_OFF event already popped this ICE's STR drop.
+		if String(c.what) == "ICE_STR" and int(c.delta) < 0 and _batch.any(func(e): return String(e.get("t", "")) == "AMPLIFY_OFF" and c.has("ref") and String(e.get("target", "")) == String(c.ref.get("id", ""))): continue
 		var who := EffectPopRules.side(c, ctrl.last_intent, ctrl.firing)
 		_pop(EffectPopRules.words(c), String(c.what), who, _pop_anchor(c, who))
 
@@ -961,6 +963,24 @@ func _key_node(ice_ref: Dictionary, sub: int) -> Control:
 	for p in lane.panels():
 		if is_same(p.ice_ref, ice_ref): return p.find_child("Key_S%d" % (sub + 1), true, false)
 	return null
+
+## SUSPEND-004: a short state word rising from a key ("PAUSED", "ACTIVE AGAIN", "×2 NEXT"), in the suspended key's steel
+## blue or the deferral's coral. Not an effect pop: nothing is gained or lost. (The rise GUARD and heals used before UI-TYPO-003.)
+func _rise(text: String, at: Vector2, col: Color, node_name: String) -> void:
+	var l := _label(text, 26, col, VasTokens.FONT_PLAQUE)
+	l.name = node_name
+	l.add_theme_constant_override("outline_size", 6); l.add_theme_color_override("font_outline_color", Color(0.04, 0.03, 0.03))
+	l.z_index = 160; l.top_level = true
+	add_child(l)
+	l.reset_size()
+	l.global_position = at - l.size / 2.0
+	if reduced_motion or not is_inside_tree():
+		get_tree().create_timer(0.9).timeout.connect(l.queue_free) if is_inside_tree() else l.queue_free()
+		return
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(l, "global_position:y", l.global_position.y - 40.0, 0.8)
+	tw.tween_property(l, "modulate:a", 0.0, 0.8).set_delay(0.3)
+	tw.chain().tween_callback(l.queue_free)
 
 ## Start one pop at a global point. node_name: a fixed name a test can find (else EffectPop_<what>).
 func _pop(words: String, what: String, who: String, at: Vector2, node_name := "") -> EffectPop:

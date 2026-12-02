@@ -60,6 +60,12 @@ func run() -> void:
 	app.refresh()
 	await frames()
 	g.enter_node(0)
+	# RECHARGE-002 (merged 2026-12-01): COOKIE WALL recharges every 2nd response, which is the one where the deferral
+	# falls due, and a deferral due on a recharge doesn't fire (SUSPEND-001a (12)). Step its recharge clock one on, so
+	# the 1st response is its recharge and the due response (the 2nd) fires S1 twice, as this fixture shows.
+	var cw: Dictionary = g.enc.ice[1]
+	cw.corp_turns = int(cw.corp_turns) + 1
+	cw["_shift"] = int(cw.get("_shift", 0)) + 1
 	g.vitae = 99; g.max_vitae = 99
 	g.hand.clear()
 	for id in ["OVERRIDE", "DEFERRED_EXECUTION", "PROCESS_INTERRUPT", "CROSS_SIGNAL", "PROBE"]: g.hand.append(g._new_inst(id))

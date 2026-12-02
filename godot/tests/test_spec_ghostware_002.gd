@@ -118,18 +118,21 @@ func lucky_strike() -> void:
 func money_mule() -> void:
 	var a := game_with(["COOKIE_WALL"])
 	var b := game_with(["COOKIE_WALL"], ["MONEY_MULE"])
+	var a0 := a.cred; var b0 := b.cred   # CRED-START-001: a run starts with 50 CRED; these checks count what was gained
 	for g in [a, b]:
 		g.installed.append({"inst": g._new_inst("BASIC_EXTRACTOR"), "boost": 0, "free_used": false})
 		g._end_turn_effects()
-	check(a.cred == 3 and b.cred == 4, "BASIC EXTRACTOR 3 → 4 (3 × 1.25 = 3.75, rounded up)")
+	check(a.cred - a0 == 3 and b.cred - b0 == 4, "BASIC EXTRACTOR 3 → 4 (3 × 1.25 = 3.75, rounded up)")
 	var c := game_with(["COOKIE_WALL"], ["MONEY_MULE"], 1, 2)
+	var c0 := c.cred
 	c.installed.append({"inst": c._new_inst("BASIC_EXTRACTOR"), "boost": 0, "free_used": false})
 	c._end_turn_effects()
-	check(c.cred == 2 and c.enc.reserve == 0, "still limited by the reserve (2 left → 2)")
+	check(c.cred - c0 == 2 and c.enc.reserve == 0, "still limited by the reserve (2 left → 2)")
 	check(b.extractor_amount(6) == 8 and b.extractor_amount(4) == 5 and b.extractor_amount(0) == 0, "6 → 8, 4 → 5, 0 → 0")
 	var p := game_with(["COOKIE_WALL"], ["MONEY_MULE"])
+	var p0 := p.cred
 	p.extract(12)
-	check(p.cred == 12, "a direct extract (PAYDAY-style, not an Extractor) isn't increased")
+	check(p.cred - p0 == 12, "a direct extract (PAYDAY-style, not an Extractor) isn't increased")
 
 func field_medic() -> void:
 	for pair in [[[], 10], [["FIELD_MEDIC"], 15]]:
@@ -158,7 +161,7 @@ func sixth_sense() -> void:
 func street_cred() -> void:
 	var g := Game.new(1)
 	g.new_run("RIOT")
-	check(g.cred == 0, "a run starts at 0 CRED")
+	check(g.cred == 50, "a run starts at 50 CRED (CRED-START-001)")
 	g.ghostware.append("STREET_CRED")
 	g.cred = 5
 	g.begin_corporation()
