@@ -1,7 +1,7 @@
 {
-  "decision": "AUDIO-PLAYTEST-001",
+  "decision": "AUDIO-PLAYTEST-001, AUDIO-PLAYTEST-002",
   "status": "experimental",
-  "note": "Node music registry. The track assignments are experimental: change them here without touching code. Runtime OGGs are in godot/audio/music/reverend_hammer; WAV production masters are in assets/audio/reverend_hammer/masters (not exported). gain_db brings each loop to target_lufs (integrated loudness measured with ffmpeg ebur128 on the runtime OGG, 2026-12-01). A context that names no track, or a track that fails to load, plays silence.",
+  "note": "Node music registry. The track assignments are experimental: change them here without touching code. Runtime OGGs are in godot/audio/music/reverend_hammer; WAV production masters are in assets/audio/reverend_hammer/masters (not exported). gain_db brings each loop to target_lufs (integrated loudness measured with ffmpeg ebur128 on the runtime OGG, 2026-12-01). A context that names no track, or a track that fails to load, plays silence. AUDIO-PLAYTEST-002: a context may name a list of tracks (a pool); each Node picks one on entry, not the previous Node's pick, and keeps it. The Alpha 60 pack (A60-*) came as OGG only, so its master is \"\" (none supplied); its cue sheet is assets/audio/alpha60/loop_manifest.csv.",
   "crossfade_seconds": 2.0,
   "duck_seconds": 0.4,
   "target_lufs": -17.0,
@@ -16,14 +16,20 @@
     "RH-007": {"path": "res://audio/music/reverend_hammer/PANOPTICON_loop_07.ogg", "master": "assets/audio/reverend_hammer/masters/PANOPTICON_loop_07.wav", "lufs": -16.8, "gain_db": -0.2},
     "RH-008": {"path": "res://audio/music/reverend_hammer/PANOPTICON_loop_08.ogg", "master": "assets/audio/reverend_hammer/masters/PANOPTICON_loop_08.wav", "lufs": -16.9, "gain_db": -0.1},
     "RH-009": {"path": "res://audio/music/reverend_hammer/PANOPTICON_loop_09.ogg", "master": "assets/audio/reverend_hammer/masters/PANOPTICON_loop_09.wav", "lufs": -16.9, "gain_db": -0.1},
-    "RH-010": {"path": "res://audio/music/reverend_hammer/PANOPTICON_loop_10.ogg", "master": "assets/audio/reverend_hammer/masters/PANOPTICON_loop_10.wav", "lufs": -16.4, "gain_db": -0.6}
+    "RH-010": {"path": "res://audio/music/reverend_hammer/PANOPTICON_loop_10.ogg", "master": "assets/audio/reverend_hammer/masters/PANOPTICON_loop_10.wav", "lufs": -16.4, "gain_db": -0.6},
+    "A60-03": {"path": "res://audio/music/alpha60/03_ICE_CONTACT.ogg", "master": "", "lufs": -17.8, "gain_db": 0.8},
+    "A60-04": {"path": "res://audio/music/alpha60/04_COUNTERMEASURE.ogg", "master": "", "lufs": -17.6, "gain_db": 0.6},
+    "A60-06": {"path": "res://audio/music/alpha60/06_REACTIVATION.ogg", "master": "", "lufs": -17.9, "gain_db": 0.9},
+    "A60-07": {"path": "res://audio/music/alpha60/07_LOCKDOWN.ogg", "master": "", "lufs": -17.2, "gain_db": 0.2},
+    "A60-09": {"path": "res://audio/music/alpha60/09_BREACH_PROTOCOL.ogg", "master": "", "lufs": -17.9, "gain_db": 0.9},
+    "A60-11": {"path": "res://audio/music/alpha60/11_ALPHA_60.ogg", "master": "", "lufs": -16.6, "gain_db": -0.4}
   },
   "contexts": {
     "MAP": "RH-004",
     "ICE_STANDARD": "RH-001",
-    "ICE_ADVANCED": "RH-006",
+    "ICE_ADVANCED": ["A60-03", "A60-04", "A60-06", "A60-07", "A60-09"],
     "MINIBOSS": "RH-009",
-    "BOSS": "RH-010",
+    "BOSS": "A60-11",
     "UPLINK": "RH-005",
     "CONSOLE_LAB": "RH-002",
     "SAFEHOUSE": "RH-007",

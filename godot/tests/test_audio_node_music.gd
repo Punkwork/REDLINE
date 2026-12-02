@@ -27,6 +27,7 @@ func run() -> void:
 	await controller()
 	await run_walk()
 	await fallback()
+	await pools()
 	await app()
 	print("AUDIO NODE MUSIC: %d passed, %d failed" % [passed, failed])
 	quit(int(failed > 0))
@@ -37,9 +38,26 @@ func registry() -> void:
 	check(float(r.crossfade_seconds) == 2.0, "crossfade 2 s, from the data")
 	var ctx: Dictionary = r.contexts
 	check(BRIEF_CONTEXTS.all(func(c): return ctx.has(c)) and ctx.size() == 10, "the ten contexts of the brief")
+	# AUDIO-PLAYTEST-002 (designer 2026-12-01): a context names one loop or a pool; no loop is shared between contexts.
 	var used := {}
-	for c in ctx: used[String(ctx[c])] = true
-	check(used.size() == 10, "each context has its own loop (10 distinct)")
+	var shared := []
+	for c in ctx:
+		for id in (ctx[c] if ctx[c] is Array else [ctx[c]]):
+			if used.has(String(id)): shared.append(id)
+			used[String(id)] = c
+	check(shared.is_empty(), "no loop is shared between contexts (%s)" % str(shared))
+	check(ctx.ICE_ADVANCED is Array and ctx.ICE_ADVANCED == ["A60-03", "A60-04", "A60-06", "A60-07", "A60-09"], "Tier 2 ICE: a pool of the five Alpha 60 combat loops (03, 04, 06, 07, 09)")
+	check(String(ctx.BOSS) == "A60-11", "THE HEARTH: Alpha 60 loop 11 (ALPHA 60)")
+	for c in ctx:
+		for id in (ctx[c] if ctx[c] is Array else [ctx[c]]):
+			check(r.tracks.has(String(id)), "%s: track %s is in the registry" % [c, id])
+	# The Alpha 60 pack's cue sheet (the designer's LOOP_MANIFEST.csv): each runtime loop's length matches it.
+	var cue := FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://").path_join("../assets/audio/alpha60/loop_manifest.csv"))
+	check(cue.contains("11_ALPHA_60") and cue.contains("09_BREACH_PROTOCOL"), "Alpha 60 cue sheet kept at assets/audio/alpha60/loop_manifest.csv")
+	var cue_len := {}
+	for line in cue.split("\n"):
+		var f := line.split(",")
+		if f.size() > 6 and f[0] != "filename": cue_len[f[0]] = float(f[6])
 	var target := float(r.target_lufs)
 	var root := ProjectSettings.globalize_path("res://").path_join("..")
 	for id in r.tracks:
@@ -47,8 +65,55 @@ func registry() -> void:
 		check(String(t.path).ends_with(".ogg") and ResourceLoader.exists(t.path), "%s: runtime OGG exists (%s)" % [id, t.path])
 		var s := load(t.path) as AudioStreamOggVorbis
 		check(s != null and s.loop and s.get_length() > 15.0, "%s: loads as a looping OGG stream (%.1f s)" % [id, s.get_length() if s else 0.0])
-		check(FileAccess.file_exists(root.path_join(String(t.master))), "%s: WAV master kept at %s" % [id, t.master])
+		if String(t.master) != "":
+			check(FileAccess.file_exists(root.path_join(String(t.master))), "%s: WAV master kept at %s" % [id, t.master])
+		else:   # AUDIO-PLAYTEST-002: the Alpha 60 pack came as OGG only; its length is checked against its cue sheet
+			var stem := String(t.path).get_file().get_basename()
+			check(cue_len.has(stem) and s != null and absf(s.get_length() - float(cue_len[stem])) < 0.01, "%s: length matches the cue sheet (%s)" % [id, stem])
 		check(absf(float(t.lufs) + float(t.gain_db) - target) <= 0.05, "%s: gain brings %.1f LUFS to %.1f" % [id, float(t.lufs), target])
+
+## AUDIO-PLAYTEST-002 (designer 2026-12-01): "different loops for every node encounter": a pool per context; each Node
+## picks one on entry, never the previous Node's pick, and keeps it for the whole Node (layers, turns, reward).
+func pools() -> void:
+	var m := NodeMusic.new()
+	root.add_child(m)
+	await frames()
+	var pool := m.pool_for("ICE_ADVANCED")
+	check(pool.size() == 5, "Tier 2 pool: 5 loops")
+	check(m.track_for("ICE_ADVANCED") == "A60-03", "no Node key: the pool's first loop")
+	var picks := []
+	for k in 40:
+		var key := "run:%d:N" % k
+		var a := m.track_for("ICE_ADVANCED", key)
+		if k < 3: check(pool.has(a) and m.track_for("ICE_ADVANCED", key) == a, "Node %d: a pool loop, kept on every ask" % k)
+		if not pool.has(a) or m.track_for("ICE_ADVANCED", key) != a: picks.append("BAD")
+		picks.append(a)
+	check(not picks.has("BAD"), "40 Nodes: every pick from the pool and stable within its Node")
+	var repeats := 0
+	for k in range(1, picks.size()): if picks[k] == picks[k - 1]: repeats += 1
+	check(repeats == 0, "consecutive Tier 2 Nodes never get the same loop (%d repeats)" % repeats)
+	var distinct := {}
+	for x in picks: distinct[x] = true
+	check(distinct.size() == 5, "over 40 Nodes every Tier 2 loop is used (%d)" % distinct.size())
+	m.failed["A60-07"] = true
+	var ok := true
+	for k in 20: if m.track_for("ICE_ADVANCED", "fail:%d" % k) == "A60-07": ok = false
+	check(ok, "a loop that failed to load isn't picked")
+	check(m.pool_for("BOSS") == ["A60-11"] and m.track_for("BOSS", "x") == "A60-11", "a one-loop context always plays its loop")
+	# Through the game: the same Node keeps its pick across follows; a new Node of the same kind gets a different one.
+	var g := Game.new(5)
+	g.new_run("RIOT")
+	g.node = {"id": "T2A", "kind": "ICE", "tier": "T2"}; g.row = 10; g.phase = "PLAYER"
+	var first := m.track_for(NodeMusic.context_for(g), NodeMusic.node_key(g))
+	for k in 5: m.follow(g)
+	check(m.track_for(NodeMusic.context_for(g), NodeMusic.node_key(g)) == first and m.tracks[m.active] == first, "the Node keeps its loop across follows (%s)" % first)
+	g.phase = "REWARD"; m.follow(g)
+	check(m.tracks[m.active] == first, "its reward screen keeps the loop")
+	g.node = {"id": "T2B", "kind": "ICE", "tier": "T2"}; g.row = 11; g.phase = "PLAYER"; m.follow(g)
+	check(m.tracks[m.active] != first and pool.has(m.tracks[m.active]), "the next Tier 2 Node plays a different pool loop (%s)" % m.tracks[m.active])
+	check(NodeMusic.node_key(g) != "" and (func(): g.phase = "MAP"; return NodeMusic.node_key(g)).call() == "", "Node key only inside a Node")
+	m.queue_free()
+	await frames()
 
 func node_game(kind: String, extra := {}) -> Game:
 	var g := Game.new(3)
@@ -193,7 +258,8 @@ func run_walk() -> void:
 		g.enter_node(r9)
 		if g.phase == "READY_RIG": g.skip_ready_rig()
 		m.follow(g)
-		check(m.audible() == "RH-006", "two-layer Tier 2 ICE Node: advanced loop")
+		var t2 := m.audible()
+		check(m.pool_for("ICE_ADVANCED").has(t2), "two-layer Tier 2 ICE Node: a loop from the Tier 2 pool (%s)" % t2)
 		var s1: int = m.starts
 		check(g.node.layers.size() == 2, "the Node has two layers")
 		for i in g.enc.ice.size():
@@ -204,7 +270,7 @@ func run_walk() -> void:
 		m.follow(g)
 		if g.phase == "DEEPER": g.go_deeper(); m.follow(g)
 		check(g.layer == 1 and not g.enc.is_empty() and g.phase in ["PLAYER", "READY_RIG", "CHOICE"], "moved to the second encounter (layer %d, %s)" % [g.layer, g.phase])
-		check(m.starts == s1 and m.audible() == "RH-006", "second encounter in the same Node: no restart")
+		check(m.starts == s1 and m.audible() == t2, "second encounter in the same Node: the same loop, no restart")
 	# Mini-boss and boss.
 	var mb := -1
 	for k in g.map_rows[8].size():
@@ -219,7 +285,7 @@ func run_walk() -> void:
 	g.row = 14; g.available = [0]; g.phase = "MAP"
 	g.enter_node(0)
 	m.follow(g)
-	check(m.audible() == "RH-010", "CENTRAL INTELLIGENCE (THE HEARTH): boss loop")
+	check(m.audible() == "A60-11", "CENTRAL INTELLIGENCE (THE HEARTH): the ALPHA 60 loop")
 	# End of run: defeat fades out.
 	g.take_pulp(999)
 	m.follow(g); m.advance(2.1)

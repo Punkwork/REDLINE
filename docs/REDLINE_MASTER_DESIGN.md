@@ -4526,3 +4526,10 @@ Evidence: all 38 CI rules suites pass, and all 12 CI screenshot fixtures pass af
 - **APPROVED:** a cleared puzzle Node ends like any ICE Node: the card reward screen and the 20% CAP chance (Core Rules §9.3). This supersedes ICE-PUZZLE-001a's "no card or CAP reward"; the state still carries.
 - **Not changed:** BREACH timing. As in every Node (BREACH-001), the encounter is BREACHED when the last DEADLOCK breaks, play continues, and END TURN fires the PARTING SHOT; the reward screen now follows.
 - *Noted:* for now 01B's main starts stronger (9) than 01C's (8).
+
+## AUDIO-PLAYTEST-002 — a loop pool per Node type; Alpha 60 loops for Tier 2 and THE HEARTH (designer, 2026-12-01)
+
+**Designer:** "I want to replace all the music for the levels", then "can we have different loops for every node encounter?", then delivered `PANOPTICON_ALPHA60_OGG_LOOPS.zip` (12 loops) with `LOOP_MANIFEST.csv`: "These loops are for Tier 2 encounters and the HEARTH. once these are place in various encounters for tier 2 i will send tier 1."
+- **Built (experimental, presentation only):** a music context may name a **pool** of loops. Each Node picks one when entered (never the loop the previous Node of that kind picked) and keeps it through its layers and reward screen. The pick uses the music controller's own randomness, never the Game's. Registry: `godot/data/node_music.json`; provenance and checks: `godot/audio/SOURCES.md`.
+- **Tier 2 ICE Nodes:** a pool of the five combat loops, 03 ICE CONTACT, 04 COUNTERMEASURE, 06 REACTIVATION, 07 LOCKDOWN and 09 BREACH PROTOCOL (replaces RH-006). **THE HEARTH:** 11 ALPHA 60 (replaces RH-010).
+- *Interpretations to confirm:* (1) which loops go in the Tier 2 pool. The six quieter loops (01 BOOT SEQUENCE, 02 CORPORATE UPLINK, 05 DEAD DROP, 08 SIGNAL UNCLEAR, 10 SAFEHOUSE, 12 AFTERIMAGE) are not placed or shipped yet. Their cue-sheet labels match the map, Dead Drop, Signal Unclear, Safehouse and reward slots. (2) The SENTRY (mini-boss) keeps RH-009. (3) The replaced RH-006 and RH-010 stay in the repository, unused.

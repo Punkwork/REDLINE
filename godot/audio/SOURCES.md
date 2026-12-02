@@ -44,9 +44,9 @@ The registry [`godot/data/node_music.json`](../data/node_music.json) holds these
 |---|---|---|
 | Network map | RH-004 | The longest loop (36.6 s), so it repeats least on the screen heard most; bright, medium density |
 | Standard ICE Node (Opening, Tier 1, ICE-PUZZLE-001) | RH-001 | Brightest, medium density |
-| Advanced ICE Node (Tier 2) | RH-006 | Bright, busier (5.4 onsets/s), long (34 s) |
+| Advanced ICE Node (Tier 2) | ~~RH-006~~ the Alpha 60 pool (AUDIO-PLAYTEST-002, below) | Bright, busier (5.4 onsets/s), long (34 s) |
 | Mini-boss (SENTRY) | RH-009 | Heaviest low end, dark |
-| Corporation boss (CENTRAL INTELLIGENCE) | RH-010 | Dark, the densest and most dynamic |
+| Corporation boss (CENTRAL INTELLIGENCE) | ~~RH-010~~ A60-11 (AUDIO-PLAYTEST-002, below) | Dark, the densest and most dynamic |
 | BLACK MARKET UPLINK | RH-005 | Darkest, dense, few highs: murky |
 | CONSOLE LAB | RH-002 | Bright, fast pulse |
 | SAFEHOUSE | RH-007 | The sparsest (3.0 onsets/s): calmest |
@@ -54,3 +54,32 @@ The registry [`godot/data/node_music.json`](../data/node_music.json) holds these
 | SIGNAL UNCLEAR | RH-003 | Mid-bright, slow pulse |
 
 The EASTER EGG isn't in the brief and uses the map loop (registry alias; confirmed by the designer 2026-12-01). Loudness: all ten measure −16.2 to −16.9 LUFS integrated, and each entry's `gain_db` brings it to −17 LUFS. The archives themselves (`PANOPTICON_OGG_Loops.zip`, `PANOPTICON_WAV_Loops.zip`) aren't in the repository or this workspace. Their extracted members are, verified by the SHA-256 values above.
+
+## PANOPTICON · Alpha 60 loop pack (AUDIO-PLAYTEST-002)
+
+Twelve OGG Vorbis loops (44.1 kHz stereo) supplied by the designer on 2026-12-01 as `PANOPTICON_ALPHA60_OGG_LOOPS.zip` (SHA-256 `03434575fd2143c2a95a81a347335f7b82f66dd8e4ac04a67e736b3d7d83c416`), "for Tier 2 encounters and the HEARTH", with a cue sheet (`LOOP_MANIFEST.csv`, kept unchanged at [`assets/audio/alpha60/loop_manifest.csv`](../../assets/audio/alpha60/loop_manifest.csv)). No WAV masters came with the pack, so the registry's `master` is empty for these tracks. The delivery doesn't name the source recording.
+
+Checks (2026-12-01): every file's sample count equals the cue sheet's `sample_frames` (672,000 / 1,008,000 / 1,344,000); each loops over the whole file (loop start 0); the wrap from the last sample to the first is smaller than the file's 99.9th-percentile sample step (no click). Integrated loudness (ffmpeg ebur128) sets each `gain_db` to the −17 LUFS target.
+
+The six loops placed are in `godot/audio/music/alpha60/`. The other six are kept out of the build until the designer places them; their cue-sheet labels suggest the map, Dead Drop, Signal Unclear, Safehouse and reward slots.
+
+| File | Track | SHA-256 (12) |
+|---|---|---|
+| `01_BOOT_SEQUENCE.ogg` | — (not placed yet) | `8199764f98bc` |
+| `02_CORPORATE_UPLINK.ogg` | — (not placed yet) | `1bf04ddd409a` |
+| `03_ICE_CONTACT.ogg` | A60-03 | `f82e3b152797` |
+| `04_COUNTERMEASURE.ogg` | A60-04 | `94268d7f5f9f` |
+| `05_DEAD_DROP.ogg` | — (not placed yet) | `09a06a0574f5` |
+| `06_REACTIVATION.ogg` | A60-06 | `c4fa05de9478` |
+| `07_LOCKDOWN.ogg` | A60-07 | `a181014c11b7` |
+| `08_SIGNAL_UNCLEAR.ogg` | — (not placed yet) | `2acb382fcd1b` |
+| `09_BREACH_PROTOCOL.ogg` | A60-09 | `086c0aed7c8f` |
+| `10_SAFEHOUSE.ogg` | — (not placed yet) | `b87576f02401` |
+| `11_ALPHA_60.ogg` | A60-11 | `73cb436aa3a2` |
+| `12_AFTERIMAGE.ogg` | — (not placed yet) | `8c4d8e24b48d` |
+
+| Context | Loops | Why |
+|---|---|---|
+| Advanced ICE Node (Tier 2) | pool A60-03, A60-04, A60-06, A60-07, A60-09 | The five combat loops (cue sheet: Standard ICE, Escalating ICE, Encounter buildup, High pressure combat, Combat / breach). Each Tier 2 Node picks one on entry, never the previous Tier 2 Node's |
+| Corporation boss (THE HEARTH) | A60-11 | Cue sheet: "Boss / climax" |
+

@@ -193,13 +193,9 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — HA
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — ECHO-006: BORROWED CREDENTIALS costs 1 BW + 3 TRACE (Claude Code).
 
-## 2026-11-30 — CARD-TITLE-001: long card names; card art status (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — CARD-TITLE-001: long card names; card art status (Claude Code).
 
-Designer: COUNTERINTELLIGENCE broke mid-word on the reward card. `FriendlyCard` now shrinks the title until its longest word fits on one line as well as the band's height (both title layouts). New check in `test_pt14_feedback.gd` (fails without the fix). Asked for the cards without art: 30 of 123 records, 12 of them reachable in this build (list in Master Design, CARD-TITLE-001). Checks: see the commit message.
-
-## 2026-11-30 — CARD-TEMPLATE-001: one card template everywhere (Claude Code)
-
-Designer: "Change all of them to the new card template." `main.gd` gains `_app_card` (a CardView from `VisibleStateAdapter.card_model`) and an app-level `KeyInspector`; the reward screen, `_overlay_options` and `_show_inspect` use them, so `main.gd` no longer builds a FriendlyCard. A pinned card opens the inspector beside it with the full text. The shared inspector's T1 title now shrinks so its longest word fits on one line (COUNTERINTELLIGENCE wrapped mid-word there too). `test_pt14_feedback.gd` rewritten for the CardView reward (CardView cards, inspector above the dialog and beside the card, the long title on one line, clicking a card takes it). Captures in `docs/visual/fixtures/card-template-001/`. Checks: see the commit message.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — CARD-TEMPLATE-001: one card template everywhere (Claude Code).
 
 ## 2026-11-30 — TRACE-CHIP-001: TRACE chip on the card face (Claude Code)
 
@@ -408,3 +404,12 @@ Designer after Playtest 21: AMPLIFY's pop should read "STR −2" (`d306682`). Pu
 Prep: `config/version` 0.22.0-playtest.22, label, guide ("Changed in 22"; 21's notes kept), checklist Playtest 22 section. The designer will send the three start avatars (WELCOME MAT, PORCH LIGHT, GARDEN GATE; three moods each).
 
 Cut: `release` fast-forwarded `7a1970d` → `4df35c4`; release CI passed with the Windows export ([run 46807630090](https://github.com/Punkwork/REDLINE/actions/runs/46807630090)); artifact `PANOPTICON-HALCYON-PLAYTEST-22-0.22.0-playtest.22-Windows-x86_64`, 92,959,167 bytes, 6 files per the job log (download host blocked for this session). The designer tags `playtest-22`.
+
+## 2026-12-01 — AUDIO-PLAYTEST-002: loop pools; Alpha 60 for Tier 2 and THE HEARTH (Claude Code)
+
+The designer sent 12 OGG loops and their cue sheet for Tier 2 and THE HEARTH, wanting different loops per Node. I checked all 12 against `LOOP_MANIFEST.csv`: sample counts are exact and the seams are clean (the wrap step is under each file's 99.9th-percentile sample step). Integrated loudness runs from −25.1 to −16.6 LUFS; `gain_db` sets each placed loop to −17.
+
+`NodeMusic` now accepts a pool per context (`pool_for`, `track_for(ctx, node_key)`, `node_key`). Each Node picks on entry and never repeats the previous Node's pick; the randomness is presentation-only. Tier 2 gets the five combat loops and THE HEARTH gets ALPHA 60. The six quiet loops are not placed.
+
+Tests: `test_audio_node_music` 175/0, with new pool checks (stable within a Node, no back-to-back repeats over 40 Nodes, all five used, failed loops skipped, through `follow`) and the cue-sheet length check. A mutation that allows repeats fails it. No build cut.
+

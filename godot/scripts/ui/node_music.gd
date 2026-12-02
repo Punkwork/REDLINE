@@ -4,6 +4,9 @@ extends Node
 ## so screens can come and go without touching playback (the project has no autoloads by rule, CLAUDE.md §4).
 ##
 ## Reads `res://data/node_music.json` (the registry: tracks, per-track loudness gain, context → track, crossfade time).
+## AUDIO-PLAYTEST-002: a context may name a **pool** (a list of tracks) instead of one track. Each Node then picks one
+## from its pool when entered (never the track the previous Node of that context picked, when the pool has more than
+## one) and keeps it for the whole Node. The pick is presentation only, from this node's own RNG, never the Game's.
 ## Each frame it asks the app for the Game (`game_source`) and works out the music context from rules state only
 ## (`context_for`). A new context crossfades to its track; the same track never restarts. That covers a Node's layers,
 ## turns, responses, BREACH, rewards and choices. Two players at most, on their own "Music" bus (created at runtime,
@@ -29,8 +32,12 @@ var muted := false
 var failed := {}            ## track id → true: failed to load, stays silent (warned once)
 var _streams := {}          ## track id → AudioStream (cache)
 var starts := 0             ## how many times a track has been started from the top (tests: no restarts within a Node)
+var _picks := {}            ## AUDIO-PLAYTEST-002: Node key → the track its pool picked (kept for the whole Node)
+var _last_pick := {}        ## context → the last pool pick, so the next Node of that context gets a different loop
+var _rng := RandomNumberGenerator.new()   ## presentation-only randomness (never the Game's RNG)
 
 func _init() -> void:
+	_rng.randomize()
 	registry = load_registry()
 	crossfade = maxf(0.0, float(registry.get("crossfade_seconds", 2.0)))
 	duck_time = maxf(0.0, float(registry.get("duck_seconds", 0.4)))
@@ -82,14 +89,37 @@ static func context_for(g: Game) -> String:
 		"EASTER EGG": return "EASTER_EGG"
 	return "MAP"
 
-## The registry's track for a context (aliases followed once), or "" for silence.
-func track_for(ctx: String) -> String:
-	if ctx == "": return ""
+## The registry's tracks for a context (aliases followed once): one track, or a pool (AUDIO-PLAYTEST-002). [] = silence.
+func pool_for(ctx: String) -> Array:
+	if ctx == "": return []
 	var contexts: Dictionary = registry.get("contexts", {})
 	var aliases: Dictionary = registry.get("aliases", {})
 	var key := ctx
 	if not contexts.has(key) and aliases.has(key): key = String(aliases[key])
-	return String(contexts.get(key, ""))
+	var v: Variant = contexts.get(key, "")
+	if v is Array: return (v as Array).map(func(x): return String(x)).filter(func(x): return x != "")
+	return [] if String(v) == "" else [String(v)]
+
+## The track for a context, or "" for silence. With a pool and a Node key, the Node's own pick: made once on entry
+## (not the previous Node's pick, nor a track that failed to load) and kept for the whole Node. Without a key, the
+## pool's first track.
+func track_for(ctx: String, node_key := "") -> String:
+	var pool := pool_for(ctx)
+	if pool.is_empty(): return ""
+	if pool.size() == 1 or node_key == "": return String(pool[0])
+	if _picks.has(node_key): return String(_picks[node_key])
+	var last := String(_last_pick.get(ctx, ""))
+	var choices := pool.filter(func(x): return x != last and not failed.has(x))
+	if choices.is_empty(): choices = pool
+	var pick := String(choices[_rng.randi_range(0, choices.size() - 1)])
+	_picks[node_key] = pick
+	_last_pick[ctx] = pick
+	return pick
+
+## AUDIO-PLAYTEST-002: which Node the game is in, for its pool pick ("" outside a Node). Rules state only.
+static func node_key(g: Game) -> String:
+	if g == null or g.node.is_empty() or g.phase in ["SELECT", "MAP", "DEAD", "SLICE_DONE", ""]: return ""
+	return "%d:%d:%s" % [g.get_instance_id(), g.row, String(g.node.get("id", g.node.get("name", "")))]
 
 func _process(delta: float) -> void:
 	if game_source.is_valid():
@@ -99,7 +129,7 @@ func _process(delta: float) -> void:
 ## Follow the game: crossfade if its context maps to a different track.
 func follow(g: Game) -> void:
 	context = context_for(g)
-	request(track_for(context))
+	request(track_for(context, node_key(g)))
 
 ## Make `id` the audible track. Same track: nothing (never restarts). The other player already holding it (a fade
 ## reversed mid-way): it fades back in from where it is. Otherwise the other player takes the new track from the start.
