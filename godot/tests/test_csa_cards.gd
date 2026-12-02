@@ -66,6 +66,14 @@ const SUSPEND := ["PROCESS_INTERRUPT", "DEFERRED_EXECUTION", "ZERO_SIGNAL", "DES
 	"SIGNAL_LOOP", "COLD_START", "OVERRIDE", "SYSTEM_LAG", "MEMORY_LEAK", "DEEP_FREEZE", "TOTAL_OUTAGE", "CROSS_SIGNAL"]
 const ECHO_007 := ["PROCESS_INTERRUPT", "DEFERRED_EXECUTION", "CROSS_SIGNAL"]
 const EXPERIMENTAL := ["MINIMALIST", "SCALPEL", "ZERO_FOOTPRINT", "SMASH_AND_GRAB", "COVER_FIRE", "KILL_CHAIN", "HANDOFF"]
+## TRACE-003 (designer 2026-12-02): the 18 corporate TRACERs, recorded after the snapshot as experimental and not built
+## (implementation "pending"), so the engine never deals, plays, rewards or sells them. Six per corporation.
+const TRACE_003 := {"HALCYON": ["TRACER_HALCYON_IDENTITY_CHECK", "TRACER_HALCYON_HOUSE_CALL", "TRACER_HALCYON_ACTIVITY_REPORT",
+		"TRACER_HALCYON_ACCOUNT_FREEZE", "TRACER_HALCYON_ACCESS_DENIED", "TRACER_HALCYON_PRIVACY_UPDATE"],
+	"IRONWATCH": ["TRACER_IRONWATCH_ENFORCEMENT_ORDER", "TRACER_IRONWATCH_EMP_BURST", "TRACER_IRONWATCH_EQUIPMENT_SEIZURE",
+		"TRACER_IRONWATCH_REINFORCEMENTS", "TRACER_IRONWATCH_FORTIFICATION", "TRACER_IRONWATCH_SUPPRESSION"],
+	"LUCIDA": ["TRACER_LUCIDA_MEMORY_LAPSE", "TRACER_LUCIDA_BRAIN_FOG", "TRACER_LUCIDA_SLEEP_PARALYSIS",
+		"TRACER_LUCIDA_INTRUSIVE_THOUGHT", "TRACER_LUCIDA_MEMORY_LEAK", "TRACER_LUCIDA_NIGHT_TERROR"]}
 
 func check(ok: bool, what: String) -> void:
 	if ok: passed += 1
@@ -138,7 +146,23 @@ func _initialize() -> void:
 			if r == "ECHO": expected_r.starter = Array(expected_r.starter) + ECHO_007   # ECHO-007: + three SUSPEND cards, nothing else
 			check(same(CardDB.RUSTLERS[r], expected_r), "RUSTLERS[%s] unchanged apart from approved starter changes" % r)
 	# --- CSA-03 C2 ---
-	check(CardDB.RECORDS.size() == snap.def_keys.size() + PLAYTEST.size() + PENDING_POOL.size() + MINIBOSS_CARDS.size() + SUSPEND.size(), "records = the 112 cards + 10 playtest cards + 5 pending pool cards + MEMORY + 14 SUSPEND cards")
+	var tracers: Array = []
+	for corp in TRACE_003: tracers += TRACE_003[corp]
+	check(CardDB.RECORDS.size() == snap.def_keys.size() + PLAYTEST.size() + PENDING_POOL.size() + MINIBOSS_CARDS.size() + SUSPEND.size() + tracers.size(),
+		"records = the 112 cards + 10 playtest cards + 5 pending pool cards + MEMORY + 14 SUSPEND cards + 18 TRACERs")
+	# TRACE-003: recorded, never dealt: not in DEFS, so no reward, starter, Uplink shelf or engine path can reach them.
+	for corp in TRACE_003:
+		for id in TRACE_003[corp]:
+			var r: Dictionary = CardDB.RECORDS.get(id, {})
+			check(not r.is_empty() and not CardDB.DEFS.has(id) and CardDB.design_status(id) == "experimental"
+				and String(r.status.implementation) == "pending", "%s: recorded, experimental, pending, never dealt or played (TRACE-003)" % id)
+			check(String(r.get("type", "")) == "BLOATWARE" and Array(r.get("tags", [])) == ["TRACER"] and String(r.get("corp", "")) == corp
+				and r.get("unplayable", false) and r.get("persistent", false), "%s: a %s TRACER, DEAD CODE and PERSISTENT" % [id, corp])
+			check(CardDB.rules_text(id).begins_with("DEAD CODE. PERSISTENT. ") and not CardDB.rules_text(id).contains("{"), "%s: its text renders" % id)
+			check(UplinkContract.card_base_price(id) == -1, "%s: no Uplink price (BLOAT is not sold)" % id)
+			for who in CardDB.RUSTLERS:
+				check(not (CardDB.RUSTLERS[who].starter as Array).has(id), "%s is in no starter (%s)" % [id, who])
+	check(CardDB.DEFS.has("TRACER") and CardDB.design_status("TRACER") == "approved", "the legacy TRACER stays built until the pools are (TRACE-003 migration)")
 	for id in SUSPEND:
 		check(CardDB.DEFS.has(id) and CardDB.design_status(id) == "playtest", "%s: playtest design, built" % id)
 		for rar in ["COMMON", "UNCOMMON", "RARE"]:
@@ -156,7 +180,7 @@ func _initialize() -> void:
 	for pool in ["SHARED", "GENERALIST", "ECHO", "RIOT", "VECTOR"]:
 		for rar in ["COMMON", "UNCOMMON", "RARE"]:
 			for id in CardDB.reward_pool(pool, rar):
-				check(not PENDING_POOL.has(id) and not EXPERIMENTAL.has(id), "reward_pool(%s/%s) offers no pending or experimental card (%s)" % [pool, rar, id])
+				check(not PENDING_POOL.has(id) and not EXPERIMENTAL.has(id) and not String(id).begins_with("TRACER"), "reward_pool(%s/%s) offers no pending, experimental or TRACER card (%s)" % [pool, rar, id])
 	for id in EXPERIMENTAL:
 		check(CardDB.design_status(id) == "experimental" and CardDB.DEFS.has(id), "%s: experimental, its handler kept" % id)
 	for deck in [CardDB.STARTER_GENERALIST, CardDB.STARTER_ECHO, CardDB.STARTER_RIOT, CardDB.STARTER_VECTOR]:

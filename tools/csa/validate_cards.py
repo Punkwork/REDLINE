@@ -11,6 +11,7 @@ Checks (C1): schema name; one record per ID with no duplicate keys anywhere in t
 and their types on every card and CAP; known card types and rarities; every number whole (the Godot loader
 turns JSON numbers back into int); starter decks, the core pool and pool extras name existing cards.
 Later CSA-03 commits add status, decision and eligibility checks (see CANONICAL_SOURCE_ARCHITECTURE.md §7).
+TRACE-003 (designer 2026-12-02) adds the corporate TRACER family: records tagged TRACER (see check_tracers).
 """
 import argparse
 from collections import Counter
@@ -34,6 +35,11 @@ DESIGN = {"approved", "playtest", "experimental", "historical"}
 IMPLEMENTATION = {"implemented", "pending", "divergent"}
 DECISION_ID = re.compile(r"^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\d{3}[a-z]?$")
 BANNED = ("archipelago", "gulag")   # ARCH-SLANG-001 copy guard, as ArchCopy.valid_line
+# TRACE-003 (designer 2026-12-02; Core Rules §7): TRACER is a card family, recorded as the tag "TRACER". Each TRACER
+# belongs to one corporation's pool through its "corp" field; the pools are derived from the records (tracer_pool).
+TRACER_TAG = "TRACER"
+CORPORATIONS = ("HALCYON", "IRONWATCH", "LUCIDA")
+TRACER_KEYWORDS = "DEAD CODE. PERSISTENT."
 # Where a decision ID may be recorded: Master Design first, then the active rules docs (AGENTS.md §7).
 NOT_CURRENT = re.compile(r"ARCHIVE|REDLINE_BIBLE\.md$|CORE_DESIGN_AND_WORLDBUILDING|RULE_REVIEW_126|HALCYON_PLAYTEST3|"
                          r"DEVELOPMENT_LOG|HANDOFF")
@@ -216,10 +222,15 @@ def validate(path=DEFAULT):
                 errors.append("%s %s: 'divergence'/'approved_text' are only for divergent records" % (kind, cid))
             if "approved_text" in rec and rec["approved_text"] == rec.get("text"):
                 errors.append("%s %s: approved_text equals text; the record is no longer divergent" % (kind, cid))
-            if st["implementation"] == "pending" and st["design"] not in ("approved", "playtest"):
-                errors.append("%s %s: only approved or playtest designs can be pending" % (kind, cid))
-            if not isinstance(rec.get("unresolved", []), list):
-                errors.append("%s %s: 'unresolved' must be a list of field names" % (kind, cid))
+            # TRACE-003 (designer 2026-12-02): experimental designs may be recorded unbuilt (the corporate TRACERs).
+            if st["implementation"] == "pending" and st["design"] not in ("approved", "playtest", "experimental"):
+                errors.append("%s %s: only approved, playtest or experimental designs can be pending" % (kind, cid))
+            unresolved = rec.get("unresolved", [])
+            if not isinstance(unresolved, list) or not all(isinstance(u, str) and u for u in unresolved) \
+                    or len(set(unresolved)) != len(unresolved):
+                errors.append("%s %s: 'unresolved' must be a list of distinct field names" % (kind, cid))
+            elif unresolved and st["implementation"] == "implemented":
+                errors.append("%s %s: lists unresolved %s, so it cannot be implemented (TRACE-003)" % (kind, cid, unresolved))
             for field in ("name", "text", "approved_text", "flavor"):
                 low = str(rec.get(field, "")).lower()
                 for word in BANNED:
@@ -243,6 +254,57 @@ def validate(path=DEFAULT):
     for r, ids in data.get("starter_decisions", {}).items():
         check_decisions(ids, "starter_decisions %s" % r)
     check_decisions(data.get("core_pool_decisions", []), "core_pool_decisions")
+    errors += check_tracers(data)
+    return errors
+
+
+def is_tracer(rec):
+    return isinstance(rec, dict) and TRACER_TAG in (rec.get("tags") or [])
+
+
+def tracer_pool(cards, corp):
+    """TRACE-003: a corporation's TRACER pool, in record order (derived from the records, never listed by hand)."""
+    return [cid for cid, rec in cards.items() if is_tracer(rec) and rec.get("corp") == corp]
+
+
+def check_tracers(data):
+    """TRACE-003 (Core Rules §7): the universal TRACER properties and pool membership.
+
+    A TRACER is BLOATWARE of the BLOAT rarity, DEAD CODE (unplayable) and PERSISTENT (never BURNED), belongs to one
+    corporation's pool, is never a reward, Uplink stock or starter card, and its activation timing is card-specific:
+    until a timing is approved the record must list "timing" as unresolved, so no default is assumed.
+    """
+    errors = []
+    cards = data.get("cards", {})
+    for cid, rec in cards.items():
+        if isinstance(rec, dict) and "corp" in rec and rec["corp"] not in CORPORATIONS:
+            errors.append("card %s: unknown corp %r (one of %s)" % (cid, rec["corp"], ", ".join(CORPORATIONS)))
+        if not is_tracer(rec):
+            if isinstance(rec, dict) and "corp" in rec:
+                errors.append("card %s: only TRACER records name a corp (TRACE-003)" % cid)
+            continue
+        where = "TRACER %s" % cid
+        if rec.get("type") != "BLOATWARE" or rec.get("rarity") != "BLOAT":
+            errors.append("%s: must be BLOATWARE of rarity BLOAT" % where)
+        if rec.get("unplayable") is not True or rec.get("persistent") is not True:
+            errors.append("%s: must be unplayable (DEAD CODE) and persistent (PERSISTENT)" % where)
+        if not str(rec.get("text", "")).startswith(TRACER_KEYWORDS):
+            errors.append("%s: text must begin %r" % (where, TRACER_KEYWORDS))
+        if rec.get("corp") not in CORPORATIONS:
+            errors.append("%s: must name its corporation's pool in 'corp'" % where)
+        if "pool" in rec:
+            errors.append("%s: a TRACER is never in a reward pool ('pool')" % where)
+        if "timing" not in rec and "timing" not in (rec.get("unresolved") or []):
+            errors.append("%s: activation timing is card-specific; list 'timing' in unresolved until it is approved" % where)
+    tracers = {cid for cid, rec in cards.items() if is_tracer(rec)}
+    for r, deck in data.get("starters", {}).items():
+        for cid in sorted(tracers & set(deck)):
+            errors.append("starter deck %s holds TRACER %s" % (r, cid))
+    for cid in sorted(tracers & set(data.get("core_pool", []))):
+        errors.append("core_pool holds TRACER %s" % cid)
+    for r, extra in data.get("pool_extra", {}).items():
+        for cid in sorted(tracers & set(extra)):
+            errors.append("pool_extra %s holds TRACER %s" % (r, cid))
     return errors
 
 
@@ -456,6 +518,7 @@ def main():
         print("  experimental (never rewards, not in starter decks): %s" % ", ".join(reg["experimental"]))
         print("  records with no decision ID yet: %d of %d" % (len(reg["no_decisions"]), len(d["cards"])))
         print("  numbers still in code (params_in_code, CSA-04i): %d — %s" % (len(reg["params_in_code"]), ", ".join(reg["params_in_code"])))
+        print("  TRACER pools (TRACE-003): %s" % ", ".join("%s %d" % (c, len(tracer_pool(d["cards"], c))) for c in CORPORATIONS))
     return 1 if errors else 0
 
 

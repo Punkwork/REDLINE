@@ -5,7 +5,7 @@
 CSA T2 ("generated docs cannot silently diverge") and the reference checks run on temporary copies of
 the docs and card data; the live repository is never edited.
 """
-import json, os, shutil, sys, tempfile, unittest
+import json, os, re, shutil, sys, tempfile, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools", "csa"))
@@ -125,3 +125,32 @@ class GhostwareSingleSource(unittest.TestCase):
             self.assertEqual(G.main(args + ["--check"]), 0)
         finally:
             shutil.rmtree(tmp)
+
+
+class TracerPools(Copies):
+    """TRACE-003: Card Pools §7A shows each corporation's TRACER pool, derived from the records, never listed by hand."""
+    def blocks(self, path):
+        with open(path, encoding="utf-8") as f:
+            return [m for m in G.BLOCK.finditer(f.read()) if m.group(2) == "tracers"]
+
+    def test_every_tracer_record_shown_once(self):
+        with open(CARDS, encoding="utf-8") as f: cards = json.load(f)["cards"]
+        blocks = self.blocks(POOLS)
+        self.assertEqual(sorted(G.args_of(m.group(3))["corp"] for m in blocks), ["HALCYON", "IRONWATCH", "LUCIDA"])
+        shown = [cid for m in blocks for cid in re.findall(r"`(TRACER_[A-Z_]+)`", m.group(4))]
+        self.assertEqual(sorted(shown), sorted(cid for cid, c in cards.items() if "TRACER" in c.get("tags", [])))
+        self.assertEqual(len(shown), 18)
+        self.assertTrue(all("*(not built yet)*" in m.group(4) for m in blocks))
+
+    def test_moving_a_tracer_to_another_corporation_fails_the_check(self):
+        with open(self.cards, encoding="utf-8") as f: data = json.load(f)
+        data["cards"]["TRACER_LUCIDA_BRAIN_FOG"]["corp"] = "IRONWATCH"
+        with open(self.cards, "w", encoding="utf-8") as f: json.dump(data, f, ensure_ascii=False, indent="\t")
+        self.assertEqual(self.run_gen("--check"), 1)
+        self.assertEqual(self.run_gen(), 0)
+        ironwatch = [m for m in self.blocks(self.pools) if "corp=IRONWATCH" in m.group(3)][0].group(4)
+        self.assertIn("`TRACER_LUCIDA_BRAIN_FOG`", ironwatch)
+
+    def test_unknown_corporation_fails(self):
+        self.edit(self.pools, "tracers corp=LUCIDA", "tracers corp=LUC1DA")
+        self.assertEqual(self.run_gen("--check"), 1)

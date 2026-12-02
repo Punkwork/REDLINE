@@ -7,11 +7,13 @@ decks) show them in marked blocks that this tool writes; nobody edits inside a b
   <!-- GENERATED:cards ids=BATTERING_RAM,JACKHAMMER -->   one row per listed card, in that order
   <!-- GENERATED:starter rustler=GENERALIST -->           the Rustler's starter deck, with quantities
   <!-- GENERATED:ghostware ids=HEARTBEAT,ONE_TRICK -->    one row per listed Ghostware (CSA-07), in that order
+  <!-- GENERATED:tracers corp=HALCYON -->                 the corporation's TRACER pool (TRACE-003), in record order
   ... generated table ...
   <!-- /GENERATED -->
 
 The doc keeps its own headings, grouping and prose; the marker names which cards a block shows, and
-every value in the block comes from cards.json.
+every value in the block comes from cards.json. A tracers block lists no IDs: its membership is every record
+tagged TRACER with that "corp", so a TRACER can't be added, moved or dropped without the view following.
 
 Usage:
   python3 tools/csa/gen_card_docs.py          rewrite every block in the owner docs
@@ -26,13 +28,14 @@ from pathlib import Path
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from card_text import rules_text  # noqa: E402  CSA-04j: render the template
+from validate_cards import CORPORATIONS, tracer_pool  # noqa: E402  TRACE-003: pools derived from the records
 
 ROOT = Path(__file__).resolve().parents[2]
 CARDS = ROOT / "godot" / "data" / "cards.json"
 DOCS = [ROOT / "docs" / n for n in ("REDLINE_CARD_POOLS.md", "REDLINE_RUSTLERS.md", "REDLINE_UPGRADES_EVENTS_ESCAPE.md",
                                     "REDLINE_DECK_SYNERGY.md", "REDLINE_ICE_CORP2.md", "REDLINE_ICE_CORP3.md")]
 
-BLOCK = re.compile(r"(<!-- GENERATED:(cards|starter|ghostware) ([^>]*?) -->\n)(.*?)(<!-- /GENERATED -->)", re.S)
+BLOCK = re.compile(r"(<!-- GENERATED:(cards|starter|ghostware|tracers) ([^>]*?) -->\n)(.*?)(<!-- /GENERATED -->)", re.S)
 BANNER = "*Generated from `godot/data/cards.json` by `tools/csa/gen_card_docs.py`. Edit the card records, not this table.*\n\n"
 
 
@@ -136,11 +139,33 @@ def ghostware_block(data: dict, raw: str) -> str:
     return GHOST_BANNER + "\n".join(rows) + "\n"
 
 
+TRACER_BANNER = ("*Generated from `godot/data/cards.json` (records tagged TRACER, by `corp`) by `tools/csa/gen_card_docs.py`. "
+                 "Edit the card records, not this table.*\n\n")
+
+
+def tracers_block(data: dict, raw: str) -> str:
+    """TRACE-003: one corporation's TRACER pool; "Open" lists the record's unresolved points."""
+    corp = args_of(raw).get("corp", "")
+    if corp not in CORPORATIONS:
+        raise GenError("unknown corporation %r" % corp)
+    ids = tracer_pool(data["cards"], corp)
+    if not ids:
+        raise GenError("no TRACER records for %s" % corp)
+    rows = ["| TRACER | ID | Effect | Open | Status |", "|---|---|---|---|---|"]
+    for i in ids:
+        c = data["cards"][i]
+        st = c.get("status", {})
+        rows.append("| %s | `%s` | %s | %s | %s / %s |" % (name(c), i, cell(rules_text(c)), cell(", ".join(c.get("unresolved", [])) or "—"),
+                                                          st.get("design", ""), st.get("implementation", "")))
+    return TRACER_BANNER + "\n".join(rows) + "\n"
+
+
+BLOCKS = {"cards": cards_block, "starter": starter_block, "ghostware": ghostware_block, "tracers": tracers_block}
+
+
 def render(text: str, data: dict) -> str:
     def sub(m):
-        kind = m.group(2)
-        body = cards_block(data, m.group(3)) if kind == "cards" else (starter_block(data, m.group(3)) if kind == "starter" else ghostware_block(data, m.group(3)))
-        return m.group(1) + body + m.group(5)
+        return m.group(1) + BLOCKS[m.group(2)](data, m.group(3)) + m.group(5)
     return BLOCK.sub(sub, text)
 
 

@@ -2075,6 +2075,478 @@
 			],
 			"params_in_code": true
 		},
+		"TRACER_HALCYON_IDENTITY_CHECK": {
+			"name": "IDENTITY CHECK",
+			"type": "BLOATWARE",
+			"tags": [
+				"TRACER"
+			],
+			"bw": 0,
+			"rarity": "BLOAT",
+			"unplayable": true,
+			"persistent": true,
+			"corp": "HALCYON",
+			"params": {
+				"cred_loss": 10
+			},
+			"text": "DEAD CODE. PERSISTENT. Lose {cred_loss} CRED.",
+			"status": {
+				"design": "experimental",
+				"implementation": "pending"
+			},
+			"decisions": [
+				"TRACE-002",
+				"TRACE-003"
+			],
+			"unresolved": [
+				"timing"
+			]
+		},
+		"TRACER_HALCYON_HOUSE_CALL": {
+			"name": "HOUSE CALL",
+			"type": "BLOATWARE",
+			"tags": [
+				"TRACER"
+			],
+			"bw": 0,
+			"rarity": "BLOAT",
+			"unplayable": true,
+			"persistent": true,
+			"corp": "HALCYON",
+			"text": "DEAD CODE. PERSISTENT. Black ICE joins the encounter if none is present.",
+			"status": {
+				"design": "experimental",
+				"implementation": "pending"
+			},
+			"decisions": [
+				"TRACE-002",
+				"TRACE-003"
+			],
+			"unresolved": [
+				"timing",
+				"name"
+			]
+		},
+		"TRACER_HALCYON_ACTIVITY_REPORT": {
+			"name": "ACTIVITY REPORT",
+			"type": "BLOATWARE",
+			"tags": [
+				"TRACER"
+			],
+			"bw": 0,
+			"rarity": "BLOAT",
+			"unplayable": true,
+			"persistent": true,
+			"corp": "HALCYON",
+			"params": {
+				"trace": 3
+			},
+			"text": "DEAD CODE. PERSISTENT. Gain {trace} TRACE.",
+			"status": {
+				"design": "experimental",
+				"implementation": "pending"
+			},
+			"decisions": [
+				"TRACE-002",
+				"TRACE-003"
+			],
+			"unresolved": [
+				"timing",
+				"trace_feedback"
+			]
+		},
+		"TRACER_HALCYON_ACCOUNT_FREEZE": {
+			"name": "ACCOUNT FREEZE",
+			"type": "BLOATWARE",
+			"tags": [
+				"TRACER"
+			],
+			"bw": 0,
+			"rarity": "BLOAT",
+			"unplayable": true,
+			"persistent": true,
+			"corp": "HALCYON",
+			"text": "DEAD CODE. PERSISTENT. Extractors do not pay this turn.",
+			"status": {
+				"design": "experimental",
+				"implementation": "pending"
+			},
+			"decisions": [
+				"TRACE-002",
+				"TRACE-003"
+			],
+			"unresolved": [
+				"timing"
+			]
+		},
+		"TRACER_HALCYON_ACCESS_DENIED": {
+			"name": "ACCESS DENIED",
+			"type": "BLOATWARE",
+			"tags": [
+				"TRACER"
+			],
+			"bw": 0,
+			"rarity": "BLOAT",
+			"unplayable": true,
+			"persistent": true,
+			"corp": "HALCYON",
+			"params": {
+				"bw_loss": 1
+			},
+			"text": "DEAD CODE. PERSISTENT. Lose {bw_loss} BW next turn.",
+			"status": {
+				"design": "experimental",
+				"implementation": "pending"
+			},
+			"decisions": [
+				"TRACE-002",
+				"TRACE-003"
+			],
+			"unresolved": [
+				"timing"
+			]
+		},
+		"TRACER_HALCYON_PRIVACY_UPDATE": {
+			"name": "PRIVACY UPDATE",
+			"type": "BLOATWARE",
+			"tags": [
+				"TRACER"
+			],
+			"bw": 0,
+			"rarity": "BLOAT",
+			"unplayable": true,
+			"persistent": true,
+			"corp": "HALCYON",
+			"params": {
+				"discard": 2
+			},
+			"text": "DEAD CODE. PERSISTENT. Discard {discard} random cards.",
+			"status": {
+				"design": "experimental",
+				"implementation": "pending"
+			},
+			"decisions": [
+				"TRACE-002",
+				"TRACE-003"
+			],
+			"unresolved": [
+				"timing"
+			]
+		},
+		"TRACER_IRONWATCH_ENFORCEMENT_ORDER": {
+			"name": "ENFORCEMENT ORDER",
+			"type": "BLOATWARE",
+			"tags": [
+				"TRACER"
+			],
+			"bw": 0,
+			"rarity": "BLOAT",
+			"unplayable": true,
+			"persistent": true,
+			"corp": "IRONWATCH",
+			"params": {
+				"pulp": 5
+			},
+			"text": "DEAD CODE. PERSISTENT. Suffer {pulp} PULP.",
+			"status": {
+				"design": "experimental",
+				"implementation": "pending"
+			},
+			"decisions": [
+				"TRACE-002",
+				"TRACE-003"
+			],
+			"unresolved": [
+				"timing"
+			]
+		},
+		"TRACER_IRONWATCH_EMP_BURST": {
+			"name": "EMP BURST",
+			"type": "BLOATWARE",
+			"tags": [
+				"TRACER"
+			],
+			"bw": 0,
+			"rarity": "BLOAT",
+			"unplayable": true,
+			"persistent": true,
+			"corp": "IRONWATCH",
+			"text": "DEAD CODE. PERSISTENT. Lose all SHIELD.",
+			"status": {
+				"design": "experimental",
+				"implementation": "pending"
+			},
+			"decisions": [
+				"TRACE-002",
+				"TRACE-003"
+			],
+			"unresolved": [
+				"timing"
+			]
+		},
+		"TRACER_IRONWATCH_EQUIPMENT_SEIZURE": {
+			"name": "EQUIPMENT SEIZURE",
+			"type": "BLOATWARE",
+			"tags": [
+				"TRACER"
+			],
+			"bw": 0,
+			"rarity": "BLOAT",
+			"unplayable": true,
+			"persistent": true,
+			"corp": "IRONWATCH",
+			"text": "DEAD CODE. PERSISTENT. Unload a random Program.",
+			"status": {
+				"design": "experimental",
+				"implementation": "pending"
+			},
+			"decisions": [
+				"TRACE-002",
+				"TRACE-003"
+			],
+			"unresolved": [
+				"timing"
+			]
+		},
+		"TRACER_IRONWATCH_REINFORCEMENTS": {
+			"name": "REINFORCEMENTS",
+			"type": "BLOATWARE",
+			"tags": [
+				"TRACER"
+			],
+			"bw": 0,
+			"rarity": "BLOAT",
+			"unplayable": true,
+			"persistent": true,
+			"corp": "IRONWATCH",
+			"text": "DEAD CODE. PERSISTENT. Black ICE joins the encounter if none is present.",
+			"status": {
+				"design": "experimental",
+				"implementation": "pending"
+			},
+			"decisions": [
+				"TRACE-002",
+				"TRACE-003"
+			],
+			"unresolved": [
+				"timing"
+			]
+		},
+		"TRACER_IRONWATCH_FORTIFICATION": {
+			"name": "FORTIFICATION",
+			"type": "BLOATWARE",
+			"tags": [
+				"TRACER"
+			],
+			"bw": 0,
+			"rarity": "BLOAT",
+			"unplayable": true,
+			"persistent": true,
+			"corp": "IRONWATCH",
+			"params": {
+				"str": 1
+			},
+			"text": "DEAD CODE. PERSISTENT. All ICE gain {str} STR.",
+			"status": {
+				"design": "experimental",
+				"implementation": "pending"
+			},
+			"decisions": [
+				"TRACE-002",
+				"TRACE-003"
+			],
+			"unresolved": [
+				"timing",
+				"duration"
+			]
+		},
+		"TRACER_IRONWATCH_SUPPRESSION": {
+			"name": "SUPPRESSION",
+			"type": "BLOATWARE",
+			"tags": [
+				"TRACER"
+			],
+			"bw": 0,
+			"rarity": "BLOAT",
+			"unplayable": true,
+			"persistent": true,
+			"corp": "IRONWATCH",
+			"params": {
+				"bw_loss": 2
+			},
+			"text": "DEAD CODE. PERSISTENT. Lose {bw_loss} BW next turn.",
+			"status": {
+				"design": "experimental",
+				"implementation": "pending"
+			},
+			"decisions": [
+				"TRACE-002",
+				"TRACE-003"
+			],
+			"unresolved": [
+				"timing"
+			]
+		},
+		"TRACER_LUCIDA_MEMORY_LAPSE": {
+			"name": "MEMORY LAPSE",
+			"type": "BLOATWARE",
+			"tags": [
+				"TRACER"
+			],
+			"bw": 0,
+			"rarity": "BLOAT",
+			"unplayable": true,
+			"persistent": true,
+			"corp": "LUCIDA",
+			"params": {
+				"discard": 2
+			},
+			"text": "DEAD CODE. PERSISTENT. Discard {discard} random cards.",
+			"status": {
+				"design": "experimental",
+				"implementation": "pending"
+			},
+			"decisions": [
+				"TRACE-002",
+				"TRACE-003"
+			],
+			"unresolved": [
+				"timing"
+			]
+		},
+		"TRACER_LUCIDA_BRAIN_FOG": {
+			"name": "BRAIN FOG",
+			"type": "BLOATWARE",
+			"tags": [
+				"TRACER"
+			],
+			"bw": 0,
+			"rarity": "BLOAT",
+			"unplayable": true,
+			"persistent": true,
+			"corp": "LUCIDA",
+			"params": {
+				"draw_loss": 2
+			},
+			"text": "DEAD CODE. PERSISTENT. Reduce next DRAW by {draw_loss}.",
+			"status": {
+				"design": "experimental",
+				"implementation": "pending"
+			},
+			"decisions": [
+				"TRACE-002",
+				"TRACE-003"
+			],
+			"unresolved": [
+				"timing"
+			]
+		},
+		"TRACER_LUCIDA_SLEEP_PARALYSIS": {
+			"name": "SLEEP PARALYSIS",
+			"type": "BLOATWARE",
+			"tags": [
+				"TRACER"
+			],
+			"bw": 0,
+			"rarity": "BLOAT",
+			"unplayable": true,
+			"persistent": true,
+			"corp": "LUCIDA",
+			"text": "DEAD CODE. PERSISTENT. Reduce available BW next turn.",
+			"status": {
+				"design": "experimental",
+				"implementation": "pending"
+			},
+			"decisions": [
+				"TRACE-002",
+				"TRACE-003"
+			],
+			"unresolved": [
+				"timing",
+				"amount",
+				"name"
+			]
+		},
+		"TRACER_LUCIDA_INTRUSIVE_THOUGHT": {
+			"name": "INTRUSIVE THOUGHT",
+			"type": "BLOATWARE",
+			"tags": [
+				"TRACER"
+			],
+			"bw": 0,
+			"rarity": "BLOAT",
+			"unplayable": true,
+			"persistent": true,
+			"corp": "LUCIDA",
+			"text": "DEAD CODE. PERSISTENT. Shuffle a MEMORY into your draw pile.",
+			"status": {
+				"design": "experimental",
+				"implementation": "pending"
+			},
+			"decisions": [
+				"TRACE-002",
+				"TRACE-003"
+			],
+			"unresolved": [
+				"timing",
+				"memory_card",
+				"name"
+			]
+		},
+		"TRACER_LUCIDA_MEMORY_LEAK": {
+			"name": "MEMORY LEAK",
+			"type": "BLOATWARE",
+			"tags": [
+				"TRACER"
+			],
+			"bw": 0,
+			"rarity": "BLOAT",
+			"unplayable": true,
+			"persistent": true,
+			"corp": "LUCIDA",
+			"params": {
+				"ram_loss": 1
+			},
+			"text": "DEAD CODE. PERSISTENT. Temporarily reduce maximum RAM by {ram_loss}.",
+			"status": {
+				"design": "experimental",
+				"implementation": "pending"
+			},
+			"decisions": [
+				"TRACE-002",
+				"TRACE-003"
+			],
+			"unresolved": [
+				"timing",
+				"duration",
+				"ram_overflow",
+				"name"
+			]
+		},
+		"TRACER_LUCIDA_NIGHT_TERROR": {
+			"name": "NIGHT TERROR",
+			"type": "BLOATWARE",
+			"tags": [
+				"TRACER"
+			],
+			"bw": 0,
+			"rarity": "BLOAT",
+			"unplayable": true,
+			"persistent": true,
+			"corp": "LUCIDA",
+			"text": "DEAD CODE. PERSISTENT. Black ICE joins the encounter if none is present.",
+			"status": {
+				"design": "experimental",
+				"implementation": "pending"
+			},
+			"decisions": [
+				"TRACE-002",
+				"TRACE-003"
+			],
+			"unresolved": [
+				"timing"
+			]
+		},
 		"WARM_BOOT": {
 			"name": "WARM BOOT",
 			"type": "PROTOCOL",

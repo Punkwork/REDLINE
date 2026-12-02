@@ -79,7 +79,7 @@ func count(a: Array, v) -> int:
 
 func records() -> void:
 	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/cards.json"))
-	check(raw.cards.size() == 142, "card database: 128 → 142 records")
+	check(raw.cards.size() == 160, "card database: 128 → 142 records (SUSPEND-003), 160 with the 18 TRACE-003 TRACERs")
 	var dist := {0: 0, 1: 0}
 	for id in FOURTEEN:
 		var r: Dictionary = raw.cards[id]

@@ -240,3 +240,41 @@ Recorded the designer’s three TRACE forms and three PULP playtest candidates, 
 ## 2026-11-30 — ICE-SUB-EXP-001a (Codex)
 
 Recorded the designer’s subroutine timing clarification in Core Rules §7, updated the 37 + 4 example in the Design Experimentation Bible and closed the timing question in HANDOFF.
+
+## 2026-11-30 — ICE-SUB-EXP-001b (Codex)
+
+Implemented four Tier 2 PULP variants and three TRACE modes, including all-or-nothing spoof payment and post-subroutine TRACE rollover. Added headless coverage for the rules and encounter prompts for the two response choices.
+
+Godot 4.3 headless checks: test_game 437/0, test_adp 17/0 and test_signal_carbon 698/0.
+
+## 2026-11-30 — ICE-SUB-EXP-001c (Codex)
+
+Recorded the pricing revision and deferred escalating PULP. Added tests for free spoofing, charge persistence across recharge, and full versus rounded-up half STR with SCRAMBLE and SHIELD.
+Godot 4.3 gameplay suite: 445 passed, 0 failed.
+The first architecture-v2 CI run (46554782432) found stale flat-value expectations in the Tier 2 roster spec test. Updated the fixture to assert the approved subroutine modes, values and riders. Local map-tier test: 195 passed, 0 failed.
+
+HALCYON Playtest 18 was packaged from 775b30d. Architecture-v2 CI passed in run 46555402921. Release CI passed in [run 46556314609](https://github.com/Punkwork/REDLINE/actions/runs/46556314609), and the [Windows ZIP](https://github.com/Punkwork/REDLINE/actions/runs/46556314609/artifacts/15443772614) was verified against the archive checksum, build commit and executable checksum. Guide and both checklists are present. Designer launch and tag are pending.
+
+## 2026-11-30 — CAPS-004: a CAP from 20% of ICE Nodes (Claude Code)
+
+Designer: "the caps seems to be rewarded after every ice encounter, it is supposed to be a random cap rewarded 20% of the encounters"; then chose one 20% roll per ICE Node, the SENTRY and THE HEARTH keeping a guaranteed CAP. `Game._finish_node` now rolls `NODE_CAP_CHANCE` (0.2) at an ordinary ICE Node's full clear; the BREACH roll (CAPS-003) and the sandbox's "CAP: name" notice are removed. Core Rules §9.3 (and its amendments table), Uplink and CAPS §1, checklist G4 and the encounter coverage note updated; Master Design records CAPS-004. Tests rewritten for the rate and for THE HEARTH. Checks: see the commit message.
+
+## 2026-11-30 — AVATAR-FOOT-001: three-ICE avatars on the strip (Claude Code)
+
+Designer's Playtest 17 screenshot: with HOUSE CALL joined (three ICE) each avatar's painted counter floated above the status strip. Compact avatar 392 → 448 px (top unchanged at y 76, bottom 524 inside the strip, as with two ICE). Captures `docs/visual/fixtures/avatar-foot-001/`. The same report's HOUSE CALL point was reproduced headlessly: it sets up, the player BREACHes, and its revealed S1 (PULP 5) fires in the PARTING SHOT; the designer confirmed it fired, so no rules change. Checks: see the commit message.
+
+## 2026-12-01 — RELEASE-002: HALCYON PLAYTEST 19 prepared (Claude Code)
+
+Designer: merge PR Punkwork/REDLINE#32 and prepare the next Windows playtest build. PR #32 (CAPS-004, AVATAR-FOOT-001, the LOG-001 archive repair) merged into `architecture-v2` as `bdff442` after both CI runs passed on its head `065ed94`. Step 1 of RELEASE-002: `config/version` 0.19.0-playtest.19; the selection screen reads HALCYON PLAYTEST 19; the bundled guide's CAPS-004 and avatar lines move from "New in 18" to "New in 19" (Playtest 18, cut from `775b30d`, did not have them) and it gains the known issue; the core-loop checklist gains a Playtest 19 section. Known issue, not fixed: the Playtest 18 freeze in a Tier 2 encounter on the ICE pair beside MOTION SENSOR (designer report; no fix in this build). No other changes.
+
+## 2026-12-01 — RELEASE-002: HALCYON PLAYTEST 19 cut and verified (Claude Code)
+
+Build commit `54b40be` (0.19.0-playtest.19). `architecture-v2` CI passed ([run 46575397129](https://github.com/Punkwork/REDLINE/actions/runs/46575397129)). `release` fast-forwarded from `775b30d` to `54b40be`; release CI passed with the Windows export ([run 46576331851](https://github.com/Punkwork/REDLINE/actions/runs/46576331851)). Artifact `PANOPTICON-HALCYON-PLAYTEST-19-0.19.0-playtest.19-Windows-x86_64` ([15453291516](https://github.com/Punkwork/REDLINE/actions/runs/46576331851/artifacts/15453291516); zip SHA-256 `2b000a90…36e4c3`, matching the upload log) downloaded and checked: `BUILD_COMMIT.txt` = `54b40be11dd561d99807530103a51f5527d53ad5`; `SHA256SUMS.txt` (`1985bc3f…5f045b`) matches `PANOPTICON_HALCYON_slice.exe` (`sha256sum -c` OK); `README.md`, `REDLINE_CORE_LOOP_CHECKLIST.md` and `REDLINE_PLAYTEST_CHECKLIST.md` are byte-identical to the guide and checklists at `54b40be`; the `.exe` carries `0.19.0-playtest.19`. Downloading needed the artifact storage host `productionresultssa0.blob.core.windows.net`, added to this session's environment with the designer's approval. Not tagged: the designer tags `playtest-19`. An export is not a playtest; the designer's first launch is the hands-on check. Known issue carried into 19, not fixed: the Playtest 18 freeze on the Tier 2 ICE pair beside MOTION SENSOR.
+
+## 2026-12-01 — RELEASE-002: playtest-19 tag verified (Claude Code)
+
+The designer created the tag `playtest-19` with the GitHub pre-release [HALCYON PLAYTEST 19](https://github.com/Punkwork/REDLINE/releases/tag/playtest-19) (agent sessions can't create tags: the API refused it and the tag push was cut off). Verified: `playtest-19` → `54b40be11dd561d99807530103a51f5527d53ad5`, equal to `release` and the build commit; pre-release, not draft.
+
+## 2026-12-01 — HOVER-STUCK-001: the hover closes when its card's screen goes away (Claude Code)
+
+Designer, Playtest 19: a card hover (TUMBLER ICEPICK) stayed over the Rustler select screen after quitting a game. Reproduced headlessly: once open, `KeyInspector` stopped processing and closed only on `mouse_exited`, which a freed or hidden screen never sends. It now watches its source while open (`_subject_in_tree`, checked in `_tick`). `test_ui_inspector_001.gd` 67/0 (new: four source-gone cases, 4 failures without the fix). Full CI list on the fix: all 32 test scripts exit 0 with no errors (`test_game` 1527/0, also `SIM=1`); Python checks pass; all 9 CI screenshot fixtures pass with their expected counts. On `claude/kind-albattani-hpbosl`; not merged or built.

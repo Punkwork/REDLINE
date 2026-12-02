@@ -233,6 +233,54 @@ The original upgrade audit is preserved as historical design rationale in [the p
 
 **Card text rule:** every card that places a strain shows that strain's per-counter effect as reminder text in italics, so players don't need to look up the strain rules.
 
+---
+
+## 7A. Corporate TRACER pools (TRACE-003) — never rewards
+
+Not a reward or Uplink pool: these are the cards each corporation adds to the Rustler's deck. How a TRACER is generated, shuffled into the draw pile, persists and leaves the deck is [Core Rules §7](REDLINE_CORE_RULES.md#7-trace-new-at-100); this section only shows the records. Every TRACER is BLOATWARE with DEAD CODE and PERSISTENT, and is never in a reward pool, the Uplink or a starter deck (`tools/csa/validate_cards.py` checks it). All 18 are **experimental values and not built yet**: the engine doesn't deal them. **Open** lists what still needs a designer decision; every card's activation timing is open. Outstanding questions: HANDOFF, TRACE-003.
+
+### HALCYON — surveillance, financial control, domestic security
+<!-- GENERATED:tracers corp=HALCYON -->
+*Generated from `godot/data/cards.json` (records tagged TRACER, by `corp`) by `tools/csa/gen_card_docs.py`. Edit the card records, not this table.*
+
+| TRACER | ID | Effect | Open | Status |
+|---|---|---|---|---|
+| **IDENTITY CHECK** *(not built yet)* | `TRACER_HALCYON_IDENTITY_CHECK` | DEAD CODE. PERSISTENT. Lose 10 CRED. | timing | experimental / pending |
+| **HOUSE CALL** *(not built yet)* | `TRACER_HALCYON_HOUSE_CALL` | DEAD CODE. PERSISTENT. Black ICE joins the encounter if none is present. | timing, name | experimental / pending |
+| **ACTIVITY REPORT** *(not built yet)* | `TRACER_HALCYON_ACTIVITY_REPORT` | DEAD CODE. PERSISTENT. Gain 3 TRACE. | timing, trace_feedback | experimental / pending |
+| **ACCOUNT FREEZE** *(not built yet)* | `TRACER_HALCYON_ACCOUNT_FREEZE` | DEAD CODE. PERSISTENT. Extractors do not pay this turn. | timing | experimental / pending |
+| **ACCESS DENIED** *(not built yet)* | `TRACER_HALCYON_ACCESS_DENIED` | DEAD CODE. PERSISTENT. Lose 1 BW next turn. | timing | experimental / pending |
+| **PRIVACY UPDATE** *(not built yet)* | `TRACER_HALCYON_PRIVACY_UPDATE` | DEAD CODE. PERSISTENT. Discard 2 random cards. | timing | experimental / pending |
+<!-- /GENERATED -->
+
+### IRONWATCH — physical force, equipment disruption, resource denial
+<!-- GENERATED:tracers corp=IRONWATCH -->
+*Generated from `godot/data/cards.json` (records tagged TRACER, by `corp`) by `tools/csa/gen_card_docs.py`. Edit the card records, not this table.*
+
+| TRACER | ID | Effect | Open | Status |
+|---|---|---|---|---|
+| **ENFORCEMENT ORDER** *(not built yet)* | `TRACER_IRONWATCH_ENFORCEMENT_ORDER` | DEAD CODE. PERSISTENT. Suffer 5 PULP. | timing | experimental / pending |
+| **EMP BURST** *(not built yet)* | `TRACER_IRONWATCH_EMP_BURST` | DEAD CODE. PERSISTENT. Lose all SHIELD. | timing | experimental / pending |
+| **EQUIPMENT SEIZURE** *(not built yet)* | `TRACER_IRONWATCH_EQUIPMENT_SEIZURE` | DEAD CODE. PERSISTENT. Unload a random Program. | timing | experimental / pending |
+| **REINFORCEMENTS** *(not built yet)* | `TRACER_IRONWATCH_REINFORCEMENTS` | DEAD CODE. PERSISTENT. Black ICE joins the encounter if none is present. | timing | experimental / pending |
+| **FORTIFICATION** *(not built yet)* | `TRACER_IRONWATCH_FORTIFICATION` | DEAD CODE. PERSISTENT. All ICE gain 1 STR. | timing, duration | experimental / pending |
+| **SUPPRESSION** *(not built yet)* | `TRACER_IRONWATCH_SUPPRESSION` | DEAD CODE. PERSISTENT. Lose 2 BW next turn. | timing | experimental / pending |
+<!-- /GENERATED -->
+
+### LUCIDA — cognitive interference, memory corruption
+<!-- GENERATED:tracers corp=LUCIDA -->
+*Generated from `godot/data/cards.json` (records tagged TRACER, by `corp`) by `tools/csa/gen_card_docs.py`. Edit the card records, not this table.*
+
+| TRACER | ID | Effect | Open | Status |
+|---|---|---|---|---|
+| **MEMORY LAPSE** *(not built yet)* | `TRACER_LUCIDA_MEMORY_LAPSE` | DEAD CODE. PERSISTENT. Discard 2 random cards. | timing | experimental / pending |
+| **BRAIN FOG** *(not built yet)* | `TRACER_LUCIDA_BRAIN_FOG` | DEAD CODE. PERSISTENT. Reduce next DRAW by 2. | timing | experimental / pending |
+| **SLEEP PARALYSIS** *(not built yet)* | `TRACER_LUCIDA_SLEEP_PARALYSIS` | DEAD CODE. PERSISTENT. Reduce available BW next turn. | timing, amount, name | experimental / pending |
+| **INTRUSIVE THOUGHT** *(not built yet)* | `TRACER_LUCIDA_INTRUSIVE_THOUGHT` | DEAD CODE. PERSISTENT. Shuffle a MEMORY into your draw pile. | timing, memory_card, name | experimental / pending |
+| **MEMORY LEAK** *(not built yet)* | `TRACER_LUCIDA_MEMORY_LEAK` | DEAD CODE. PERSISTENT. Temporarily reduce maximum RAM by 1. | timing, duration, ram_overflow, name | experimental / pending |
+| **NIGHT TERROR** *(not built yet)* | `TRACER_LUCIDA_NIGHT_TERROR` | DEAD CODE. PERSISTENT. Black ICE joins the encounter if none is present. | timing | experimental / pending |
+<!-- /GENERATED -->
+
 ## 8. Phase 3B decision record (all APPROVED, 2026-11-12)
 
 1. **Card value guide** (§1): 1 BW ≈ 3 SHIELD ≈ −2 STR ≈ −4 TRACE ≈ 5 CRED; +2 TRACE pays for 1 BW; BURNED allows +50%. — **APPROVED 2026-11-12 (CARD-001)**

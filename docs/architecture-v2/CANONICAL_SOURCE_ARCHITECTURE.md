@@ -263,7 +263,7 @@ Requiring checks has consequences:
 | Q5 | Ruleset on `architecture-v2` requiring the Python and Godot checks; PR workflow or bypass actors | Require checks; designer as the sole bypass, used rarely |
 | Q6 | PROBE counter per ICE **instance** (approved text says "the target ICE") | Per instance |
 | Q7 | Resolving the 35 text and 2 BW conflicts during CSA-03 | Designer resolution table; where a later approved decision exists, it wins |
-| Q8 | Records for approved-unbuilt and experimental cards | Approved: yes (`pending`). Experimental: stay in the Experimentation Bible, outside `cards.json` |
+| Q8 | Records for approved-unbuilt and experimental cards | Approved: yes (`pending`). Experimental: stay in the Experimentation Bible, outside `cards.json`. *Amended by the TRACE-003 assignment (2026-12-02): the 18 corporate TRACERs are `experimental` / `pending` records (§8c).* |
 | Q9 | Retired mechanics still in code (BOOTING, TOLL) | Retire in a controlled rules commit under their decision IDs, after spec tests exist |
 
 **Risks**
@@ -320,6 +320,10 @@ Requiring checks has consequences:
 ## 8b. CSA-06/07 Ghostware single source (Claude Code, 2026-11-28)
 
 Designer 11:48. One record per Ghostware in `godot/data/cards.json` (`ghostware`, 41 records). Consumers: `CardDB.GHOSTWARE` (Uplink stock), `CardDB.RUSTLERS[*].origin_text` (via `_origin_text()`; main menu, Rustler select, visible-state adapter, encounter header), and generated `GENERATED:ghostware` blocks in Upgrades/Events/Escape §2.2–2.4, Deck Synergy §9.3, ICE Corp 2 §8, ICE Corp 3 §9 and Rustlers (ORIGIN). Enforcement: `gen_card_docs.py --check` (CI), `test_gen_card_docs.py` (coverage of all 41 records, hand-edit and record-change negatives), `test_csa_cards.gd` (ORIGIN text equals the record). Not covered: Ghostware *behaviour* (held by the designer); ICE and CAPS.
+
+## 8c. TRACE-003 corporate TRACER records (Claude Code, 2026-12-02)
+
+Designer assignment 2026-12-02: the 18 corporate TRACERs go into `cards.json` as experimental, unbuilt records. This **amends Q8 for these records**: they are `experimental` / `pending`, and the validator now accepts any experimental design as `pending` (historical designs still can't be). Schema use, no new type or table: family = tag `TRACER`; corporation pool = new `corp` field (HALCYON, IRONWATCH, LUCIDA; only TRACERs may carry it), pools derived by `validate_cards.tracer_pool()`; `unresolved` now names a record's open design points, and a record that lists any can't be `implemented`. TRACER family rules (`check_tracers`): BLOATWARE/BLOAT, `unplayable`, `persistent`, text opens "DEAD CODE. PERSISTENT.", no `pool`, never in a starter deck, `core_pool` or `pool_extra`, and `timing` stays in `unresolved` until a timing is approved. Generated view: `<!-- GENERATED:tracers corp=… -->` in Card Pools §7A, membership from the records. Consumers today: none at run time (`pending` keeps them out of `CardDB.DEFS`); `CardDB.RECORDS`, `rules_text()` and the inspector contract can read them. The legacy `TRACER` record is unchanged until the engine migration (HANDOFF, TRACE-003). Known gap: `scan_card_drift.py` (read-only, not CI) keys records by display name, and MEMORY LEAK now names two records.
 
 ## 9. Remaining enforcement gaps (explicit)
 
