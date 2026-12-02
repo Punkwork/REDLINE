@@ -82,6 +82,8 @@ jobs:
           "$GODOT" --headless --path godot --script res://tests/test_ui_typo_002.gd 2>&1 | tee -a /tmp/rules.log
           # UI-TYPO-003 (PROPOSED): effect pops: wording, who caused it, timing, contrast, reduced motion.
           "$GODOT" --headless --path godot --script res://tests/test_ui_typo_003.gd 2>&1 | tee -a /tmp/rules.log
+          # UI-TYPO-003 in the real app (designer 2026-12-02): STR, PULP, SHIELD, TRACE, CRED and ICEPICK STR pops through real plays and a response.
+          "$GODOT" --headless --path godot --script res://tests/test_effect_pops_app.gd 2>&1 | tee -a /tmp/rules.log
           # UI-INSPECTOR-001: the shared hover/rollover inspector, expectations from the approved specification.
           "$GODOT" --headless --path godot --script res://tests/test_ui_inspector_001.gd 2>&1 | tee -a /tmp/rules.log
           # Playtest 13 notes: ledger inset, queued voice clips on one shared channel.
