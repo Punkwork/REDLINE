@@ -1058,3 +1058,7 @@ Designer decision 2026-12-02 (record: Master Design DEADLOCK-PAIN-001; rules: Co
 ## TRACE-TERM-001 — TRACE terminology (2026-12-02)
 
 **Documentation approved; implementation pending (Claude Code).** Use Core Rules §7 terminology for the three TRACE styles. The two clarifications are now approved (TRACE-TERM-001a, 2026-12-02): implement Core Rules §7 uncapped penetration, positive-penetration consequence eligibility, and preserved consequence-before-passive timing. Reconcile engine, UI, ICE definitions and independent tests with ICE-SUB-EXP-001b/c and DEADLOCK-PAIN-001. Test zero/partial/full prevention, successful and declined spoof, strict above-20 threshold, proportional consequences near 40 (e.g. 39 + TRACE 5 gives penetration 5, PULP 5 when printed, then TRACER and reset to 20), and independent effects on the same key. Implementation and playtest validation remain pending. No card changes by ChatGPT.
+
+## TRACE-002a — TRACER draw-pile shuffle (2026-12-02)
+
+**Design approved; implementation pending (Claude Code).** Follow Core Rules §7 when TRACE reaches 40: add one TRACER to the existing draw pile and shuffle it; preserve the threshold timing and reset. Test draw-pile membership, empty/single-card piles, deterministic seeded shuffle where supported, no changes to hand/discard, and deferred threshold at encounter start. Check REBOOT interaction against its canonical definition; do not introduce a new REBOOT trigger without designer confirmation if ambiguous. Other insertion sources and TRACER card text unchanged.

@@ -428,3 +428,7 @@ Designer approved four TRACE terms; added the canonical definitions in Core Rule
 ## 2026-12-02 — TRACE-TERM-001a: uncapped penetration (ChatGPT)
 
 Designer approved the clarification: penetration is independent of meter capacity, zero penetration prevents TRACE-dependent consequences, and consequences precede the existing TRACER/reset passive effect. Reconciled Core Rules §7, Master Design decision record and HANDOFF implementation assignment. Documentation only; no card or engine changes, runtime validation pending.
+
+## 2026-12-02 — TRACE-002a: TRACER draw-pile shuffle (ChatGPT)
+
+Designer approved shuffling the threshold-generated TRACER into the existing draw pile rather than guaranteed top placement. Recorded in Core Rules §7, Master Design and HANDOFF. Documentation only; no engine/card changes or runtime tests.
