@@ -107,7 +107,7 @@ const DEFS := {
 	# designer review. Fixture values confirmed by the designer 2026-12-01: TUMBLER supports show both keys (2 of 2 slots),
 	# recharge FORTRESS 3, 01B AMPLIFY support 2, 01C GUARD support 3 / AMPLIFY support 2. Names are placeholders.
 	# AMPLIFY "link" names the FORTRESS it boosts; GUARD "link"/"link_sub" the ICE and printed key it protects (S1 = 0).
-	"PZ01_FORTRESS": {"name": "PUZZLE FORTRESS", "status": "experimental", "puzzle": "ICE-PUZZLE-001", "type": "FORTRESS", "str": 4, "tier": "T1", "recharge": 3,
+	"PZ01_FORTRESS": {"name": "PUZZLE FORTRESS", "status": "experimental", "puzzle": "ICE-PUZZLE-001", "type": "FORTRESS", "str": 7, "tier": "T1", "recharge": 3,
 		"subs": [[{"k": "PULP", "v": 0, "pulp_mode": "STR"}], [{"k": "DEADLOCK"}]]},
 	"PZ01B_AMPLIFIER": {"name": "PUZZLE AMPLIFIER", "status": "experimental", "puzzle": "ICE-PUZZLE-001", "type": "TUMBLER", "str": 3, "tier": "T1", "recharge": 2, "slots": 2,
 		"subs": [[{"k": "AMPLIFY", "v": 2, "link": "PZ01_FORTRESS"}], [{"k": "DEADLOCK"}]]},

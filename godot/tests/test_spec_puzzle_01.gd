@@ -2,9 +2,9 @@ extends SceneTree
 ## ICE-PUZZLE-001 / EXP-X014 spec test (Experimentation Bible EXP-S058–060; Core Rules §5.2 AMPLIFY-001, GUARD-001).
 ## Expectations are literals from the approved text and the designer's fixture answers (2026-12-01), not read back from
 ## the engine:
-##   01A (EXP-S058): one FORTRESS STR 4: S1 PULP = current STR · S2 DEADLOCK.
+##   01A (EXP-S058): one FORTRESS STR 7 (ICE-PUZZLE-001b, designer 2026-12-01: was 4, "+3 STR"): S1 PULP = current STR · S2 DEADLOCK.
 ##   01B (EXP-S059): TUMBLER STR 3 (S1 AMPLIFY 2 → the adjacent main FORTRESS · S2 DEADLOCK) + the 01A FORTRESS.
-##       Main effective STR 6, 4 once AMPLIFY breaks.
+##       Main effective STR 9, 7 once AMPLIFY breaks (ICE-PUZZLE-001b; was 6 and 4).
 ##   01C (EXP-S060): TUMBLER STR 3 (S1 GUARD 3 → middle ICE's AMPLIFY key · S2 DEADLOCK) + TUMBLER STR 3 (S1 AMPLIFY 2 →
 ##       main · S2 DEADLOCK) + FORTRESS STR 6 (S1 PULP = current STR · S2 DEADLOCK). Main 8, 6 once AMPLIFY breaks.
 ##   AMPLIFY: bonus applied once while unbroken, removed at once on break, never accumulates per response, never fires.
@@ -13,7 +13,7 @@ extends SceneTree
 ##   Designer fixture answers: reserve 15; supports show both keys (2 of 2 slots); recharge FORTRESS 3, 01B AMPLIFY 2,
 ##       01C GUARD 3 / AMPLIFY 2; RECHARGE doesn't suspend AMPLIFY; reduction below 0 while amplified isn't banked;
 ##       on a generated map, the first three ordinary Tier 1 ICE Nodes entered (rows 2–8) are 01A, 01B, 01C;
-##       a cleared puzzle Node gives no card or CAP reward.
+##       a cleared puzzle Node gives the normal ICE Node reward (ICE-PUZZLE-001b, designer 2026-12-01; was none).
 
 var passed := 0
 var failed := 0
@@ -61,7 +61,7 @@ func pulp_of(g: Game, i: int) -> int:
 
 func data() -> void:
 	var f := IceDB.def("PZ01_FORTRESS")
-	check(f.type == "FORTRESS" and int(f.str) == 4, "01A/01B main: FORTRESS STR 4")
+	check(f.type == "FORTRESS" and int(f.str) == 7, "01A/01B main: FORTRESS STR 7 (ICE-PUZZLE-001b)")
 	check(f.subs == [[{"k": "PULP", "v": 0, "pulp_mode": "STR"}], [{"k": "DEADLOCK"}]], "main: S1 PULP = current STR · S2 DEADLOCK")
 	var b := IceDB.def("PZ01B_AMPLIFIER")
 	check(b.type == "TUMBLER" and int(b.str) == 3 and int(b.slots) == 2, "01B support: TUMBLER STR 3, 2 of 2 slots")
@@ -97,13 +97,13 @@ func puzzle_a() -> void:
 	var g := fight(0)
 	check(g.phase == "PLAYER" and g.enc.ice.map(func(x): return x.id) == ["PZ01_FORTRESS"], "01A: one FORTRESS")
 	check(int(g.enc.reserve) == 15, "01A: reserve 15")
-	check(g.ice_str(0) == 4 and pulp_of(g, 0) == 4, "01A: STR 4, PULP forecast 4")
-	check(VisibleStateAdapter.incoming_pulp(g) == 4, "01A: incoming PULP readout 4")
+	check(g.ice_str(0) == 7 and pulp_of(g, 0) == 7, "01A: STR 7, PULP forecast 7")
+	check(VisibleStateAdapter.incoming_pulp(g) == 7, "01A: incoming PULP readout 7")
 	g.reduce_ice_str(0, 2)
-	check(g.ice_str(0) == 2 and pulp_of(g, 0) == 2 and VisibleStateAdapter.incoming_pulp(g) == 2, "01A: −2 STR → PULP forecast 2")
+	check(g.ice_str(0) == 5 and pulp_of(g, 0) == 5 and VisibleStateAdapter.incoming_pulp(g) == 5, "01A: −2 STR → PULP forecast 5")
 	var v: int = g.vitae
 	g.end_turn()
-	check(v - g.vitae == 2, "01A: the response deals the current STR (2), not the printed 4 (took %d)" % (v - g.vitae))
+	check(v - g.vitae == 5, "01A: the response deals the current STR (5), not the printed 7 (took %d)" % (v - g.vitae))
 
 func puzzle_b() -> void:
 	var g := fight(1)
@@ -111,8 +111,8 @@ func puzzle_b() -> void:
 	var m := idx(g, "PZ01_FORTRESS")
 	check(a == 0 and m == 1, "01B: AMPLIFY support left of the main FORTRESS")
 	check(g.active_subs(a) == [0, 1] and g.enc.ice[a].seen == [true, true], "01B: both support keys visible and active")
-	check(g.ice_str(a) == 3 and g.ice_str(m) == 6 and pulp_of(g, m) == 6, "01B: main effective STR 6 (4 + AMPLIFY 2), PULP 6")
-	check(VisibleStateAdapter.incoming_pulp(g) == 6, "01B: incoming PULP readout 6")
+	check(g.ice_str(a) == 3 and g.ice_str(m) == 9 and pulp_of(g, m) == 9, "01B: main effective STR 9 (7 + AMPLIFY 2), PULP 9")
+	check(VisibleStateAdapter.incoming_pulp(g) == 9, "01B: incoming PULP readout 9")
 	# Not accumulated, never fired, unaffected by RECHARGE (the support recharges every 2nd response).
 	g.vitae = 999; g.max_vitae = 999
 	var q := g.response_preview().filter(func(st): return st.ice == a and st.sub == 0)
@@ -120,28 +120,28 @@ func puzzle_b() -> void:
 	for t in 4:
 		g.end_turn()
 		if g.phase != "PLAYER": break
-		check(g.ice_str(m) == 6, "01B: after response %d main STR still 6 (no accumulation, RECHARGE doesn't drop it)" % (t + 1))
+		check(g.ice_str(m) == 9, "01B: after response %d main STR still 9 (no accumulation, RECHARGE doesn't drop it)" % (t + 1))
 	# Break AMPLIFY: −2 at once.
 	var h := fight(1)
 	h.events.clear()
 	h._do_break(a, 0)
-	check(h.ice_str(m) == 4 and pulp_of(h, m) == 4 and VisibleStateAdapter.incoming_pulp(h) == 4, "01B: AMPLIFY broken → main STR 4, PULP 4 at once")
+	check(h.ice_str(m) == 7 and pulp_of(h, m) == 7 and VisibleStateAdapter.incoming_pulp(h) == 7, "01B: AMPLIFY broken → main STR 7, PULP 7 at once")
 	var off := evs(h, "AMPLIFY_OFF")
-	check(off.size() == 1 and int(off[0].v) == 2 and String(off[0].target) == "PZ01_FORTRESS" and int(off[0].str) == 4, "01B: one AMPLIFY_OFF event (−2, now 4)")
+	check(off.size() == 1 and int(off[0].v) == 2 and String(off[0].target) == "PZ01_FORTRESS" and int(off[0].str) == 7, "01B: one AMPLIFY_OFF event (−2, now 7)")
 	check(evs(h, "GUARD_HIT").is_empty(), "01B: no GUARD in this formation")
 	# Breaking the support's DEADLOCK leaves AMPLIFY on.
 	var d := fight(1)
 	d._do_break(a, 1)
-	check(d.ice_str(m) == 6, "01B: breaking the support's DEADLOCK keeps AMPLIFY (6)")
+	check(d.ice_str(m) == 9, "01B: breaking the support's DEADLOCK keeps AMPLIFY (9)")
 	# Reduction while amplified: not banked below 0.
 	var z := fight(1)
-	z.reduce_ice_str(m, 6)
-	check(z.ice_str(m) == 0, "01B: −6 while amplified → 0")
+	z.reduce_ice_str(m, 9)
+	check(z.ice_str(m) == 0, "01B: −9 while amplified → 0")
 	z._do_break(a, 0)
 	check(z.ice_str(m) == 0, "01B: AMPLIFY broken after reaching 0 → stays 0 (no hidden debt)")
 	var y := fight(1)
-	y.reduce_ice_str(m, 4)
-	check(y.ice_str(m) == 2, "01B: −4 while amplified → 2")
+	y.reduce_ice_str(m, 7)
+	check(y.ice_str(m) == 2, "01B: −7 while amplified → 2")
 	y._do_break(a, 0)
 	check(y.ice_str(m) == 0, "01B: then AMPLIFY broken → 0")
 
@@ -192,7 +192,7 @@ func puzzle_c() -> void:
 		if r.phase != "PLAYER": break
 
 func breach_and_parting_shot() -> void:
-	# 01B: break both DEADLOCKs with AMPLIFY live, then the PARTING SHOT: PULP = current STR 6; AMPLIFY never fires.
+	# 01B: break both DEADLOCKs with AMPLIFY live, then the PARTING SHOT: PULP = current STR 9; AMPLIFY never fires.
 	var g := fight(1)
 	g._do_break(0, 1)
 	g._do_break(1, 1)
@@ -200,17 +200,19 @@ func breach_and_parting_shot() -> void:
 	g.vitae = 30; g.shield = 0
 	g.events.clear()
 	g.end_turn()
-	check(30 - g.vitae == 6, "01B: PARTING SHOT deals the main's current STR (6), AMPLIFY adds no hit of its own (took %d)" % (30 - g.vitae))
-	check(g.phase == "SLICE_DONE", "01B alone: survived completion ends the controlled run (phase %s)" % g.phase)
-	check(evs(g, "PUZZLE_DONE").size() == 1 and g.reward_options.is_empty() and g.reward_cap == "", "01B: completion recorded; no card or CAP reward")
-	# 01B with AMPLIFY broken first: PARTING SHOT 4.
+	check(30 - g.vitae == 9, "01B: PARTING SHOT deals the main's current STR (9), AMPLIFY adds no hit of its own (took %d)" % (30 - g.vitae))
+	# ICE-PUZZLE-001b (designer 2026-12-01): a cleared puzzle Node ends like any ICE Node, with the card reward.
+	check(evs(g, "PUZZLE_DONE").size() == 1 and g.phase == "REWARD" and g.reward_options.size() == 3, "01B: completion recorded; the card reward screen (3 cards) follows (phase %s)" % g.phase)
+	g.choose_reward("")
+	check(g.phase == "SLICE_DONE", "01B alone: after the reward, the controlled run ends (phase %s)" % g.phase)
+	# 01B with AMPLIFY broken first: PARTING SHOT 7.
 	var h := fight(1)
 	h._do_break(0, 0)
 	h._do_break(0, 1)
 	h._do_break(1, 1)
 	h.vitae = 30; h.shield = 0
 	h.end_turn()
-	check(30 - h.vitae == 4, "01B: AMPLIFY broken first → PARTING SHOT 4 (took %d)" % (30 - h.vitae))
+	check(30 - h.vitae == 7, "01B: AMPLIFY broken first → PARTING SHOT 7 (took %d)" % (30 - h.vitae))
 	# 01C: GUARD never fires in the PARTING SHOT.
 	var c := fight(2)
 	c._do_break(0, 1)
@@ -234,7 +236,7 @@ func fatal_outcomes() -> void:
 	p._do_break(0, 1)
 	p.vitae = 3; p.shield = 0
 	p.end_turn()
-	check(p.phase == "DEAD" and evs(p, "PUZZLE_DONE").is_empty(), "01A: a fatal PARTING SHOT (PULP 4) gives no completion")
+	check(p.phase == "DEAD" and evs(p, "PUZZLE_DONE").is_empty(), "01A: a fatal PARTING SHOT (PULP 7) gives no completion")
 
 func sequential_carryover() -> void:
 	var g := Game.new(21)
@@ -251,13 +253,16 @@ func sequential_carryover() -> void:
 		g.shield = 0
 		var before := {"vitae": g.vitae, "cred": g.cred, "trace": g.trace}
 		g.end_turn()
+		# ICE-PUZZLE-001b: each puzzle ends with the normal card reward; skipping it keeps the deck for this check.
+		check(g.phase == "REWARD" and g.reward_options.size() == 3, "sequence %d: the card reward screen follows (phase %s)" % [k, g.phase])
+		g.choose_reward("")
 		check(g.phase in ["MAP", "SLICE_DONE"], "sequence %d: completed (phase %s)" % [k, g.phase])
 		check(g.cred >= int(before.cred), "sequence %d: CRED carries (extraction kept)" % k)
 		if k < 2: check(g.phase == "MAP" and g.available == [0], "sequence %d: next puzzle available" % k)
 	check(names == ["PUZZLE 01A", "PUZZLE 01B", "PUZZLE 01C"], "sequence order 01A → 01B → 01C")
 	check(g.phase == "SLICE_DONE", "sequence ends after 01C")
-	check(g.run_deck.map(func(c): return String(c.id)) == deck_before, "sequence: no card added between puzzles (deck unchanged)")
-	check(g.caps.is_empty(), "sequence: no CAP granted")
+	check(g.run_deck.map(func(c): return String(c.id)) == deck_before, "sequence: rewards skipped, so no card added (deck unchanged)")
+	check(g.caps.size() <= 3, "sequence: at most one CAP per cleared puzzle (the 20% chance)")
 
 func map_placement() -> void:
 	# The four-row slice map (test default) is untouched.
@@ -316,11 +321,11 @@ func visible_model() -> void:
 	check(String(amp.kind) == "AMPLIFY" and String(amp.badge) == "link", "AMPLIFY key: AMPLIFY kind with the link badge")
 	check(String(amp.rules[0].text).contains("PUZZLE FORTRESS") and String(amp.rules[0].text).contains("+2"), "AMPLIFY rule names its target and +2")
 	var im := VisibleStateAdapter.ice_model(g, ctrl, 1, 0)
-	check(int(im.str) == 6 and int(im.str_delta) == 2, "main STR badge: 6, +2 over printed")
+	check(int(im.str) == 9 and int(im.str_delta) == 2, "main STR badge: 9, +2 over printed")
 	check(String(im.passive).contains("AMPLIFIED") and String(im.passive).contains("PUZZLE AMPLIFIER"), "main's inspector chip names its AMPLIFY source")
 	g._do_break(0, 0)
 	var im2 := VisibleStateAdapter.ice_model(g, ctrl, 1, 0)
-	check(int(im2.str) == 4 and int(im2.str_delta) == 0 and String(im2.passive) == "", "after the break: STR 4, no delta, no AMPLIFIED note")
+	check(int(im2.str) == 7 and int(im2.str_delta) == 0 and String(im2.passive) == "", "after the break: STR 7, no delta, no AMPLIFIED note")
 	var c := fight(2)
 	var cc := EncounterController.new(); cc.bind(c)
 	var ck := VisibleStateAdapter.key_model(c, cc, 1, 0, 0, 0, false)

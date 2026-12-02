@@ -368,7 +368,8 @@ static func _apply_puzzle(n: Dictionary, stage: int) -> void:
 
 ## ICE-PUZZLE-001 controlled access (repeatable, for tests and fixtures): a map of just the given Puzzle 01 stages in
 ## order (0 = 01A, 1 = 01B, 2 = 01C), one Node per row, through the ordinary map and encounter flow. [0, 1, 2] is the
-## sequential run (VITAE, SHIELD, TRACE and CRED carry over; no card or CAP rewards); [k] is one stage on its own.
+## sequential run (VITAE, SHIELD, TRACE and CRED carry over; each stage ends with the normal reward, ICE-PUZZLE-001b);
+## [k] is one stage on its own.
 ## Clearing the last row ends in SLICE_DONE, as the slice map does.
 func use_puzzle_map(stages: Array = [0, 1, 2]) -> void:
 	var rows := []
@@ -2468,12 +2469,10 @@ func _finish_node(full: bool) -> void:
 	reward_cap = ""
 	reward_ghostware = ""
 	if node.has("puzzle"):
-		# ICE-PUZZLE-001 (designer 2026-12-01): experimental puzzle Nodes give no card or CAP reward; only the state carries.
-		_say("%s complete (experimental): no card or CAP reward." % String(node.name))
+		# ICE-PUZZLE-001b (designer 2026-12-01, supersedes ICE-PUZZLE-001a's "no card or CAP reward"): a cleared
+		# puzzle Node ends like any ICE Node (card reward, the 20% CAP chance), so the Node visibly ends. PUZZLE_DONE
+		# still records the completion.
 		_event("PUZZLE_DONE", {"puzzle": node.puzzle, "vitae": vitae, "shield": shield, "trace": trace, "cred": cred})
-		_end_ice_node()
-		_complete_map_step()
-		return
 	if node.get("miniboss", false):
 		_miniboss_rewards()   # MEMORY-LANE-001: the mini-boss package (its CAP is this Node's completion CAP)
 	else:

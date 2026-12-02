@@ -62,9 +62,9 @@ func hearth_key() -> void:
 	check(two.ice_str(0) == 8, "layer 1: 8")
 	two.layer = 1; two._start_encounter()
 	check(two.ice_str(0) == 8, "layer 2: −1 again (a new encounter), 8")
-	# AMPLIFY on top: the 01B FORTRESS is 4 + 2 − 1 = 5.
+	# AMPLIFY on top: the 01B FORTRESS is 7 + 2 − 1 = 8 (ICE-PUZZLE-001b: base 7, was 4).
 	var pz := game_with(["PZ01B_AMPLIFIER", "PZ01_FORTRESS"], ["HEARTH_KEY"])
-	check(pz.ice_str(1) == 5, "with AMPLIFY: 4 + 2 − 1 = 5")
+	check(pz.ice_str(1) == 8, "with AMPLIFY: 7 + 2 − 1 = 8")
 	# Black ICE joining later isn't affected (it's a VOID anyway; checked via its printed STR).
 	var bl := game_with(["COOKIE_WALL"], ["HEARTH_KEY"])
 	bl._add_black_ice()

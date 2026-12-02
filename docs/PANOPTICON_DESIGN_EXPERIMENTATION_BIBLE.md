@@ -592,7 +592,7 @@ Rules references: [Core Rules §4 and §5](REDLINE_CORE_RULES.md) (BREACH, PARTI
 
 | Position | Family | Base STR | Printed subroutines (in order) |
 |---|---|---:|---|
-| Main | FORTRESS | 4 | PULP equal to current STR; DEADLOCK |
+| Main | FORTRESS | **7** *(ICE-PUZZLE-001b, designer 2026-12-01: was 4)* | PULP equal to current STR; DEADLOCK |
 
 - Introduces: strength-dependent PULP.
 - Reinforces: the defensive value of weakening ICE.
@@ -606,13 +606,13 @@ Rules references: [Core Rules §4 and §5](REDLINE_CORE_RULES.md) (BREACH, PARTI
 | Position | Family | Base STR | Printed subroutines (in order) |
 |---|---|---:|---|
 | Left support | TUMBLER | 3 | AMPLIFY 2 targeting the adjacent main FORTRESS; DEADLOCK |
-| Main | FORTRESS | 4 | PULP equal to current STR; DEADLOCK |
+| Main | FORTRESS | **7** *(ICE-PUZZLE-001b, designer 2026-12-01: was 4)* | PULP equal to current STR; DEADLOCK |
 
 - Introduces: the AMPLIFY relationship.
 - Reinforces: strength-dependent damage and efficient weakening.
 - Purpose: teach the value of disrupting a weaker supporting ICE instead of attacking the main threat directly.
 - Decisions: spend resources on the main ICE or break AMPLIFY first; manage both DEADLOCKs and remaining damage.
-- Expected initial effective main STR: 6, dropping to 4 on breaking AMPLIFY in the absence of other modifiers.
+- Expected initial effective main STR: **9**, dropping to **7** on breaking AMPLIFY in the absence of other modifiers *(ICE-PUZZLE-001b; was 6 and 4)*.
 - Expected realization: the most dangerous ICE is not necessarily the best first target.
 - Acceptance hypothesis: the relationship is legible, and breaking AMPLIFY is useful but not the only viable plan.
 
@@ -636,8 +636,8 @@ Rules references: [Core Rules §4 and §5](REDLINE_CORE_RULES.md) (BREACH, PARTI
 
 | Stage | ICE count | Initial main effective STR | New concept | Strategic skill |
 |---|---:|---:|---|---|
-| EXP-S058 | 1 | 4 | Strength-dependent PULP | Resource efficiency |
-| EXP-S059 | 2 | 6 | Amplification | Target prioritization |
+| EXP-S058 | 1 | 7 *(was 4)* | Strength-dependent PULP | Resource efficiency |
+| EXP-S059 | 2 | 9 *(was 6)* | Amplification | Target prioritization |
 | EXP-S060 | 3 | 8 | Protection | Planning and break order |
 
 **Implementation handoff (Claude Code):** after CSA gate clearance, include all three as accessible experimental encounters in the next eligible HALCYON playtest slice. Preserve encounter order easy → intermediate → hard for a teaching progression, with independent repeatable access to each for comparative tests. Exact map placement, test-only access, reserves, recharge schedules, TUMBLER slot configuration and entry-state carryover are technical/design interpretations to confirm before implementation, not implicit changes to the existing route, boss or economy. Prefer existing fixture/access infrastructure and no unrelated route changes. For the relationship-focused first test, keep AMPLIFY/GUARD readable and accessible; verify whether two visible keys are legal under the current TUMBLER pool/slot contract; if not, escalate a minimal legal fixture alternative rather than silently adding a mechanic. AMPLIFY-001 implementation pending; resolve its open targeting, rotation, recharge and multi-source interpretations as required before implementing it. The single-target fixture does not authorize global answers to those open cases.
@@ -647,6 +647,8 @@ Run all three encounters against every supported Rustler (GENERALIST control, EC
 Required checks: PULP forecast and resolution use current STR; AMPLIFY bonus is applied once and removed immediately on break, not accumulated each response; GUARD checks the correct printed AMPLIFY key, retaliates only on qualifying break, and is disarmed by breaking GUARD; DEADLOCK and PARTING SHOT follow canonical rules; fatal outcomes do not grant successful completion. Check all interactions against approved rules and independent test expectations. Compare time and damage across tiers; if a single mandatory path, excessive grind or no meaningful new decision emerges, revise fixture values only with designer review. Test before adding puzzle family 02.
 
 **Next-build target:** designer requested the next HALCYON build; if enforcement, interpretation, implementation or validation gates are unmet, report the blocker and carry this to the next eligible build. Do not silently omit it or bypass the CSA hold. Existing release authorization rules remain in force.
+
+**ICE-PUZZLE-001b (designer 2026-12-01, after Playtest 21):** "Puzzle 1 and puzzle 2 are far too easy to complete. For now add 3 str to the main fortress ice in puzzle 1 & 2." The shared 01A/01B main FORTRESS is now base STR 7, so 01A starts at 7 and 01B at 9 (7 once AMPLIFY breaks). 01C is unchanged (6, effective 8), so for now 01B's main starts stronger than 01C's. A cleared puzzle Node now gives the **normal ICE Node reward** (the card reward and the 20% CAP chance), replacing ICE-PUZZLE-001a's "no card or CAP reward"; the designer chose this after 01C ended straight onto the map ("Normal rewards").
 
 ## SUSPEND-005 — SUSPEND and ECHO's expanded starter deck: playtest objectives (2026-12-01)
 

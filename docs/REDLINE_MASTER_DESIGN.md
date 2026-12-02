@@ -4518,3 +4518,11 @@ All 24 HALCYON ICE now have their three moods: the Tier 1 and Tier 2 rosters, ME
 6. **Screenshot fixtures:** `shot_suspend` steps COOKIE WALL's recharge clock so the deferral falls due on a normal response. A deferral due on a recharge doesn't fire (SUSPEND-001a (12)), so RECHARGE-002 correctly leaves it off the rail. `shot_puzzle_01` holds the effect pops at 0.2 s for its captures, as `shot_ui_typo_003` does, and clears them before the next stage. SUSPEND and Puzzle 01 captures were refreshed.
 
 Evidence: all 38 CI rules suites pass, and all 12 CI screenshot fixtures pass after the fixture fixes; the data, map and python checks pass.
+
+## ICE-PUZZLE-001b — Puzzle 01: harder 01A/01B, normal rewards (designer, 2026-12-01)
+
+**Designer (Playtest 21, 22:49):** "The puzzle 3 node did not end with rewards when I breached. I broke all 3 deadlocks of the 3 ice and it did not result in the expected end of node actions. I had to click end turn and the map appeared next." Then: "Puzzle 1 and puzzle 2 are far too easy to complete. For now add 3 str to the main fortress ice in puzzle 1 & 2." Asked what finishing a puzzle Node should give, the designer chose **"Normal rewards"**.
+- **APPROVED:** the 01A/01B main FORTRESS (`PZ01_FORTRESS`) is base **STR 7** (was 4): 01A starts at 7, 01B at 9 (7 once AMPLIFY breaks). 01C is unchanged. Values live in the Experimentation Bible (ICE-PUZZLE-001 section).
+- **APPROVED:** a cleared puzzle Node ends like any ICE Node: the card reward screen and the 20% CAP chance (Core Rules §9.3). This supersedes ICE-PUZZLE-001a's "no card or CAP reward"; the state still carries.
+- **Not changed:** BREACH timing. As in every Node (BREACH-001), the encounter is BREACHED when the last DEADLOCK breaks, play continues, and END TURN fires the PARTING SHOT; the reward screen now follows.
+- *Noted:* for now 01B's main starts stronger (9) than 01C's (8).
