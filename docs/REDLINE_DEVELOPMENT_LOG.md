@@ -201,13 +201,9 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — TR
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — CARD-ART-002: starter card art to JPEG (Claude Code).
 
-## 2026-11-30 — CARD-FRAME-001: card border by type (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — CARD-FRAME-001: card border by type (Claude Code).
 
-Designer chose the cheapest option shown in the mock. `CardView.TYPE_BORDER` (PROGRAM #2E8C8A, SCRIPT #C2604E, PROTOCOL #B8921E, BLOATWARE #5C564C) colours the card face's border, 5 px at base size; untyped models keep the thin cream edge. Test: four distinct border colours (`test_csa04_consumers.gd`). Capture `docs/visual/fixtures/card-frame-001/card_frames_by_type.png`. Checks: see the commit message.
-
-## 2026-11-30 — CARD-ART-002: first five new card images (Claude Code)
-
-The designer pasted five images (file names don't survive pasting) and named them; matched by picture: CULL (shears), ADAPTIVE DEFENCE (armoured sphere), HANDOFF (chained terminals), SHORT LOOP (chip in an open ring), PORT SCAN (light on ports). Each centre-cropped from 1354×1161 to the 600:520 aspect, Lanczos to 600×520, JPEG q92 4:4:4 (153–240 KB). Checked on their cards (`docs/visual/fixtures/card-template-001/art_batch1.png`). `test_csa04_consumers.gd` now expects 98 JPEGs. 25 cards still have no art (HANDOFF lists them).
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — CARD-ART-002: first five new card images (Claude Code).
 
 ## 2026-11-30 — CARD-ART-002: seven more card images (Claude Code)
 
@@ -410,4 +406,12 @@ The designer sent 12 OGG loops and their cue sheet for Tier 2 and THE HEARTH, wa
 Tests: `test_audio_node_music` 175/0, with new pool checks (stable within a Node, no back-to-back repeats over 40 Nodes, all five used, failed loops skipped, through `follow`) and the cue-sheet length check. A mutation that allows repeats fails it. No build cut.
 
 AUDIO-PLAYTEST-002 continued: the designer's Natty Adams pack (12 OGG loops, cue sheet in the zip) for Tier 1 and the SENTRY. All 12 have sample-exact counts against the cue sheet and clean seams, with loudness from −20.1 to −16.2 LUFS. The Tier 1 pool is 03, 04, 06, 07, 09; the SENTRY gets 11. `test_audio_node_music` 206/0: both cue sheets are checked, and the loop-length floor is now 10 s (the 8-bar Natty loops are 14.8 s; exact lengths are checked against the cue sheets).
+
+## 2026-12-02 — UI-TYPO-003 app check; RELEASE-002: HALCYON PLAYTEST 23 prepared (Claude Code)
+
+Designer: build Playtest 23 with the new music, but first "ensure that the str changes, pulp, etc. have visual notifiers". The new `test_effect_pops_app.gd` (10/0, added to CI) runs the real app. All actions go through the screen's controller, as clicks do, and the Corporation Response is stepped key by key.
+
+The pops seen: ICE STR −2, SHIELD +3, TRACE +2, ICEPICK STR +1 and +3 CRED as the Rustler's; SHIELD −3, PULP −2, PULP −3, PULP −4 and TRACE +2 as the Corporation's. A first draft called the game directly and so showed STIM PATCH's TRACE as the Corporation's. That was the test's fault, not the game's: the screen credits the Rustler from the controller's last action.
+
+Prep: version 0.23.0-playtest.23, label, guide (New in 23: the music pools; the pop check), checklist Playtest 23 section. All 39 CI rules suites, 12 screenshot fixtures, and the data, map and python checks pass.
 

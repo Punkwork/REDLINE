@@ -1,14 +1,26 @@
-# PANOPTICON — HALCYON PLAYTEST 22
+# PANOPTICON — HALCYON PLAYTEST 23
 
-**Build:** HALCYON PLAYTEST 22, `0.22.0-playtest.22`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 22 · CORE LOOP · 0.22.0-playtest.22**.
+**Build:** HALCYON PLAYTEST 23, `0.23.0-playtest.23`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 23 · CORE LOOP · 0.23.0-playtest.23**.
 
-Still the **core-loop test** on the 16-row HALCYON map with the Generalist, ECHO and RIOT. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`: the Playtest 22, 21 and 20 questions, the ICE PUZZLE 01 questions and the Tier 2 attack checks. The earlier notes follow.
+Still the **core-loop test** on the 16-row HALCYON map with the Generalist, ECHO and RIOT. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`: the Playtest 23 and 22 questions, then the older ones you haven't answered. The earlier notes follow.
+
+**New in 23: new music, a different loop per Node (AUDIO-PLAYTEST-002).** **Tier 1 ICE Nodes** (also the Opening Node, the starting points and the puzzles) play one of five **Natty Adams** loops, and **Tier 2 ICE Nodes** one of five **Alpha 60** loops. Each Node picks its loop when you enter it and keeps it through its layers and the reward screen; the next Node of the same tier never repeats it. **The SENTRY** plays NATTY ADAMS, and **THE HEARTH** plays ALPHA 60. The map, the Uplink and the rooms keep their earlier loops.
+
+**Checked for 23: the effect pops.** Changes to STR, PULP, SHIELD, TRACE, CRED and an Icepick's STR each pop on screen (vermilion halo when the Corporation caused it, cyan when you did). A new test now checks this through real card plays and a real Corporation Response in the app.
+
+**Known issue in 23 (still not fixed):** Playtest 18 froze in a Tier 2 encounter on the ICE pair beside **MOTION SENSOR**. If it freezes, note the Node's ICE (left to right), the turn and what you had just done, and copy `%APPDATA%\Godot\app_userdata\PANOPTICON\logs\godot.log` before you start the game again.
+
+Please note: does each tier's music suit it? Did any loop feel wrong for its Node, or too loud?
+
+---
+
+# Playtest 22 notes (still apply)
 
 **Changed in 22: ICE PUZZLE 01 (ICE-PUZZLE-001b).** Puzzles 01A and 01B are harder: their main FORTRESS is **STR 7** (was 4), so 01A hits for 7 and 01B starts at 9 with AMPLIFY (7 once AMPLIFY breaks). 01C is unchanged. Every puzzle Node now **ends like any ICE Node**: after the PARTING SHOT you get the card reward screen (and the usual 20% CAP chance), then the map. As in every Node, the encounter is BREACHED when the last DEADLOCK breaks; press END TURN to fire the PARTING SHOT and finish.
 
 **Changed in 22:** breaking AMPLIFY pops **"STR −2"** (it read "ICE STR −2" in 21).
 
-**Known issue in 22 (still not fixed):** Playtest 18 froze in a Tier 2 encounter on the ICE pair beside **MOTION SENSOR**. If it freezes, note the Node's ICE (left to right), the turn and what you had just done, and copy `%APPDATA%\Godot\app_userdata\PANOPTICON\logs\godot.log` before you start the game again.
+**Known issue in 22 (still not fixed in 23):** Playtest 18 froze in a Tier 2 encounter on the ICE pair beside **MOTION SENSOR**. If it freezes, note the Node's ICE (left to right), the turn and what you had just done, and copy `%APPDATA%\Godot\app_userdata\PANOPTICON\logs\godot.log` before you start the game again.
 
 Please note: are 01A and 01B still too easy at STR 7? Does 01B (9) feel harder than 01C now?
 

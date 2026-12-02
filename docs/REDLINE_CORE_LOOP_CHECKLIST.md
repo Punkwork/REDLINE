@@ -88,6 +88,13 @@ Rustler played: Generalist / ECHO / RIOT (circle one per run).
 4. Bugs or anything hard to read: one line each.
 
 
+## Playtest 23: music and effect pops (1–5, 5 = strongly yes)
+1. Tier 1 ICE Nodes (Natty Adams) and Tier 2 ICE Nodes (Alpha 60) each sounded right for their tier.
+2. Different Nodes of the same tier played different loops, and a loop never restarted inside a Node.
+3. The SENTRY's and THE HEARTH's music felt like boss music.
+4. Any loop that felt wrong, too loud or too quiet: ______
+5. STR, PULP, SHIELD, TRACE and CRED changes each showed a pop you could read, and the colour told you who caused it.
+
 ## Playtest 22: Puzzle 01 rewards and STR (1–5, 5 = strongly yes)
 1. 01A and 01B at STR 7 (01B 9 with AMPLIFY) are a fair challenge now, not too easy. Which did you have to think about? ______
 2. Each puzzle Node ended clearly: after END TURN (the PARTING SHOT), the card reward screen, then the map.
