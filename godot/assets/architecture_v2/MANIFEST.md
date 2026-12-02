@@ -122,3 +122,19 @@ The designer's mood avatars for the HALCYON ICE that had none, plus TERMS OF SER
 | `avatars/RECURRING_DREAM_wary.png` | 576 × 576 | RECURRING DREAM | designer art, `PANOPTICON art\Halcyon Ice\RECURRING_DREAM_wary.png`, source SHA-256 74b4ba880d76, square, Lanczos; the underscore-named set (the space-named set in the folder is the earlier version) | 5191848bdf40 | PROVIDED BY THE DESIGNER |
 | `avatars/RECURRING_DREAM_lethal.png` | 576 × 576 | RECURRING DREAM | designer art, `PANOPTICON art\Halcyon Ice\RECURRING_DREAM_lethal.png`, source SHA-256 355be80ee984, square, Lanczos; the underscore-named set (the space-named set in the folder is the earlier version) | 793420910da2 | PROVIDED BY THE DESIGNER |
 | `avatars/TERMS_OF_SERVICE_wary.png` | 576 × 576 | TERMS OF SERVICE | designer art, `PANOPTICON art\Halcyon Ice\TERMS_OF_SERVICE_wary.png`, source SHA-256 c61bf40f4655, square, Lanczos | 80ef4bf1ecc0 | PROVIDED BY THE DESIGNER |
+
+## Rustler start avatars (OPEN-003 / HALCYON-AVATAR-001, designer 2026-12-02)
+
+The designer's mood avatars for the three Rustler starting points: WELCOME MAT (Generalist), PORCH LIGHT (ECHO) and GARDEN GATE (RIOT). Staged from the same folder (1254 × 1254, transparent, clean cut-outs), downscaled to 576 px with Lanczos, imported lossy (ART-COMPRESS-001).
+
+| File | Size | ICE | Source and processing | SHA-256 (12) | Status |
+|---|---|---|---|---|---|
+| `avatars/WELCOME_MAT_cheery.png` | 576 × 576 | WELCOME MAT | designer art, `PANOPTICON art\Halcyon Ice\WELCOME_MAT_cheery.png`, source SHA-256 df756ca014b2, square, Lanczos | 6926cc51df6e | PROVIDED BY THE DESIGNER |
+| `avatars/WELCOME_MAT_wary.png` | 576 × 576 | WELCOME MAT | designer art, `PANOPTICON art\Halcyon Ice\WELCOME_MAT_wary.png`, source SHA-256 4f3cb5328c03, square, Lanczos | f1ac2ee7046b | PROVIDED BY THE DESIGNER |
+| `avatars/WELCOME_MAT_lethal.png` | 576 × 576 | WELCOME MAT | designer art, `PANOPTICON art\Halcyon Ice\WELCOME_MAT_lethal.png`, source SHA-256 d50bd81db9a7, square, Lanczos | 0b8be92cf851 | PROVIDED BY THE DESIGNER |
+| `avatars/PORCH_LIGHT_cheery.png` | 576 × 576 | PORCH LIGHT | designer art, `PANOPTICON art\Halcyon Ice\PORCH_LIGHT_cheery.png`, source SHA-256 6fe5c08dc35d, square, Lanczos | 71084364fffd | PROVIDED BY THE DESIGNER |
+| `avatars/PORCH_LIGHT_wary.png` | 576 × 576 | PORCH LIGHT | designer art, `PANOPTICON art\Halcyon Ice\PORCH_LIGHT_wary.png`, source SHA-256 5314894159a5, square, Lanczos | 91d6ff0f136f | PROVIDED BY THE DESIGNER |
+| `avatars/PORCH_LIGHT_lethal.png` | 576 × 576 | PORCH LIGHT | designer art, `PANOPTICON art\Halcyon Ice\PORCH_LIGHT_lethal.png`, source SHA-256 c5ffaabba633, square, Lanczos | c8c1285499a7 | PROVIDED BY THE DESIGNER |
+| `avatars/GARDEN_GATE_cheery.png` | 576 × 576 | GARDEN GATE | designer art, `PANOPTICON art\Halcyon Ice\GARDEN_GATE_cheery.png`, source SHA-256 ce2c15395663, square, Lanczos | a4b8d15e608d | PROVIDED BY THE DESIGNER |
+| `avatars/GARDEN_GATE_wary.png` | 576 × 576 | GARDEN GATE | designer art, `PANOPTICON art\Halcyon Ice\GARDEN_GATE_wary.png`, source SHA-256 5ccf617df78e, square, Lanczos | b44c2201093a | PROVIDED BY THE DESIGNER |
+| `avatars/GARDEN_GATE_lethal.png` | 576 × 576 | GARDEN GATE | designer art, `PANOPTICON art\Halcyon Ice\GARDEN_GATE_lethal.png`, source SHA-256 ec50504b15b6, square, Lanczos | 6fd2b43d6ade | PROVIDED BY THE DESIGNER |

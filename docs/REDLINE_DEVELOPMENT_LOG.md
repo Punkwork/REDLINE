@@ -205,17 +205,11 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — CA
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — CARD-ART-002: first five new card images (Claude Code).
 
-## 2026-11-30 — CARD-ART-002: seven more card images (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — CARD-ART-002: seven more card images (Claude Code).
 
-Designer's zip (named PNGs, 1354×1161): AFTERBURN, CLEAN BUILD, COUNTERINTELLIGENCE, FOLLOW THROUGH, GARBAGE COLLECT, PIVOT, TAIL CALL; converted the same way (220–285 KB) and checked on their cards (`docs/visual/fixtures/card-template-001/art_batch2.png`). `test_csa04_consumers.gd` expects 105 JPEGs. 18 cards still without art (HANDOFF).
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — CARD-ART-002: batch 3 (Claude Code).
 
-## 2026-11-30 — CARD-ART-002: batch 3 (Claude Code)
-
-Designer's zip: FORCE REBOOT, HARVEST, JAMMER, MINIMALIST, OVERCLOCK, REACTIVE ARMOUR, STACK SMASH; converted the same way (126–298 KB), checked on their cards (`art_batch3.png`). 112 JPEGs; 11 cards still without art (HANDOFF).
-
-## 2026-11-30 — CARD-ART-002: batch 4 (Claude Code)
-
-Designer's zip: COVER FIRE, ESCALATION, KILL CHAIN, REPRISE, ROLLING RESTART, SALVAGE, SCALPEL; converted the same way (217–276 KB), checked on their cards (`art_batch4.png`). 119 JPEGs; 4 cards still without art: WARM BOOT, ZERO FOOTPRINT, FEEDBACK LOOP, MEMORY.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — CARD-ART-002: batch 4 (Claude Code).
 
 ## 2026-11-30 — CARD-ART-002 complete: every card has art (Claude Code)
 
@@ -416,3 +410,8 @@ The pops seen: ICE STR −2, SHIELD +3, TRACE +2, ICEPICK STR +1 and +3 CRED as 
 Prep: version 0.23.0-playtest.23, label, guide (New in 23: the music pools; the pop check), checklist Playtest 23 section. All 39 CI rules suites, 12 screenshot fixtures, and the data, map and python checks pass.
 
 Cut: `release` fast-forwarded `4df35c4` → `f9701d8`; release CI passed with the Windows export ([run 46816667929](https://github.com/Punkwork/REDLINE/actions/runs/46816667929)); artifact `PANOPTICON-HALCYON-PLAYTEST-23-0.23.0-playtest.23-Windows-x86_64`, 98,364,348 bytes (+5.4 MB of loops), 6 files per the job log. The designer tags `playtest-23`.
+
+## 2026-12-02 — HALCYON-AVATAR-001: Rustler start avatars (Claude Code)
+
+The designer added WELCOME MAT, PORCH LIGHT and GARDEN GATE (three moods each) to the connected `Halcyon Ice` folder. I staged them through the desktop app and resized them from 1254 to 576 px with Lanczos; the cut-outs are clean and there was no haze. They are imported lossy. A contact sheet confirmed the moods, and an app capture shows PORCH LIGHT on ECHO's start. `test_art_compress.gd` now requires all 27 HALCYON ICE, starts included (64/0). Not in a build yet (Playtest 23 shows the drawn fallback for the starts).
+

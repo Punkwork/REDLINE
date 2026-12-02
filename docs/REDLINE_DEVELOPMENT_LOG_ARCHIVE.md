@@ -208,3 +208,15 @@ Designer chose the cheapest option shown in the mock. `CardView.TYPE_BORDER` (PR
 ## 2026-11-30 — CARD-ART-002: first five new card images (Claude Code)
 
 The designer pasted five images (file names don't survive pasting) and named them; matched by picture: CULL (shears), ADAPTIVE DEFENCE (armoured sphere), HANDOFF (chained terminals), SHORT LOOP (chip in an open ring), PORT SCAN (light on ports). Each centre-cropped from 1354×1161 to the 600:520 aspect, Lanczos to 600×520, JPEG q92 4:4:4 (153–240 KB). Checked on their cards (`docs/visual/fixtures/card-template-001/art_batch1.png`). `test_csa04_consumers.gd` now expects 98 JPEGs. 25 cards still have no art (HANDOFF lists them).
+
+## 2026-11-30 — CARD-ART-002: seven more card images (Claude Code)
+
+Designer's zip (named PNGs, 1354×1161): AFTERBURN, CLEAN BUILD, COUNTERINTELLIGENCE, FOLLOW THROUGH, GARBAGE COLLECT, PIVOT, TAIL CALL; converted the same way (220–285 KB) and checked on their cards (`docs/visual/fixtures/card-template-001/art_batch2.png`). `test_csa04_consumers.gd` expects 105 JPEGs. 18 cards still without art (HANDOFF).
+
+## 2026-11-30 — CARD-ART-002: batch 3 (Claude Code)
+
+Designer's zip: FORCE REBOOT, HARVEST, JAMMER, MINIMALIST, OVERCLOCK, REACTIVE ARMOUR, STACK SMASH; converted the same way (126–298 KB), checked on their cards (`art_batch3.png`). 112 JPEGs; 11 cards still without art (HANDOFF).
+
+## 2026-11-30 — CARD-ART-002: batch 4 (Claude Code)
+
+Designer's zip: COVER FIRE, ESCALATION, KILL CHAIN, REPRISE, ROLLING RESTART, SALVAGE, SCALPEL; converted the same way (217–276 KB), checked on their cards (`art_batch4.png`). 119 JPEGs; 4 cards still without art: WARM BOOT, ZERO FOOTPRINT, FEEDBACK LOOP, MEMORY.
