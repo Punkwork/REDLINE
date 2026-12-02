@@ -1,0 +1,14 @@
+# Daily agent report
+
+Date (Toronto): 2026-12-02
+Agent: Claude Code
+Session time: 2026-12-02 (DEADLOCK-PAIN-001 build session)
+Branch / commit: session branch `claude/deadlock-pain-001-engine-8l2auh`, off `architecture-v2` `f62ce36`; build commit `0d8d78d`, plus the records commit that carries this report
+Branch drift (heads of architecture-v2, main, release; main = prototype-baseline?): architecture-v2 `f62ce36`; main `21922ad` = prototype-baseline; release `f9701d8` (Playtest 23). No drift. This session's work is on the session branch until the designer merges it into `architecture-v2`.
+Work completed: DEADLOCK-PAIN-001 built: PARTING SHOT, LETHAL's doubling and DEADLOCK calls home removed from the engine; after a BREACH, END TURN pays the Extractors, fires nothing and ends the encounter; PARTING SHOT flyout, parting-shot forecast and rail preview, and calls-home text retired; forms kept as presentation. The EXPOSED-001a BREACH-turn report was reproduced first: the engine paid, the payout was hidden by the end screen; the end screens and the log now state it. New `test_spec_deadlock_pain.gd` (149/0, in CI); 15 suites and 6 fixtures or playtest scripts rewritten. All 41 rules suites, the CI screenshot fixtures and the Python checks pass (counts in the development log).
+Surprises (IDs and evidence, or none observed): CC-2026-12-02-1: the BREACH-turn payout was invisible rather than missing (see HANDOFF EXPOSED-001a row). CC-2026-12-02-2: `godot/tests/arch_v2_coverage.json` and `docs/architecture-v2/ENCOUNTER_COVERAGE.md` had drifted (R07 and H05 differ), so the generator would drop R07; edited both by hand and listed it in HANDOFF. CC-2026-12-02-3: `SIM=1` death runs now last far longer (seed 107: 1,102 turns at CAPTCHA, was 23): the bare-DEADLOCK stall the designer's ICE redesign removes. CC-2026-12-02-4: a `git stash` for that baseline comparison overlapped a background screenshot run (as CC-2026-12-01-8); that run was discarded and the fixtures re-run on the final tree.
+Missing tools (IDs, attempts, workaround, or none observed): Godot 4.3 isn't installed in the container; downloaded the pinned build from the godot-builds release (as CI does) into the session scratchpad. The GitHub MCP server failed to connect (proxy 403); not needed.
+PR activity (native links): none.
+To-dos (native issue links): none filed. HANDOFF DEADLOCK-PAIN-001 lists the docs still describing the old rules (Claude), the playtest guide and checklists (next build), the coverage-table drift, and seven interpretations to confirm.
+Blockers / unverified results: human playtest; the HALCYON ICE redesign and TASER's new effect (designer).
+Recommended priorities: designer merges the session branch into `architecture-v2` and confirms the interpretations; then the ICE redesign, which closes the stall.
