@@ -812,7 +812,7 @@ func _handle_events() -> void:
 			_pop("GUARD  −%d" % int(e.get("vitae_lost", 0)) if int(e.get("vitae_lost", 0)) > 0 else "GUARD  SHIELD −%d" % int(e.get("shield_lost", 0)),
 				"PULP", "corp", _key_center(ref, int(e.sub)), "GuardFeedback")
 			if not reduced_motion: _flash(0.30)
-		# AMPLIFY-001 (ICE-PUZZLE-001): breaking AMPLIFY pops "ICE STR −X" from below the boosted FORTRESS's STR medallion,
+		# AMPLIFY-001 (ICE-PUZZLE-001): breaking AMPLIFY pops "STR −X" from below the boosted FORTRESS's STR medallion,
 		# an effect pop like GUARD's (UI-TYPO-003, merged 2026-12-01; was a steel rise); _update_pops skips the duplicate.
 		if t == "AMPLIFY_OFF":
 			var at := get_viewport_rect().size / 2.0
@@ -820,7 +820,7 @@ func _handle_events() -> void:
 				if x.id == String(e.target):
 					var tp = lane.panel_for(x)
 					if tp and tp.str_badge: at = tp.str_badge.get_global_rect().get_center() + Vector2(0, 96)   # starts below the badge and stays clear of the number
-			_pop("ICE STR −%d" % int(e.get("v", 0)), "ICE_STR", "rustler", at, "AmplifyFeedback")
+			_pop("STR −%d" % int(e.get("v", 0)), "ICE_STR", "rustler", at, "AmplifyFeedback")   # designer 2026-12-01: "STR −2"
 		# SUSPEND-004: short rises from the key (the same rise as GUARD, in the suspended key's steel blue).
 		if t in ["SUSPENDED", "SUSPEND_ENDED", "DEFERRED_DUE"]:
 			var sref: Dictionary = {}

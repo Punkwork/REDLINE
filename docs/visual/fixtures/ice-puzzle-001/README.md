@@ -6,8 +6,8 @@ Captured by `godot/tests/shot_puzzle_01.gd` through the app's V2 encounter scree
 - `puzzle_01a_weakened.jpg`: 01A after −2 STR. The STR medallion, the PULP key and the incoming readout all show 2.
 - `puzzle_01b_amplify.jpg`: 01B (EXP-S059). The AMPLIFY key is hovered and names PUZZLE FORTRESS (+2). It carries the existing link badge, and the FORTRESS medallion reads 6.
 - `puzzle_01b_amplified_chip.jpg`: the FORTRESS's passive chip is hovered: "AMPLIFIED +2 STR by PUZZLE AMPLIFIER (S1)".
-- `puzzle_01b_broken.jpg`: AMPLIFY broken. The "ICE STR −2" effect pop (UI-TYPO-003, since BRANCH-MERGE-001; it was a steel "STR −2" rise) below the FORTRESS medallion, which now reads 4, and the PULP key and forecast read 4.
+- `puzzle_01b_broken.jpg`: AMPLIFY broken. The "STR −2" effect pop (UI-TYPO-003, since BRANCH-MERGE-001; it was a steel "STR −2" rise) below the FORTRESS medallion, which now reads 4, and the PULP key and forecast read 4.
 - `puzzle_01c_guard.jpg`: 01C (EXP-S060). The GUARD key is hovered and names PUZZLE AMPLIFIER's key S1. The main FORTRESS reads 8.
-- `puzzle_01c_guard_hit.jpg`: AMPLIFY broken through live GUARD. The GUARD hit (PULP 3) and "ICE STR −2" pops show together, and the main FORTRESS reads 6.
+- `puzzle_01c_guard_hit.jpg`: AMPLIFY broken through live GUARD. The GUARD hit (PULP 3) and "STR −2" pops show together, and the main FORTRESS reads 6.
 
 The pops are held at 0.2 s into their 0.65 s life for these captures (recaptured 2026-12-01, BRANCH-MERGE-001).

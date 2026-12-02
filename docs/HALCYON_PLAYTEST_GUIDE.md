@@ -14,7 +14,7 @@ Still the **core-loop test** on the 16-row HALCYON map with the Generalist, ECHO
 
 **New in 21: RECHARGING warns a turn ahead** (RECHARGE-002): on your turn before the response in which an ICE recharges, it already shows RECHARGING, and its keys are left out of the incoming forecast and the rail.
 
-**New in 21: effect pops** (UI-TYPO-003, proposed, for your review). When TRACE, PULP, VITAE, SHIELD, CORTEX, CRED, an ICE's STR or an Icepick's STR changes, a short word pops ("TRACE +4", "PULP −3", "ICE STR −2"). The fill colour says what changed. The halo says who caused it: vermilion for the Corporation, cyan for you. A Corporation pop rises from the key that fired; the others rise from the readout. Breaking AMPLIFY in the puzzles now pops "ICE STR −2". SUSPEND's "PAUSED" / "ACTIVE AGAIN" / "×2 NEXT" stay as they were.
+**New in 21: effect pops** (UI-TYPO-003, proposed, for your review). When TRACE, PULP, VITAE, SHIELD, CORTEX, CRED, an ICE's STR or an Icepick's STR changes, a short word pops ("TRACE +4", "PULP −3", "ICE STR −2"). The fill colour says what changed. The halo says who caused it: vermilion for the Corporation, cyan for you. A Corporation pop rises from the key that fired; the others rise from the readout. Breaking AMPLIFY in the puzzles pops "STR −2". SUSPEND's "PAUSED" / "ACTIVE AGAIN" / "×2 NEXT" stay as they were.
 
 **Fixes in 21:** a card hover no longer stays on screen after you quit to the Rustler select screen; the card reward window no longer runs off the right edge when the CAP is JACK OUT.
 
