@@ -88,6 +88,11 @@ Rustler played: Generalist / ECHO / RIOT (circle one per run).
 4. Bugs or anything hard to read: one line each.
 
 
+## Playtest 22: Puzzle 01 rewards and STR (1–5, 5 = strongly yes)
+1. 01A and 01B at STR 7 (01B 9 with AMPLIFY) are a fair challenge now, not too easy. Which did you have to think about? ______
+2. Each puzzle Node ended clearly: after END TURN (the PARTING SHOT), the card reward screen, then the map.
+3. Did 01B (9) feel harder than 01C (8)? ______
+
 ## Playtest 21: starting points, CRED, VOID, RECHARGING, effect pops (1–5, 5 = strongly yes)
 Rustler played: Generalist / ECHO / RIOT (circle one per run). Answer the Playtest 20 questions below too.
 1. Row 1: how many starting points did you get (2 or 3), and which did you take? ______ Choosing your own start felt like a good first encounter.
@@ -119,7 +124,7 @@ Rustler played: Generalist / ECHO / RIOT (circle one per run).
 - [ ] Spoofable TRACE offers the full reduced cost and skips its rider when paid.
 
 ## ICE PUZZLE 01: Strength as a weapon (ICE-PUZZLE-001, experimental; new in Playtest 20) (1–5, 5 = strongly yes)
-On the map, the first three ordinary ICE Nodes after the Opening Node are PUZZLE 01A, 01B and 01C, in that order. They give no card or CAP reward. Rustler played: Generalist / ECHO / RIOT (circle one per run).
+On the map, the first three ordinary ICE Nodes after the Opening Node are PUZZLE 01A, 01B and 01C, in that order. Each ends with the normal card reward (since Playtest 22). The 01A and 01B FORTRESS is STR 7 (was 4). Rustler played: Generalist / ECHO / RIOT (circle one per run).
 1. 01A (one FORTRESS): I noticed its PULP equals its current STR, and that weakening it lowered the hit.
 2. 01B (AMPLIFIER + FORTRESS): I could tell which ICE the AMPLIFY key boosts without reading long text (link badge, the +2 on the STR medallion, hovering the FORTRESS's chip).
 3. 01B: breaking AMPLIFY first felt useful, but not like the only way through. What did you break first? ______

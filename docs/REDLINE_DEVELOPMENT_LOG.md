@@ -187,17 +187,11 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-29 — RE
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — PT16 ECHO crash investigation; MAP-UI-003; CACHE-002 (Claude Code).
 
-## 2026-11-30 — MAP-UI-004: SENTRY and EASTER EGG hidden until revealed; ECHO crash log (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — MAP-UI-004: SENTRY and EASTER EGG hidden until revealed; ECHO crash log (Claude Code).
 
-Designer: the SENTRY and the EASTER EGG were visible on the first map screen; chose "Hide both until revealed". `Game.map_visible` now always shows only the boss (the SENTRY had been always shown under MAP-003a; the EASTER EGG by an unrecorded EASTER-EGG-001 build choice). Core Rules §10.1 and its amendments table, ARCHITECTURE, Master Design, HANDOFF. The ECHO crash's `godot.log` (Windows, Intel Iris Xe, OpenGL 3.3) holds no script error, only "Target object freed before starting, aborting Tweener" warnings, so the cause is below GDScript (driver, engine, or a hang); natural ECHO runs with the one DEAD AIR on three shuffles did not reproduce it. Asked the designer to try `--rendering-driver opengl3_angle` and `--verbose`. Checks: see the commit message.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — HAND-TWEEN-001: the repeated Tweener warning (Claude Code).
 
-## 2026-11-30 — HAND-TWEEN-001: the repeated Tweener warning (Claude Code)
-
-Designer: CMD keeps showing "Target object freed before starting, aborting Tweener". Cause: rebuilding the hand removes the hovered card, whose exit signal starts a lift tween on a card about to be freed. `HandFan.clear()` now kills the fan's tweens and disconnects the card's hover/focus signals first. A hover-and-rebuild check went from 5 warnings to 0. Harmless before; not the ECHO crash. Checks: see the commit message.
-
-## 2026-11-30 — ECHO-006: BORROWED CREDENTIALS costs 1 BW + 3 TRACE (Claude Code)
-
-Designer: with no CRED (every run starts at 0), BORROWED CREDENTIALS can't be played, so ECHO's HUSH can't break FORTRESS or VOID subroutines. Offered four costs; the designer approved **Option A, 1 BW + 3 TRACE** (LOW PROFILE makes it +2), with **no simulation** (tested by hand in the next build). `cards.json`: `cred_cost` 8 removed, `trace_cost` 3, text ends "(+3 TRACE)", decision ECHO-006; generated ECHO table regenerated. Core Rules amendment row and ECHO-005 note; Rustlers, Card Pools, Deck Synergy and Pacing references; the CRED-COST-001 fixture now draws the chip on a sample model (no card has a CRED cost). Tests: new core-loop `test_borrowed_credentials_trace`, the legacy ECHO-005 checks rewritten for TRACE, `test_csa_cards.gd` lists the approved value, field and wording changes. The bundled playtest guide's "1 BW + 8 CRED" line changes at the next build's prep. Checks: see the commit message.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-11-30 — ECHO-006: BORROWED CREDENTIALS costs 1 BW + 3 TRACE (Claude Code).
 
 ## 2026-11-30 — CARD-TITLE-001: long card names; card art status (Claude Code)
 
@@ -406,4 +400,10 @@ Prep: `config/version` 0.21.0-playtest.21, label, guide and checklist. Playtest 
 ## 2026-12-01 — RELEASE-002: HALCYON PLAYTEST 21 cut (Claude Code)
 
 Build commit `7a1970d` (0.21.0-playtest.21). `architecture-v2` CI passed ([run 46802814151](https://github.com/Punkwork/REDLINE/actions/runs/46802814151)). `release` fast-forwarded `66c3e6e` → `7a1970d` (`main` still `21922ad`). Release CI passed with the Windows export ([run 46803908641](https://github.com/Punkwork/REDLINE/actions/runs/46803908641)). Artifact `PANOPTICON-HALCYON-PLAYTEST-21-0.21.0-playtest.21-Windows-x86_64` is 92,958,833 bytes, zip SHA-256 `d8168fdb…a0a9e13` per the upload log. The download host is blocked for this session (one attempt, policy 403), so it was checked from the job log: checkout at `7a1970d`, 6 files. Playtest 20 is superseded; the designer tags `playtest-21`.
+
+## 2026-12-01 — ICE-PUZZLE-001b; RELEASE-002: HALCYON PLAYTEST 22 prepared (Claude Code)
+
+Designer after Playtest 21: AMPLIFY's pop should read "STR −2" (`d306682`). Puzzle 3 "did not end with rewards". BREACH worked as in every Node (the last DEADLOCK breaches, END TURN fires the PARTING SHOT), but ICE-PUZZLE-001a's "no reward" sent the game straight to the map. The designer chose normal rewards, and asked for +3 STR on the 01A/01B main FORTRESS. Built as ICE-PUZZLE-001b (commit in HANDOFF): `PZ01_FORTRESS` STR 7, normal card reward and 20% CAP chance; spec in the Experimentation Bible; tests updated (`test_spec_puzzle_01` 277/0, `test_spec_ghostware_002` 46/0); captures refreshed. All 38 CI rules suites and 12 screenshot fixtures pass, as do the data, map and python checks.
+
+Prep: `config/version` 0.22.0-playtest.22, label, guide ("Changed in 22"; 21's notes kept), checklist Playtest 22 section. The designer will send the three start avatars (WELCOME MAT, PORCH LIGHT, GARDEN GATE; three moods each).
 

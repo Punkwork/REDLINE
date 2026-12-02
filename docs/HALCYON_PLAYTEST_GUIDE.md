@@ -1,8 +1,20 @@
-# PANOPTICON — HALCYON PLAYTEST 21
+# PANOPTICON — HALCYON PLAYTEST 22
 
-**Build:** HALCYON PLAYTEST 21, `0.21.0-playtest.21`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 21 · CORE LOOP · 0.21.0-playtest.21**.
+**Build:** HALCYON PLAYTEST 22, `0.22.0-playtest.22`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 22 · CORE LOOP · 0.22.0-playtest.22**.
 
-Still the **core-loop test** on the 16-row HALCYON map with the Generalist, ECHO and RIOT. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`: the Playtest 21 and Playtest 20 questions, the ICE PUZZLE 01 questions and the Tier 2 attack checks. **Playtest 21 replaces Playtest 20**, which missed the 2026-12-01 morning work below; everything listed under "New in 20" is in 21 too.
+Still the **core-loop test** on the 16-row HALCYON map with the Generalist, ECHO and RIOT. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`: the Playtest 22, 21 and 20 questions, the ICE PUZZLE 01 questions and the Tier 2 attack checks. The earlier notes follow.
+
+**Changed in 22: ICE PUZZLE 01 (ICE-PUZZLE-001b).** Puzzles 01A and 01B are harder: their main FORTRESS is **STR 7** (was 4), so 01A hits for 7 and 01B starts at 9 with AMPLIFY (7 once AMPLIFY breaks). 01C is unchanged. Every puzzle Node now **ends like any ICE Node**: after the PARTING SHOT you get the card reward screen (and the usual 20% CAP chance), then the map. As in every Node, the encounter is BREACHED when the last DEADLOCK breaks; press END TURN to fire the PARTING SHOT and finish.
+
+**Changed in 22:** breaking AMPLIFY pops **"STR −2"** (it read "ICE STR −2" in 21).
+
+**Known issue in 22 (still not fixed):** Playtest 18 froze in a Tier 2 encounter on the ICE pair beside **MOTION SENSOR**. If it freezes, note the Node's ICE (left to right), the turn and what you had just done, and copy `%APPDATA%\Godot\app_userdata\PANOPTICON\logs\godot.log` before you start the game again.
+
+Please note: are 01A and 01B still too easy at STR 7? Does 01B (9) feel harder than 01C now?
+
+---
+
+# Playtest 21 notes (still apply, except where 22 changed them)
 
 **New in 21: starting points (OPEN-003).** Row 1 now offers **2 or 3 starting points** and you choose one: your Rustler's **own start**, the easiest encounter of the game (the Generalist's WELCOME MAT, ECHO's PORCH LIGHT, RIOT's GARDEN GATE: a STR 2 FORTRESS with a small threat and a DEADLOCK), **COOKIE BANNER**, and on some maps **another Rustler's start**. They aren't named on the map. The three starts have no avatar art yet.
 
@@ -14,11 +26,11 @@ Still the **core-loop test** on the 16-row HALCYON map with the Generalist, ECHO
 
 **New in 21: RECHARGING warns a turn ahead** (RECHARGE-002): on your turn before the response in which an ICE recharges, it already shows RECHARGING, and its keys are left out of the incoming forecast and the rail.
 
-**New in 21: effect pops** (UI-TYPO-003, proposed, for your review). When TRACE, PULP, VITAE, SHIELD, CORTEX, CRED, an ICE's STR or an Icepick's STR changes, a short word pops ("TRACE +4", "PULP −3", "ICE STR −2"). The fill colour says what changed. The halo says who caused it: vermilion for the Corporation, cyan for you. A Corporation pop rises from the key that fired; the others rise from the readout. Breaking AMPLIFY in the puzzles pops "STR −2". SUSPEND's "PAUSED" / "ACTIVE AGAIN" / "×2 NEXT" stay as they were.
+**New in 21: effect pops** (UI-TYPO-003, proposed, for your review). When TRACE, PULP, VITAE, SHIELD, CORTEX, CRED, an ICE's STR or an Icepick's STR changes, a short word pops ("TRACE +4", "PULP −3", "ICE STR −2"). The fill colour says what changed. The halo says who caused it: vermilion for the Corporation, cyan for you. A Corporation pop rises from the key that fired; the others rise from the readout. Breaking AMPLIFY in the puzzles pops "ICE STR −2" *(changed in 22: "STR −2")*. SUSPEND's "PAUSED" / "ACTIVE AGAIN" / "×2 NEXT" stay as they were.
 
 **Fixes in 21:** a card hover no longer stays on screen after you quit to the Rustler select screen; the card reward window no longer runs off the right edge when the CAP is JACK OUT.
 
-**Known issue in 21 (still not fixed):** Playtest 18 froze in a Tier 2 encounter on the ICE pair beside **MOTION SENSOR**. If it freezes, note the Node's ICE (left to right), the turn and what you had just done, and copy `%APPDATA%\Godot\app_userdata\PANOPTICON\logs\godot.log` before you start the game again.
+**Known issue in 21 (still not fixed in 22):** Playtest 18 froze in a Tier 2 encounter on the ICE pair beside **MOTION SENSOR**. If it freezes, note the Node's ICE (left to right), the turn and what you had just done, and copy `%APPDATA%\Godot\app_userdata\PANOPTICON\logs\godot.log` before you start the game again.
 
 Please note: did choosing your own start make the opening better? Did 50 CRED change your first Uplink? Were the effect pops readable and not too busy?
 
@@ -26,7 +38,7 @@ Please note: did choosing your own start make the opening better? Did 50 CRED ch
 
 # Playtest 20 notes (in 21 too; Playtest 20 itself was replaced)
 
-**New in 20: ICE PUZZLE 01, "Strength as a weapon" (ICE-PUZZLE-001, experimental).** The first three ordinary Tier 1 ICE Nodes you enter become **PUZZLE 01A, 01B and 01C**, in that order. They give no card or CAP reward.
+**New in 20: ICE PUZZLE 01, "Strength as a weapon" (ICE-PUZZLE-001, experimental).** The first three ordinary Tier 1 ICE Nodes you enter become **PUZZLE 01A, 01B and 01C**, in that order. They end with the normal card reward *(changed in 22; they gave none in 20 and 21)*.
 - **01A:** one FORTRESS whose PULP equals its current STR, so weakening it lowers the hit.
 - **01B:** adds an **AMPLIFIER**, whose AMPLIFY key gives the FORTRESS +2 STR (a link badge, the +2 on the STR medallion, and an AMPLIFIED note on the FORTRESS's chip). Breaking AMPLIFY shows "STR −2".
 - **01C:** adds a **GUARD**.
