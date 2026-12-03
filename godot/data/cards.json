@@ -2089,18 +2089,17 @@
 			"params": {
 				"cred_loss": 10
 			},
-			"text": "DEAD CODE. PERSISTENT. Lose {cred_loss} CRED.",
+			"text": "DEAD CODE. PERSISTENT. If this is in your hand at the end of your turn: lose {cred_loss} CRED.",
 			"status": {
 				"design": "experimental",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
 				"TRACE-002",
-				"TRACE-003"
+				"TRACE-003",
+				"PLAYTEST-ICE-001"
 			],
-			"unresolved": [
-				"timing"
-			]
+			"timing": "END_TURN_IN_HAND"
 		},
 		"TRACER_HALCYON_HOUSE_CALL": {
 			"name": "HOUSE CALL",
@@ -2113,19 +2112,17 @@
 			"unplayable": true,
 			"persistent": true,
 			"corp": "HALCYON",
-			"text": "DEAD CODE. PERSISTENT. Black ICE joins the encounter if none is present.",
+			"text": "DEAD CODE. PERSISTENT. If this is in your hand at the end of your turn: Black ICE joins the encounter if none is present.",
 			"status": {
 				"design": "experimental",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
 				"TRACE-002",
-				"TRACE-003"
+				"TRACE-003",
+				"PLAYTEST-ICE-001"
 			],
-			"unresolved": [
-				"timing",
-				"name"
-			]
+			"timing": "END_TURN_IN_HAND"
 		},
 		"TRACER_HALCYON_ACTIVITY_REPORT": {
 			"name": "ACTIVITY REPORT",
@@ -2141,19 +2138,17 @@
 			"params": {
 				"trace": 3
 			},
-			"text": "DEAD CODE. PERSISTENT. Gain {trace} TRACE.",
+			"text": "DEAD CODE. PERSISTENT. If this is in your hand at the end of your turn: gain {trace} TRACE.",
 			"status": {
 				"design": "experimental",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
 				"TRACE-002",
-				"TRACE-003"
+				"TRACE-003",
+				"PLAYTEST-ICE-001"
 			],
-			"unresolved": [
-				"timing",
-				"trace_feedback"
-			]
+			"timing": "END_TURN_IN_HAND"
 		},
 		"TRACER_HALCYON_ACCOUNT_FREEZE": {
 			"name": "ACCOUNT FREEZE",
@@ -2166,18 +2161,17 @@
 			"unplayable": true,
 			"persistent": true,
 			"corp": "HALCYON",
-			"text": "DEAD CODE. PERSISTENT. Extractors do not pay this turn.",
+			"text": "DEAD CODE. PERSISTENT. If this is in your hand at the end of your turn: Extractors do not pay this turn.",
 			"status": {
 				"design": "experimental",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
 				"TRACE-002",
-				"TRACE-003"
+				"TRACE-003",
+				"PLAYTEST-ICE-001"
 			],
-			"unresolved": [
-				"timing"
-			]
+			"timing": "END_TURN_IN_HAND"
 		},
 		"TRACER_HALCYON_ACCESS_DENIED": {
 			"name": "ACCESS DENIED",
@@ -2193,18 +2187,17 @@
 			"params": {
 				"bw_loss": 1
 			},
-			"text": "DEAD CODE. PERSISTENT. Lose {bw_loss} BW next turn.",
+			"text": "DEAD CODE. PERSISTENT. If this is in your hand at the end of your turn: lose {bw_loss} BW next turn.",
 			"status": {
 				"design": "experimental",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
 				"TRACE-002",
-				"TRACE-003"
+				"TRACE-003",
+				"PLAYTEST-ICE-001"
 			],
-			"unresolved": [
-				"timing"
-			]
+			"timing": "END_TURN_IN_HAND"
 		},
 		"TRACER_HALCYON_PRIVACY_UPDATE": {
 			"name": "PRIVACY UPDATE",
@@ -2220,18 +2213,17 @@
 			"params": {
 				"discard": 2
 			},
-			"text": "DEAD CODE. PERSISTENT. Discard {discard} random cards.",
+			"text": "DEAD CODE. PERSISTENT. If this is in your hand at the end of your turn: discard {discard} random cards from your next hand.",
 			"status": {
 				"design": "experimental",
-				"implementation": "pending"
+				"implementation": "implemented"
 			},
 			"decisions": [
 				"TRACE-002",
-				"TRACE-003"
+				"TRACE-003",
+				"PLAYTEST-ICE-001"
 			],
-			"unresolved": [
-				"timing"
-			]
+			"timing": "END_TURN_IN_HAND"
 		},
 		"TRACER_IRONWATCH_ENFORCEMENT_ORDER": {
 			"name": "ENFORCEMENT ORDER",

@@ -40,6 +40,8 @@ BANNED = ("archipelago", "gulag")   # ARCH-SLANG-001 copy guard, as ArchCopy.val
 TRACER_TAG = "TRACER"
 CORPORATIONS = ("HALCYON", "IRONWATCH", "LUCIDA")
 TRACER_KEYWORDS = "DEAD CODE. PERSISTENT."
+# PLAYTEST-ICE-001 (designer 2026-12-02, "End of turn in hand"): approved TRACER activation timings.
+TRACER_TIMINGS = {"END_TURN_IN_HAND"}
 # Where a decision ID may be recorded: Master Design first, then the active rules docs (AGENTS.md §7).
 NOT_CURRENT = re.compile(r"ARCHIVE|REDLINE_BIBLE\.md$|CORE_DESIGN_AND_WORLDBUILDING|RULE_REVIEW_126|HALCYON_PLAYTEST3|"
                          r"DEVELOPMENT_LOG|HANDOFF")
@@ -296,6 +298,8 @@ def check_tracers(data):
             errors.append("%s: a TRACER is never in a reward pool ('pool')" % where)
         if "timing" not in rec and "timing" not in (rec.get("unresolved") or []):
             errors.append("%s: activation timing is card-specific; list 'timing' in unresolved until it is approved" % where)
+        if "timing" in rec and rec["timing"] not in TRACER_TIMINGS:
+            errors.append("%s: unknown timing %r (one of %s)" % (where, rec["timing"], sorted(TRACER_TIMINGS)))
     tracers = {cid for cid, rec in cards.items() if is_tracer(rec)}
     for r, deck in data.get("starters", {}).items():
         for cid in sorted(tracers & set(deck)):

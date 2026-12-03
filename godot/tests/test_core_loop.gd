@@ -70,8 +70,9 @@ func test_parting_shot() -> void:
 			for e in st.effects:
 				if e.k == "PULP": showing += int(e.v)
 	g.end_turn()
-	t.check(showing > 0 and v - g.vitae == showing, "BREACH-001: every unbroken showing PULP (%d) fires as a parting shot (lost %d)" % [showing, v - g.vitae])
-	t.check(g.phase in ["REWARD", "DEEPER", "MAP"], "encounter ends after the parting shot")
+	# DEADLOCK-PAIN-001 (designer 2026-12-02; supersedes BREACH-001's parting shot): nothing fires after BREACH.
+	t.check(showing > 0 and v == g.vitae, "DEADLOCK-PAIN-001: unbroken showing PULP (%d) does not fire after BREACH (lost %d)" % [showing, v - g.vitae])
+	t.check(g.phase in ["REWARD", "DEEPER", "MAP"], "BREACH: the encounter ends at END TURN")
 
 func test_turn_001_draw() -> void:
 	var g := opening(3)
@@ -173,9 +174,9 @@ func test_forms() -> void:
 	# Break ACCEPT ALL to 2 of 3 without reducing its STR: it stays WARY-free (STR is full)
 	t.check(g.break_sub(1, 1) and g.ice_form(1) == "LETHAL", "FORM-001: two of three broken below half STR: LETHAL")
 	var e: Dictionary = g.effect_value(g.enc.ice[1], {"k": "PULP", "v": 3})
-	t.check(e.v == 6, "FORM-001: LETHAL doubles PULP (3 → %d)" % e.v)
+	t.check(e.v == 3, "DEADLOCK-PAIN-001: LETHAL is presentation only, PULP 3 stays 3 (%d)" % e.v)
 	var tr: Dictionary = g.effect_value(g.enc.ice[1], {"k": "TRACE", "v": 3})
-	t.check(tr.v == 6, "FORM-001: LETHAL doubles TRACE")
+	t.check(tr.v == 3, "DEADLOCK-PAIN-001: LETHAL doesn't double TRACE")
 	g.enc.ice.push_front(g._new_ice("HOUSE_CALL"))
 	g.enc.ice[0].str_mod = -9
 	g.enc.ice[0].broken[0] = true
@@ -214,11 +215,11 @@ func test_sub_001() -> void:
 	var r: Dictionary = g.effect_value(ice, {"k": "RETALIATE", "v": 2})
 	t.check(r.dmg == 2, "SUB-001: RETALIATE 2 with one broken = PULP 2")
 	ice["lethal"] = true
-	t.check(g.effect_value(ice, {"k": "RETALIATE", "v": 2}).dmg == 4, "LETHAL doubles RETALIATE")
+	t.check(g.effect_value(ice, {"k": "RETALIATE", "v": 2}).dmg == 2, "DEADLOCK-PAIN-001: LETHAL doesn't double RETALIATE")
 	var v := g.vitae
 	g.shield = 0
 	g._apply_effect(g.effect_value(ice, {"k": "RETALIATE", "v": 2}))
-	t.check(v - g.vitae == 4, "RETALIATE deals its PULP")
+	t.check(v - g.vitae == 2, "RETALIATE deals its PULP")
 
 func test_defrag_amend() -> void:
 	var g := opening(8)

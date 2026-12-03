@@ -1304,7 +1304,8 @@ func test_tier2_attacks() -> void:
 	check(g.trace == 20 and g.vitae == 40, "Threshold TRACE excludes exactly 20")
 	g.trace = 37
 	fire.call("ALARM_PANEL", 0)
-	check(g.trace == 20 and g.vitae == 37 and uid_of(g, g.draw_pile, "TRACER") >= 0, "Threshold PULP resolves before TRACE rollover")
+	# TRACE-003: no reset; the meter stays at 40 and a HALCYON TRACER joins the draw pile after the PULP.
+	check(g.trace == 40 and g.vitae == 37 and g.draw_pile.any(func(c): return Game.is_tracer(String(c.id))), "Threshold PULP resolves before the TRACER at 40")
 	g.trace = 0
 	g.cred = 6
 	g.enc.smoke = 1

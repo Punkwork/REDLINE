@@ -80,7 +80,7 @@ const KEY_LEGEND := [
 	["DISCARD", "DISCARD: discard cards from your hand."],
 	["CORTEX", "CORTEX: each point discards a random card now and adds a counter; each counter is −1 DRAW."],   # CORTEX-001
 	["BW_DRAIN", "BW DRAIN: less BANDWIDTH next turn."],
-	["DEADLOCK", "DEADLOCK: break every DEADLOCK to BREACH. Unbroken, it calls home: +0, then +1, +2, +3… TRACE each response."],   # DEADLOCK-CALLS-HOME-001
+	["DEADLOCK", "DEADLOCK: break every DEADLOCK to BREACH. Until you do, the rest of its key fires every response."],   # DEADLOCK-PAIN-001
 	["INSERT", "INSERT: Bloatware goes into your deck."],
 	["BOOTING", "BOOTING: locked now, opens on a later turn."],
 	["PASSIVE", "PASSIVE: the ICE's standing ability."],
@@ -737,7 +737,7 @@ func refresh() -> void:
 		memory_forecast.set_forecast(mem, loss)
 		memory_forecast.title = "MEMORY: −%d SHIELD AT END TURN" % loss
 		memory_forecast.lines = ["%d MEMORY in your hand (CACHED ones too) × 2 SHIELD, but never more than your SHIELD (%d)." % [mem, game.shield],
-			"It comes off before the Corporation Response or PARTING SHOT, so incoming PULP then hits what's left. It deals no VITAE damage itself.",
+			"It comes off before the Corporation Response, so incoming PULP then hits what's left. It deals no VITAE damage itself.",
 			"Discard it (DEFRAG) or burn it (UNINSTALLER) to keep your SHIELD."]
 	var inc := VisibleStateAdapter.incoming(game)
 	# CORTEX-UI-001: counters now (each −1 DRAW) and the next response's CORTEX.
@@ -754,10 +754,11 @@ func refresh() -> void:
 			"Each point: a random discard from your hand and a CORTEX counter (−1 DRAW each). Break those subroutines to stop it."]
 	var incoming: int = inc.pulp
 	if inc.parting:
-		meters.PULP.set_value(incoming, maxi(1, game.vitae), 10, str(incoming), "PARTING SHOT: PULP %d · TRACE %d" % [inc.pulp, inc.trace])
-		meters.PULP.lines = ["After a BREACH, the unbroken subroutines you can see fire once when you press END TURN. DEADLOCKs don't."]
+		# DEADLOCK-PAIN-001: BREACHED; END TURN ends the encounter and nothing fires.
+		meters.PULP.set_value(0, maxi(1, game.vitae), 10, "0", "BREACHED: NOTHING INCOMING")
+		meters.PULP.lines = ["BREACHED. END TURN ends the encounter: Extractors pay, and the Corporation Response is skipped."]
 		end_key.title = "END TURN"
-		end_key.lines = ["Parting shot: PULP %d, TRACE %d." % [inc.pulp, inc.trace]] if inc.pulp + inc.trace > 0 else ["Parting shot: nothing (everything showing is broken)."]
+		end_key.lines = ["Ends the encounter. Nothing fires."]
 	else:
 		meters.PULP.set_value(incoming, maxi(1, game.vitae), 10, str(incoming), "PULP INCOMING %d" % incoming)
 		meters.PULP.lines = []
@@ -802,7 +803,7 @@ func _handle_events() -> void:
 		if EVENT_FLYOUT.has(t): flyout.announce(EVENT_FLYOUT[t])
 		if FLASH_EVENTS.has(t) and not reduced_motion: _flash(FLASH_EVENTS[t])
 		if t in ["EV-14", "EV-15"]: music.play_strike()
-		if t == "EV-14": _tracer_arrives()
+		if t == "EV-14": _tracer_arrives(String(e.get("card", "TRACER")))
 		if t == "PUNCH_CARD": _punch_arrives(String(e.get("corp", game.corporation)))
 		# HEARTH-001: the GUARD hit rises from the GUARD key in PULP red (distinct from the PARTING SHOT forecast, which
 		# never includes it), with a short red wash; the BREACH heal rises from the VITAE meter in VITAE green.
@@ -1096,9 +1097,9 @@ func _punch_picture() -> Control:
 
 ## TRACE-002: a TRACER appears mid-screen and flies into the DECK counter (it went into the draw pile). Reduced motion:
 ## it shows beside the counter and fades.
-func _tracer_arrives() -> void:
+func _tracer_arrives(id: String = "TRACER") -> void:   # TRACE-003: the TRACER actually drawn from the pool
 	var cv := CardView.new(); cv.name = "TracerArrival"
-	cv.set_model(VisibleStateAdapter.card_model(game, {"uid": -900, "id": "TRACER"}, "pick"))
+	cv.set_model(VisibleStateAdapter.card_model(game, {"uid": -900, "id": id}, "pick"))
 	cv.draggable = false; cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sz := CardView.BASE * 1.1
 	cv.size = sz; cv.custom_minimum_size = sz

@@ -546,15 +546,11 @@ func _on_break(i: int, s: int, pick_uid: int = -1) -> void:
 # =====================================================================
 
 func _end_turn_label() -> void:
-	## PT11-UI: after a BREACH, END TURN says what the parting shot will cost.
+	## PT11-UI / DEADLOCK-PAIN-001: after a BREACH, END TURN ends the encounter and nothing fires.
 	end_btn.text = "END TURN"
 	end_btn.tooltip_text = ""
 	if g != null and not g.enc.is_empty() and g.enc.get("breached", false) and g.phase == "PLAYER":
-		friendly.game = g   # CARD-TEMPLATE-001 removed the card builders that used to set this as a side effect
-		var inc: Dictionary = friendly.incoming()
-		end_btn.tooltip_text = "Parting shot: PULP %d, TRACE %d" % [inc.pulp, inc.trace]
-		if inc.pulp + inc.trace == 0:
-			end_btn.tooltip_text = "Parting shot: nothing (everything showing is broken)"
+		end_btn.tooltip_text = "BREACHED: END TURN ends the encounter. Nothing fires."
 
 func refresh() -> void:
 	_end_turn_label()
@@ -1362,6 +1358,8 @@ func _build_preview() -> void:
 	for c in g.hand:
 		if c.id == "TRACER":
 			tracer += 3
+		elif c.id == "TRACER_HALCYON_ACTIVITY_REPORT":   # TRACE-003
+			tracer += CardDB.param("TRACER_HALCYON_ACTIVITY_REPORT", "trace")
 	var drain := 0
 	for st in g.response_preview():
 		if not st.skipped and not st.hidden:

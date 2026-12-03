@@ -20,12 +20,12 @@ NO_DECISION_YET = set()   # DSY-CARDS-001 (2026-11-28) approved the last six; ev
 # TRACE-003 (designer assignment 2026-12-02): the 18 corporate TRACERs, written out from the assignment, not read from
 # cards.json. ID -> (corporation, display name, experimental effect after "DEAD CODE. PERSISTENT.").
 TRACE_003 = {
-    "TRACER_HALCYON_IDENTITY_CHECK": ("HALCYON", "IDENTITY CHECK", "Lose 10 CRED."),
-    "TRACER_HALCYON_HOUSE_CALL": ("HALCYON", "HOUSE CALL", "Black ICE joins the encounter if none is present."),
-    "TRACER_HALCYON_ACTIVITY_REPORT": ("HALCYON", "ACTIVITY REPORT", "Gain 3 TRACE."),
-    "TRACER_HALCYON_ACCOUNT_FREEZE": ("HALCYON", "ACCOUNT FREEZE", "Extractors do not pay this turn."),
-    "TRACER_HALCYON_ACCESS_DENIED": ("HALCYON", "ACCESS DENIED", "Lose 1 BW next turn."),
-    "TRACER_HALCYON_PRIVACY_UPDATE": ("HALCYON", "PRIVACY UPDATE", "Discard 2 random cards."),
+    "TRACER_HALCYON_IDENTITY_CHECK": ("HALCYON", "IDENTITY CHECK", "If this is in your hand at the end of your turn: lose 10 CRED."),
+    "TRACER_HALCYON_HOUSE_CALL": ("HALCYON", "HOUSE CALL", "If this is in your hand at the end of your turn: Black ICE joins the encounter if none is present."),
+    "TRACER_HALCYON_ACTIVITY_REPORT": ("HALCYON", "ACTIVITY REPORT", "If this is in your hand at the end of your turn: gain 3 TRACE."),
+    "TRACER_HALCYON_ACCOUNT_FREEZE": ("HALCYON", "ACCOUNT FREEZE", "If this is in your hand at the end of your turn: Extractors do not pay this turn."),
+    "TRACER_HALCYON_ACCESS_DENIED": ("HALCYON", "ACCESS DENIED", "If this is in your hand at the end of your turn: lose 1 BW next turn."),
+    "TRACER_HALCYON_PRIVACY_UPDATE": ("HALCYON", "PRIVACY UPDATE", "If this is in your hand at the end of your turn: discard 2 random cards from your next hand."),
     "TRACER_IRONWATCH_ENFORCEMENT_ORDER": ("IRONWATCH", "ENFORCEMENT ORDER", "Suffer 5 PULP."),
     "TRACER_IRONWATCH_EMP_BURST": ("IRONWATCH", "EMP BURST", "Lose all SHIELD."),
     "TRACER_IRONWATCH_EQUIPMENT_SEIZURE": ("IRONWATCH", "EQUIPMENT SEIZURE", "Unload a random Program."),
@@ -40,9 +40,11 @@ TRACE_003 = {
     "TRACER_LUCIDA_NIGHT_TERROR": ("LUCIDA", "NIGHT TERROR", "Black ICE joins the encounter if none is present."),
 }
 # Points the assignment says need the designer (TRACE-003 §10), beyond every card's activation timing.
-TRACE_003_OPEN = {"TRACER_HALCYON_HOUSE_CALL": {"name"}, "TRACER_LUCIDA_SLEEP_PARALYSIS": {"amount"},
-                  "TRACER_LUCIDA_MEMORY_LEAK": {"duration", "ram_overflow"}, "TRACER_IRONWATCH_FORTIFICATION": {"duration"},
-                  "TRACER_HALCYON_ACTIVITY_REPORT": {"trace_feedback"}}
+# PLAYTEST-ICE-001 (designer 2026-12-02) settled HALCYON's: timing END TURN in hand, HOUSE CALL keeps its name, ACTIVITY
+# REPORT's TRACE can reach 40 like any TRACE. HALCYON's six are built; IRONWATCH and LUCIDA's twelve stay unbuilt.
+TRACE_003_OPEN = {"TRACER_LUCIDA_SLEEP_PARALYSIS": {"amount"},
+                  "TRACER_LUCIDA_MEMORY_LEAK": {"duration", "ram_overflow"}, "TRACER_IRONWATCH_FORTIFICATION": {"duration"}}
+BUILT = {cid for cid, spec in TRACE_003.items() if spec[0] == "HALCYON"}
 
 
 class StrategicCoverage(unittest.TestCase):
@@ -190,8 +192,8 @@ class LiveFile(unittest.TestCase):
     def test_register(self):
         reg = V.register()
         # CSA-04f: KEYLOGGER, STASH, QUANTUM CORE, HOT SWAP, JACK OF ALL TRADES (UI-PROTOCOL-001 built the ten playtest cards);
-        # TRACE-003: the 18 corporate TRACERs, recorded but not built.
-        self.assertEqual(sorted(reg["pending"]), sorted(["KEYLOGGER", "STASH", "QUANTUM_CORE", "HOT_SWAP", "JACK_OF_ALL_TRADES"] + list(TRACE_003)))
+        # TRACE-003: the corporate TRACERs recorded but not built (HALCYON's six were built by PLAYTEST-ICE-001).
+        self.assertEqual(sorted(reg["pending"]), sorted(["KEYLOGGER", "STASH", "QUANTUM_CORE", "HOT_SWAP", "JACK_OF_ALL_TRADES"] + sorted(set(TRACE_003) - BUILT)))
         self.assertEqual(sorted(reg["experimental"]), sorted(["MINIMALIST", "SCALPEL", "ZERO_FOOTPRINT", "SMASH_AND_GRAB", "COVER_FIRE", "KILL_CHAIN", "HANDOFF"] + list(TRACE_003)))
         # CSA-04d aligned PIVOT; CARD-REVIEW-001's REPRISE, STACK SMASH, TASER and VOID ICEPICK were built on 2026-11-28.
         self.assertEqual(reg["divergent"], [])
@@ -323,12 +325,18 @@ class Trace003Tracers(unittest.TestCase):
     def test_experimental_and_not_built(self):
         for cid in TRACE_003:
             with self.subTest(cid=cid):
-                self.assertEqual(self.cards[cid]["status"], {"design": "experimental", "implementation": "pending"})
+                built = "implemented" if cid in BUILT else "pending"
+                self.assertEqual(self.cards[cid]["status"], {"design": "experimental", "implementation": built})
 
     def test_open_points_recorded_not_invented(self):
         for cid in TRACE_003:
             with self.subTest(cid=cid):
                 c = self.cards[cid]
+                if cid in BUILT:   # PLAYTEST-ICE-001: the designer's answers, nothing left open
+                    self.assertEqual(c.get("timing"), "END_TURN_IN_HAND")
+                    self.assertNotIn("unresolved", c)
+                    self.assertIn("PLAYTEST-ICE-001", c["decisions"])
+                    continue
                 self.assertNotIn("timing", c)             # no timing assumed, END TURN included
                 self.assertIn("timing", c["unresolved"])
                 self.assertTrue(TRACE_003_OPEN.get(cid, set()) <= set(c["unresolved"]))
@@ -357,7 +365,7 @@ class Trace003Tracers(unittest.TestCase):
 
 class CatchesTracerMistakes(unittest.TestCase):
     """TRACE-003: broken TRACER records are reported (copies only)."""
-    ID = "TRACER_HALCYON_IDENTITY_CHECK"
+    ID = "TRACER_IRONWATCH_ENFORCEMENT_ORDER"   # an unbuilt TRACER (HALCYON's are built, PLAYTEST-ICE-001)
     errors = CatchesMistakes.errors
 
     def tracer(self, d):
@@ -377,7 +385,7 @@ class CatchesTracerMistakes(unittest.TestCase):
     def test_universal_properties_enforced(self):
         self.assertIn("BLOATWARE of rarity BLOAT", self.errors(lambda d: self.tracer(d).update(rarity="COMMON")))
         self.assertIn("unplayable (DEAD CODE) and persistent", self.errors(lambda d: self.tracer(d).pop("persistent")))
-        self.assertIn("text must begin", self.errors(lambda d: self.tracer(d).update(text="Lose {cred_loss} CRED.")))
+        self.assertIn("text must begin", self.errors(lambda d: self.tracer(d).update(text="Suffer 5 PULP.")))
         self.assertIn("never in a reward pool", self.errors(lambda d: self.tracer(d).update(pool="SHARED")))
 
     def test_tracer_in_a_starter_deck_or_reward_list(self):
@@ -388,6 +396,9 @@ class CatchesTracerMistakes(unittest.TestCase):
     def test_bad_unresolved_list(self):
         self.assertIn("distinct field names", self.errors(lambda d: self.tracer(d)["unresolved"].append("timing")))
         self.assertIn("distinct field names", self.errors(lambda d: self.tracer(d).update(unresolved="timing")))
+
+    def test_unknown_timing(self):
+        self.assertIn("unknown timing", self.errors(lambda d: d["cards"]["TRACER_HALCYON_HOUSE_CALL"].update(timing="WHENEVER")))
 
     def test_historical_designs_still_cannot_be_pending(self):
         self.assertIn("can be pending", self.errors(lambda d: self.tracer(d)["status"].update(design="historical")))

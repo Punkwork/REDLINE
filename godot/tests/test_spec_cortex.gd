@@ -196,8 +196,8 @@ func parting_shot_and_next_encounter() -> void:
 	for k in 3: g.hand.append(g._new_inst("PULP_SHIELD"))
 	while not g.enc.ice[0].broken[1]: g._do_break(0, 1)   # BREACH; CORTEX 2 stays unbroken
 	check(g.enc.breached, "BREACH")
-	g.end_turn()   # PARTING SHOT fires CORTEX 2 at the hand still held
-	check(g.cortex == 2, "the PARTING SHOT's CORTEX 2 adds two counters")
+	g.end_turn()   # DEADLOCK-PAIN-001: no PARTING SHOT; the unbroken CORTEX 2 never fires
+	check(g.cortex == 0, "no PARTING SHOT: the unbroken CORTEX 2 adds nothing")
 	check(g.phase == "DEEPER", "the encounter ends")
 	g.go_deeper()
-	check(g.layer == 1 and g.hand.size() == 4, "the next encounter's first draw is DRAW 6 − 2 = 4 (%d)" % g.hand.size())
+	check(g.layer == 1 and g.hand.size() == 6, "the next encounter's first draw is the full DRAW 6 (%d)" % g.hand.size())

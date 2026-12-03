@@ -48,8 +48,8 @@ func fight(seed := 11) -> Game:
 	g.vitae = 999; g.max_vitae = 999
 	return g
 
-func tracers(g: Game) -> int:
-	return (g.hand + g.draw_pile + g.discard).filter(func(c): return c.id == "TRACER").size()
+func tracers(g: Game) -> int:   # TRACE-003: the corporate TRACER family counts too
+	return (g.hand + g.draw_pile + g.discard).filter(func(c): return Game.is_tracer(String(c.id))).size()
 
 func black(g: Game) -> int:
 	return g.enc.ice.filter(func(x): return bool(g.ice_definition(x).get("black", false))).size()
@@ -63,13 +63,13 @@ func overload() -> void:
 	var g := fight()
 	g.trace = 38
 	g.add_trace(5, false)
-	check(g.trace == 20 and tracers(g) == 1, "TRACE reaching 40: a TRACER goes into the draw pile and TRACE is set to 20 (%d, %d)" % [g.trace, tracers(g)])
-	check(g.draw_pile.any(func(c): return c.id == "TRACER"), "the TRACER is in the draw pile")
+	# TRACE-003 (designer 2026-12-02): no reset; a random HALCYON TRACER joins the draw pile and the meter stays at 40.
+	check(g.trace == 40 and tracers(g) == 1, "TRACE reaching 40: a TRACER goes into the draw pile and TRACE stays 40 (%d, %d)" % [g.trace, tracers(g)])
+	check(g.draw_pile.any(func(c): return String(c.id).begins_with("TRACER_HALCYON_")), "the HALCYON TRACER is in the draw pile")
 	check(g.events.any(func(e): return e.t == "EV-14"), "the TRACER-added event fires (EV-14)")
 	check(black(g) == 0, "an overload alone brings no Black ICE")
-	g.trace = 39
 	g.add_trace(1, false)
-	check(g.trace == 20 and tracers(g) == 2, "every overload adds another TRACER")
+	check(g.trace == 40 and tracers(g) == 2, "every TRACE with penetration at 40 adds another TRACER")
 	# Outside an encounter TRACE waits at 40 and overloads as the next encounter starts.
 	var h := Game.new(2); h.new_run("RIOT")
 	h.trace = 39; h.add_trace(4, false)

@@ -1747,9 +1747,9 @@ func incoming_pulp() -> int:
 func incoming() -> Dictionary:
  ## PT11-UI: what the next response (or, after a BREACH, the parting shot) will deal.
  var out := {"pulp": 0, "trace": 0}
+ if game.enc.get("breached", false): return out   # DEADLOCK-PAIN-001: nothing fires after BREACH
  for step in game.response_preview():
   if step.skipped or step.hidden: continue
-  if game.enc.get("breached", false) and game._has_deadlock(step.effects): continue
   for source in step.effects:
    var e := game.effect_value(game.enc.ice[step.ice], source)
    if e.k == "PULP": out.pulp += int(e.get("v", 0))
@@ -1787,7 +1787,7 @@ func build_instruments() -> void:
  var pulp: int = inc.pulp
  # PT11-UI: after a BREACH this row shows the parting shot you'll take at END TURN.
  var breached: bool = game.enc.get("breached", false)
- vital_row(3, "PULP", "PARTING SHOT" if breached else "PULP INCOMING", Color("#FF8A3A"), ("%d · T%d" % [pulp, inc.trace]) if breached else str(pulp), Analog.instrument("bars", mini(12, pulp), 12, Vector2(152, 6), Color("#FF8A3A")))
+ vital_row(3, "PULP", "BREACHED" if breached else "PULP INCOMING", Color("#FF8A3A"), ("%d · T%d" % [pulp, inc.trace]) if breached else str(pulp), Analog.instrument("bars", mini(12, pulp), 12, Vector2(152, 6), Color("#FF8A3A")))
  vital_row(4, "DRAW", "NEXT DRAW", Analog.CREAM, str(game.draw_size()), Control.new())
 
 func update_crt_status() -> void:

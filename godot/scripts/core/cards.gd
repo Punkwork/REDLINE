@@ -216,7 +216,11 @@ static func icepick_type(d: Dictionary) -> String:
 static func art_path(id: String) -> String:
 	var jpg := "res://assets/concept/cards/%s.jpg" % id
 	if ResourceLoader.exists(jpg): return jpg
-	return "res://assets/concept/cards/%s.png" % id
+	var png := "res://assets/concept/cards/%s.png" % id
+	# PLAYTEST-ICE-001 (interpretation to confirm): a corporate TRACER without its own art shows the TRACER art.
+	if not ResourceLoader.exists(png) and id != "TRACER" and DEFS.has(id) and (DEFS[id].get("tags", []) as Array).has("TRACER"):
+		return art_path("TRACER")
+	return png
 
 ## CAPS-TEST-001 (designer 2026-11-27): the five common CAPS; data in res://data/cards.json ("caps").
 

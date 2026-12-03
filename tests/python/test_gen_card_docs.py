@@ -140,7 +140,9 @@ class TracerPools(Copies):
         shown = [cid for m in blocks for cid in re.findall(r"`(TRACER_[A-Z_]+)`", m.group(4))]
         self.assertEqual(sorted(shown), sorted(cid for cid, c in cards.items() if "TRACER" in c.get("tags", [])))
         self.assertEqual(len(shown), 18)
-        self.assertTrue(all("*(not built yet)*" in m.group(4) for m in blocks))
+        for m in blocks:   # PLAYTEST-ICE-001: HALCYON's six are built; the others are not yet
+            built = G.args_of(m.group(3))["corp"] == "HALCYON"
+            self.assertEqual("*(not built yet)*" in m.group(4), not built)
 
     def test_moving_a_tracer_to_another_corporation_fails_the_check(self):
         with open(self.cards, encoding="utf-8") as f: data = json.load(f)

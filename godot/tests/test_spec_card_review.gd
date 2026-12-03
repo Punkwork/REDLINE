@@ -76,9 +76,9 @@ func taser() -> void:
 	check(g.enc.breached, "BREACH")
 	g.animate = true
 	g.end_turn()
-	var firing := g.response_queue.map(func(st): return g.enc.ice.find(st.ref))
-	check(not firing.has(0), "ICE 1 (broken by TASER) fires no PARTING SHOT")
-	check(firing.has(1), "ICE 2 still fires its PARTING SHOT")
+	# DEADLOCK-PAIN-001 (designer 2026-12-02): no PARTING SHOT at all, so TASER's suppression has nothing to stop
+	# (its replacement effect is the designer's to choose).
+	check(g.response_queue.is_empty(), "after BREACH neither ICE fires (no PARTING SHOT)")
 	# Ordinary Corporation Responses are unaffected: the flag changes nothing in a normal response.
 	var r := game_with(["DOORBELL_CAM"])
 	for k in r.enc.ice[0].seen.size(): r.enc.ice[0].seen[k] = true

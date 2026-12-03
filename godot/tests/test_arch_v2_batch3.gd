@@ -128,10 +128,10 @@ func test_rail() -> void:
 	sb._unhandled_input(esc)
 	check(not sb.log_panel.visible, "Esc closes the log")
 	check(sb.find_child("Ticker", true, false) == null, "no log ticker")
-	# Parting shot: after a BREACH the PULP meter and END TURN say what fires; the rail drops DEADLOCKs.
+	# DEADLOCK-PAIN-001: after a BREACH nothing fires; the PULP meter and END TURN say so.
 	g.enc.breached = true; sb.refresh()
-	check(sb.meters.PULP.title.begins_with("PARTING SHOT"), "PULP meter becomes PARTING SHOT after BREACH")
-	check(sb.end_key.lines.size() == 1 and String(sb.end_key.lines[0]).begins_with("Parting shot"), "END TURN hover states the parting shot")
+	check(sb.meters.PULP.title.begins_with("BREACHED"), "PULP meter reads BREACHED: nothing incoming")
+	check(sb.end_key.lines.size() == 1 and String(sb.end_key.lines[0]).begins_with("Ends the encounter"), "END TURN hover: ends the encounter, nothing fires")
 	var dl := false
 	for c in sb.rail.steps(): dl = dl or String(c.model.kind) == "DEADLOCK"
 	check(not dl, "parting-shot rail has no DEADLOCK")

@@ -22,7 +22,7 @@ func frames(n := 3) -> void:
 
 func run() -> void:
 	root.size = Vector2i(1600, 1000)
-	print("- DEADLOCK calls home")
+	print("- DEADLOCK (calls home retired, DEADLOCK-PAIN-001)")
 	test_deadlock()
 	print("- RECHARGE")
 	test_recharge()
@@ -64,67 +64,35 @@ func stall(g: Game) -> void:
 			if not Game._has_deadlock(d.subs[s]): g.enc.ice[i].broken[s] = true
 
 func test_deadlock() -> void:
-	# COOKIE WALL: one DEADLOCK (S5), everything else broken; recharge stepped around.
+	# DEADLOCK-PAIN-001 (designer 2026-12-02; retires DEADLOCK-CALLS-HOME-001): an unbroken DEADLOCK never adds TRACE by
+	# itself. Its pain is the rest of its key, which fires every response. COOKIE WALL, everything but the DEADLOCK broken.
 	var g := fight(["COOKIE_WALL"])
 	stall(g)
 	var ice: Dictionary = g.enc.ice[0]
 	var seen := []
 	for r in 5:
 		seen.append(respond_no_recharge(g))
-	check(seen == [0, 1, 2, 3, 4], "one DEADLOCK: none, then 1, 2, 3, 4 TRACE (%s)" % [seen])
-	# The forecast shows the next call.
-	var inc := VisibleStateAdapter.incoming(g)
-	# RECHARGE-002 (merged 2026-12-01): an ICE that recharges in the next response fires nothing, so its call isn't forecast.
+	check(seen == [0, 0, 0, 0, 0], "a lone unbroken DEADLOCK adds no TRACE, response after response (%s)" % [seen])
 	if VisibleStateAdapter.recharges_next(g, 0):
-		check(int(inc.trace) == 0, "RECHARGE-002: COOKIE WALL recharges next, so no DEADLOCK call is forecast (got %d)" % int(inc.trace))
-		# Step the recharge around, as respond_no_recharge does, without a response: the next call is then +5, as before.
 		ice.corp_turns = int(ice.corp_turns) + 1
 		ice["_shift"] = int(ice.get("_shift", 0)) + 1
-		check(not VisibleStateAdapter.recharges_next(g, 0), "RECHARGE-002: with the recharge stepped around, it no longer recharges next")
-		inc = VisibleStateAdapter.incoming(g)
-	check(int(inc.trace) == 5, "incoming TRACE shows the next call (+5, got %d)" % int(inc.trace))
-	# Breaking it stops the calls.
-	var d := g.ice_definition(ice)
-	for s in d.subs.size():
-		if Game._has_deadlock(d.subs[s]): ice.broken[s] = true
-	# Two DEADLOCKs count for themselves: PANIC ROOM (S2, S3 DEADLOCK).
+	check(int(VisibleStateAdapter.incoming(g).trace) == 0, "no call is forecast (got %d)" % int(VisibleStateAdapter.incoming(g).trace))
 	var h := fight(["PANIC_ROOM"])
 	stall(h)
 	var two := []
 	for r in 4: two.append(respond_no_recharge(h))
-	check(two == [0, 2, 4, 6], "two DEADLOCKs: each calls (0, 2, 4, 6; got %s)" % [two])
-	# Broken DEADLOCK: silent.
-	var b := fight(["PANIC_ROOM"])
-	stall(b)
-	respond_no_recharge(b); respond_no_recharge(b)
-	var pd := b.ice_definition(b.enc.ice[0])
-	var first_dl := -1
-	for s in pd.subs.size():
-		if Game._has_deadlock(pd.subs[s]) and first_dl < 0: first_dl = s
-	b.enc.ice[0].broken[first_dl] = true
-	check(respond_no_recharge(b) == 2, "one of two broken: only the other calls (+2 on its 3rd)")
-	# LETHAL doubles it (TRACE like any other).
+	check(two == [0, 0, 0, 0], "two bare DEADLOCKs: still no TRACE (got %s)" % [two])
 	var l := fight(["COOKIE_WALL"])
 	stall(l)
-	respond_no_recharge(l); respond_no_recharge(l)
 	l.enc.ice[0]["lethal"] = true
-	check(respond_no_recharge(l) == 4, "a LETHAL ICE doubles its DEADLOCK's TRACE (2 → 4)")
-	# A new encounter (layer) starts the count again.
-	var n := fight(["COOKIE_WALL"])
-	stall(n)
-	respond_no_recharge(n); respond_no_recharge(n); respond_no_recharge(n)
-	n.layer = 1
-	n._start_encounter()
-	n.phase = "PLAYER"
-	stall(n)
-	check(respond_no_recharge(n) == 0, "the count restarts in the next layer")
-	# The key's rule line explains it.
+	check(respond_no_recharge(l) == 0, "LETHAL changes nothing (presentation only)")
 	var ctrl := EncounterController.new(); ctrl.bind(g)
 	var words := []
 	for m in VisibleStateAdapter.ice_models(g, ctrl):
 		for k in m.keys:
 			for r in k.rules: words.append(String(r.text))
-	check(" ".join(words).contains("Calls home"), "the DEADLOCK key explains calling home")
+	var text := " ".join(words)
+	check(not text.contains("Calls home") and text.contains("fires in every Corporation Response"), "the DEADLOCK key explains the shared key, not calling home")
 
 ## A response with recharge kept out of the way: the ICE's corp_turns is moved off its recharge multiple.
 func respond_no_recharge(g: Game) -> int:
@@ -158,12 +126,12 @@ func test_recharge() -> void:
 	check(g.log.any(func(l): return String(l).contains("recharges")), "the log says it recharges")
 	# Still a response: corp_turns advanced 4 times, FOND/curves rely on it.
 	check(int(g.enc.ice[0].corp_turns) == 4, "a recharge response still counts (corp_turns 4)")
-	# DEADLOCK doesn't call home while recharging; its count doesn't advance either.
+	# DEADLOCK-PAIN-001: no calls home, recharging or not.
 	var h := fight(["COOKIE_WALL"], true)
 	stall(h)
 	var calls := []
 	for r in 4: calls.append(respond(h))
-	check(calls == [0, 0, 1, 0], "a recharging DEADLOCK neither calls nor counts (got %s)" % [calls])
+	check(calls == [0, 0, 0, 0], "a bare DEADLOCK adds no TRACE, recharging or not (got %s)" % [calls])
 	# The screen model flags it only while it happens.
 	var m := fight(["COOKIE_WALL"], true)
 	respond(m)

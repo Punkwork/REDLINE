@@ -188,7 +188,7 @@ func burnout() -> void:
 	ice["lethal"] = true
 	g.acting_ice = ice
 	g._apply_effect(g.effect_value(ice, {"k": "PULP", "v": 4}))
-	check(g.vitae == 15, "BURNOUT CHIP: LETHAL PULP 4 deals 8 + 2 = 10, the 2 not doubled (%d)" % (25 - g.vitae))
+	check(g.vitae == 19, "BURNOUT CHIP: LETHAL is presentation only (DEADLOCK-PAIN-001): PULP 4 deals 4 + 2 = 6 (%d)" % (25 - g.vitae))
 	var two := game_with(["CAPTCHA"], ["BURNOUT_CHIP"])
 	two.vitae = 30; two.shield = 0
 	two._apply_effect({"k": "PULP", "v": 1}); two._apply_effect({"k": "PULP", "v": 1})

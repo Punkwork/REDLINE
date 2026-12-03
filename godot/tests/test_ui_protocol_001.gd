@@ -357,13 +357,11 @@ func lifecycle_two_layers() -> void:
 	var p1 := deploy(g, "REACTIVE_ARMOUR")
 	var p2 := deploy(g, "REACTIVE_ARMOUR")
 	var p3 := deploy(g, "PROXY_CHAIN")
-	breach(g, [0])   # leave PULP 2 unbroken: the PARTING SHOT fires it
+	breach(g, [0])   # leave PULP 2 unbroken: DEADLOCK-PAIN-001, nothing fires after BREACH (no PARTING SHOT)
 	check(g.enc.breached and g.rack.size() == 3, "BREACH: Protocols still active")
 	g.animate = true
 	g.end_turn()
-	check(g.enc.get("parting", false) and g.rack.size() == 3, "PARTING SHOT: Protocols still active while it resolves")
-	while not g.response_queue.is_empty(): g.response_step()
-	g.response_finish()
+	check(g.response_queue.is_empty() and not g.enc.get("parting", false), "DEADLOCK-PAIN-001: END TURN after BREACH fires nothing")
 	check(g.phase == "DEEPER", "two-layer Node: after the first BREACH, go deeper or leave")
 	check(g.rack.is_empty(), "the RACK is empty after the encounter")
 	for c in [p1, p2, p3]:
@@ -423,8 +421,8 @@ func fatal_parting_shot() -> void:
 	g.vitae = 1
 	g.shield = 0
 	g.end_turn()
-	check(g.phase == "DEAD", "the PARTING SHOT is fatal")
-	check(g.reward_options.is_empty() and g.phase != "REWARD" and g.phase != "DEEPER", "a fatal PARTING SHOT gives no completion reward or progression")
+	# DEADLOCK-PAIN-001 (designer 2026-12-02): no PARTING SHOT; the unbroken PULP 3 never fires after BREACH.
+	check(g.phase == "DEEPER" and g.vitae == 1, "no PARTING SHOT: BREACH at VITAE 1 survives to go deeper")
 
 func rewards_and_fixture() -> void:
 	var ten := ["REACTIVE_ARMOUR", "COUNTERINTELLIGENCE", "OVERCLOCK", "FEEDBACK_LOOP", "SALVAGE", "ADAPTIVE_DEFENCE",

@@ -263,23 +263,21 @@ func breach_and_rewards() -> void:
 	check(g.enc.breached and g.phase == "PLAYER", "after the final DEADLOCK break: BREACHED, and you can still act")
 	g.animate = true
 	g.end_turn()
-	check(g.shield == 4, "at END TURN MEMORY's loss resolves before the PARTING SHOT")
-	while not g.response_queue.is_empty(): g.response_step()
-	g.response_finish()
-	check(g.phase == "REWARD" and g.reward_options.size() == 3, "surviving the PARTING SHOT: a choice of 3 cards (%s)" % [g.reward_options])
+	check(g.shield == 4, "at END TURN MEMORY's loss resolves as the encounter ends")
+	check(g.phase == "REWARD" and g.reward_options.size() == 3, "BREACH ends the encounter (DEADLOCK-PAIN-001): a choice of 3 cards (%s)" % [g.reward_options])
 	check(g.reward_options.all(func(id): return String(CardDB.def(id).rarity) == "RARE"), "all 3 are rare (%s)" % [g.reward_options])
 	check(g.ghostware.size() == gw + 1 and g.reward_ghostware != "", "plus 1 Ghostware (%s)" % g.reward_ghostware)
 	check(g.caps.size() == caps + 1, "plus 1 CAP")
 	g._miniboss_rewards()
 	check(g.ghostware.size() == gw + 1 and g.caps.size() == caps + 1, "the package is given once")
-	# A fatal PARTING SHOT: no rewards.
+	# DEADLOCK-PAIN-001: no PARTING SHOT, so live S1 and S4 can't kill after BREACH.
 	var f := fight()
 	f._do_break(0, 1); f._do_break(0, 2); f._do_break(0, 4); f._do_break(0, 4)
 	check(f.enc.breached, "both locks broken: BREACHED with S1 and S4 still live")
 	f.vitae = 3; f.shield = 0
 	var fgw := f.ghostware.size()
 	f.end_turn()
-	check(f.phase == "DEAD" and f.reward_options.is_empty() and f.ghostware.size() == fgw, "defeat in the PARTING SHOT: no completion rewards")
+	check(f.phase == "REWARD" and f.vitae == 3 and f.ghostware.size() == fgw + 1, "no PARTING SHOT: BREACH at VITAE 3 survives and pays the package")
 
 func cleanup() -> void:
 	var g := fight()

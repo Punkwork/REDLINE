@@ -4,9 +4,10 @@ extends RefCounted
 ## Rules: REDLINE_CORE_RULES.md v0.2 (§2 resources, §4 turn, §5 ICE, §6 damage, §7 TRACE, §8 Nodes, §9 rewards, §10.1a Opening Node).
 
 const MAX_TRACE := 40
-const OVERLOAD_TRACE := 20   # TRACE-002: TRACE after an overload adds a TRACER
+## TRACE-003 (designer 2026-12-02): no reset at 40. Kept for the legacy single TRACER profile only (no corporate pool).
+const OVERLOAD_TRACE := 20
 ## STRIP-001 (2026-11-21): the stripped core-loop test build. When true, the rules below apply:
-## BW-001 3 BW, PROBE-001/003, BREACH-001 parting shot, TURN-001 draw before the response, BURST-001,
+## BW-001 3 BW, PROBE-001/003, BREACH-001 (parting shot retired by DEADLOCK-PAIN-001), TURN-001 draw before the response, BURST-001,
 ## CACHE-001 (CACHE ends with the encounter), no bloat tax and no FORTRESS PULP rolls. See docs/REDLINE_CORE_LOOP.md.
 const CORE_LOOP := true
 const BW_PER_TURN := 3 if CORE_LOOP else 4
@@ -101,6 +102,7 @@ var log: Array = []
 var log_tags := {}
 var lucida_pending: Array[Dictionary] = []
 var broken_ice := {}
+var tracers_due := 0   # TRACE-003: TRACERs owed by 40-TRACE gains, added once the current subroutine has resolved
 var tracers_by_corp := {}   # TRACE-002: TRACERs added by TRACE overload, per corporation (the ad profile reads it)
 
 
@@ -140,6 +142,7 @@ func new_run(who: String = "GENERALIST") -> void:
 	played.clear()
 	broken_ice.clear()
 	tracers_by_corp.clear()
+	tracers_due = 0
 	for id in CardDB.RUSTLERS[rustler].starter:
 		run_deck.append(_new_inst(id))
 	vitae = START_VITAE
@@ -419,6 +422,9 @@ func add_ghostware(id: String) -> void:
 ## bought mid-run waits for the next corporation. Only HALCYON is playable, so nothing calls this in play yet.
 func begin_corporation() -> void:
 	trace = 0
+	tracers_due = 0
+	# TRACE-003: every TRACER-family card leaves the deck at the corporation transition.
+	_remove_tracers()
 	if ghostware.has("BLACK_MIRROR"):
 		trace = 10
 		_say("BLACK MIRROR: this corporation starts at 10 TRACE.")
@@ -528,8 +534,8 @@ func _start_encounter() -> void:
 	if ghostware.has("HEARTH_KEY"):
 		for x in enc.ice:
 			if String(ice_definition(x).type) == "FORTRESS": x.str_mod -= 1
-	# TRACE-002: TRACE that reached its maximum outside an encounter overloads as the encounter starts.
-	if trace >= MAX_TRACE: _trace_overload()
+	# TRACE-003: a TRACER owed by a 40-TRACE gain outside an encounter is added as the encounter starts.
+	_flush_tracers()
 	for ice in enc.ice:
 		if not seen_ice.has(ice.id):
 			seen_ice[ice.id] = true
@@ -1015,6 +1021,14 @@ func _start_turn() -> void:
 	phase = "PLAYER"
 	if is_opening() and enc.turn == 1:
 		_event("EV-04", {"corp": "HALCYON"})
+	# TRACE-003 PRIVACY UPDATE: random cards from the new hand, before any chosen DISCARD.
+	if int(enc.get("random_discard", 0)) > 0:
+		for _i in mini(int(enc.random_discard), hand.size()):
+			var c: Dictionary = hand[rng.randi_range(0, hand.size() - 1)]
+			hand.erase(c)
+			discard.append(c)
+			_say("PRIVACY UPDATE: %s discarded." % CardDB.def(c.id).name)
+		enc.random_discard = 0
 	# FIX-001: DISCARD subroutines resolve at the start of the Rustler's turn, after the draw.
 	if enc.pending_discard > 0:
 		var k: int = mini(enc.pending_discard, hand.size())
@@ -1607,9 +1621,12 @@ func end_turn() -> void:
 	_end_turn_effects()
 
 func _end_turn_effects() -> void:
-	# §4.3 end of turn: Extractors pay out; TRACER in hand adds TRACE.
+	# §4.3 end of turn: TRACERs in hand resolve (TRACE-003, before the Extractors so ACCOUNT FREEZE can stop them);
+	# Extractors pay out; the legacy TRACER in hand adds TRACE.
+	var frozen := _corporate_tracers_end_turn()
 	var long_game: int = 2 * _rack_count("LONG_GAME") if trace < 10 else 0
 	for p in installed:
+		if frozen: break
 		var d := CardDB.def(p.inst.id)
 		if d.has("extract"):
 			var amt: int = d.extract + amp
@@ -1621,7 +1638,7 @@ func _end_turn_effects() -> void:
 		elif p.inst.id == "SILENT_PARTNER":
 			if enc.cloak_turn > 0:
 				extract(extractor_amount(2 * enc.cloak_turn + amp + long_game))
-	# TRACE-002 (designer 2026-11-29): each TRACER in hand: +3 TRACE; then Black ICE joins if there is none (not after BREACH).
+	# TRACE-002 (designer 2026-11-29; legacy profile, used only by a corporation without a TRACER pool): each TRACER in hand: +3 TRACE; then Black ICE joins if there is none (not after BREACH).
 	var tracers := hand.filter(func(c): return c.id == "TRACER").size()
 	for _t in tracers:
 		add_trace(3, false)
@@ -1647,9 +1664,8 @@ func _end_turn_effects() -> void:
 	if enc.turn >= 6 and enc.breaks_turn == 0 and not enc.breached:
 		_event("EV-10")
 	if enc.breached:
-		if CORE_LOOP:
-			_begin_parting_shot()   # BREACH-001: played like a short response; finishes in response_finish()
-			return
+		# DEADLOCK-PAIN-001 (designer 2026-12-02): BREACH ends the encounter at END TURN. End-of-turn effects have
+		# resolved (Extractors first); the Corporation Response is skipped and nothing fires. No PARTING SHOT.
 		_say("BREACHED: Corporation Response skipped.")
 		_cleanup()
 		_after_breach()
@@ -1659,28 +1675,37 @@ func _end_turn_effects() -> void:
 		draw_cards(draw_size())
 	_begin_response()
 
-func _begin_parting_shot() -> void:
-	## BREACH-001: every unbroken subroutine that is active (TUMBLER slot, FORTRESS) or revealed (VOID)
-	## fires once, left to right, top to bottom, through the response queue so the UI can show it.
-	## Not a Corporation Response: nothing rotates, reveals or advances.
-	phase = "RESPONSE"
-	response_queue = []
-	enc["resp_void"] = []
-	enc["parting"] = true
-	enc["parting_vitae"] = vitae
-	for st in response_preview():
-		if st.skipped or st.hidden or _has_deadlock(st.effects) or _inert(st.effects):
-			continue
-		if enc.ice[st.ice].get("no_parting_shot", false):
-			continue   # TASER broke a subroutine on this ICE (CARD-REVIEW-001)
-		st["ref"] = enc.ice[st.ice]
-		response_queue.append(st)
-	core_stats.parting_fired += response_queue.size()
-	if not response_queue.is_empty():
-		_say("PARTING SHOT: %d unbroken subroutine(s) fire as you leave." % response_queue.size())
-	_event("PARTING_SHOT", {"fired": response_queue.size()})
-	if not animate:
-		_continue_response()
+## TRACE-003 / PLAYTEST-ICE-001 (designer 2026-12-02: "End of turn in hand"): each HALCYON TRACER in hand at END TURN
+## resolves its card, in hand order. Returns true if ACCOUNT FREEZE stops the Extractors this turn.
+func _corporate_tracers_end_turn() -> bool:
+	var frozen := false
+	for c in hand.duplicate():
+		var id := String(c.id)
+		if id == "TRACER" or not is_tracer(id): continue
+		var d := CardDB.def(id)
+		match id:
+			"TRACER_HALCYON_IDENTITY_CHECK":
+				var lost := mini(cred, CardDB.param("TRACER_HALCYON_IDENTITY_CHECK", "cred_loss"))
+				cred -= lost
+				_say("%s: −%d CRED." % [d.name, lost])
+			"TRACER_HALCYON_HOUSE_CALL":
+				if not enc.is_empty() and not enc.get("breached", false) and not _black_ice_present():
+					_say("%s: Black ICE joins the encounter." % d.name)
+					_add_black_ice()
+			"TRACER_HALCYON_ACTIVITY_REPORT":
+				_say("%s: +%d TRACE." % [d.name, CardDB.param("TRACER_HALCYON_ACTIVITY_REPORT", "trace")])
+				add_trace(CardDB.param("TRACER_HALCYON_ACTIVITY_REPORT", "trace"), false)   # designer 2026-12-02: like any TRACE, it can reach 40
+			"TRACER_HALCYON_ACCOUNT_FREEZE":
+				frozen = true
+				_say("%s: Extractors do not pay this turn." % d.name)
+			"TRACER_HALCYON_ACCESS_DENIED":
+				bw_lag += CardDB.param("TRACER_HALCYON_ACCESS_DENIED", "bw_loss")
+				_say("%s: −%d BW next turn." % [d.name, CardDB.param("TRACER_HALCYON_ACCESS_DENIED", "bw_loss")])
+			"TRACER_HALCYON_PRIVACY_UPDATE":
+				if not enc.is_empty(): enc.random_discard = int(enc.get("random_discard", 0)) + CardDB.param("TRACER_HALCYON_PRIVACY_UPDATE", "discard")
+				_say("%s: discard %d random cards from your next hand." % [d.name, CardDB.param("TRACER_HALCYON_PRIVACY_UPDATE", "discard")])
+	if not enc.is_empty(): _flush_tracers()
+	return frozen
 
 func _probe_extra(target: int) -> int:
 	## PROBE-003: +1 BW for each PROBE already played on that ICE this turn. No target: the cheapest ICE.
@@ -1881,8 +1906,8 @@ func _resolve_subroutine(st: Dictionary, first: int) -> void:
 		if phase == "DEAD":
 			break
 	resolving_subroutine = false
-	if trace >= MAX_TRACE and not enc.is_empty():
-		_trace_overload()
+	# TRACE-003: the subroutine has resolved (consequences first); now the TRACERs its TRACE earned.
+	if not enc.is_empty(): _flush_tracers()
 
 func _choose_response(uid: int) -> void:
 	if not pending.options.has(uid):
@@ -1910,13 +1935,6 @@ func response_finish() -> void:
 		ice.erase("recharging")   # RECHARGE-001: back online for the next response
 	_expire_suspensions()
 	enc.erase("jammer")   # JAMMER lasts one response
-	if enc.get("parting", false):
-		enc.parting = false
-		core_stats.parting_vitae += int(enc.parting_vitae) - vitae
-		_say("BREACHED.")
-		_cleanup()
-		_after_breach()
-		return
 	for ice in enc.get("resp_void", []):
 		ice.responses += 1
 	# HARDENING: +1 STR after each Corporation Response, up to +3 (a PURGE or BLACKOUT turn isn't a response).
@@ -1988,12 +2006,7 @@ func _apply_effect(e: Dictionary) -> void:
 					_apply_effect(effect_value(acting_ice, rider))
 		"CORTEX": add_cortex(e.v)
 		"DEADLOCK":
-			# DEADLOCK-CALLS-HOME-001 (designer 2026-11-29): an unbroken DEADLOCK calls home when it fires in a
-			# Corporation Response: +TRACE equal to the times it has fired before this encounter (0, 1, 2, 3…).
-			var calls := int(e.get("calls", 0))
-			if calls > 0:
-				_say("DEADLOCK calls home: +%d TRACE." % calls)
-				add_trace(calls, true)
+			pass   # EXPOSED-001 / DEADLOCK-PAIN-001: calls home is retired; a DEADLOCK's pain is its key's other effects
 		"BW_DRAIN": enc.bw_drain += e.v
 		"GUARD": pass   # HEARTH-001 / GUARD-001: never fires on its own (only a break of its linked key, _guard_check)
 		"AMPLIFY": pass   # AMPLIFY-001: continuous (amplify_bonus); not a Corporation Response effect
@@ -2289,7 +2302,7 @@ func break_sub(i: int, s: int, pick_uid: int = -1) -> bool:
 	# CARD-REVIEW-001 (designer 2026-11-28): card-specific break riders.
 	match String(p.inst.id):
 		"VOID_ICEPICK": _reveal_next(ice)          # reveal the next concealed subroutine on that ICE
-		"TASER": ice["no_parting_shot"] = true     # that ICE's PARTING SHOT is off for this encounter
+		"TASER": ice["no_parting_shot"] = true     # inert since DEADLOCK-PAIN-001 (no PARTING SHOT); its new effect is the designer's to choose
 	if pk.get("rot_per_break", 0) > 0:
 		var v: Dictionary = ice.virus
 		infect(enc.ice.find(ice), "ROT", pk.rot_per_break)
@@ -2360,7 +2373,7 @@ func _do_break(i: int, s: int) -> bool:
 			heal(3)
 			_say("DASHCAM FEED: +3 VITAE.")
 		# CAPS-004 (designer 2026-11-30): no CAP roll at BREACH any more; the 20% chance is once per ICE Node (_finish_node).
-		_say("BREACH. Press END TURN: unbroken subroutines fire a parting shot." if CORE_LOOP else "BREACH. Press END TURN: the Corporation Response is skipped.")
+		_say("BREACH. Press END TURN: the Corporation Response is skipped.")   # DEADLOCK-PAIN-001
 	if d.get("passive", "") == "TRIPWIRE":
 		add_trace(1, false)
 	return true
@@ -2828,8 +2841,8 @@ func use_cap(uid: int, target: int = -1) -> bool:
 				for c in pile.filter(func(x): return String(CardDB.def(x.id).type) == "BLOATWARE"): pile.erase(c)
 		"NEW_IDENTITY":
 			trace = 0
-			for pile in [hand, draw_pile, discard]:
-				for c in pile.filter(func(x): return x.id == "TRACER"): pile.erase(c)
+			tracers_due = 0
+			_remove_tracers()   # TRACE-003: NEW IDENTITY removes every TRACER-family card, from the run deck too
 		"JACK_OUT":
 			# UPL-003 / TRACE-002: leave now, move forward; banked CRED kept; no card or completion reward; −5 TRACE.
 			trace = maxi(0, trace - 5)
@@ -2865,7 +2878,8 @@ func _subroutine_trace_gain(n: int) -> int:
 
 func _resolve_trace_variant(e: Dictionary, gain: int) -> void:
 	_gain_trace(gain)
-	if e.trace_mode == "THRESHOLD" and trace <= 20:
+	# TRACE-TERM-001a: zero penetration means no TRACE-dependent consequence; THRESHOLD also needs the meter above 20.
+	if gain <= 0 or (e.trace_mode == "THRESHOLD" and trace <= 20):
 		return
 	for rider in e.get("then", []):
 		_apply_effect(effect_value(acting_ice, rider))
@@ -2900,25 +2914,58 @@ func _gain_trace(n: int) -> void:
 	if n <= 0:
 		return
 	var before := trace
-	trace += n
+	trace = mini(trace + n, MAX_TRACE)
 	trace_gained_node += n
 	if not enc.is_empty():
 		enc.trace_gained_enc += n
 	if before < 20 and trace >= 20 and trace < MAX_TRACE:
 		_event("EV-13")
-	# TRACE-002: TRACE at its maximum during an encounter overloads (outside one it waits at the maximum until the next).
-	if not resolving_subroutine and trace >= MAX_TRACE and not enc.is_empty():
-		_trace_overload()
-	trace = mini(trace, MAX_TRACE)
+	# TRACE-003 (designer 2026-12-02): persistent exposure. Every gain with positive penetration that reaches 40 (or
+	# lands while already at 40) earns one random TRACER; the meter stays at 40. During a subroutine it waits until the
+	# subroutine has resolved. Outside an encounter at most one waits for the next encounter (interpretation to confirm).
+	if before + n >= MAX_TRACE:
+		if enc.is_empty(): tracers_due = maxi(tracers_due, 1)
+		else: tracers_due += 1
+		if not resolving_subroutine and not enc.is_empty():
+			_flush_tracers()
 
-## TRACE-002 (designer 2026-11-29; replaces the TRACE strikes, CORE-004): the corporation locates you. A TRACER goes into
-## the draw pile and TRACE is set to 20. Nothing else: no strikes, no LOCKDOWN (TRACER itself brings the Black ICE).
+func _flush_tracers() -> void:
+	while tracers_due > 0:
+		tracers_due -= 1
+		_trace_overload()
+
+## TRACE-003: the current corporation's TRACER pool (implemented records only; the six HALCYON TRACERs).
+func tracer_pool() -> Array:
+	var out := []
+	for id in CardDB.DEFS:
+		if String(CardDB.DEFS[id].get("corp", "")) == corporation and (CardDB.DEFS[id].get("tags", []) as Array).has("TRACER"):
+			out.append(id)
+	return out
+
+static func is_tracer(id: String) -> bool:
+	return id == "TRACER" or (CardDB.DEFS.has(id) and (CardDB.def(id).get("tags", []) as Array).has("TRACER"))
+
+## TRACE-003 (replaces TRACE-002's reset): one random TRACER from the corporation's pool joins the deck for the rest of the
+## corporation (run deck) and is shuffled into the draw pile (TRACE-002a); hand and discard are untouched. TRACE stays.
+## A corporation with no TRACER pool falls back to the legacy single TRACER and the TRACE-002 reset to 20.
 func _trace_overload() -> void:
-	trace = OVERLOAD_TRACE
-	draw_pile.insert(rng.randi_range(0, draw_pile.size()), _new_inst("TRACER"))
+	var pool := tracer_pool()
+	var id := "TRACER" if pool.is_empty() else String(pool[rng.randi_range(0, pool.size() - 1)])
+	var inst := _new_inst(id)
+	if pool.is_empty():
+		trace = OVERLOAD_TRACE
+		draw_pile.insert(rng.randi_range(0, draw_pile.size()), inst)
+	else:
+		run_deck.append({"uid": inst.uid, "id": id, "cached": false})
+		draw_pile.append(inst)
+		_shuffle(draw_pile)
 	tracers_by_corp[corporation] = int(tracers_by_corp.get(corporation, 0)) + 1
-	_say("TRACE maxed out: a TRACER is in your draw pile. TRACE drops to %d." % OVERLOAD_TRACE)
-	_event("EV-14", {"card": "TRACER"})
+	_say("TRACE at %d: %s is shuffled into your draw pile." % [MAX_TRACE, CardDB.def(id).name])
+	_event("EV-14", {"card": id})
+
+func _remove_tracers() -> void:
+	for pile in [hand, draw_pile, discard, run_deck]:
+		for c in pile.filter(func(x): return is_tracer(String(x.id))): pile.erase(c)
 
 func _reactive_cloak() -> void:
 	if enc.decoy:
@@ -3286,7 +3333,7 @@ func virus_total(i: int) -> int:
 	return t
 
 func effect_value(ice: Dictionary, e: Dictionary) -> Dictionary:
-	## FORM-001: a LETHAL ICE's PULP and TRACE subroutines deal double (core-loop build).
+	## AMEND and RETALIATE adjust the printed value. (FORM-001's LETHAL doubling is retired: DEADLOCK-PAIN-001.)
 	var out := _effect_value_base(ice, e)
 	if out.k == "PULP" and int(ice.get("amend", 0)) > 0:
 		out = out.duplicate()
@@ -3294,11 +3341,7 @@ func effect_value(ice: Dictionary, e: Dictionary) -> Dictionary:
 	if out.k == "RETALIATE":   # SUB-001: PULP X for each subroutine already broken on this ICE
 		out = out.duplicate()
 		out["dmg"] = int(out.v) * int(ice.get("broken", []).count(true))
-	if CORE_LOOP and ice.get("lethal", false) and out.k in ["PULP", "TRACE", "RETALIATE", "DEADLOCK"]:
-		out = out.duplicate()
-		if out.k == "RETALIATE": out.dmg = int(out.dmg) * 2
-		elif out.k == "DEADLOCK": out.calls = int(out.get("calls", 0)) * 2   # its TRACE, doubled like any TRACE
-		else: out.v = int(out.v) * 2
+	# DEADLOCK-PAIN-001 (designer 2026-12-02): LETHAL no longer doubles anything; it is a look only (_update_form).
 	return out
 
 func ice_form(i: int) -> String:
@@ -3319,15 +3362,14 @@ func _update_form(i: int) -> void:
 		if d.get("black", false):
 			ice["lethal_form"] = true   # the look only: Black ICE never deal double
 			return
-		ice["lethal"] = true
-		_say("%s turns LETHAL: its PULP and TRACE now deal double." % d.name)
+		ice["lethal"] = true   # DEADLOCK-PAIN-001: presentation only (avatar, mood, lens); no value changes
+		_say("%s turns LETHAL." % d.name)
 		_event("ICE_LETHAL", {"ice": ice.id})
 
 func _effect_value_base(ice: Dictionary, e: Dictionary) -> Dictionary:
-	if e.k == "DEADLOCK":   # DEADLOCK-CALLS-HOME-001: the TRACE its next call adds
-		var dl := deadlock_key(ice, e)
+	if e.k == "DEADLOCK":   # EXPOSED-001: calls home retired, so a DEADLOCK adds no TRACE (calls stays 0 for old readers)
 		e = e.duplicate()
-		e["calls"] = int(ice.get("escalation", {}).get(dl, 0)) if dl != "" else 0
+		e["calls"] = 0
 		return e
 	var key := escalation_key(ice, e)
 	if e.k == "PULP":

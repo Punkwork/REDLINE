@@ -86,7 +86,7 @@ func _initialize() -> void:
 	check(not snap.is_empty(), "snapshot readable")
 	check(CardDB.DATA.get("schema", "") == CardDB.SCHEMA, "cards.json schema " + CardDB.SCHEMA)
 	# UI-PROTOCOL-001: the ten playtest cards joined DEFS after the snapshot's cards; the snapshot's order is kept.
-	check(CardDB.DEFS.keys().filter(func(id): return not PLAYTEST.has(id) and not MINIBOSS_CARDS.has(id) and not SUSPEND.has(id)) == snap.def_keys, "card order unchanged (reward pools iterate it)")
+	check(CardDB.DEFS.keys().filter(func(id): return not PLAYTEST.has(id) and not MINIBOSS_CARDS.has(id) and not SUSPEND.has(id) and not (TRACE_003.HALCYON as Array).has(id)) == snap.def_keys, "card order unchanged (reward pools iterate it)")
 	for id in MINIBOSS_CARDS:
 		check(CardDB.def(id).type == "BLOATWARE" and CardDB.def(id).get("unplayable", false), "%s: unplayable Bloatware" % id)
 		for rar in ["COMMON", "UNCOMMON", "RARE"]:
@@ -151,10 +151,17 @@ func _initialize() -> void:
 	check(CardDB.RECORDS.size() == snap.def_keys.size() + PLAYTEST.size() + PENDING_POOL.size() + MINIBOSS_CARDS.size() + SUSPEND.size() + tracers.size(),
 		"records = the 112 cards + 10 playtest cards + 5 pending pool cards + MEMORY + 14 SUSPEND cards + 18 TRACERs")
 	# TRACE-003: recorded, never dealt: not in DEFS, so no reward, starter, Uplink shelf or engine path can reach them.
+	# PLAYTEST-ICE-001 (designer 2026-12-02): HALCYON's six are built (dealt only by TRACE at 40); the others are not.
 	for corp in TRACE_003:
 		for id in TRACE_003[corp]:
 			var r: Dictionary = CardDB.RECORDS.get(id, {})
-			check(not r.is_empty() and not CardDB.DEFS.has(id) and CardDB.design_status(id) == "experimental"
+			if corp == "HALCYON":
+				check(not r.is_empty() and CardDB.DEFS.has(id) and CardDB.design_status(id) == "experimental"
+					and String(r.status.implementation) == "implemented" and String(r.timing) == "END_TURN_IN_HAND", "%s: built, experimental, END TURN in hand (PLAYTEST-ICE-001)" % id)
+				for rar in ["COMMON", "UNCOMMON", "RARE"]:
+					for pool in ["SHARED", "GENERALIST", "ECHO", "RIOT", "VECTOR"]:
+						check(not CardDB.reward_pool(pool, rar).has(id), "%s is in no reward pool (%s %s)" % [id, pool, rar])
+			else: check(not r.is_empty() and not CardDB.DEFS.has(id) and CardDB.design_status(id) == "experimental"
 				and String(r.status.implementation) == "pending", "%s: recorded, experimental, pending, never dealt or played (TRACE-003)" % id)
 			check(String(r.get("type", "")) == "BLOATWARE" and Array(r.get("tags", [])) == ["TRACER"] and String(r.get("corp", "")) == corp
 				and r.get("unplayable", false) and r.get("persistent", false), "%s: a %s TRACER, DEAD CODE and PERSISTENT" % [id, corp])

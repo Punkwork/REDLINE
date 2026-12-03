@@ -142,14 +142,13 @@ func core() -> void:
 	l.end_turn()
 	if l.phase == "DEEPER": l.go_deeper()
 	check(l.layer == 1 and not l.is_suspended(0, 1) and l.enc.ice[0].get("suspended", {}).is_empty(), "next layer starts with nothing suspended")
-	# PARTING SHOT: a suspended key sits it out (interpretation, §5.3a 2).
+	# DEADLOCK-PAIN-001: no PARTING SHOT; after BREACH nothing fires, suspended or not.
 	var p := game_with(["COOKIE_WALL"])
 	play(p, "OVERRIDE", -1, Vector2i(0, 1))
 	p._do_break(0, 2)
 	p.animate = true
 	p.end_turn()
-	var ps: Array = p.response_queue.map(func(st): return int(st.sub))
-	check(p.enc.get("parting", false) and not ps.has(1) and ps.has(0), "PARTING SHOT: suspended S2 doesn't fire, S1 does")
+	check(not p.enc.get("parting", false) and p.response_queue.is_empty(), "after BREACH nothing fires (no PARTING SHOT)")
 
 func families_and_scope() -> void:
 	var t := game_with(["CAPTCHA"])
@@ -253,14 +252,14 @@ func deferred() -> void:
 	var ft := respond(t)
 	check(count(ft, Vector2i(0, 0)) == 0 and t.deferred_stage(0, 0) == 0, "deferral due on a recharging ICE: no fire, spent")
 	# TRACE twice: DOORBELL CAM (recharge 3) S2 TRACE 2 ▸ CORTEX 1, deferred. Response 2 fires S1 PULP 4, S2 twice, S3 TRACE 3
-	# ▸ PULP 2 and the DEADLOCK (calls home +1 the second time): TRACE +2 +2 +3 +1 = 8.
+	# ▸ PULP 2 and the DEADLOCK (calls home retired, DEADLOCK-PAIN-001): TRACE +2 +2 +3 = 7.
 	var dc := game_with(["DOORBELL_CAM"])
 	dc._probe_reveal_all(0)
 	play(dc, "DEFERRED_EXECUTION", -1, Vector2i(0, 1))
 	respond(dc)
 	var tr1: int = dc.trace
 	var fc := respond(dc)
-	check(count(fc, Vector2i(0, 1)) == 2 and dc.trace - tr1 == 8, "TRACE twice: two separate TRACE 2 gains (+8 this response, got %d)" % (dc.trace - tr1))
+	check(count(fc, Vector2i(0, 1)) == 2 and dc.trace - tr1 == 7, "TRACE twice: two separate TRACE 2 gains (+7 this response, got %d)" % (dc.trace - tr1))
 	# Breaking cancels; BREACH cancels; encounter end clears; no stacking.
 	var b := game_with(["AUTO_RENEW"])
 	play(b, "DEFERRED_EXECUTION", -1, Vector2i(0, 1))

@@ -87,10 +87,10 @@ func ad_blocker() -> void:
 	check(not sf.enc.spam_filter_used, "SPAM FILTER isn't spent")
 	# TRACE overload's TRACER still goes into the draw pile.
 	var t := game_with(["COOKIE_WALL"], ["AD_BLOCKER"])
-	var td := t.draw_pile.filter(func(c): return c.id == "TRACER").size()
+	var td := t.draw_pile.filter(func(c): return Game.is_tracer(String(c.id))).size()
 	t.trace = 39
 	t.add_trace(5, false)
-	check(t.draw_pile.filter(func(c): return c.id == "TRACER").size() == td + 1, "TRACE overload's TRACER: draw pile as before")
+	check(t.draw_pile.filter(func(c): return Game.is_tracer(String(c.id))).size() == td + 1, "TRACE-003: the TRACER at 40 still goes into the draw pile")
 
 func dashcam() -> void:
 	var g := game_with(["COOKIE_WALL"], ["DASHCAM_FEED"])

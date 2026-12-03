@@ -245,12 +245,12 @@ Not a reward or Uplink pool: these are the cards each corporation adds to the Ru
 
 | TRACER | ID | Effect | Open | Status |
 |---|---|---|---|---|
-| **IDENTITY CHECK** *(not built yet)* | `TRACER_HALCYON_IDENTITY_CHECK` | DEAD CODE. PERSISTENT. Lose 10 CRED. | timing | experimental / pending |
-| **HOUSE CALL** *(not built yet)* | `TRACER_HALCYON_HOUSE_CALL` | DEAD CODE. PERSISTENT. Black ICE joins the encounter if none is present. | timing, name | experimental / pending |
-| **ACTIVITY REPORT** *(not built yet)* | `TRACER_HALCYON_ACTIVITY_REPORT` | DEAD CODE. PERSISTENT. Gain 3 TRACE. | timing, trace_feedback | experimental / pending |
-| **ACCOUNT FREEZE** *(not built yet)* | `TRACER_HALCYON_ACCOUNT_FREEZE` | DEAD CODE. PERSISTENT. Extractors do not pay this turn. | timing | experimental / pending |
-| **ACCESS DENIED** *(not built yet)* | `TRACER_HALCYON_ACCESS_DENIED` | DEAD CODE. PERSISTENT. Lose 1 BW next turn. | timing | experimental / pending |
-| **PRIVACY UPDATE** *(not built yet)* | `TRACER_HALCYON_PRIVACY_UPDATE` | DEAD CODE. PERSISTENT. Discard 2 random cards. | timing | experimental / pending |
+| **IDENTITY CHECK** | `TRACER_HALCYON_IDENTITY_CHECK` | DEAD CODE. PERSISTENT. If this is in your hand at the end of your turn: lose 10 CRED. | — | experimental / implemented |
+| **HOUSE CALL** | `TRACER_HALCYON_HOUSE_CALL` | DEAD CODE. PERSISTENT. If this is in your hand at the end of your turn: Black ICE joins the encounter if none is present. | — | experimental / implemented |
+| **ACTIVITY REPORT** | `TRACER_HALCYON_ACTIVITY_REPORT` | DEAD CODE. PERSISTENT. If this is in your hand at the end of your turn: gain 3 TRACE. | — | experimental / implemented |
+| **ACCOUNT FREEZE** | `TRACER_HALCYON_ACCOUNT_FREEZE` | DEAD CODE. PERSISTENT. If this is in your hand at the end of your turn: Extractors do not pay this turn. | — | experimental / implemented |
+| **ACCESS DENIED** | `TRACER_HALCYON_ACCESS_DENIED` | DEAD CODE. PERSISTENT. If this is in your hand at the end of your turn: lose 1 BW next turn. | — | experimental / implemented |
+| **PRIVACY UPDATE** | `TRACER_HALCYON_PRIVACY_UPDATE` | DEAD CODE. PERSISTENT. If this is in your hand at the end of your turn: discard 2 random cards from your next hand. | — | experimental / implemented |
 <!-- /GENERATED -->
 
 ### IRONWATCH — physical force, equipment disruption, resource denial
