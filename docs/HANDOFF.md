@@ -90,7 +90,7 @@ Designer-confirmed creative direction, 2026-11-23. Read [REDLINE_NULREM_BEHAVIOU
 
 ## PLAYTEST-ICE-001 — playtest ICE encounter Nodes (designer brief, 2026-12-03)
 
-Brief: Master Design PLAYTEST-ICE-001. Sequence: (1) **Claude**: design the ICE and Nodes against the brief, as `ice.json`-shaped records, using the designer's ChatGPT PDF for context (not yet in the repository); (2) **Claude Code**: build the pending rules the ICE need (DEADLOCK-PAIN-001 engine retirement of PARTING SHOT and LETHAL doubling; TRACE-003 engine step 1 and TRACE-002a; TRACE-TERM-001a), randomized 1–2-layer Node placement, the records; bot sims per Rustler; (3) designer approval, then the playtest build (RELEASE-002). *Open:* the working ID; the PDF.
+Brief: Master Design PLAYTEST-ICE-001. Sequence: (1) **Claude**: design the ICE and Nodes against the brief, as `ice.json`-shaped records, using the designer's session record `docs/history/PANOPTICON_Design_Session_2026-12-02.pdf` for context; (2) **Claude Code**: build the pending rules the ICE need (DEADLOCK-PAIN-001 engine retirement of PARTING SHOT and LETHAL doubling; TRACE-003 engine step 1 and TRACE-002a; TRACE-TERM-001a), randomized 1–2-layer Node placement, the records; bot sims per Rustler; (3) designer approval, then the playtest build (RELEASE-002). *Open:* the working ID; corporate TRACER activation timings (TRACE-003) before TRACERs can act in the build; new subroutine effects the designs need (e.g. PULP per TRACER, PULP from current TRACE) are engine work.
 
 ## To build (approved, not yet in the build)
 
