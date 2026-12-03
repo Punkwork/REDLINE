@@ -248,3 +248,19 @@ ICE Puzzle Matrix design and implementation are suspended. Canonical authority a
 ## 2026-12-01 — Next HALCYON build candidate (ICE-PUZZLE-001)
 
 Designer endorsed Puzzle 01's three difficulty iterations for playtesting and requested inclusion in the next HALCYON build. Claude Code uses the [Experimentation Bible fixture specification](../PANOPTICON_DESIGN_EXPERIMENTATION_BIBLE.md#ice-puzzle-001--strength-as-a-weapon-2026-12-01) after verified CSA enforcement and explicit hold release, resolution of AMPLIFY and fixture interpretations, and normal build validation. Report blockers rather than bypassing gates. No unrelated priority or release change.
+
+
+## 2026-12-03 — Proposed next working day agenda (review 2026-12-02)
+
+Pending designer confirmation. [Review](reports/2026-12-02-ChatGPT.md); observed canonical 1019322, PT23 release f9701d8 (tag missing). Later-dated Dec3 records already visible; use actual canonical state, not inferred chronology. Preserve CSA-ENFORCE-001 hold on general Puzzle Matrix; specific PLAYTEST-ICE-001 roster approval recorded in Master Design.
+
+| Rank | Canonical work | Proposed owner | Dependencies / blockers / decisions |
+|---|---|---|---|
+| 1 | CSA-07-ICE-001 / CSA-05 / CSA-ENFORCE-001 / #25 | Claude Code + designer | Complete generated ICE views for 26 drifting rows using approved game values; validate authority and negative tests; reconcile duplicate TRACE and MINIBOSS IDs and name collisions with designer; no blanket puzzle hold release. |
+| 2 | PLAYTEST-ICE-001/a / DEADLOCK-PAIN-001 / TRACE-003 / #21 / RELEASE-002 | Designer + Claude Code | New rules and HALCYON roster built, not in PT23; verify current CI and session ancestry, obtain explicit next-cut authorization; human test 24 ICE/21 formations, BREACH extraction, no parting shot, penetration, persistent TRACERs and ACTIVITY REPORT exception; non-HALCYON TRACERs remain experimental. |
+| 3 | PT23-FB-001..003 / UI-TYPO-003 / #24 | Designer + Claude Code | Regression of inspector, freeze, reward explanation and event flyouts in exact build; Windows evidence needed; no approved typography redesign. |
+| 4 | SUSPEND-001..005 / ECHO-007 / #26 | Designer + Claude Code | ECHO-only SUSPEND playtest, BURNED Node lifetime, timing and synergy; human balance and lifecycle; no card edits except Claude Code. |
+| 5 | AUDIO-PLAYTEST-001/002 / ASSET-PIPELINE-001 | Designer + Claude Code | Transfer verified; listen to loops, boss/node transitions and levels; verify new pack playback, no repeat transfer unless defect. |
+| 6 | OPS-001 / RELEASE-002 / TRIGGER-AUTHORITY-001 / UPGRADE-AUTHORITY-001 | ChatGPT review + Claude Code + designer | PT23 tag missing; designer resolves tag, ancestry and required-check protection; reconcile stale HANDOFF and native issues; new authority migrations validate under DOCS-MIG-001, prior UI batch stays accepted. Uplink/CAP validation carries over; #27/#30 held. |
+
+No new approvals, assignments, release cuts or execution authorized. Native issues remain authoritative. No final milestone acceptance newly evidenced.
