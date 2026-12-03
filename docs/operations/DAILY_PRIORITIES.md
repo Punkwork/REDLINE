@@ -264,3 +264,17 @@ Pending designer confirmation. [Review](reports/2026-12-02-ChatGPT.md); observed
 | 6 | OPS-001 / RELEASE-002 / TRIGGER-AUTHORITY-001 / UPGRADE-AUTHORITY-001 | ChatGPT review + Claude Code + designer | PT23 tag missing; designer resolves tag, ancestry and required-check protection; reconcile stale HANDOFF and native issues; new authority migrations validate under DOCS-MIG-001, prior UI batch stays accepted. Uplink/CAP validation carries over; #27/#30 held. |
 
 No new approvals, assignments, release cuts or execution authorized. Native issues remain authoritative. No final milestone acceptance newly evidenced.
+
+
+## 2026-12-03 — Designer-confirmed agenda (2026-12-03, 07:13 Toronto)
+
+OPS-001 — Designer explicitly confirms the December 3 proposed agenda above in its proposed order:
+
+1. Canonical Source Architecture and enforcement
+2. New combat system playtest
+3. Build stability and event feedback
+4. SUSPEND and ECHO playtesting
+5. Audio integration and listening review
+6. Repository governance and documentation
+
+Retain all proposed owners, dependencies, blockers, decision gates, carryover work and existing holds. CSA-ENFORCE-001 remains binding; no blanket Puzzle Matrix hold release. Preserve specific PLAYTEST-ICE-001 approval, ECHO-only SUSPEND playtest, Claude Code-only card changes, accepted UI-BIBLE-001 batch and standing DOCS-MIG-001 gate. Approved designs remain closed unless explicitly reopened or new playtest evidence warrants designer review. Confirmation establishes priority order only; no new implementation, release cut, merge, branch, settings change or issue closure is authorized. All agents use this shared record on architecture-v2 (ARCH-V2-002).
