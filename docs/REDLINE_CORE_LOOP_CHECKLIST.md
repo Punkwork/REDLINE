@@ -88,6 +88,15 @@ Rustler played: Generalist / ECHO / RIOT (circle one per run).
 4. Bugs or anything hard to read: one line each.
 
 
+## Playtest 24: DEADLOCK, BREACH, TRACERs and the new ICE (1–5, 5 = strongly yes)
+1. It was clear which subroutine was the DEADLOCK and what it would do to you each turn until you broke it.
+2. After BREACH, END TURN ending the encounter with nothing firing felt clear and fair.
+3. TRACE staying at 40 and TRACERs arriving felt like real pressure, and you could tell what each TRACER would do. Most TRACERs you had at once: ______
+4. You noticed ICE working together (GUARD, AMPLIFY, AMEND) and it changed which ICE you attacked first.
+5. The new ICE felt varied from Node to Node; none felt pointless or unfair. Which ICE stood out (good or bad)? ______
+6. ECHO only: SUSPEND was useful against side threats. ______
+7. Bugs or anything hard to read: one line each.
+
 ## Playtest 23: music and effect pops (1–5, 5 = strongly yes)
 1. Tier 1 ICE Nodes (Natty Adams) and Tier 2 ICE Nodes (Alpha 60) each sounded right for their tier.
 2. Different Nodes of the same tier played different loops, and a loop never restarted inside a Node.
