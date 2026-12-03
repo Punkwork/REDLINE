@@ -348,7 +348,7 @@ class Trace003Tracers(unittest.TestCase):
         self.assertNotIn("corp", t)
 
     def test_distinct_from_house_call_ice(self):
-        with open(os.path.join(ROOT, "godot", "scripts", "core", "ice.gd"), encoding="utf-8") as f:
+        with open(os.path.join(ROOT, "godot", "data", "ice.json"), encoding="utf-8") as f:   # CSA-07: the ICE source
             ice = f.read()
         self.assertIn('"HOUSE_CALL"', ice)                   # the HALCYON Black ICE keeps its own ID and name
         self.assertNotIn("TRACER_HALCYON_HOUSE_CALL", ice)

@@ -36,6 +36,7 @@ jobs:
         shell: bash
         run: |
           python3 tools/csa/validate_cards.py
+          python3 tools/csa/validate_ice.py   # CSA-07: the canonical ICE data (godot/data/ice.json)
           python3 tools/csa/gen_card_docs.py --check
           python3 tools/map/export_maps.py --check   # MAP-003f: the game's maps match the validated generator
           python3 -m unittest discover -s tests/python
@@ -70,6 +71,8 @@ jobs:
           "$GODOT" --headless --path godot --script res://tests/test_arch_v2_parity.gd 2>&1 | tee -a /tmp/rules.log
           # CSA-03 (CONSISTENCY-001a): CardDB loads godot/data/cards.json; parity with the old constants.
           "$GODOT" --headless --path godot --script res://tests/test_csa_cards.gd 2>&1 | tee -a /tmp/rules.log
+          # CSA-07: IceDB loads godot/data/ice.json; parity with the old constants.
+          "$GODOT" --headless --path godot --script res://tests/test_csa_ice.gd 2>&1 | tee -a /tmp/rules.log
           # CSA-04b (PROBE-004a): spec test written from the approved text, independent of the engine.
           "$GODOT" --headless --path godot --script res://tests/test_spec_probe.gd 2>&1 | tee -a /tmp/rules.log
           "$GODOT" --headless --path godot --script res://tests/test_spec_burned.gd 2>&1 | tee -a /tmp/rules.log

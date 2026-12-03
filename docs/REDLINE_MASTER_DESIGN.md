@@ -4661,3 +4661,12 @@ Values and activation timing require tuning and specification before implementat
 ## TRIGGER-AUTHORITY-001 / UPGRADE-AUTHORITY-001 — Dedicated canonical design specifications (APPROVED, 2026-12-02)
 
 Designer requested two separate master design documents and single sources of truth for triggered abilities and card upgrades. The designated working owners are [PANOPTICON_TRIGGERED_ABILITIES.md](PANOPTICON_TRIGGERED_ABILITIES.md) and [PANOPTICON_CARD_UPGRADES.md](PANOPTICON_CARD_UPGRADES.md). Earlier decision records remain historical provenance, not independent mutable specifications. Core Rules retains domain mechanics, timing and Node authority; CardDB retains individual card definitions. Authority designation is approved; full repository-wide dependency reconciliation and runtime validation remain pending. No new gameplay mechanic or card change authorized.
+
+## CSA-07 ICE C1 — canonical ICE records (implementation record, Claude Code, 2026-12-02)
+
+**Designer (2026-12-02):** "yes please start on CSA-07 first. That is the one single source of truth for ice?" Authorizes CSA-07 for ICE under the approved CSA-02 plan (element 10). Recorded: C1 is **BUILT, PROPOSED for designer review**; nothing here is marked approved.
+
+- One record per ICE ID in `godot/data/ice.json`, with corporation rosters, fixed encounters, reserves and PULP curves; `IceDB` loads it with an unchanged API. No ICE value, roster or rule changed (parity test against the pre-move constants).
+- Checked by `tools/csa/validate_ice.py` in CI; evidence and open work in [`CANONICAL_SOURCE_ARCHITECTURE.md` §8d](architecture-v2/CANONICAL_SOURCE_ARCHITECTURE.md).
+- **Open for the designer (not decided here):** (1) whether each ICE's record is its single current definition (as `cards.json` is for cards), with the ICE Corp tables becoming generated views; (2) for the 26 doc rows whose STR differs from the build, which become generated views and which are labelled historical; (3) the design status given to each record (interpretations in HANDOFF).
+- Not affected: the ICE Puzzle Matrix hold (CSA-ENFORCE-001). The five puzzle fixtures moved unchanged and stay experimental.

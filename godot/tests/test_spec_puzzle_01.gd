@@ -75,7 +75,7 @@ func data() -> void:
 	check(cf.type == "FORTRESS" and int(cf.str) == 6 and cf.subs == f.subs, "01C main: FORTRESS STR 6, same keys")
 	check([int(f.recharge), int(b.recharge), int(cg.recharge), int(ca.recharge), int(cf.recharge)] == [3, 2, 3, 2, 3], "recharge: FORTRESS 3, 01B AMPLIFY 2, 01C GUARD 3 / AMPLIFY 2")
 	for id in ["PZ01_FORTRESS", "PZ01B_AMPLIFIER", "PZ01C_GUARD", "PZ01C_AMPLIFIER", "PZ01C_FORTRESS"]:
-		check(String(IceDB.def(id).get("status", "")) == "experimental", "%s is marked experimental" % id)
+		check(IceDB.design_status(id) == "experimental", "%s is marked experimental" % id)   # CSA-07: status is {design, implementation}
 		check(not IceDB.TIER1.has(id) and not IceDB.TIER2.has(id), "%s is in no production tier pool" % id)
 	var p: Array = IceDB.PUZZLE_01
 	check(p.map(func(x): return x.id) == ["EXP-S058", "EXP-S059", "EXP-S060"], "three stages in order easy → intermediate → hard")

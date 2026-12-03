@@ -1,0 +1,732 @@
+{
+ "rows": [
+  {
+   "doc": "docs/PANOPTICON_UI_DESIGN_BIBLE.md",
+   "line": 404,
+   "ice": "COOKIE_WALL",
+   "doc_str": null,
+   "record_str": 9,
+   "differs": false
+  },
+  {
+   "doc": "docs/PANOPTICON_UI_DESIGN_BIBLE.md",
+   "line": 405,
+   "ice": "CAPTCHA",
+   "doc_str": null,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/PANOPTICON_UI_DESIGN_BIBLE.md",
+   "line": 406,
+   "ice": "DOORBELL_CAM",
+   "doc_str": null,
+   "record_str": 5,
+   "differs": false
+  },
+  {
+   "doc": "docs/PANOPTICON_UI_DESIGN_BIBLE.md",
+   "line": 407,
+   "ice": "AUTO_RENEW",
+   "doc_str": null,
+   "record_str": 9,
+   "differs": false
+  },
+  {
+   "doc": "docs/PANOPTICON_UI_DESIGN_BIBLE.md",
+   "line": 408,
+   "ice": "ACCEPT_ALL",
+   "doc_str": null,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/PANOPTICON_UI_DESIGN_BIBLE.md",
+   "line": 409,
+   "ice": "REJECT_ALL",
+   "doc_str": null,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/PANOPTICON_UI_DESIGN_BIBLE.md",
+   "line": 410,
+   "ice": "TERMS_OF_SERVICE",
+   "doc_str": null,
+   "record_str": 11,
+   "differs": false
+  },
+  {
+   "doc": "docs/PANOPTICON_UI_DESIGN_BIBLE.md",
+   "line": 411,
+   "ice": "CONSENT_FORM",
+   "doc_str": null,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/PANOPTICON_UI_DESIGN_BIBLE.md",
+   "line": 412,
+   "ice": "HOUSE_CALL",
+   "doc_str": null,
+   "record_str": 9,
+   "differs": false
+  },
+  {
+   "doc": "docs/PANOPTICON_UI_DESIGN_BIBLE.md",
+   "line": 434,
+   "ice": "COOKIE_WALL",
+   "doc_str": null,
+   "record_str": 9,
+   "differs": false
+  },
+  {
+   "doc": "docs/PANOPTICON_UI_DESIGN_BIBLE.md",
+   "line": 435,
+   "ice": "CAPTCHA",
+   "doc_str": null,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/PANOPTICON_UI_DESIGN_BIBLE.md",
+   "line": 436,
+   "ice": "DOORBELL_CAM",
+   "doc_str": null,
+   "record_str": 5,
+   "differs": false
+  },
+  {
+   "doc": "docs/PANOPTICON_UI_DESIGN_BIBLE.md",
+   "line": 437,
+   "ice": "AUTO_RENEW",
+   "doc_str": null,
+   "record_str": 9,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ADP_PHASE2_COPY.md",
+   "line": 128,
+   "ice": "COOKIE_WALL",
+   "doc_str": null,
+   "record_str": 9,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ADP_PHASE2_COPY.md",
+   "line": 129,
+   "ice": "CAPTCHA",
+   "doc_str": null,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ADP_PHASE2_COPY.md",
+   "line": 130,
+   "ice": "DOORBELL_CAM",
+   "doc_str": null,
+   "record_str": 5,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ADP_PHASE2_COPY.md",
+   "line": 131,
+   "ice": "AUTO_RENEW",
+   "doc_str": null,
+   "record_str": 9,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ADP_PHASE2_COPY.md",
+   "line": 132,
+   "ice": "ACCEPT_ALL",
+   "doc_str": null,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ADP_PHASE2_COPY.md",
+   "line": 133,
+   "ice": "REJECT_ALL",
+   "doc_str": null,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ADP_PHASE2_COPY.md",
+   "line": 134,
+   "ice": "TERMS_OF_SERVICE",
+   "doc_str": null,
+   "record_str": 11,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ADP_PHASE2_COPY.md",
+   "line": 135,
+   "ice": "CONSENT_FORM",
+   "doc_str": null,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ADP_PHASE2_COPY.md",
+   "line": 136,
+   "ice": "HOUSE_CALL",
+   "doc_str": null,
+   "record_str": 9,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ADP_PHASE2_COPY.md",
+   "line": 137,
+   "ice": "FREE_TRIAL",
+   "doc_str": null,
+   "record_str": 4,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_CARD_POOLS.md",
+   "line": 249,
+   "ice": "HOUSE_CALL",
+   "doc_str": null,
+   "record_str": 9,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_CORE_LOOP.md",
+   "line": 30,
+   "ice": "ACCEPT_ALL",
+   "doc_str": 6,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_CORE_LOOP.md",
+   "line": 31,
+   "ice": "REJECT_ALL",
+   "doc_str": 6,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_CORE_LOOP.md",
+   "line": 32,
+   "ice": "AUTO_RENEW",
+   "doc_str": 7,
+   "record_str": 9,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_CORE_LOOP.md",
+   "line": 33,
+   "ice": "CAPTCHA",
+   "doc_str": 6,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_CORE_LOOP.md",
+   "line": 34,
+   "ice": "COOKIE_WALL",
+   "doc_str": 7,
+   "record_str": 9,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_CORE_LOOP.md",
+   "line": 35,
+   "ice": "DOORBELL_CAM",
+   "doc_str": 5,
+   "record_str": 5,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_CORE_LOOP.md",
+   "line": 36,
+   "ice": "TERMS_OF_SERVICE",
+   "doc_str": 9,
+   "record_str": 11,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_CORE_LOOP.md",
+   "line": 37,
+   "ice": "HOUSE_CALL",
+   "doc_str": 9,
+   "record_str": 9,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_CORE_LOOP.md",
+   "line": 48,
+   "ice": "ACCEPT_ALL",
+   "doc_str": 6,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_CORE_LOOP.md",
+   "line": 49,
+   "ice": "REJECT_ALL",
+   "doc_str": 6,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_CORE_LOOP.md",
+   "line": 50,
+   "ice": "AUTO_RENEW",
+   "doc_str": 7,
+   "record_str": 9,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_CORE_LOOP.md",
+   "line": 51,
+   "ice": "CAPTCHA",
+   "doc_str": 6,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_CORE_LOOP.md",
+   "line": 52,
+   "ice": "COOKIE_WALL",
+   "doc_str": 7,
+   "record_str": 9,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_CORE_LOOP.md",
+   "line": 53,
+   "ice": "CONSENT_FORM",
+   "doc_str": 6,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_CORE_LOOP.md",
+   "line": 54,
+   "ice": "DOORBELL_CAM",
+   "doc_str": 5,
+   "record_str": 5,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_CORE_LOOP.md",
+   "line": 55,
+   "ice": "TERMS_OF_SERVICE",
+   "doc_str": 9,
+   "record_str": 11,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_CORE_LOOP.md",
+   "line": 56,
+   "ice": "HOUSE_CALL",
+   "doc_str": 9,
+   "record_str": 9,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_CORPORATE_FACADES.md",
+   "line": 114,
+   "ice": "PATTERN_ANALYSIS",
+   "doc_str": null,
+   "record_str": 4,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_CORPORATE_FACADES.md",
+   "line": 176,
+   "ice": "RECURRING_DREAM",
+   "doc_str": null,
+   "record_str": 4,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 103,
+   "ice": "ACCEPT_ALL",
+   "doc_str": 4,
+   "record_str": 6,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 104,
+   "ice": "REJECT_ALL",
+   "doc_str": 4,
+   "record_str": 6,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 105,
+   "ice": "COOKIE_WALL",
+   "doc_str": 5,
+   "record_str": 9,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 106,
+   "ice": "TERMS_OF_SERVICE",
+   "doc_str": 7,
+   "record_str": 11,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 107,
+   "ice": "AUTO_RENEW",
+   "doc_str": 5,
+   "record_str": 9,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 108,
+   "ice": "CONSENT_FORM",
+   "doc_str": 4,
+   "record_str": 6,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 109,
+   "ice": "CAPTCHA",
+   "doc_str": 4,
+   "record_str": 6,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 110,
+   "ice": "DOORBELL_CAM",
+   "doc_str": 3,
+   "record_str": 5,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 111,
+   "ice": "HOUSE_CALL",
+   "doc_str": 7,
+   "record_str": 9,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 119,
+   "ice": "COOKIE_WALL",
+   "doc_str": 3,
+   "record_str": 9,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 120,
+   "ice": "TERMS_OF_SERVICE",
+   "doc_str": 5,
+   "record_str": 11,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 121,
+   "ice": "CONSENT_FORM",
+   "doc_str": 2,
+   "record_str": 6,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 122,
+   "ice": "CAPTCHA",
+   "doc_str": 3,
+   "record_str": 6,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 123,
+   "ice": "DOORBELL_CAM",
+   "doc_str": 2,
+   "record_str": 5,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 131,
+   "ice": "SMART_LOCK",
+   "doc_str": 12,
+   "record_str": 12,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 132,
+   "ice": "PANIC_ROOM",
+   "doc_str": 11,
+   "record_str": 11,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 133,
+   "ice": "LOYALTY_PROGRAM",
+   "doc_str": 5,
+   "record_str": 5,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 134,
+   "ice": "FIRMWARE_UPDATE",
+   "doc_str": 6,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 135,
+   "ice": "NANNY_CAM",
+   "doc_str": 5,
+   "record_str": 5,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 136,
+   "ice": "HOME_ASSISTANT",
+   "doc_str": 6,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 137,
+   "ice": "REPO_DRONE",
+   "doc_str": 5,
+   "record_str": 5,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 138,
+   "ice": "FREE_TRIAL",
+   "doc_str": 4,
+   "record_str": 4,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 139,
+   "ice": "ALARM_PANEL",
+   "doc_str": 5,
+   "record_str": 5,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 140,
+   "ice": "MOTION_SENSOR",
+   "doc_str": 5,
+   "record_str": 5,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 141,
+   "ice": "DEADBOLT",
+   "doc_str": 12,
+   "record_str": 12,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 142,
+   "ice": "PANIC_BUTTON",
+   "doc_str": 4,
+   "record_str": 4,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_CORP1.md",
+   "line": 152,
+   "ice": "HOUSE_CALL",
+   "doc_str": 5,
+   "record_str": 9,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_ICE_PASSIVES.md",
+   "line": 145,
+   "ice": "AUTO_RENEW",
+   "doc_str": null,
+   "record_str": 9,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_PASSIVES.md",
+   "line": 146,
+   "ice": "COOKIE_WALL",
+   "doc_str": null,
+   "record_str": 9,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_PASSIVES.md",
+   "line": 147,
+   "ice": "CONSENT_FORM",
+   "doc_str": null,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_PASSIVES.md",
+   "line": 148,
+   "ice": "TERMS_OF_SERVICE",
+   "doc_str": null,
+   "record_str": 11,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_RULES_BIBLE.md",
+   "line": 179,
+   "ice": "ACCEPT_ALL",
+   "doc_str": null,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_RULES_BIBLE.md",
+   "line": 180,
+   "ice": "COOKIE_WALL",
+   "doc_str": null,
+   "record_str": 9,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_RULES_BIBLE.md",
+   "line": 181,
+   "ice": "TERMS_OF_SERVICE",
+   "doc_str": null,
+   "record_str": 11,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_RULES_BIBLE.md",
+   "line": 182,
+   "ice": "REJECT_ALL",
+   "doc_str": null,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_RULES_BIBLE.md",
+   "line": 183,
+   "ice": "CONSENT_FORM",
+   "doc_str": null,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_RULES_BIBLE.md",
+   "line": 184,
+   "ice": "AUTO_RENEW",
+   "doc_str": null,
+   "record_str": 9,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_RULES_BIBLE.md",
+   "line": 185,
+   "ice": "CAPTCHA",
+   "doc_str": null,
+   "record_str": 6,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_RULES_BIBLE.md",
+   "line": 186,
+   "ice": "DOORBELL_CAM",
+   "doc_str": null,
+   "record_str": 5,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_ICE_RULES_BIBLE.md",
+   "line": 187,
+   "ice": "HOUSE_CALL",
+   "doc_str": null,
+   "record_str": 9,
+   "differs": false
+  },
+  {
+   "doc": "docs/REDLINE_UPGRADES_EVENTS_ESCAPE.md",
+   "line": 190,
+   "ice": "ALARM_PANEL",
+   "doc_str": 3,
+   "record_str": 5,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_UPGRADES_EVENTS_ESCAPE.md",
+   "line": 191,
+   "ice": "MOTION_SENSOR",
+   "doc_str": 3,
+   "record_str": 5,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_UPGRADES_EVENTS_ESCAPE.md",
+   "line": 192,
+   "ice": "DEADBOLT",
+   "doc_str": 6,
+   "record_str": 12,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_UPGRADES_EVENTS_ESCAPE.md",
+   "line": 193,
+   "ice": "PANIC_BUTTON",
+   "doc_str": 2,
+   "record_str": 4,
+   "differs": true
+  },
+  {
+   "doc": "docs/REDLINE_UPGRADES_EVENTS_ESCAPE.md",
+   "line": 194,
+   "ice": "HOUSE_CALL",
+   "doc_str": 5,
+   "record_str": 9,
+   "differs": true
+  },
+  {
+   "doc": "docs/visual/concept-art/IRONWATCH_AVATAR_PREWORK.md",
+   "line": 55,
+   "ice": "PATTERN_ANALYSIS",
+   "doc_str": null,
+   "record_str": 4,
+   "differs": false
+  }
+ ],
+ "summary": {
+  "rows": 89,
+  "docs": [
+   "docs/PANOPTICON_UI_DESIGN_BIBLE.md",
+   "docs/REDLINE_ADP_PHASE2_COPY.md",
+   "docs/REDLINE_CARD_POOLS.md",
+   "docs/REDLINE_CORE_LOOP.md",
+   "docs/REDLINE_CORPORATE_FACADES.md",
+   "docs/REDLINE_ICE_CORP1.md",
+   "docs/REDLINE_ICE_PASSIVES.md",
+   "docs/REDLINE_ICE_RULES_BIBLE.md",
+   "docs/REDLINE_UPGRADES_EVENTS_ESCAPE.md",
+   "docs/visual/concept-art/IRONWATCH_AVATAR_PREWORK.md"
+  ],
+  "str_differs": 26
+ }
+}

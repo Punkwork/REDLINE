@@ -1,0 +1,823 @@
+{
+"BOSS": {
+"HALCYON": {
+"ice": ["SMART_SPEAKER", "THERMOSTAT", "THE_HEARTH"],
+"name": "THE HEARTH"
+}
+},
+"BOSS_VICTORY_CRED": {
+"HALCYON": 100
+},
+"CORPS": {
+"HALCYON": {
+"purge_limit": 10,
+"purge_step": 5
+}
+},
+"CURVES": {
+"A": {
+"name": "SEQUENTIAL",
+"seq": [2, 3, 4, 2, 3, 4, 2, 3, 4]
+},
+"B": {
+"name": "RANDOM",
+"seq": [5, 3, 2, 6, 2, 3, 6, 2, 1]
+},
+"C": {
+"name": "HAMMER",
+"seq": [4, 3, 4, 9, 3, 4, 3, 8, 2]
+}
+},
+"FOND_CARDS": 2,
+"FOND_EVERY": 2,
+"MAP": [[{
+"id": "COOKIE_BANNER",
+"kind": "ICE",
+"layers": [{
+"ice": ["ACCEPT_ALL", "REJECT_ALL"],
+"reserve": 23
+}],
+"name": "COOKIE BANNER",
+"next": [0, 1],
+"opening": true
+}], [{
+"id": "N2A",
+"kind": "ICE",
+"layers": [{
+"ice": ["AUTO_RENEW", "CAPTCHA"],
+"reserve": 15
+}],
+"name": "CAPTCHA",
+"next": [0, 1]
+}, {
+"id": "N2B",
+"kind": "ICE",
+"layers": [{
+"ice": ["COOKIE_WALL"],
+"reserve": 15
+}],
+"name": "CONSENT WALL",
+"next": [0, 1]
+}], [{
+"id": "N3A",
+"kind": "SAFEHOUSE",
+"name": "SAFEHOUSE",
+"next": [0]
+}, {
+"id": "N3B",
+"kind": "ICE",
+"layers": [{
+"ice": ["DOORBELL_CAM"],
+"reserve": 15
+}],
+"name": "DOORBELL",
+"next": [0]
+}], [{
+"id": "N4",
+"kind": "ICE",
+"layers": [{
+"ice": ["CONSENT_FORM", "TERMS_OF_SERVICE"],
+"reserve": 15
+}],
+"name": "TERMS & CONDITIONS",
+"next": []
+}]],
+"MEMORY_SHIELD": 2,
+"MINIBOSS": {
+"HALCYON": "MEMORY_LANE"
+},
+"PUZZLE_01": [{
+"ice": ["PZ01_FORTRESS"],
+"id": "EXP-S058",
+"name": "PUZZLE 01A",
+"reserve": 15
+}, {
+"ice": ["PZ01B_AMPLIFIER", "PZ01_FORTRESS"],
+"id": "EXP-S059",
+"name": "PUZZLE 01B",
+"reserve": 15
+}, {
+"ice": ["PZ01C_GUARD", "PZ01C_AMPLIFIER", "PZ01C_FORTRESS"],
+"id": "EXP-S060",
+"name": "PUZZLE 01C",
+"reserve": 15
+}],
+"RESERVE": {
+"BOSS": 80,
+"MINIBOSS": 53,
+"OPENING": 23,
+"T1": [15, 23],
+"T2": [23, 30]
+},
+"RESERVE_SPREAD": 0.2,
+"STARTS": {
+"ECHO": {
+"id": "PORCH_LIGHT",
+"kind": "ICE",
+"layers": [{
+"ice": ["PORCH_LIGHT"],
+"reserve": 23
+}],
+"name": "PORCH LIGHT",
+"opening": true
+},
+"GENERALIST": {
+"id": "WELCOME_MAT",
+"kind": "ICE",
+"layers": [{
+"ice": ["WELCOME_MAT"],
+"reserve": 23
+}],
+"name": "WELCOME MAT",
+"opening": true
+},
+"RIOT": {
+"id": "GARDEN_GATE",
+"kind": "ICE",
+"layers": [{
+"ice": ["GARDEN_GATE"],
+"reserve": 23
+}],
+"name": "GARDEN GATE",
+"opening": true
+}
+},
+"TIER1": ["COOKIE_WALL", "TERMS_OF_SERVICE", "AUTO_RENEW", "CONSENT_FORM", "CAPTCHA", "DOORBELL_CAM"],
+"TIER2": ["SMART_LOCK", "PANIC_ROOM", "LOYALTY_PROGRAM", "FIRMWARE_UPDATE", "NANNY_CAM", "HOME_ASSISTANT", "REPO_DRONE", "FREE_TRIAL", "ALARM_PANEL", "MOTION_SENSOR", "DEADBOLT", "PANIC_BUTTON"],
+"curves_keys": ["A", "B", "C"],
+"def_keys": ["ACCEPT_ALL", "WELCOME_MAT", "PORCH_LIGHT", "GARDEN_GATE", "REJECT_ALL", "COOKIE_WALL", "TERMS_OF_SERVICE", "AUTO_RENEW", "CONSENT_FORM", "CAPTCHA", "DOORBELL_CAM", "HOUSE_CALL", "FREE_TRIAL", "SMART_LOCK", "PANIC_ROOM", "LOYALTY_PROGRAM", "FIRMWARE_UPDATE", "NANNY_CAM", "HOME_ASSISTANT", "REPO_DRONE", "ALARM_PANEL", "MOTION_SENSOR", "DEADBOLT", "PANIC_BUTTON", "MEMORY_LANE", "SMART_SPEAKER", "THERMOSTAT", "THE_HEARTH", "PATTERN_ANALYSIS", "RECURRING_DREAM", "PZ01_FORTRESS", "PZ01B_AMPLIFIER", "PZ01C_GUARD", "PZ01C_AMPLIFIER", "PZ01C_FORTRESS"],
+"defs": {
+"ACCEPT_ALL": {
+"name": "ACCEPT ALL",
+"recharge": 3,
+"slots": 1,
+"str": 6,
+"subs": [[{
+"k": "PULP",
+"v": 3
+}], [{
+"k": "PULP",
+"v": 2
+}, {
+"card": "SPAM",
+"k": "INSERT",
+"to": "draw",
+"v": 1
+}], [{
+"k": "PULP",
+"v": 3
+}]],
+"tier": "OPENING",
+"type": "TUMBLER"
+},
+"ALARM_PANEL": {
+"name": "ALARM PANEL",
+"recharge": 4,
+"str": 5,
+"subs": [[{
+"k": "TRACE",
+"then": [{
+"k": "PULP",
+"v": 3
+}],
+"trace_mode": "THRESHOLD",
+"v": 4
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "T2",
+"type": "TUMBLER"
+},
+"AUTO_RENEW": {
+"name": "AUTO-RENEW",
+"recharge": 3,
+"str": 9,
+"subs": [[{
+"k": "HARDEN",
+"v": 1
+}], [{
+"k": "PULP",
+"v": 2
+}, {
+"k": "BW_DRAIN",
+"v": 1
+}], [{
+"k": "DEADLOCK",
+"v": 2
+}]],
+"tier": "T1",
+"type": "FORTRESS"
+},
+"CAPTCHA": {
+"name": "CAPTCHA",
+"recharge": 2,
+"slots": 2,
+"str": 6,
+"subs": [[{
+"k": "DISCARD",
+"v": 1
+}], [{
+"k": "DEADLOCK"
+}], [{
+"k": "TRACE",
+"then": [{
+"k": "DISCARD",
+"v": 1
+}],
+"v": 3
+}], [{
+"k": "BW_DRAIN",
+"v": 1
+}], [{
+"k": "DEADLOCK"
+}], [{
+"k": "TRACE",
+"then": [{
+"k": "HARDEN",
+"v": 1
+}],
+"v": 4
+}]],
+"tier": "T1",
+"type": "TUMBLER"
+},
+"CONSENT_FORM": {
+"name": "CONSENT FORM",
+"recharge": 2,
+"slots": 2,
+"str": 6,
+"subs": [[{
+"k": "TRACE",
+"then": [{
+"k": "DISCARD",
+"v": 1
+}],
+"v": 3
+}], [{
+"k": "DEADLOCK"
+}], [{
+"k": "AMEND",
+"v": 1
+}], [{
+"k": "HARDEN",
+"v": 1
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "T1",
+"type": "TUMBLER"
+},
+"COOKIE_WALL": {
+"name": "COOKIE WALL",
+"recharge": 2,
+"str": 9,
+"subs": [[{
+"k": "TRACE",
+"then": [{
+"k": "PULP",
+"v": 2
+}],
+"v": 2
+}], [{
+"k": "PULP",
+"v": 3
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "T1",
+"type": "FORTRESS"
+},
+"DEADBOLT": {
+"ability_text": "Its STR can't be reduced below 3.",
+"name": "DEADBOLT",
+"recharge": 4,
+"str": 12,
+"str_floor": 3,
+"subs": [[{
+"k": "PULP",
+"pulp_mode": "DEADLOCK",
+"v": 2
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "T2",
+"type": "FORTRESS"
+},
+"DOORBELL_CAM": {
+"name": "DOORBELL CAM",
+"recharge": 3,
+"str": 5,
+"subs": [[{
+"k": "PULP",
+"v": 4
+}], [{
+"k": "TRACE",
+"then": [{
+"k": "CORTEX",
+"v": 1
+}],
+"v": 2
+}], [{
+"k": "TRACE",
+"then": [{
+"k": "PULP",
+"v": 2
+}],
+"v": 3
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "T1",
+"type": "VOID"
+},
+"FIRMWARE_UPDATE": {
+"name": "FIRMWARE UPDATE",
+"recharge": 4,
+"str": 6,
+"subs": [[{
+"k": "PURGE_ALL"
+}], [{
+"k": "PULP",
+"pulp_mode": "PROGRAM",
+"v": 4
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "T2",
+"type": "TUMBLER"
+},
+"FREE_TRIAL": {
+"ability": "REBOOT_SPAM",
+"ability_text": "Whenever you REBOOT: INSERT 1 SPAM into draw.",
+"name": "FREE TRIAL",
+"recharge": 4,
+"slots": 2,
+"str": 4,
+"subs": [[{
+"k": "TRACE",
+"trace_mode": "STANDARD",
+"v": 2
+}], [{
+"k": "DEADLOCK"
+}], [{
+"k": "PULP",
+"pulp_mode": "CHARGE",
+"v": 3
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "T2",
+"type": "TUMBLER"
+},
+"GARDEN_GATE": {
+"name": "GARDEN GATE",
+"recharge": 3,
+"str": 2,
+"subs": [[{
+"k": "TRACE",
+"v": 2
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "OPENING",
+"type": "FORTRESS"
+},
+"HOME_ASSISTANT": {
+"name": "HOME ASSISTANT",
+"recharge": 4,
+"str": 6,
+"subs": [[{
+"k": "CORTEX",
+"v": 1
+}], [{
+"k": "PULP",
+"pulp_mode": "DEADLOCK",
+"v": 2
+}, {
+"k": "DEADLOCK"
+}]],
+"tier": "T2",
+"type": "VOID"
+},
+"HOUSE_CALL": {
+"black": true,
+"name": "HOUSE CALL",
+"recharge": 5,
+"str": 9,
+"subs": [[{
+"k": "PULP",
+"v": 5
+}], [{
+"k": "PULP",
+"v": 5
+}]],
+"tier": "BLACK",
+"type": "VOID"
+},
+"LOYALTY_PROGRAM": {
+"name": "LOYALTY PROGRAM",
+"recharge": 5,
+"str": 5,
+"subs": [[{
+"card": "SPAM",
+"k": "INSERT",
+"to": "draw",
+"v": 1
+}], [{
+"k": "TRACE",
+"then": [{
+"k": "CORTEX",
+"v": 1
+}],
+"trace_mode": "SPOOF",
+"v": 3
+}, {
+"k": "DEADLOCK"
+}]],
+"tier": "T2",
+"type": "TUMBLER"
+},
+"MEMORY_LANE": {
+"name": "MEMORY LANE",
+"recharge": 5,
+"signature": "FOND_MEMORIES",
+"str": 8,
+"subs": [[{
+"k": "PULP",
+"v": 3
+}], [{
+"k": "TRACE",
+"v": 2
+}, {
+"card": "SPAM",
+"k": "INSERT",
+"to": "draw",
+"v": 1
+}], [{
+"k": "HARDEN",
+"v": 1
+}], [{
+"k": "PULP",
+"v": 4
+}], [{
+"k": "DEADLOCK",
+"v": 2
+}]],
+"tier": "MINIBOSS",
+"type": "FORTRESS"
+},
+"MOTION_SENSOR": {
+"name": "MOTION SENSOR",
+"recharge": 5,
+"str": 5,
+"subs": [[{
+"k": "PULP",
+"pulp_mode": "PROGRAM",
+"v": 4
+}, {
+"k": "DEADLOCK"
+}], [{
+"k": "CORTEX",
+"v": 1
+}]],
+"tier": "T2",
+"type": "VOID"
+},
+"NANNY_CAM": {
+"name": "NANNY CAM",
+"recharge": 5,
+"str": 5,
+"subs": [[{
+"k": "PULP",
+"pulp_mode": "STR",
+"v": 0
+}], [{
+"k": "TRACE",
+"then": [{
+"k": "PULP",
+"v": 3
+}],
+"trace_mode": "THRESHOLD",
+"v": 4
+}, {
+"k": "DEADLOCK"
+}]],
+"tier": "T2",
+"type": "VOID"
+},
+"PANIC_BUTTON": {
+"name": "PANIC BUTTON",
+"recharge": 5,
+"str": 4,
+"subs": [[{
+"card": "TRACER",
+"k": "INSERT",
+"to": "draw",
+"v": 1
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "T2",
+"type": "TUMBLER"
+},
+"PANIC_ROOM": {
+"name": "PANIC ROOM",
+"recharge": 4,
+"str": 11,
+"subs": [[{
+"k": "PULP",
+"pulp_mode": "CHARGE",
+"v": 3
+}], [{
+"k": "DEADLOCK"
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "T2",
+"type": "FORTRESS"
+},
+"PATTERN_ANALYSIS": {
+"ability": "CHAIN_PULP",
+"name": "PATTERN ANALYSIS",
+"recharge": 5,
+"status": "experimental",
+"str": 4,
+"subs": [[{
+"k": "PULP",
+"v": 3
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "T2",
+"type": "VOID"
+},
+"PORCH_LIGHT": {
+"name": "PORCH LIGHT",
+"recharge": 3,
+"str": 2,
+"subs": [[{
+"k": "TRACE",
+"v": 1
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "OPENING",
+"type": "FORTRESS"
+},
+"PZ01B_AMPLIFIER": {
+"name": "PUZZLE AMPLIFIER",
+"puzzle": "ICE-PUZZLE-001",
+"recharge": 2,
+"slots": 2,
+"status": "experimental",
+"str": 3,
+"subs": [[{
+"k": "AMPLIFY",
+"link": "PZ01_FORTRESS",
+"v": 2
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "T1",
+"type": "TUMBLER"
+},
+"PZ01C_AMPLIFIER": {
+"name": "PUZZLE AMPLIFIER",
+"puzzle": "ICE-PUZZLE-001",
+"recharge": 2,
+"slots": 2,
+"status": "experimental",
+"str": 3,
+"subs": [[{
+"k": "AMPLIFY",
+"link": "PZ01C_FORTRESS",
+"v": 2
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "T1",
+"type": "TUMBLER"
+},
+"PZ01C_FORTRESS": {
+"name": "PUZZLE FORTRESS",
+"puzzle": "ICE-PUZZLE-001",
+"recharge": 3,
+"status": "experimental",
+"str": 6,
+"subs": [[{
+"k": "PULP",
+"pulp_mode": "STR",
+"v": 0
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "T1",
+"type": "FORTRESS"
+},
+"PZ01C_GUARD": {
+"name": "PUZZLE GUARD",
+"puzzle": "ICE-PUZZLE-001",
+"recharge": 3,
+"slots": 2,
+"status": "experimental",
+"str": 3,
+"subs": [[{
+"k": "GUARD",
+"link": "PZ01C_AMPLIFIER",
+"link_sub": 0,
+"v": 3
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "T1",
+"type": "TUMBLER"
+},
+"PZ01_FORTRESS": {
+"name": "PUZZLE FORTRESS",
+"puzzle": "ICE-PUZZLE-001",
+"recharge": 3,
+"status": "experimental",
+"str": 7,
+"subs": [[{
+"k": "PULP",
+"pulp_mode": "STR",
+"v": 0
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "T1",
+"type": "FORTRESS"
+},
+"RECURRING_DREAM": {
+"ability": "REBOOT_FORGET",
+"name": "RECURRING DREAM",
+"recharge": 4,
+"slots": 2,
+"str": 4,
+"subs": [[{
+"k": "FORGET",
+"v": 1
+}], [{
+"k": "TRACE",
+"v": 2
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "T2",
+"type": "TUMBLER"
+},
+"REJECT_ALL": {
+"name": "REJECT ALL",
+"recharge": 2,
+"slots": 1,
+"str": 6,
+"subs": [[{
+"k": "PULP",
+"v": 2
+}, {
+"k": "TRACE",
+"then": [{
+"k": "DISCARD",
+"v": 1
+}],
+"v": 2
+}], [{
+"k": "DEADLOCK"
+}], [{
+"k": "HARDEN",
+"v": 1
+}], [{
+"k": "PULP",
+"v": 3
+}]],
+"tier": "OPENING",
+"type": "TUMBLER"
+},
+"REPO_DRONE": {
+"name": "REPO DRONE",
+"recharge": 5,
+"str": 5,
+"subs": [[{
+"k": "PULP",
+"pulp_mode": "PROGRAM",
+"v": 4
+}], [{
+"k": "PULP",
+"pulp_mode": "DEADLOCK",
+"v": 2
+}, {
+"k": "DEADLOCK"
+}]],
+"tier": "T2",
+"type": "VOID"
+},
+"SMART_LOCK": {
+"name": "SMART LOCK",
+"recharge": 5,
+"str": 12,
+"subs": [[{
+"k": "PULP",
+"pulp_mode": "STR",
+"v": 0
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "T2",
+"type": "FORTRESS"
+},
+"SMART_SPEAKER": {
+"name": "SMART SPEAKER",
+"recharge": 4,
+"slots": 2,
+"str": 3,
+"subs": [[{
+"card": "SPAM",
+"k": "INSERT",
+"to": "draw",
+"v": 1
+}], [{
+"k": "TRACE",
+"v": 2
+}]],
+"tier": "BOSS",
+"type": "TUMBLER"
+},
+"TERMS_OF_SERVICE": {
+"name": "TERMS OF SERVICE",
+"recharge": 3,
+"str": 11,
+"subs": [[{
+"card": "SPAM",
+"k": "INSERT",
+"to": "discard",
+"v": 1
+}, {
+"k": "PULP",
+"v": 2
+}], [{
+"k": "RETALIATE",
+"v": 2
+}], [{
+"k": "DEADLOCK",
+"v": 2
+}]],
+"tier": "T1",
+"type": "FORTRESS"
+},
+"THERMOSTAT": {
+"name": "THERMOSTAT",
+"recharge": 5,
+"slots": 2,
+"str": 3,
+"subs": [[{
+"k": "PULP",
+"v": 2
+}], [{
+"k": "GUARD",
+"link": "THE_HEARTH",
+"link_sub": 3,
+"v": 3
+}]],
+"tier": "BOSS",
+"type": "TUMBLER"
+},
+"THE_HEARTH": {
+"breach_heal": true,
+"name": "THE HEARTH",
+"recharge": 4,
+"str": 6,
+"subs": [[{
+"k": "TRACE",
+"then": [{
+"k": "DISCARD",
+"v": 1
+}],
+"v": 3
+}], [{
+"k": "PULP",
+"v": 3
+}], [{
+"k": "DEADLOCK"
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "BOSS",
+"type": "VOID"
+},
+"WELCOME_MAT": {
+"name": "WELCOME MAT",
+"recharge": 3,
+"str": 2,
+"subs": [[{
+"k": "PULP",
+"v": 1
+}], [{
+"k": "DEADLOCK"
+}]],
+"tier": "OPENING",
+"type": "FORTRESS"
+}
+},
+"reserve_keys": ["OPENING", "T1", "T2", "MINIBOSS", "BOSS"],
+"starts_keys": ["GENERALIST", "ECHO", "RIOT"]
+}
