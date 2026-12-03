@@ -1,14 +1,36 @@
-# PANOPTICON — HALCYON PLAYTEST 23
+# PANOPTICON — HALCYON PLAYTEST 24
 
-**Build:** HALCYON PLAYTEST 23, `0.23.0-playtest.23`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 23 · CORE LOOP · 0.23.0-playtest.23**.
+**Build:** HALCYON PLAYTEST 24, `0.24.0-playtest.24`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 24 · CORE LOOP · 0.24.0-playtest.24**.
 
-Still the **core-loop test** on the 16-row HALCYON map with the Generalist, ECHO and RIOT. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`: the Playtest 23 and 22 questions, then the older ones you haven't answered. The earlier notes follow.
+Still the **core-loop test** on the 16-row HALCYON map with the Generalist, ECHO and RIOT, but **the rules for BREACH and TRACE have changed and most ICE are new**. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`: the Playtest 24 questions first, then the older ones you haven't answered. The earlier notes follow; where they mention the PARTING SHOT, LETHAL doubling or TRACE resetting to 20, they are out of date.
+
+**New in 24: the DEADLOCK is the pain (DEADLOCK-PAIN-001).** Every DEADLOCK now shares its key with a threat, so an unbroken DEADLOCK hurts you every Corporation Response; breaking it stops both. The Opening starts, REJECT ALL, MEMORY LANE and THE HEARTH got a threat on their DEADLOCK too (small on the starts, deadly on THE HEARTH).
+
+**New in 24: BREACH ends the encounter.** When the last DEADLOCK breaks the encounter is BREACHED. Press END TURN: your Extractors pay, the Corporation skips its turn and **nothing fires**. There is **no PARTING SHOT**, no LETHAL doubling (a LETHAL ICE still looks LETHAL, but deals normal damage) and no calls home.
+
+**New in 24: TRACE stays at 40 and HALCYON sends TRACERs (TRACE-003).** TRACE no longer resets to 20. Every time you gain TRACE at 40, one random HALCYON TRACER is shuffled into your draw pile and stays in your deck until you leave HALCYON (or play NEW IDENTITY). You can't play them; each acts **at the end of your turn if it is in your hand**:
+- **IDENTITY CHECK:** lose 10 CRED.
+- **HOUSE CALL:** Black ICE joins the encounter if none is there (not after BREACH).
+- **ACTIVITY REPORT:** gain 3 TRACE. This TRACE never adds a TRACER.
+- **ACCOUNT FREEZE:** your Extractors don't pay this turn.
+- **ACCESS DENIED:** lose 1 BW next turn.
+- **PRIVACY UPDATE:** 2 random cards are discarded from your next hand.
+
+**New in 24: new ICE, different every run (PLAYTEST-ICE-001).** Ordinary ICE Nodes from row 2 deal 1 or 2 random layers from 24 new ICE (Tier 1 before row 9, Tier 2 after). The Opening Node, the puzzles, the SENTRY and THE HEARTH are unchanged. Look for ICE working together: **GUARD** (breaking the key it protects on another ICE costs you PULP, unless you break the GUARD first), **AMPLIFY** (while unbroken, the FORTRESS beside it has more STR) and **AMEND** (in that response, the ICE to its right hits harder with PULP). New threats include PULP that grows with your TRACE or your TRACERs, CRED loss and UNLOAD (an installed Program goes to your discard pile). **ECHO** starts with SUSPEND cards: try them on the side threats.
+
+**Known issue (still not fixed):** Playtest 18 froze in a Tier 2 encounter on the ICE pair beside **MOTION SENSOR**. MOTION SENSOR is rarer now. If any freeze happens, note the Node's ICE (left to right), the turn and what you had just done, and copy `%APPDATA%\Godot\app_userdata\PANOPTICON\logs\godot.log` before you start the game again.
+
+Please note: did any ICE feel unfair, pointless or confusing? Did you ever sit at 40 TRACE on purpose, and how many TRACERs did you end up with?
+
+---
+
+# Playtest 23 notes (still apply)
 
 **New in 23: new music, a different loop per Node (AUDIO-PLAYTEST-002).** **Tier 1 ICE Nodes** (also the Opening Node, the starting points and the puzzles) play one of five **Natty Adams** loops, and **Tier 2 ICE Nodes** one of five **Alpha 60** loops. Each Node picks its loop when you enter it and keeps it through its layers and the reward screen; the next Node of the same tier never repeats it. **The SENTRY** plays NATTY ADAMS, and **THE HEARTH** plays ALPHA 60. The map, the Uplink and the rooms keep their earlier loops.
 
 **Checked for 23: the effect pops.** Changes to STR, PULP, SHIELD, TRACE, CRED and an Icepick's STR each pop on screen (vermilion halo when the Corporation caused it, cyan when you did). A new test now checks this through real card plays and a real Corporation Response in the app.
 
-**Known issue in 23 (still not fixed):** Playtest 18 froze in a Tier 2 encounter on the ICE pair beside **MOTION SENSOR**. If it freezes, note the Node's ICE (left to right), the turn and what you had just done, and copy `%APPDATA%\Godot\app_userdata\PANOPTICON\logs\godot.log` before you start the game again.
+**Known issue in 23 (still not fixed in 24):** Playtest 18 froze in a Tier 2 encounter on the ICE pair beside **MOTION SENSOR**. If it freezes, note the Node's ICE (left to right), the turn and what you had just done, and copy `%APPDATA%\Godot\app_userdata\PANOPTICON\logs\godot.log` before you start the game again.
 
 Please note: does each tier's music suit it? Did any loop feel wrong for its Node, or too loud?
 
