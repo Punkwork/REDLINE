@@ -9,7 +9,7 @@ extends SceneTree
 ##   discard untouched. TRACERs persist across Nodes within the corporation; NEW IDENTITY and the corporation transition
 ##   remove them. Zero penetration: no TRACE-dependent consequence and no TRACER. Consequences resolve before the TRACER.
 ##   HALCYON TRACERs (designer 2026-12-02: "End of turn in hand"; ACTIVITY REPORT "Yes, like any TRACE"; keep HOUSE CALL):
-##   IDENTITY CHECK lose 10 CRED; HOUSE CALL Black ICE joins if none (not after BREACH); ACTIVITY REPORT gain 3 TRACE;
+##   IDENTITY CHECK lose 10 CRED; HOUSE CALL Black ICE joins if none (not after BREACH); ACTIVITY REPORT gain 3 TRACE (never adds a TRACER, PLAYTEST-ICE-001a);
 ##   ACCOUNT FREEZE Extractors don't pay this turn; ACCESS DENIED −1 BW next turn; PRIVACY UPDATE discard 2 random cards.
 ##   PLAYTEST-ICE-001 brief: ICE Nodes randomized, 1–2 layers, ICE order doesn't matter; STR FORTRESS 5–12, TUMBLER 3–9,
 ##   VOID 2–8; every DEADLOCK carries some threat; test AMPLIFY, GUARD and AMEND relationships. The session record's
@@ -211,7 +211,7 @@ func halcyon_tracers() -> void:
 	g = with_tracer("TRACER_HALCYON_HOUSE_CALL"); g.enc.breached = true
 	g._end_turn_effects()
 	check(not g.enc.ice.any(func(x): return bool(g.ice_definition(x).get("black", false))), "HOUSE CALL: not after BREACH")
-	# ACTIVITY REPORT: +3 TRACE, which can reach 40 and add a TRACER.
+	# ACTIVITY REPORT: +3 TRACE, which can reach 40 but never adds a TRACER (PLAYTEST-ICE-001a, designer 2026-12-03).
 	g = with_tracer("TRACER_HALCYON_ACTIVITY_REPORT"); g.trace = 10
 	g._end_turn_effects()
 	check(g.trace >= 13, "ACTIVITY REPORT: gain 3 TRACE (%d)" % g.trace)
@@ -219,7 +219,17 @@ func halcyon_tracers() -> void:
 	var dp := tracers_in(g.draw_pile)
 	g.enc.breached = true   # keep the response out of the count
 	g._end_turn_effects()
-	check(g.trace == 40 and tracers_in(g.draw_pile) + tracers_in(g.discard) + tracers_in(g.hand) >= dp + 2, "ACTIVITY REPORT can reach 40: another TRACER")
+	check(g.trace == 40 and tracers_in(g.draw_pile) + tracers_in(g.discard) + tracers_in(g.hand) == dp + 1, "ACTIVITY REPORT can reach 40 but adds no TRACER")
+	g = with_tracer("TRACER_HALCYON_ACTIVITY_REPORT"); g.trace = 40
+	dp = tracers_in(g.draw_pile) + tracers_in(g.discard) + tracers_in(g.hand)
+	g.enc.breached = true
+	g._end_turn_effects()
+	check(g.trace == 40 and tracers_in(g.draw_pile) + tracers_in(g.discard) + tracers_in(g.hand) == dp, "ACTIVITY REPORT at 40: no TRACER (no loop)")
+	g = with_tracer("TRACER_HALCYON_ACTIVITY_REPORT"); g.trace = 40
+	dp = tracers_in(g.draw_pile) + tracers_in(g.discard) + tracers_in(g.hand)
+	g.add_trace(2, false)
+	g._flush_tracers()
+	check(tracers_in(g.draw_pile) + tracers_in(g.discard) + tracers_in(g.hand) == dp + 1, "other TRACE at 40 still adds a TRACER")
 	# ACCOUNT FREEZE: Extractors don't pay this turn.
 	g = with_tracer("TRACER_HALCYON_ACCOUNT_FREEZE"); extractor(g)
 	g.vitae = 999; g.max_vitae = 999

@@ -22,7 +22,7 @@ NO_DECISION_YET = set()   # DSY-CARDS-001 (2026-11-28) approved the last six; ev
 TRACE_003 = {
     "TRACER_HALCYON_IDENTITY_CHECK": ("HALCYON", "IDENTITY CHECK", "If this is in your hand at the end of your turn: lose 10 CRED."),
     "TRACER_HALCYON_HOUSE_CALL": ("HALCYON", "HOUSE CALL", "If this is in your hand at the end of your turn: Black ICE joins the encounter if none is present."),
-    "TRACER_HALCYON_ACTIVITY_REPORT": ("HALCYON", "ACTIVITY REPORT", "If this is in your hand at the end of your turn: gain 3 TRACE."),
+    "TRACER_HALCYON_ACTIVITY_REPORT": ("HALCYON", "ACTIVITY REPORT", "If this is in your hand at the end of your turn: gain 3 TRACE. This TRACE never adds a TRACER."),
     "TRACER_HALCYON_ACCOUNT_FREEZE": ("HALCYON", "ACCOUNT FREEZE", "If this is in your hand at the end of your turn: Extractors do not pay this turn."),
     "TRACER_HALCYON_ACCESS_DENIED": ("HALCYON", "ACCESS DENIED", "If this is in your hand at the end of your turn: lose 1 BW next turn."),
     "TRACER_HALCYON_PRIVACY_UPDATE": ("HALCYON", "PRIVACY UPDATE", "If this is in your hand at the end of your turn: discard 2 random cards from your next hand."),

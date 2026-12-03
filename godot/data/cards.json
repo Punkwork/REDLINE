@@ -2138,7 +2138,7 @@
 			"params": {
 				"trace": 3
 			},
-			"text": "DEAD CODE. PERSISTENT. If this is in your hand at the end of your turn: gain {trace} TRACE.",
+			"text": "DEAD CODE. PERSISTENT. If this is in your hand at the end of your turn: gain {trace} TRACE. This TRACE never adds a TRACER.",
 			"status": {
 				"design": "experimental",
 				"implementation": "implemented"
@@ -2146,7 +2146,8 @@
 			"decisions": [
 				"TRACE-002",
 				"TRACE-003",
-				"PLAYTEST-ICE-001"
+				"PLAYTEST-ICE-001",
+   "PLAYTEST-ICE-001a"
 			],
 			"timing": "END_TURN_IN_HAND"
 		},

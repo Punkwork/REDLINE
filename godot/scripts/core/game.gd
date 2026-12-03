@@ -1718,7 +1718,7 @@ func _corporate_tracers_end_turn() -> bool:
 					_add_black_ice()
 			"TRACER_HALCYON_ACTIVITY_REPORT":
 				_say("%s: +%d TRACE." % [d.name, CardDB.param("TRACER_HALCYON_ACTIVITY_REPORT", "trace")])
-				add_trace(CardDB.param("TRACER_HALCYON_ACTIVITY_REPORT", "trace"), false)   # designer 2026-12-02: like any TRACE, it can reach 40
+				add_trace(CardDB.param("TRACER_HALCYON_ACTIVITY_REPORT", "trace"), false, false)   # PLAYTEST-ICE-001a: raises TRACE, never earns a TRACER
 			"TRACER_HALCYON_ACCOUNT_FREEZE":
 				frozen = true
 				_say("%s: Extractors do not pay this turn." % d.name)
@@ -2929,8 +2929,9 @@ func _fire_riders(e: Dictionary, penetration: int) -> void:
 		if phase == "DEAD":
 			break
 
-func add_trace(n: int, during_response: bool) -> void:
-	_gain_trace(_reduce_trace(n, during_response))
+## earns_tracer false (PLAYTEST-ICE-001a, ACTIVITY REPORT): the TRACE counts and can reach 40, but earns no TRACER.
+func add_trace(n: int, during_response: bool, earns_tracer: bool = true) -> void:
+	_gain_trace(_reduce_trace(n, during_response), earns_tracer)
 
 func _reduce_trace(n: int, during_response: bool) -> int:
 	if during_response and enc.get("vanish", false):
@@ -2953,7 +2954,7 @@ func _reduce_trace(n: int, during_response: bool) -> int:
 			n = max(0, n - _rack_count("PROXY_CHAIN") * CardDB.param("PROXY_CHAIN", "trace_less"))
 	return n
 
-func _gain_trace(n: int) -> void:
+func _gain_trace(n: int, earns_tracer: bool = true) -> void:
 	if n <= 0:
 		return
 	var before := trace
@@ -2966,7 +2967,7 @@ func _gain_trace(n: int) -> void:
 	# TRACE-003 (designer 2026-12-02): persistent exposure. Every gain with positive penetration that reaches 40 (or
 	# lands while already at 40) earns one random TRACER; the meter stays at 40. During a subroutine it waits until the
 	# subroutine has resolved. Outside an encounter at most one waits for the next encounter (interpretation to confirm).
-	if before + n >= MAX_TRACE:
+	if before + n >= MAX_TRACE and earns_tracer:
 		if enc.is_empty(): tracers_due = maxi(tracers_due, 1)
 		else: tracers_due += 1
 		if not resolving_subroutine and not enc.is_empty():
