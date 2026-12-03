@@ -4670,3 +4670,12 @@ Designer requested two separate master design documents and single sources of tr
 - Checked by `tools/csa/validate_ice.py` in CI; evidence and open work in [`CANONICAL_SOURCE_ARCHITECTURE.md` §8d](architecture-v2/CANONICAL_SOURCE_ARCHITECTURE.md).
 - **Open for the designer (not decided here):** (1) whether each ICE's record is its single current definition (as `cards.json` is for cards), with the ICE Corp tables becoming generated views; (2) for the 26 doc rows whose STR differs from the build, which become generated views and which are labelled historical; (3) the design status given to each record (interpretations in HANDOFF).
 - Not affected: the ICE Puzzle Matrix hold (CSA-ENFORCE-001). The five puzzle fixtures moved unchanged and stay experimental.
+
+## CSA-07-ICE-001 — ICE records are the single ICE definition (designer, 2026-12-03)
+
+**Designer**, answering the three open points of CSA-07 ICE C1: "1. YES 2. go with the game values 3. confirmed. however we want to change up the playtest ice for this build."
+
+- **APPROVED (1):** each ICE's record in `godot/data/ice.json` is its single current definition (values, subroutines, rosters, placement), as `cards.json` is for cards. ICE Corp and other docs show generated views of the records or reference them; they do not restate ICE values.
+- **APPROVED (2):** where a doc table and the build disagree, the **game values** stand. The 26 drifting rows (CSA §8d, `evidence/csa-07/ice_drift.json`) become generated views of the records; history inside active docs is labelled historical. Implementation pending (Claude Code), wording reviewed by Claude.
+- **APPROVED (3):** the design statuses as recorded (MEMORY LANE `approved`; PATTERN ANALYSIS and the five PZ01 fixtures `experimental`; every other ICE `playtest`).
+- **Direction:** the playtest ICE are to be changed for the next build; requirements to follow from the designer. Not decided here.
