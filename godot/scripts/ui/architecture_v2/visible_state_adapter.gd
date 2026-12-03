@@ -278,11 +278,17 @@ static func effect_word(e: Dictionary) -> String:
 				"CHARGE":
 					if int(e.get("charges", 0)) == 0: return "CHARGE"
 				"PROGRAM": return "PULP %d OR UNINSTALL" % e.v
+				"TRACER": return "PULP %d PER TRACER" % int(e.get("per", 1))   # PLAYTEST-ICE-001
+				"EXPOSURE": return "PULP TRACE÷%d" % int(e.get("per", 5))
+			if e.has("per_penetration"): return "PULP %d × PENETRATION" % int(e.per_penetration)
 			return "PULP %d" % e.v
+		"CRED_LOSS": return ("−%d CRED PER TRACER" % e.v) if String(e.get("per", "")) == "TRACER" and not e.has("tracers") else "−%d CRED" % e.v
+		"UNLOAD": return "UNLOAD %d PROGRAM" % e.v
 		"TRACE":
 			var mode := String(e.get("trace_mode", ""))
 			var w := "TRACE %d" % e.v
 			if mode in ["THRESHOLD", "SPOOF"]: w = mode + " " + w
+			if mode == "MAX": w = "TRACE %d · AT 40" % e.v
 			for rider in e.get("then", []): w += " ▸ " + effect_word(rider)
 			return w
 		"HARDEN": return "HARDEN +%d STR" % e.v
@@ -312,14 +318,22 @@ static func effect_rule(e: Dictionary) -> String:
 				"CHARGE": t = "If this ICE has no Charge Counters, put one on it. Otherwise, remove them all and inflict 3 PULP per counter. Current counters %d." % int(e.get("charges", 0))
 				"DEADLOCK": t = "Inflict 2 PULP plus 2 if any of this ICE's DEADLOCK subroutines are unbroken (currently %d after modifiers)." % v
 				"PROGRAM": t = "Inflict %d PULP unless the Rustler uninstalls an installed PROGRAM of their choice." % v
+				"TRACER": t = "Inflict %d PULP for each TRACER in your deck (currently %d)." % [int(e.get("per", 1)), v]   # PLAYTEST-ICE-001
+				"EXPOSURE": t = "Inflict PULP equal to your TRACE divided by %d, rounded down (currently %d)." % [int(e.get("per", 5)), v]
+			if e.has("per_penetration"):
+				t = "Inflict %d PULP for each point of TRACE that got through (penetration)." % int(e.per_penetration)
 
 		"TRACE":
 			t = "Gain %d TRACE." % v
+			if e.get("trace_mode", "") == "THRESHOLD": t += " Its follow-up happens only if your TRACE is then above 20."
+			if e.get("trace_mode", "") == "MAX": t += " Its follow-up happens only if your TRACE is then at 40."
 			if e.get("trace_mode", "") == "SPOOF":
 				t = "Pay 3 CRED per point of TRACE after reductions to cancel the entire attempt. Otherwise, " + t.to_lower()
 
 		"DEADLOCK": t = "Blocks BREACH until broken. Everything else on this key fires in every Corporation Response until you break it."   # DEADLOCK-PAIN-001
 		"DISCARD": t = "Discard %d card%s at the start of your next turn." % [v, "" if v == 1 else "s"]
+		"CRED_LOSS": t = ("Lose CRED for each TRACER in your deck: %d now (%d TRACER%s)." % [v, int(e.tracers), "" if int(e.tracers) == 1 else "s"]) if e.has("tracers") else "Lose %d CRED." % v   # PLAYTEST-ICE-001
+		"UNLOAD": t = "%d random installed Program%s go%s to your discard pile." % [v, "" if v == 1 else "s", "es" if v == 1 else ""]
 		"INSERT": t = "Put %d %s into your %s." % [v, e.get("card", ""), String(e.get("to", "draw pile")).replace("_", " ")]
 		"BW_DRAIN": t = "You have %d less BW next turn." % v
 		"CORTEX": t = "Discard %d random card%s from your hand now; gain %d CORTEX (−1 DRAW each)." % [v, "" if v == 1 else "s", v]   # CORTEX-001

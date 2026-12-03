@@ -32,12 +32,12 @@ OPTIONAL = {"slots": int, "ability": str, "ability_text": str, "str_floor": int,
 # Inherent abilities the engine implements (Game): REBOOT-SPAM-002 and REBOOT-FORGET-001 history in Master Design.
 ABILITIES = {"REBOOT_SPAM", "CHAIN_PULP", "REBOOT_FORGET"}
 SIGNATURES = {"FOND_MEMORIES": {"every", "cards", "memory_shield"}}
-PULP_MODES = {"STR", "CHARGE", "PROGRAM", "DEADLOCK"}
-TRACE_MODES = {"STANDARD", "SPOOF", "THRESHOLD"}
+PULP_MODES = {"STR", "CHARGE", "PROGRAM", "DEADLOCK", "TRACER", "EXPOSURE"}   # TRACER, EXPOSURE: PLAYTEST-ICE-001
+TRACE_MODES = {"STANDARD", "SPOOF", "THRESHOLD", "MAX"}   # MAX: PLAYTEST-ICE-001 (rider only at 40 TRACE)
 INSERT_TO = {"draw", "discard", "hand"}
 # Each effect: (required parameters, optional parameters). The keys are what Game reads for that effect.
 EFFECTS = {
-    "PULP": ({"v"}, {"pulp_mode", "half_str"}),
+    "PULP": ({"v"}, {"pulp_mode", "half_str", "per", "per_penetration"}),
     "PULP_CURVE": ({"curve"}, set()),
     "TRACE": ({"v"}, {"trace_mode", "then", "escalate"}),
     "CORTEX": ({"v"}, set()),
@@ -53,7 +53,14 @@ EFFECTS = {
     "RETALIATE": ({"v"}, set()),
     "AMEND": ({"v"}, set()),
     "PURGE_ALL": (set(), set()),
+    "CRED_LOSS": ({"v"}, {"per"}),   # PLAYTEST-ICE-001
+    "UNLOAD": ({"v"}, set()),        # PLAYTEST-ICE-001
 }
+# PLAYTEST-ICE-001 (designer 2026-12-03): the STR range of each ICE type for the playtest roster (Tier 1 and 2), and the effects that
+# count as a DEADLOCK key's threat (DEADLOCK-PAIN-001: the DEADLOCK shares its key with a threat).
+PLAYTEST_STR = {"FORTRESS": (5, 12), "TUMBLER": (3, 9), "VOID": (2, 8)}
+THREATS = {"PULP", "PULP_CURVE", "TRACE", "CORTEX", "BW_DRAIN", "DISCARD", "FORGET", "INSERT", "HARDEN", "SHIELD_BREAK",
+           "RETALIATE", "CRED_LOSS", "UNLOAD"}
 FRACTIONAL = {"reserve_spread"}
 
 
@@ -119,6 +126,14 @@ def validate(path=DEFAULT, cards_path=CARDS):
                 errors.append("%s: %s.%s must be a whole number >= 0" % (where, k, p))
         if k == "PULP" and "pulp_mode" in e and e["pulp_mode"] not in PULP_MODES:
             errors.append("%s: unknown pulp_mode %r" % (where, e["pulp_mode"]))
+        if k == "PULP" and "per" in e and e.get("pulp_mode") not in ("TRACER", "EXPOSURE"):
+            errors.append("%s: PULP 'per' needs pulp_mode TRACER or EXPOSURE" % where)
+        if k == "PULP" and e.get("pulp_mode") in ("TRACER", "EXPOSURE") and not (isinstance(e.get("per"), int) and e["per"] > 0):
+            errors.append("%s: pulp_mode %s needs a whole 'per' > 0" % (where, e["pulp_mode"]))
+        if "per_penetration" in e and (top or not isinstance(e["per_penetration"], int) or e["per_penetration"] <= 0):
+            errors.append("%s: per_penetration is a whole number > 0 on a TRACE rider only" % where)
+        if k == "CRED_LOSS" and "per" in e and e["per"] != "TRACER":
+            errors.append("%s: CRED_LOSS per must be 'TRACER'" % where)
         if k == "TRACE" and "trace_mode" in e and e["trace_mode"] not in TRACE_MODES:
             errors.append("%s: unknown trace_mode %r" % (where, e["trace_mode"]))
         if k == "PULP_CURVE" and e.get("curve") not in curves:
@@ -204,6 +219,14 @@ def validate(path=DEFAULT, cards_path=CARDS):
             errors.append("%s: Black ICE must have tier BLACK" % where)
         if rec.get("tier") == "BLACK" and not rec.get("black"):
             errors.append("%s: tier BLACK needs black: true" % where)
+        if "PLAYTEST-ICE-001" in (rec.get("decisions") or []):
+            lo, hi = PLAYTEST_STR.get(rec.get("type"), (0, 99))
+            if rec.get("tier") in ("T1", "T2") and isinstance(rec.get("str"), int) and not lo <= rec["str"] <= hi:
+                errors.append("%s: STR %d outside the playtest range %d-%d for a %s (PLAYTEST-ICE-001)" % (where, rec["str"], lo, hi, rec.get("type")))
+            for s, sub in enumerate(subs):
+                ks = [e.get("k") for e in sub if isinstance(e, dict)]
+                if "DEADLOCK" in ks and not THREATS & set(ks):
+                    errors.append("%s S%d: a DEADLOCK must share its key with a threat (DEADLOCK-PAIN-001)" % (where, s + 1))
         guard(str(rec.get("name", "")), where)
         guard(str(rec.get("ability_text", "")), where)
         guard(str(rec.get("note", "")), where)
@@ -245,6 +268,25 @@ def validate(path=DEFAULT, cards_path=CARDS):
                 live(iid, "%s %s" % (where, field), [tier])
         if "miniboss" in c:
             live(c["miniboss"], where + " miniboss", ["MINIBOSS"])
+        # PLAYTEST-ICE-001: the playtest formations, by tier. A formation is one layer: 1 or 2 ICE whose relationships
+        # (GUARD, AMPLIFY, AMEND) resolve inside it.
+        for tier, forms in c.get("playtest", {}).items():
+            fw = "%s playtest %s" % (where, tier)
+            if tier not in ("T1", "T2") or not isinstance(forms, list) or not forms:
+                errors.append("%s: tiers are T1 and T2, each a non-empty list of formations" % fw); continue
+            for f, form in enumerate(forms):
+                at = "%s formation %d" % (fw, f + 1)
+                if not isinstance(form, list) or not 1 <= len(form) <= 2:
+                    errors.append("%s: a formation is 1 or 2 ICE" % at); continue
+                for iid in form:
+                    live(iid, at, [tier])
+                for k, iid in enumerate(form):
+                    for sub in ice.get(iid, {}).get("subs", []):
+                        for e in sub:
+                            if e.get("k") in ("GUARD", "AMPLIFY") and e.get("link") not in form:
+                                errors.append("%s: %s's %s links %s, not in the formation" % (at, iid, e["k"], e.get("link")))
+                            if e.get("k") == "AMEND" and k == len(form) - 1:
+                                errors.append("%s: %s's AMEND needs an ICE on its right" % (at, iid))
         for iid in c.get("boss", {}).get("ice", []):
             live(iid, where + " boss", ["BOSS"])
         guard(str(c.get("boss", {}).get("name", "")), where + " boss")

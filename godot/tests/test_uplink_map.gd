@@ -208,6 +208,8 @@ func generated_map() -> void:
 			if n.kind != "ICE": continue
 			var want := 1 if n.get("central", false) else (1 if n.get("miniboss", false) else (2 if ri == 8 else 1))   # MEMORY-LANE-001: the Mini-Boss is one encounter
 			if ri >= 9 and ri <= 14: want = clampi(n.layers.size(), 1, 2)
+			# PLAYTEST-ICE-001: rows 2–8 ordinary ICE Nodes deal 1 or 2 layers too.
+			if ri >= 1 and ri <= 7 and not n.get("miniboss", false) and g.playtest_ice: want = clampi(n.layers.size(), 1, 2)
 			if n.layers.size() != want: wrong.append(n.id)
 			if n.layers.size() == 2: two += 1
 	check(wrong.is_empty() and two >= 1 and g.map_rows[15][0].layers.size() == 1, "at least one 2-layer Node and the one-layer BOSS, THE HEARTH (HEARTH-001) (%s)" % [wrong])

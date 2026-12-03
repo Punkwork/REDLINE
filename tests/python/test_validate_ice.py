@@ -112,6 +112,20 @@ class ValidateIce(unittest.TestCase):
         self.broken(lambda d: d["encounters"]["starts"]["ECHO"]["layers"][0].update(ice=["CAPTCHA"]), "expected OPENING")
         self.broken(lambda d: d["encounters"]["puzzle_01"][0].update(ice=["CAPTCHA"]), "CAPTCHA is not a puzzle fixture")
 
+    def test_playtest_rules(self):
+        # PLAYTEST-ICE-001: STR ranges, a DEADLOCK shares its key with a threat, new primitives, formations.
+        self.broken(lambda d: d["ice"]["WATCHLIST"].update(str=13), "outside the playtest range 5-12")
+        self.broken(lambda d: d["ice"]["SKY_EYE"]["subs"][1].pop(0), "a DEADLOCK must share its key with a threat")
+        self.broken(lambda d: d["ice"]["WATCHLIST"]["subs"][0][0].pop("per"), "pulp_mode TRACER needs a whole 'per'")
+        self.broken(lambda d: d["ice"]["PRIVACY_POLICY"]["subs"][1][0].update(per=2), "PULP 'per' needs pulp_mode")
+        self.broken(lambda d: d["ice"]["PRIVACY_POLICY"]["subs"][1][0].update(per_penetration=2), "per_penetration is a whole number > 0 on a TRACE rider only")
+        self.broken(lambda d: d["ice"]["DATA_BROKER"]["subs"][0][0].update(per="RUSTLER"), "CRED_LOSS per must be 'TRACER'")
+        self.broken(lambda d: d["ice"]["REMOTE_WIPE"]["subs"][0][0].update(trace_mode="LOUD"), "unknown trace_mode 'LOUD'")
+        self.broken(lambda d: d["corporations"]["HALCYON"]["playtest"]["T1"].append(["SIREN"]), "links SECURITY_PANEL, not in the formation")
+        self.broken(lambda d: d["corporations"]["HALCYON"]["playtest"]["T1"].append(["COMPLIANCE_BOT", "TERMS_UPDATE"]), "AMEND needs an ICE on its right")
+        self.broken(lambda d: d["corporations"]["HALCYON"]["playtest"]["T1"].append(["WATCHLIST"]), "WATCHLIST is tier T2, expected T1")
+        self.broken(lambda d: d["corporations"]["HALCYON"]["playtest"]["T2"].append(["SKY_EYE", "ENFORCER", "WATCHLIST"]), "a formation is 1 or 2 ICE")
+
     def test_copy_guard(self):
         self.broken(lambda d: d["ice"]["CAPTCHA"].update(name="ARCHIPELAGO GATE"), "copy guard")
 

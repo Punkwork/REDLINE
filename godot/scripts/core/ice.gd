@@ -39,6 +39,8 @@ static var MEMORY_SHIELD: int = int(DEFS.get("MEMORY_LANE", {}).get("signature_p
 ## MAP-TIER-001: the ICE each tier draws from on the generated map (HALCYON; the only corporation built).
 static var TIER1: Array = _CORPS.get("HALCYON", {}).get("tier1", [])
 static var TIER2: Array = _CORPS.get("HALCYON", {}).get("tier2", [])
+## PLAYTEST-ICE-001: the playtest formations by tier ({"T1": [[ICE, ...], ...], "T2": ...}); a formation is one layer.
+static var PLAYTEST: Dictionary = _CORPS.get("HALCYON", {}).get("playtest", {})
 ## CRED-RESERVE-001: the generated map's CRED reserve bases and the per-run roll spread.
 static var RESERVE: Dictionary = DATA.get("reserve", {})
 static var RESERVE_SPREAD: float = float(DATA.get("reserve_spread", 0.0))

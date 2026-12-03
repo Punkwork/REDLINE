@@ -11,6 +11,10 @@ extends SceneTree
 ##   HALCYON TRACERs (designer 2026-12-02: "End of turn in hand"; ACTIVITY REPORT "Yes, like any TRACE"; keep HOUSE CALL):
 ##   IDENTITY CHECK lose 10 CRED; HOUSE CALL Black ICE joins if none (not after BREACH); ACTIVITY REPORT gain 3 TRACE;
 ##   ACCOUNT FREEZE Extractors don't pay this turn; ACCESS DENIED −1 BW next turn; PRIVACY UPDATE discard 2 random cards.
+##   PLAYTEST-ICE-001 brief: ICE Nodes randomized, 1–2 layers, ICE order doesn't matter; STR FORTRESS 5–12, TUMBLER 3–9,
+##   VOID 2–8; every DEADLOCK carries some threat; test AMPLIFY, GUARD and AMEND relationships. The session record's
+##   experimental subroutines: PULP 2 per TRACER; TRACE 4, above 20 PULP = penetration × 2; DEADLOCK + PULP = TRACE / 5
+##   rounded down; TRACE 5, at 40 unload a Program; DEADLOCK + lose 5 CRED per TRACER.
 
 var passed := 0
 var failed := 0
@@ -33,6 +37,10 @@ func _initialize() -> void:
 	consequence_before_tracer()
 	persistence_and_removal()
 	halcyon_tracers()
+	roster()
+	new_effects()
+	relationships()
+	generation()
 	print("SPEC PLAYTEST RULES: %d passed, %d failed" % [passed, failed])
 	quit(int(failed > 0))
 
@@ -235,3 +243,157 @@ func halcyon_tracers() -> void:
 	if g.phase == "RESPONSE": g.response_finish()
 	check(g.log.any(func(l): return String(l).begins_with("PRIVACY UPDATE:") and String(l).contains("discarded")), "PRIVACY UPDATE: cards discarded from the next hand")
 	check(g.hand.size() <= g.draw_size() - 2, "PRIVACY UPDATE: the new hand is 2 smaller (%d of %d)" % [g.hand.size(), g.draw_size()])
+
+const RANGE := {"FORTRESS": [5, 12], "TUMBLER": [3, 9], "VOID": [2, 8]}
+const THREATS := ["PULP", "PULP_CURVE", "TRACE", "CORTEX", "BW_DRAIN", "DISCARD", "FORGET", "INSERT", "HARDEN", "SHIELD_BREAK", "RETALIATE", "CRED_LOSS", "UNLOAD"]
+
+func formation_ids() -> Array:
+	var out := []
+	for tier in IceDB.PLAYTEST:
+		for f in IceDB.PLAYTEST[tier]:
+			for id in f:
+				if not out.has(id): out.append(id)
+	return out
+
+func roster() -> void:
+	check(IceDB.PLAYTEST.has("T1") and IceDB.PLAYTEST.has("T2"), "Tier 1 and Tier 2 playtest formations")
+	var ids := formation_ids()
+	check(ids.size() >= 20, "a roster of playtest ICE (%d)" % ids.size())
+	var types := {}
+	for id in ids:
+		var d := IceDB.def(id)
+		types[String(d.type)] = true
+		var r: Array = RANGE[String(d.type)]
+		check(int(d.str) >= r[0] and int(d.str) <= r[1], "%s: STR %d within %s %d–%d" % [id, int(d.str), d.type, r[0], r[1]])
+		check(IceDB.design_status(id) == "playtest", "%s: playtest design" % id)
+	check(types.size() == 3, "all three ICE types appear")
+	# Every DEADLOCK that can be met on the playtest map shares its key with a threat.
+	var live := ids.duplicate()
+	for id in ["WELCOME_MAT", "PORCH_LIGHT", "GARDEN_GATE", "ACCEPT_ALL", "REJECT_ALL", "MEMORY_LANE", "SMART_SPEAKER", "THERMOSTAT", "THE_HEARTH"]: live.append(id)
+	for id in live:
+		var subs: Array = IceDB.def(id).subs
+		for k in subs.size():
+			var ks: Array = (subs[k] as Array).map(func(e): return String(e.k))
+			if ks.has("DEADLOCK"):
+				check(ks.any(func(x): return THREATS.has(x)), "%s S%d: the DEADLOCK shares its key with a threat" % [id, k + 1])
+	# Coverage: every new primitive and every relationship is on the roster.
+	var seen := {}
+	for id in ids:
+		for sub in IceDB.def(id).subs:
+			for e in sub:
+				seen[String(e.k)] = true
+				if e.has("pulp_mode"): seen["PULP:" + String(e.pulp_mode)] = true
+				if e.has("trace_mode"): seen["TRACE:" + String(e.trace_mode)] = true
+				for rider in e.get("then", []):
+					seen[String(rider.k)] = true
+					if rider.has("per_penetration"): seen["per_penetration"] = true
+	for want in ["GUARD", "AMPLIFY", "AMEND", "CRED_LOSS", "UNLOAD", "PULP:TRACER", "PULP:EXPOSURE", "TRACE:THRESHOLD", "TRACE:SPOOF", "TRACE:MAX", "per_penetration", "SHIELD_BREAK", "BW_DRAIN", "CORTEX", "DISCARD"]:
+		check(seen.has(want), "the roster uses %s" % want)
+
+func new_effects() -> void:
+	# PULP 2 per TRACER (WATCHLIST S1).
+	var g := fight(["WATCHLIST"])
+	var e: Dictionary = IceDB.def("WATCHLIST").subs[0][0]
+	check(int(g.effect_value(g.enc.ice[0], e).v) == 0, "PULP per TRACER: no TRACERs, no PULP")
+	for k in 3: g.draw_pile.append(g._new_inst("TRACER_HALCYON_HOUSE_CALL"))
+	check(int(g.effect_value(g.enc.ice[0], e).v) == 6, "PULP 2 per TRACER: 3 TRACERs, PULP 6")
+	# DEADLOCK + PULP = TRACE / 5, rounded down (WATCHLIST S3).
+	var x: Dictionary = IceDB.def("WATCHLIST").subs[2][0]
+	g.trace = 24
+	check(int(g.effect_value(g.enc.ice[0], x).v) == 4, "PULP = TRACE / 5: 24 → 4")
+	g.trace = 40
+	check(int(g.effect_value(g.enc.ice[0], x).v) == 8, "PULP = TRACE / 5: 40 → 8")
+	# FACE MATCH: TRACE 4, above 20 PULP = penetration × 2.
+	var f := fight(["FACE_MATCH"])
+	f.acting_ice = f.enc.ice[0]
+	var fm: Dictionary = IceDB.def("FACE_MATCH").subs[0][0]
+	f.trace = 10; var v := f.vitae
+	f._apply_effect(f.effect_value(f.enc.ice[0], fm))
+	check(f.trace == 14 and f.vitae == v, "FACE MATCH at 14 TRACE: not above 20, no PULP")
+	f.trace = 20; v = f.vitae
+	f._apply_effect(f.effect_value(f.enc.ice[0], fm))
+	check(f.trace == 24 and v - f.vitae == 8, "FACE MATCH above 20: PULP = 4 × 2 = 8 (%d)" % (v - f.vitae))
+	f.trace = 38; v = f.vitae
+	f._apply_effect(f.effect_value(f.enc.ice[0], fm))
+	check(v - f.vitae == 8, "penetration is uncapped by the meter: 4 still lands at 38 → PULP 8 (%d)" % (v - f.vitae))
+	f.rustler = "ECHO"   # LOW PROFILE: −1 TRACE
+	f.trace = 30; v = f.vitae
+	f._apply_effect(f.effect_value(f.enc.ice[0], fm))
+	check(v - f.vitae == 6, "prevention reduces the consequence: penetration 3 → PULP 6 (%d)" % (v - f.vitae))
+	# REMOTE WIPE: TRACE 5; at 40, unload a Program.
+	var w := fight(["REMOTE_WIPE"])
+	w.acting_ice = w.enc.ice[0]
+	extractor(w)
+	var rw: Dictionary = IceDB.def("REMOTE_WIPE").subs[0][0]
+	w.trace = 20
+	w._apply_effect(w.effect_value(w.enc.ice[0], rw))
+	check(w.installed.size() == 1, "REMOTE WIPE below 40: nothing unloaded")
+	w.trace = 36
+	w._apply_effect(w.effect_value(w.enc.ice[0], rw))
+	check(w.trace == 40 and w.installed.is_empty() and w.discard.any(func(c): return c.id == "BASIC_EXTRACTOR"), "REMOTE WIPE reaching 40: a Program is unloaded to the discard pile")
+	# DATA BROKER: DEADLOCK + lose 5 CRED per TRACER.
+	var b := fight(["DATA_BROKER"])
+	b.acting_ice = b.enc.ice[0]
+	b.cred = 30
+	var db: Dictionary = IceDB.def("DATA_BROKER").subs[0][0]
+	b._apply_effect(b.effect_value(b.enc.ice[0], db))
+	check(b.cred == 30, "no TRACERs: no CRED lost")
+	b.draw_pile.append(b._new_inst("TRACER_HALCYON_IDENTITY_CHECK")); b.discard.append(b._new_inst("TRACER_HALCYON_ACCESS_DENIED"))
+	b._apply_effect(b.effect_value(b.enc.ice[0], db))
+	check(b.cred == 20, "2 TRACERs: −10 CRED (%d)" % b.cred)
+	b.cred = 3
+	b._apply_effect(b.effect_value(b.enc.ice[0], db))
+	check(b.cred == 0, "CRED floors at 0")
+	# The words on screen name the new effects.
+	check(VisibleStateAdapter.effect_word(e) == "PULP 2 PER TRACER", "word: PULP 2 PER TRACER")
+	check(VisibleStateAdapter.effect_word(fm).contains("PULP 2 × PENETRATION"), "word: the penetration rider (%s)" % VisibleStateAdapter.effect_word(fm))
+	check(VisibleStateAdapter.effect_rule(g.effect_value(g.enc.ice[0], x)).contains("divided by 5"), "rule text: TRACE divided by 5")
+
+func relationships() -> void:
+	# GUARD: SIREN guards SECURITY PANEL's DEADLOCK key.
+	var g := fight(["SIREN", "SECURITY_PANEL"])
+	var v := g.vitae
+	g._do_break(1, 1)
+	check(v - g.vitae == 3 and g.events.any(func(e): return e.t == "GUARD_HIT"), "GUARD: breaking SECURITY PANEL's DEADLOCK under live SIREN costs PULP 3 (%d)" % (v - g.vitae))
+	var h := fight(["SIREN", "SECURITY_PANEL"])
+	h._do_break(0, 0)
+	v = h.vitae
+	h._do_break(1, 1)
+	check(h.vitae == v, "GUARD broken first: no hit")
+	# AMPLIFY: RANGE EXTENDER +2 STR on SMART HUB; SMART HUB's PULP is half its STR.
+	var a := fight(["RANGE_EXTENDER", "SMART_HUB"])
+	check(a.ice_str(1) == 8, "AMPLIFY: SMART HUB 6 + 2 = 8 (%d)" % a.ice_str(1))
+	check(int(a.effect_value(a.enc.ice[1], IceDB.def("SMART_HUB").subs[0][0]).v) == 4, "SMART HUB PULP = half of 8 = 4")
+	a._do_break(0, 0)
+	a._sync_strengths()
+	check(a.ice_str(1) == 6, "AMPLIFY broken: back to 6")
+	# AMEND: TERMS UPDATE amends COMPLIANCE BOT's PULP.
+	var m := fight(["TERMS_UPDATE", "COMPLIANCE_BOT"])
+	m.acting_ice = m.enc.ice[0]
+	m._apply_effect({"k": "AMEND", "v": 1})
+	check(int(m.enc.ice[1].get("amend", 0)) == 1, "AMEND: the ICE on its right gets +1 on its PULP this response")
+
+func generation() -> void:
+	var tiers := {"T1": {}, "T2": {}}
+	var layouts := {}
+	for k in 20:
+		var g := Game.new(500 + k); g.new_run("GENERALIST"); g.use_generated_map(k)
+		for ri in range(1, g.map_rows.size() - 1):
+			for n in g.map_rows[ri]:
+				if n.kind != "ICE" or n.get("miniboss", false) or n.get("central", false): continue
+				var tier := "T2" if ri >= 8 else "T1"
+				check(String(n.get("tier", "")) == tier, "map %d %s: tier %s by row" % [k, n.id, tier])
+				check(n.layers.size() >= 1 and n.layers.size() <= 2 and (ri != 8 or n.layers.size() == 2), "map %d %s: 1–2 layers (row 9: 2)" % [k, n.id])
+				layouts[n.layers.size()] = true
+				for L in n.layers:
+					check((IceDB.PLAYTEST[tier] as Array).any(func(f): return f == L.ice), "map %d %s: a %s formation %s" % [k, n.id, tier, L.ice])
+					tiers[tier][str(L.ice)] = true
+	check(layouts.has(1) and layouts.has(2), "both 1- and 2-layer Nodes occur")
+	check(tiers.T1.size() == IceDB.PLAYTEST.T1.size() and tiers.T2.size() == IceDB.PLAYTEST.T2.size(), "every formation is dealt somewhere in 20 maps (T1 %d/%d, T2 %d/%d)" % [tiers.T1.size(), IceDB.PLAYTEST.T1.size(), tiers.T2.size(), IceDB.PLAYTEST.T2.size()])
+	# Randomized per run, fixed within a run.
+	var a := Game.new(77); a.new_run("RIOT"); a.use_generated_map(3)
+	var a2 := Game.new(77); a2.new_run("RIOT"); a2.use_generated_map(3)
+	var b := Game.new(78); b.new_run("RIOT"); b.use_generated_map(3)
+	var la := str(a.map_rows.map(func(r): return r.map(func(n): return n.layers)))
+	check(la == str(a2.map_rows.map(func(r): return r.map(func(n): return n.layers))), "the same run and map deal the same Nodes")
+	check(la != str(b.map_rows.map(func(r): return r.map(func(n): return n.layers))), "another run on the same map deals different Nodes")

@@ -7,8 +7,14 @@ extends SceneTree
 var passed := 0
 var failed := 0
 
-## Approved ICE data changes since the snapshot: what -> decision ID. Empty: the move changed nothing.
-const APPROVED_CHANGES := {}
+## ICE data changes since the snapshot, each with its decision ID. PLAYTEST-ICE-001 / DEADLOCK-PAIN-001 (designer brief
+## 2026-12-03: "All deadlocks have some variant of a threat"; values proposed by Claude Code, awaiting approval): a threat
+## put in front of a bare DEADLOCK on the ICE still in play. id -> {key index: effects added at its front}.
+const APPROVED_CHANGES := {
+	"WELCOME_MAT": {1: 1}, "PORCH_LIGHT": {1: 1}, "GARDEN_GATE": {1: 1}, "REJECT_ALL": {1: 1},
+	"MEMORY_LANE": {4: 1}, "THE_HEARTH": {2: 1, 3: 1},
+}
+const CHANGE_DECISION := "PLAYTEST-ICE-001"
 ## Fields CSA-07 adds to every record (metadata the engine does not read). "status" replaces the old
 ## experimental-only string "status": "experimental" with {"design", "implementation"}.
 const METADATA := ["status", "decisions", "note"]
@@ -47,15 +53,24 @@ func _initialize() -> void:
 	var snap: Dictionary = str_to_var(FileAccess.get_file_as_string("res://tests/csa_icedb_snapshot.txt"))
 	check(not snap.is_empty(), "snapshot readable")
 	check(IceDB.DATA.get("schema", "") == IceDB.SCHEMA, "ice.json schema " + IceDB.SCHEMA)
-	check(IceDB.DEFS.keys() == snap.def_keys, "ICE order unchanged (map building and tests iterate it)")
+	# PLAYTEST-ICE-001: the playtest roster joined after the snapshot's ICE; the snapshot's order is kept.
+	var added: Array = IceDB.DEFS.keys().filter(func(id): return not snap.defs.has(id))
+	check(IceDB.DEFS.keys().filter(func(id): return snap.defs.has(id)) == snap.def_keys, "ICE order unchanged (map building and tests iterate it)")
+	check(added.all(func(id): return (IceDB.def(id).decisions as Array).has(CHANGE_DECISION) and IceDB.design_status(id) == "playtest"),
+		"every ICE added since the snapshot is a PLAYTEST-ICE-001 playtest record (%d)" % added.size())
 	for id in snap.defs:
 		var rec: Dictionary = IceDB.def(id)
-		check(same(legacy(rec), snap.defs[id]), "def(%s) unchanged apart from CSA-07 metadata" % id)
+		if APPROVED_CHANGES.has(id):
+			check((rec.decisions as Array).has(CHANGE_DECISION), "%s cites %s for its change" % [id, CHANGE_DECISION])
+			rec = rec.duplicate(true)
+			for k in APPROVED_CHANGES[id]:
+				rec.subs[k] = (rec.subs[k] as Array).slice(int(APPROVED_CHANGES[id][k]))
+		check(same(legacy(rec), snap.defs[id]), "def(%s) unchanged apart from CSA-07 metadata and its declared change" % id)
 		var design := String(rec.get("status", {}).get("design", ""))
 		check(design in ["approved", "playtest", "experimental", "historical"], "%s has a design status" % id)
 		check((design == "experimental") == (String(snap.defs[id].get("status", "")) == "experimental"),
 			"%s is experimental exactly when the old constant said so" % id)
-		check(not (rec.get("decisions", []) as Array).is_empty(), "%s cites its decisions" % id)
+		check(not (IceDB.def(id).get("decisions", []) as Array).is_empty(), "%s cites its decisions" % id)
 	check(same(IceDB.DEFS.MEMORY_LANE.signature_params, {"every": snap.FOND_EVERY, "cards": snap.FOND_CARDS, "memory_shield": snap.MEMORY_SHIELD}),
 		"FOND MEMORIES parameters moved into MEMORY LANE's record unchanged")
 	check(IceDB.FOND_EVERY == snap.FOND_EVERY and IceDB.FOND_CARDS == snap.FOND_CARDS and IceDB.MEMORY_SHIELD == snap.MEMORY_SHIELD,

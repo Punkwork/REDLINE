@@ -62,6 +62,10 @@
 				],
 				[
 					{
+						"k": "PULP",
+						"v": 1
+					},
+					{
 						"k": "DEADLOCK"
 					}
 				]
@@ -72,7 +76,9 @@
 			},
 			"decisions": [
 				"OPEN-003",
-				"RECHARGE-001"
+				"RECHARGE-001",
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001"
 			],
 			"note": "OPEN-003: a Rustler's own starting encounter, the easiest they will face: one basic FORTRESS, STR 2, one small threat and one DEADLOCK. ICE proposed by Claude Code, working values. Generalist start."
 		},
@@ -91,6 +97,10 @@
 				],
 				[
 					{
+						"k": "TRACE",
+						"v": 1
+					},
+					{
 						"k": "DEADLOCK"
 					}
 				]
@@ -101,7 +111,9 @@
 			},
 			"decisions": [
 				"OPEN-003",
-				"RECHARGE-001"
+				"RECHARGE-001",
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001"
 			],
 			"note": "OPEN-003: a Rustler's own starting encounter, the easiest they will face: one basic FORTRESS, STR 2, one small threat and one DEADLOCK. ICE proposed by Claude Code, working values. ECHO start (LOW PROFILE makes its TRACE 1 a 0)."
 		},
@@ -120,6 +132,10 @@
 				],
 				[
 					{
+						"k": "TRACE",
+						"v": 1
+					},
+					{
 						"k": "DEADLOCK"
 					}
 				]
@@ -130,7 +146,9 @@
 			},
 			"decisions": [
 				"OPEN-003",
-				"RECHARGE-001"
+				"RECHARGE-001",
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001"
 			],
 			"note": "OPEN-003: a Rustler's own starting encounter, the easiest they will face: one basic FORTRESS, STR 2, one small threat and one DEADLOCK. ICE proposed by Claude Code, working values. RIOT start (TRACE 2, which REDLINER likes)."
 		},
@@ -160,6 +178,10 @@
 				],
 				[
 					{
+						"k": "PULP",
+						"v": 1
+					},
+					{
 						"k": "DEADLOCK"
 					}
 				],
@@ -185,7 +207,9 @@
 				"FORM-002",
 				"SUB-001",
 				"RECHARGE-001",
-				"REJECT-001"
+				"REJECT-001",
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001"
 			],
 			"note": "Opening main. Core-loop values (STRIP-001) with FORM-002 and SUB-001."
 		},
@@ -1059,6 +1083,10 @@
 				],
 				[
 					{
+						"k": "PULP",
+						"v": 2
+					},
+					{
 						"k": "DEADLOCK",
 						"v": 2
 					}
@@ -1076,7 +1104,9 @@
 			"decisions": [
 				"MEMORY-LANE-001",
 				"MINIBOSS-002",
-				"RECHARGE-001"
+				"RECHARGE-001",
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001"
 			],
 			"note": "HALCYON's row-9 Mini-Boss, printed values as approved (no tier-wide increase). S2 is one compound key: its SPAM goes in whether or not the TRACE lands. S5 needs two breaks. FOND MEMORIES is its signature attack (Game._fond_memories), not a subroutine; it can't be broken or disabled. Recharge period is an interpretation of RECHARGE-001."
 		},
@@ -1178,10 +1208,20 @@
 				],
 				[
 					{
+						"k": "PULP",
+						"v": 4
+					},
+					{
 						"k": "DEADLOCK"
 					}
 				],
 				[
+					{
+						"k": "PULP",
+						"v": 0,
+						"pulp_mode": "EXPOSURE",
+						"per": 4
+					},
 					{
 						"k": "DEADLOCK"
 					}
@@ -1196,7 +1236,9 @@
 				"ICE-007",
 				"GUARD-001",
 				"RECHARGE-001",
-				"RIDER-001"
+				"RIDER-001",
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001"
 			],
 			"note": "HALCYON's Central Node main ICE. Standard VOID reveal; S1's DISCARD needs some of S1's TRACE to land (RIDER-001); S3 and S4 are separate one-break DEADLOCKs. breach_heal: surviving the BREACH sets VITAE to max once."
 		},
@@ -1435,6 +1477,1024 @@
 				"RECHARGE-001"
 			],
 			"note": "ICE-PUZZLE-001 / EXP-X014: experimental test-formation fixture (Experimentation Bible EXP-S058-060), not a live ICE. Do not tune without designer review. Names are placeholders."
+		},
+		"PRIVACY_POLICY": {
+			"name": "PRIVACY POLICY",
+			"type": "FORTRESS",
+			"str": 7,
+			"tier": "T1",
+			"recharge": 2,
+			"subs": [
+				[
+					{
+						"k": "TRACE",
+						"v": 2
+					}
+				],
+				[
+					{
+						"k": "PULP",
+						"v": 3
+					}
+				],
+				[
+					{
+						"k": "TRACE",
+						"v": 2
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): a plain FORTRESS. Its DEADLOCK shares a key with TRACE 2, so stalling on it keeps raising TRACE."
+		},
+		"WIFI_CAMERA": {
+			"name": "WIFI CAMERA",
+			"type": "VOID",
+			"str": 4,
+			"tier": "T1",
+			"recharge": 3,
+			"subs": [
+				[
+					{
+						"k": "TRACE",
+						"v": 3,
+						"then": [
+							{
+								"k": "PULP",
+								"v": 0,
+								"per_penetration": 1
+							}
+						]
+					}
+				],
+				[
+					{
+						"k": "PULP",
+						"v": 2
+					}
+				],
+				[
+					{
+						"k": "PULP",
+						"v": 2
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): S1 teaches penetration: its PULP equals the TRACE that got through, so TRACE prevention also prevents PULP."
+		},
+		"SMART_METER": {
+			"name": "SMART METER",
+			"type": "TUMBLER",
+			"str": 5,
+			"tier": "T1",
+			"recharge": 3,
+			"slots": 2,
+			"subs": [
+				[
+					{
+						"k": "BW_DRAIN",
+						"v": 1
+					}
+				],
+				[
+					{
+						"k": "PULP",
+						"v": 2
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				],
+				[
+					{
+						"k": "TRACE",
+						"v": 3,
+						"trace_mode": "THRESHOLD",
+						"then": [
+							{
+								"k": "PULP",
+								"v": 2
+							}
+						]
+					}
+				],
+				[
+					{
+						"k": "PULP",
+						"v": 3
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001",
+				"ICE-SUB-EXP-001b"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): two of four keys showing; a SUSPEND target in S4 (PULP 3), and a threshold TRACE."
+		},
+		"BABY_MONITOR": {
+			"name": "BABY MONITOR",
+			"type": "VOID",
+			"str": 3,
+			"tier": "T1",
+			"recharge": 2,
+			"subs": [
+				[
+					{
+						"k": "TRACE",
+						"v": 2,
+						"then": [
+							{
+								"k": "CORTEX",
+								"v": 1
+							}
+						]
+					}
+				],
+				[
+					{
+						"k": "PULP",
+						"v": 2
+					}
+				],
+				[
+					{
+						"k": "DISCARD",
+						"v": 1
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): a small DEADLOCK threat (DISCARD 1): seemingly insignificant, as the brief allows."
+		},
+		"TRACKING_PIXEL": {
+			"name": "TRACKING PIXEL",
+			"type": "VOID",
+			"str": 2,
+			"tier": "T1",
+			"recharge": 2,
+			"subs": [
+				[
+					{
+						"k": "TRACE",
+						"v": 3
+					}
+				],
+				[
+					{
+						"k": "PULP",
+						"v": 0,
+						"pulp_mode": "EXPOSURE",
+						"per": 10
+					},
+					{
+						"k": "TRACE",
+						"v": 1
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): exposure introduced gently: its DEADLOCK key deals PULP equal to TRACE / 10 (0 to 4) and adds TRACE 1."
+		},
+		"SECURITY_PANEL": {
+			"name": "SECURITY PANEL",
+			"type": "FORTRESS",
+			"str": 8,
+			"tier": "T1",
+			"recharge": 3,
+			"subs": [
+				[
+					{
+						"k": "PULP",
+						"v": 3
+					}
+				],
+				[
+					{
+						"k": "TRACE",
+						"v": 2
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001",
+				"GUARD-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): paired with SIREN, whose GUARD answers a break of this DEADLOCK key with PULP 3 while it is live."
+		},
+		"SIREN": {
+			"name": "SIREN",
+			"type": "TUMBLER",
+			"str": 3,
+			"tier": "T1",
+			"recharge": 2,
+			"slots": 2,
+			"subs": [
+				[
+					{
+						"k": "GUARD",
+						"v": 3,
+						"link": "SECURITY_PANEL",
+						"link_sub": 1
+					}
+				],
+				[
+					{
+						"k": "PULP",
+						"v": 1
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001",
+				"GUARD-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): GUARD on SECURITY PANEL's DEADLOCK key: break SIREN's GUARD first, or take PULP 3 on that break."
+		},
+		"RANGE_EXTENDER": {
+			"name": "RANGE EXTENDER",
+			"type": "TUMBLER",
+			"str": 3,
+			"tier": "T1",
+			"recharge": 2,
+			"slots": 2,
+			"subs": [
+				[
+					{
+						"k": "AMPLIFY",
+						"v": 2,
+						"link": "SMART_HUB"
+					}
+				],
+				[
+					{
+						"k": "TRACE",
+						"v": 2
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001",
+				"AMPLIFY-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): AMPLIFY +2 STR on SMART HUB while S1 is unbroken (SMART HUB's PULP is half its STR)."
+		},
+		"SMART_HUB": {
+			"name": "SMART HUB",
+			"type": "FORTRESS",
+			"str": 6,
+			"tier": "T1",
+			"recharge": 3,
+			"subs": [
+				[
+					{
+						"k": "PULP",
+						"v": 0,
+						"pulp_mode": "STR",
+						"half_str": true
+					}
+				],
+				[
+					{
+						"k": "PULP",
+						"v": 2
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001",
+				"AMPLIFY-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): PULP equal to half its current STR, rounded up: 3, or 4 while RANGE EXTENDER amplifies it."
+		},
+		"TERMS_UPDATE": {
+			"name": "TERMS UPDATE",
+			"type": "TUMBLER",
+			"str": 4,
+			"tier": "T1",
+			"recharge": 3,
+			"slots": 2,
+			"subs": [
+				[
+					{
+						"k": "AMEND",
+						"v": 1
+					}
+				],
+				[
+					{
+						"k": "TRACE",
+						"v": 2
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001",
+				"AMEND-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): AMEND +1: in its response, the ICE to its right (COMPLIANCE BOT) deals +1 on each PULP subroutine."
+		},
+		"COMPLIANCE_BOT": {
+			"name": "COMPLIANCE BOT",
+			"type": "VOID",
+			"str": 4,
+			"tier": "T1",
+			"recharge": 2,
+			"subs": [
+				[
+					{
+						"k": "PULP",
+						"v": 2
+					}
+				],
+				[
+					{
+						"k": "PULP",
+						"v": 2
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001",
+				"AMEND-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): the AMEND target: PULP 2 and PULP 2, each +1 while TERMS UPDATE amends them."
+		},
+		"WATCHLIST": {
+			"name": "WATCHLIST",
+			"type": "FORTRESS",
+			"str": 10,
+			"tier": "T2",
+			"recharge": 4,
+			"subs": [
+				[
+					{
+						"k": "PULP",
+						"v": 0,
+						"pulp_mode": "TRACER",
+						"per": 2
+					}
+				],
+				[
+					{
+						"k": "TRACE",
+						"v": 3
+					}
+				],
+				[
+					{
+						"k": "PULP",
+						"v": 0,
+						"pulp_mode": "EXPOSURE",
+						"per": 5
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): the session's exposure example: PULP 2 per TRACER in your deck; DEADLOCK + PULP = TRACE / 5 (rounded down)."
+		},
+		"FACE_MATCH": {
+			"name": "FACE MATCH",
+			"type": "VOID",
+			"str": 6,
+			"tier": "T2",
+			"recharge": 5,
+			"subs": [
+				[
+					{
+						"k": "TRACE",
+						"v": 4,
+						"trace_mode": "THRESHOLD",
+						"then": [
+							{
+								"k": "PULP",
+								"v": 0,
+								"per_penetration": 2
+							}
+						]
+					}
+				],
+				[
+					{
+						"k": "PULP",
+						"v": 3
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				],
+				[
+					{
+						"k": "TRACE",
+						"v": 2
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001",
+				"ICE-SUB-EXP-001b"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): surveillance then aggression: TRACE 4; above 20 TRACE, PULP = penetration x 2."
+		},
+		"DATA_BROKER": {
+			"name": "DATA BROKER",
+			"type": "TUMBLER",
+			"str": 6,
+			"tier": "T2",
+			"recharge": 4,
+			"slots": 2,
+			"subs": [
+				[
+					{
+						"k": "CRED_LOSS",
+						"v": 5,
+						"per": "TRACER"
+					},
+					{
+						"k": "TRACE",
+						"v": 1
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				],
+				[
+					{
+						"k": "TRACE",
+						"v": 3,
+						"trace_mode": "SPOOF",
+						"then": [
+							{
+								"k": "CRED_LOSS",
+								"v": 5
+							}
+						]
+					}
+				],
+				[
+					{
+						"k": "PULP",
+						"v": 3
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001",
+				"ICE-SUB-EXP-001b"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): punishes economic builds: DEADLOCK + lose 5 CRED per TRACER; spoofable TRACE 3 that costs 5 CRED if it lands."
+		},
+		"REMOTE_WIPE": {
+			"name": "REMOTE WIPE",
+			"type": "FORTRESS",
+			"str": 9,
+			"tier": "T2",
+			"recharge": 5,
+			"subs": [
+				[
+					{
+						"k": "TRACE",
+						"v": 5,
+						"trace_mode": "MAX",
+						"then": [
+							{
+								"k": "UNLOAD",
+								"v": 1
+							}
+						]
+					}
+				],
+				[
+					{
+						"k": "PULP",
+						"v": 4
+					}
+				],
+				[
+					{
+						"k": "TRACE",
+						"v": 2
+					},
+					{
+						"k": "PULP",
+						"v": 1
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): threatens developed rigs: TRACE 5; if TRACE is at 40 after it, a random Program is unloaded. S1 is a SUSPEND target."
+		},
+		"GEOFENCE": {
+			"name": "GEOFENCE",
+			"type": "TUMBLER",
+			"str": 7,
+			"tier": "T2",
+			"recharge": 4,
+			"slots": 2,
+			"subs": [
+				[
+					{
+						"k": "BW_DRAIN",
+						"v": 1
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				],
+				[
+					{
+						"k": "PULP",
+						"v": 3
+					}
+				],
+				[
+					{
+						"k": "SHIELD_BREAK"
+					},
+					{
+						"k": "PULP",
+						"v": 2
+					}
+				],
+				[
+					{
+						"k": "TRACE",
+						"v": 3,
+						"then": [
+							{
+								"k": "DISCARD",
+								"v": 1
+							}
+						]
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): control: the DEADLOCK drains BW, SHIELD BREAK before PULP."
+		},
+		"SKY_EYE": {
+			"name": "SKY EYE",
+			"type": "VOID",
+			"str": 3,
+			"tier": "T2",
+			"recharge": 4,
+			"subs": [
+				[
+					{
+						"k": "TRACE",
+						"v": 4
+					}
+				],
+				[
+					{
+						"k": "TRACE",
+						"v": 3
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): supporting ICE (surveillance + enforcement, the session's example): raises TRACE for ENFORCER or WATCHLIST to exploit."
+		},
+		"ENFORCER": {
+			"name": "ENFORCER",
+			"type": "FORTRESS",
+			"str": 6,
+			"tier": "T2",
+			"recharge": 5,
+			"subs": [
+				[
+					{
+						"k": "PULP",
+						"v": 0,
+						"pulp_mode": "TRACER",
+						"per": 2
+					}
+				],
+				[
+					{
+						"k": "PULP",
+						"v": 0,
+						"pulp_mode": "EXPOSURE",
+						"per": 5
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): primary ICE of the session's example: PULP 2 per TRACER; DEADLOCK + PULP = TRACE / 5. Harmless until you are exposed."
+		},
+		"VAULT_DOOR": {
+			"name": "VAULT DOOR",
+			"type": "FORTRESS",
+			"str": 11,
+			"tier": "T2",
+			"recharge": 4,
+			"subs": [
+				[
+					{
+						"k": "PULP",
+						"v": 4
+					}
+				],
+				[
+					{
+						"k": "TRACE",
+						"v": 3
+					},
+					{
+						"k": "PULP",
+						"v": 2
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001",
+				"GUARD-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): paired with TRIPWIRE, whose GUARD 4 answers a break of this DEADLOCK key."
+		},
+		"TRIPWIRE": {
+			"name": "TRIPWIRE",
+			"type": "TUMBLER",
+			"str": 4,
+			"tier": "T2",
+			"recharge": 5,
+			"slots": 2,
+			"subs": [
+				[
+					{
+						"k": "GUARD",
+						"v": 4,
+						"link": "VAULT_DOOR",
+						"link_sub": 1
+					}
+				],
+				[
+					{
+						"k": "TRACE",
+						"v": 2
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001",
+				"GUARD-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): GUARD 4 on VAULT DOOR's DEADLOCK key."
+		},
+		"MESH_ROUTER": {
+			"name": "MESH ROUTER",
+			"type": "TUMBLER",
+			"str": 4,
+			"tier": "T2",
+			"recharge": 4,
+			"slots": 2,
+			"subs": [
+				[
+					{
+						"k": "AMPLIFY",
+						"v": 3,
+						"link": "SECURE_ENCLAVE"
+					}
+				],
+				[
+					{
+						"k": "PULP",
+						"v": 2
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001",
+				"AMPLIFY-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): AMPLIFY +3 STR on SECURE ENCLAVE while S1 is unbroken."
+		},
+		"SECURE_ENCLAVE": {
+			"name": "SECURE ENCLAVE",
+			"type": "FORTRESS",
+			"str": 9,
+			"tier": "T2",
+			"recharge": 5,
+			"subs": [
+				[
+					{
+						"k": "PULP",
+						"v": 0,
+						"pulp_mode": "STR",
+						"half_str": true
+					}
+				],
+				[
+					{
+						"k": "TRACE",
+						"v": 3
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001",
+				"AMPLIFY-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): PULP equal to half its current STR: 5, or 6 while MESH ROUTER amplifies it."
+		},
+		"POLICY_ENGINE": {
+			"name": "POLICY ENGINE",
+			"type": "TUMBLER",
+			"str": 5,
+			"tier": "T2",
+			"recharge": 4,
+			"slots": 2,
+			"subs": [
+				[
+					{
+						"k": "AMEND",
+						"v": 2
+					}
+				],
+				[
+					{
+						"k": "TRACE",
+						"v": 3
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001",
+				"AMEND-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): AMEND +2 on the ICE to its right (PATROL DRONE)."
+		},
+		"PATROL_DRONE": {
+			"name": "PATROL DRONE",
+			"type": "VOID",
+			"str": 5,
+			"tier": "T2",
+			"recharge": 5,
+			"subs": [
+				[
+					{
+						"k": "PULP",
+						"v": 3
+					}
+				],
+				[
+					{
+						"k": "PULP",
+						"v": 2
+					},
+					{
+						"k": "DEADLOCK"
+					}
+				]
+			],
+			"status": {
+				"design": "playtest",
+				"implementation": "implemented"
+			},
+			"decisions": [
+				"PLAYTEST-ICE-001",
+				"DEADLOCK-PAIN-001",
+				"TRACE-003",
+				"RECHARGE-001",
+				"AMEND-001"
+			],
+			"note": "PLAYTEST-ICE-001 (Claude Code design, awaiting the designer's approval): the AMEND target: PULP 3 and PULP 2, each +2 while POLICY ENGINE amends them."
 		}
 	},
 	"corporations": {
@@ -1472,7 +2532,87 @@
 			},
 			"boss_victory_cred": 100,
 			"purge_limit": 10,
-			"purge_step": 5
+			"purge_step": 5,
+			"playtest": {
+				"T1": [
+					[
+						"PRIVACY_POLICY"
+					],
+					[
+						"WIFI_CAMERA"
+					],
+					[
+						"SMART_METER"
+					],
+					[
+						"BABY_MONITOR"
+					],
+					[
+						"TRACKING_PIXEL"
+					],
+					[
+						"SIREN",
+						"SECURITY_PANEL"
+					],
+					[
+						"RANGE_EXTENDER",
+						"SMART_HUB"
+					],
+					[
+						"TERMS_UPDATE",
+						"COMPLIANCE_BOT"
+					],
+					[
+						"TRACKING_PIXEL",
+						"BABY_MONITOR"
+					],
+					[
+						"WIFI_CAMERA",
+						"PRIVACY_POLICY"
+					]
+				],
+				"T2": [
+					[
+						"WATCHLIST"
+					],
+					[
+						"FACE_MATCH"
+					],
+					[
+						"DATA_BROKER"
+					],
+					[
+						"REMOTE_WIPE"
+					],
+					[
+						"GEOFENCE"
+					],
+					[
+						"SKY_EYE",
+						"ENFORCER"
+					],
+					[
+						"TRIPWIRE",
+						"VAULT_DOOR"
+					],
+					[
+						"MESH_ROUTER",
+						"SECURE_ENCLAVE"
+					],
+					[
+						"POLICY_ENGINE",
+						"PATROL_DRONE"
+					],
+					[
+						"SKY_EYE",
+						"WATCHLIST"
+					],
+					[
+						"FACE_MATCH",
+						"DATA_BROKER"
+					]
+				]
+			}
 		}
 	},
 	"encounters": {

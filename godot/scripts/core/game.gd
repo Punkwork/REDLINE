@@ -218,6 +218,9 @@ func use_generated_map(k: int) -> void:
 						n.name = String(IceDB.def(mb).name)
 						n.layers = [{"ice": [mb], "reserve": 0}]
 						n["tier"] = "MINI-BOSS"
+					elif t == "ICE" and ri > 0 and playtest_ice and not IceDB.PLAYTEST.is_empty():
+						# PLAYTEST-ICE-001: every ordinary ICE Node after row 1 deals randomized playtest formations.
+						_playtest_node(n, ri, i)
 					elif t == "ICE" and ri >= 8:
 						# MAP-TIER-001 / 001a: row 9's ordinary ICE Nodes and rows 10–15 draw Tier 2 ICE.
 						_tier2_node(n, ri, i)
@@ -295,6 +298,27 @@ func _roll_reserves() -> void:
 					base = float(table[mini(li, table.size() - 1)])
 				var f := r.randf_range(1.0 - IceDB.RESERVE_SPREAD, 1.0 + IceDB.RESERVE_SPREAD)
 				n.layers[li].reserve = IceDB.RESERVE.OPENING if base < 0.0 else maxi(1, roundi(base * f))
+
+## PLAYTEST-ICE-001 (designer 2026-12-03: "Randomized. 1-2 layers per ice node"): rows 2–8 deal Tier 1 formations,
+## rows 9–15 Tier 2 (MAP-TIER-001); row 9 keeps 2 layers (MAP-TIER-001a), the rest 1 or 2. Each layer is one random
+## formation (1 or 2 ICE, their relationships inside it). Seeded by the run and the map, so a run keeps its Nodes while
+## runs differ (interpretation to confirm; MAP-TIER-001 seeded by the map alone). Not drawn from the gameplay RNG.
+var playtest_ice := true
+func _playtest_node(n: Dictionary, ri: int, i: int) -> void:
+	var r := RandomNumberGenerator.new()
+	r.seed = hash("PLAYTEST-ICE-001:%d:%d:%d:%d" % [rng.seed, map_seed, ri, i])
+	var tier := "T2" if ri >= 8 else "T1"
+	var forms: Array = IceDB.PLAYTEST.get(tier, [])
+	var count := 2 if ri == 8 else r.randi_range(1, 2)
+	n.layers = []
+	var last := -1
+	for _l in count:
+		var k := r.randi_range(0, forms.size() - 1)
+		if k == last and forms.size() > 1: k = (k + 1) % forms.size()   # two layers never repeat a formation
+		last = k
+		n.layers.append({"ice": (forms[k] as Array).duplicate(), "reserve": 0})   # CRED-RESERVE-001: rolled later
+	n.name = String(IceDB.def(String(n.layers[0].ice[-1])).name)
+	n["tier"] = tier
 
 func _tier2_node(n: Dictionary, ri: int, i: int) -> void:
 	## MAP-TIER-001 (designer 2026-11-28): a Tier 2 Node has 1–2 layers (PACE-008; row 9 always 2, MAP-TIER-001a), chosen
@@ -2002,9 +2026,18 @@ func _apply_effect(e: Dictionary) -> void:
 			var before := trace_gained_node
 			add_trace(e.v, true)
 			if CORE_LOOP and trace_gained_node > before:
-				for rider in e.get("then", []):
-					_apply_effect(effect_value(acting_ice, rider))
+				_fire_riders(e, trace_gained_node - before)
 		"CORTEX": add_cortex(e.v)
+		"CRED_LOSS":   # PLAYTEST-ICE-001: lose CRED (floored at 0); "per": "TRACER" multiplies by the TRACERs in your deck
+			var lost := mini(cred, int(e.v))
+			cred -= lost
+			_say("CRED LOSS: −%d CRED." % lost)
+		"UNLOAD":   # PLAYTEST-ICE-001: random installed Programs go to the discard pile
+			for _i in int(e.v):
+				if installed.is_empty(): break
+				var p: Dictionary = installed[rng.randi_range(0, installed.size() - 1)]
+				_say("UNLOAD: %s is unloaded." % CardDB.def(p.inst.id).name)
+				_discard_program(int(p.inst.uid))
 		"DEADLOCK":
 			pass   # EXPOSED-001 / DEADLOCK-PAIN-001: calls home is retired; a DEADLOCK's pain is its key's other effects
 		"BW_DRAIN": enc.bw_drain += e.v
@@ -2878,11 +2911,21 @@ func _subroutine_trace_gain(n: int) -> int:
 
 func _resolve_trace_variant(e: Dictionary, gain: int) -> void:
 	_gain_trace(gain)
-	# TRACE-TERM-001a: zero penetration means no TRACE-dependent consequence; THRESHOLD also needs the meter above 20.
-	if gain <= 0 or (e.trace_mode == "THRESHOLD" and trace <= 20):
+	# TRACE-TERM-001a: zero penetration means no TRACE-dependent consequence; THRESHOLD also needs the meter above 20;
+	# MAX (PLAYTEST-ICE-001) needs the meter at 40 after the gain.
+	if gain <= 0 or (e.trace_mode == "THRESHOLD" and trace <= 20) or (e.trace_mode == "MAX" and trace < MAX_TRACE):
 		return
+	_fire_riders(e, gain)
+
+## RIDER-001 / TRACE-TERM-001a: a TRACE's riders, given its penetration. PLAYTEST-ICE-001: a rider with "per_penetration"
+## k is worth k × penetration (proportional consequence, uncapped).
+func _fire_riders(e: Dictionary, penetration: int) -> void:
 	for rider in e.get("then", []):
-		_apply_effect(effect_value(acting_ice, rider))
+		var r: Dictionary = effect_value(acting_ice, rider)
+		if rider.has("per_penetration"):
+			r = r.duplicate()
+			r.v = int(rider.per_penetration) * penetration
+		_apply_effect(r)
 		if phase == "DEAD":
 			break
 
@@ -2941,6 +2984,10 @@ func tracer_pool() -> Array:
 		if String(CardDB.DEFS[id].get("corp", "")) == corporation and (CardDB.DEFS[id].get("tags", []) as Array).has("TRACER"):
 			out.append(id)
 	return out
+
+## PLAYTEST-ICE-001: the TRACERs in your deck right now (hand, draw pile, discard pile).
+func tracer_count() -> int:
+	return (hand + draw_pile + discard).filter(func(c): return is_tracer(String(c.id))).size()
 
 static func is_tracer(id: String) -> bool:
 	return id == "TRACER" or (CardDB.DEFS.has(id) and (CardDB.def(id).get("tags", []) as Array).has("TRACER"))
@@ -3397,6 +3444,10 @@ func _effect_value_base(ice: Dictionary, e: Dictionary) -> Dictionary:
 			"CHARGE":
 				e["charges"] = int(ice.get("charge_counters", 0))
 				e.v = int(e.v) * int(e.charges)
+			"TRACER":   # PLAYTEST-ICE-001: PULP "per" for each TRACER in your deck
+				e.v = int(e.get("per", 1)) * tracer_count()
+			"EXPOSURE":   # PLAYTEST-ICE-001: PULP = TRACE / "per", rounded down
+				e.v = int(trace / maxi(1, int(e.get("per", 5))))
 			"DEADLOCK":
 				var subs: Array = ice_definition(ice).subs
 				var broken: Array = ice.get("broken", [])
@@ -3404,6 +3455,10 @@ func _effect_value_base(ice: Dictionary, e: Dictionary) -> Dictionary:
 					if not broken[index] and _has_deadlock(subs[index]):
 						e.v += 2
 						break
+	if e.k == "CRED_LOSS" and String(e.get("per", "")) == "TRACER":
+		e = e.duplicate()
+		e["tracers"] = tracer_count()
+		e.v = int(e.v) * int(e.tracers)
 	if e.k == "PULP" and v.get("SCRAMBLE", 0) > 0:
 		var out := e.duplicate()
 		out.v = maxi(0, e.v - int(v.SCRAMBLE) - amp)

@@ -62,7 +62,9 @@ func data() -> void:
 	var h := IceDB.def("THE_HEARTH")
 	check(h.type == "VOID" and int(h.str) == 6 and h.subs.size() == 4, "THE HEARTH: VOID, STR 6, four keys")
 	check(h.subs[0] == [{"k": "TRACE", "v": 3, "then": [{"k": "DISCARD", "v": 1}]}], "S1 TRACE 3 ▸ DISCARD 1")
-	check(h.subs[1] == [{"k": "PULP", "v": 3}] and h.subs[2] == [{"k": "DEADLOCK"}] and h.subs[3] == [{"k": "DEADLOCK"}], "S2 PULP 3 · S3 DEADLOCK · S4 DEADLOCK (one break each)")
+	# DEADLOCK-PAIN-001 / PLAYTEST-ICE-001 (proposed): each DEADLOCK shares its key with a threat; THE HEARTH is meant to be deadly.
+	check(h.subs[1] == [{"k": "PULP", "v": 3}] and h.subs[2] == [{"k": "PULP", "v": 4}, {"k": "DEADLOCK"}]
+		and h.subs[3] == [{"k": "PULP", "v": 0, "pulp_mode": "EXPOSURE", "per": 4}, {"k": "DEADLOCK"}], "S2 PULP 3 · S3 PULP 4 + DEADLOCK · S4 PULP TRACE÷4 + DEADLOCK (one break each)")
 	check(not h.has("passive") and not h.has("ability") and not th.has("ability"), "no automatic STR growth or THERMOSTAT boost")
 	check(not sp.subs.any(func(x): return Game._has_deadlock(x)) and not th.subs.any(func(x): return Game._has_deadlock(x)), "neither support has a DEADLOCK")
 

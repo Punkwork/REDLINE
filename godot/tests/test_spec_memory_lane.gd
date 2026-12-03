@@ -1,7 +1,7 @@
 extends SceneTree
 ## MEMORY-LANE-001 spec test (designer brief 2026-11-28; MINIBOSS-002). Expectations are literals from the brief:
 ##   MEMORY LANE: FORTRESS, printed STR 8; S1 PULP 3 · S2 TRACE 2 + INSERT 1 SPAM → draw (one key; SPAM whether or not
-##   the TRACE lands) · S3 HARDEN 1 · S4 PULP 4 · S5 DEADLOCK ×2. HALCYON's row-9 mini-boss: one layer, sole ICE,
+##   the TRACE lands) · S3 HARDEN 1 · S4 PULP 4 · S5 DEADLOCK ×2 (PULP 2 added on that key: DEADLOCK-PAIN-001, PLAYTEST-ICE-001). HALCYON's row-9 mini-boss: one layer, sole ICE,
 ##   mini-boss reserve base 53 (±20%). FOND MEMORIES: after the 2nd, 4th, 6th… completed Corporation Response, 2 MEMORY
 ##   into the draw pile (batches 0, 2, 0, 2, 0, 2); PURGE, BLACKOUT and the PARTING SHOT don't count; once per response,
 ##   animated or headless. MEMORY: unplayable Bloatware; each in hand at END TURN (CACHED too) removes 2 SHIELD, floored
@@ -64,7 +64,8 @@ func data() -> void:
 	check(d.subs[1].size() == 2 and d.subs[1][0].k == "TRACE" and int(d.subs[1][0].v) == 2 and not d.subs[1][0].has("then") and d.subs[1][1].k == "INSERT" and d.subs[1][1].card == "SPAM" and d.subs[1][1].to == "draw" and int(d.subs[1][1].v) == 1, "S2 TRACE 2 + INSERT 1 SPAM → draw, one key, SPAM not a rider")
 	check(d.subs[2] == [{"k": "HARDEN", "v": 1}], "S3 HARDEN 1")
 	check(d.subs[3] == [{"k": "PULP", "v": 4}], "S4 PULP 4")
-	check(d.subs[4] == [{"k": "DEADLOCK", "v": 2}], "S5 DEADLOCK ×2")
+	# DEADLOCK-PAIN-001 / PLAYTEST-ICE-001 (proposed): the DEADLOCK shares its key with a mild threat, PULP 2.
+	check(d.subs[4] == [{"k": "PULP", "v": 2}, {"k": "DEADLOCK", "v": 2}], "S5 PULP 2 + DEADLOCK ×2")
 	check(String(d.get("signature", "")) == "FOND_MEMORIES" and not d.has("passive") and not d.has("ability"), "FOND MEMORIES is a signature attack, not a subroutine or passive")
 	var m := CardDB.def("MEMORY")
 	check(m.type == "BLOATWARE" and m.get("unplayable", false), "MEMORY: unplayable Bloatware")
@@ -209,7 +210,8 @@ func shield() -> void:
 		var v := g.vitae
 		check(g.memory_shield_loss() == mini(case[0], 2 * case[1]), "forecast with %d SHIELD and %d MEMORY" % [case[0], case[1]])
 		var w := end_turn_watch(g)
-		check(w[0] == case[2] and w[1] == case[2] and w[2] == v, "%d SHIELD, %d MEMORY: %d SHIELD left, VITAE unchanged %s" % [case[0], case[1], case[2], w])
+		# The live S5 key's PULP 2 (DEADLOCK-PAIN-001) then hits what SHIELD is left.
+		check(w[0] == case[2] and w[1] == maxi(0, case[2] - 2) and w[2] == v - maxi(0, 2 - case[2]), "%d SHIELD, %d MEMORY: %d SHIELD left before S5's PULP 2 %s" % [case[0], case[1], case[2], w])
 	var c := fight()
 	quiet(c)
 	var m := in_hand(c, "MEMORY")
@@ -221,14 +223,14 @@ func shield() -> void:
 	o.draw_pile.append(o._new_inst("MEMORY")); o.discard.append(o._new_inst("MEMORY"))
 	o.shield = 6
 	check(o.memory_in_hand() == 0 and end_turn_watch(o)[0] == 6, "MEMORY outside the hand costs nothing")
-	# Before incoming damage: 6 SHIELD, one MEMORY, S1 PULP 3 → 4 SHIELD, then PULP 3 → 1, VITAE unchanged.
+	# Before incoming damage: 6 SHIELD, one MEMORY → 4 SHIELD, then S1 PULP 3 → 1, then S5 PULP 2 → 0 SHIELD and VITAE −1.
 	var p := fight()
 	for s in [1, 2, 3]: p._do_break(0, s)
 	in_hand(p, "MEMORY")
 	p.shield = 6
 	var pv := p.vitae
 	var pw := end_turn_watch(p)
-	check(pw[0] == 4 and pw[1] == 1 and pw[2] == pv, "MEMORY's loss comes before the response's PULP (6 → 4 → 1) %s" % [pw])
+	check(pw[0] == 4 and pw[1] == 0 and pw[2] == pv - 1, "MEMORY's loss comes before the response's PULP (6 → 4 → 1 → 0, VITAE −1) %s" % [pw])
 
 func removal() -> void:
 	var g := fight()

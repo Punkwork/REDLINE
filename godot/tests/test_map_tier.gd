@@ -89,9 +89,11 @@ func placement() -> void:
 	for k in maps:
 		var g := Game.new(5)
 		g.new_run()
+		g.playtest_ice = false   # MAP-TIER-001's own generation (PLAYTEST-ICE-001 has its own test)
 		g.use_generated_map(k)
 		var again := Game.new(99)
 		again.new_run()
+		again.playtest_ice = false   # MAP-TIER-001's own generation (PLAYTEST-ICE-001 has its own test)
 		again.use_generated_map(k)
 		check(JSON.stringify(layout(g)) == JSON.stringify(layout(again)), "map %d: the same Nodes and ICE every time (from the map, not the run RNG)" % k)
 		var early_t2 := []
@@ -224,12 +226,15 @@ func reserves() -> void:
 	for k in 20:
 		var g := Game.new(5)
 		g.new_run()
+		g.playtest_ice = false   # MAP-TIER-001's own generation (PLAYTEST-ICE-001 has its own test)
 		g.use_generated_map(k)
 		var same := Game.new(5)
 		same.new_run()
+		same.playtest_ice = false   # MAP-TIER-001's own generation (PLAYTEST-ICE-001 has its own test)
 		same.use_generated_map(k)
 		var other := Game.new(6)
 		other.new_run()
+		other.playtest_ice = false   # MAP-TIER-001's own generation (PLAYTEST-ICE-001 has its own test)
 		other.use_generated_map(k)
 		check(JSON.stringify(g.map_rows) == JSON.stringify(same.map_rows), "map %d: the same run seed gives the same reserves" % k)
 		differs = differs or JSON.stringify(g.map_rows) != JSON.stringify(other.map_rows)
