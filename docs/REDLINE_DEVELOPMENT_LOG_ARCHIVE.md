@@ -294,3 +294,37 @@ Designer: "Rustler starts the game with 50 CRED", and RECHARGING should show on 
 ## 2026-12-01 — MAP-005: every route passes through the SENTRY (Claude Code)
 
 Designer asked whether the SENTRY is on every path (it was on 1,958 of 6,064 routes, 32%; none of the 20 maps) and whether it grants a Ghostware (yes: the mini-boss package, `Game._miniboss_rewards`). Then: "ensure that all paths route through the sentry". Generator gen7 (V7): row 9 is the Sentry alone; rows 2–8 converge on it; otherwise MAP-004. `v6_check(sentry_all=True)` adds "row 9 is the Sentry alone" and "a route misses the Sentry". Maps regenerated: 4,381 of 4,381 routes through the SENTRY. Tests that encoded row-9 ICE Nodes updated. Docs: Core Rules §10.1, Mini-Bosses, ICE Corp 1, ARCHITECTURE, Master Design MAP-005, HANDOFF. Checks: see the commit message.
+
+## 2026-12-01 — OPEN-003: two or three starting points, one per Rustler (Claude Code)
+
+Designer: several starting points; each Rustler's own is the easiest encounter of the game, a basic FORTRESS, all different; choose from 2 or 3. Answers: own start always offered plus others, COOKIE BANNER one of the options, 2 or 3 random, Claude Code proposes the ICE. Built: generator gen8 (V8: row 1 has 2 or 3 starts, the walks grow from them; otherwise V7) and `v6_check(starts=True)`; maps regenerated (3969 routes, all 3969 through the SENTRY; 9 maps with 2 starts, 11 with 3); `Game._deal_starts` deals own start + COOKIE BANNER + another Rustler's start (seeded, shuffled) and opens every start; proposed ICE WELCOME MAT, PORCH LIGHT, GARDEN GATE (`IceDB.STARTS`). OPEN-002 was already taken (ICE Corp 1, 2026-11-13), hence OPEN-003. Docs and records updated. Checks: see the commit message.
+
+## 2026-12-01 — AMPLIFY-001: continuous ICE relationship subroutine (ChatGPT)
+
+Designer approved AMPLIFY for playtesting and requested a Core Rules entry. Added the definition in §5.2 and recorded the decision and handoff. No card data, engine code, or releases changed. Interpretation questions are explicitly deferred in §5.2. Documentation only; gameplay tests not run.
+
+## 2026-12-01 — CSA-ENFORCE-001: game authority and enforcement specification (ChatGPT)
+
+Designer suspended ICE Puzzle Matrix development and requested explicit authority and enforcement for each game element. Created the linked architecture specification, recorded the approved hold and handoff, and established proposed domain review and positive/negative acceptance requirements. Repository structure, canonical starter data, runtime loading and CI workflow inspected; no full checkout audit or automated tests run. No gameplay, card, CI or repository settings changed. Proposed owner migrations and settings require review; enforcement remains unverified.
+
+## 2026-12-01 — CSA-ENFORCE-001a: remove duplicate starter deck table (ChatGPT)
+
+Designer explicitly approved replacing the independent Core Rules starter table with canonical source references. Removed §13's manual table and §12's blanket deck-size claim, retained the former section anchor and historical decision references. No card data, generated blocks, engine, workflows or release changed. Verified targeted text replacement and preserved generated blocks; full-checkout dependency scan and automated tests not run. A02 enforcement remains unverified.
+
+## 2026-12-01 — CSA-ENFORCE-001b: reconcile Rustlers starter prose (ChatGPT)
+
+Designer requested correction of Rustlers documentation against canonical records. Removed hand-maintained deck sizes, stale active ECHO costs and extractor quantity, and directly observed related strategy duplicates; linked source owners and explicitly scoped historical records. Verified generated blocks unchanged and targeted stale patterns absent before commit. No data, gameplay or CI changes. Full-checkout tests and automated enforcement not run; A02 remains open.
+
+## 2026-12-01 — CSA-ENFORCE-001c: remove identified active starter duplicates (ChatGPT)
+
+Designer directed link-only starter authority. Inspected targeted Markdown design/guide files; removed Card Pools independent starter audit table with immutable historical reference, replaced obsolete starter size/membership declarations with canonical links in Deck Synergy, Core Rules, Rustlers and guide. Preserved generated blocks byte-for-byte and approval history. Full repository scan attempted but tool call budget prevented exhaustive coverage; targeted scan and source read-back only. No card data, engine or CI changes. A02 enforcement remains unverified.
+
+## 2026-12-01 — ICE-PUZZLE-001: record experimental progression (ChatGPT)
+
+Designer endorsed three-stage Strength as a weapon and requested next HALCYON build inclusion. Added experimental scenarios EXP-S058–060 and EXP-X014 to Experimentation Bible; linked decision and Claude Code handoff, preserving CSA hold and normal release gates. Flagged unresolved AMPLIFY and fixture configuration. No game, card, ICE or build changes; tests not run.
+
+## 2026-12-01 — ASSET-PIPELINE-001 / AUDIO-PLAYTEST-001 (Codex)
+
+Installed the ten Reverend Hammer OGG/WAV pairs and their original cue sheet. SHA-256 receipts came from the uncompressed archive members. Each file decoded with FFmpeg, paired stream durations matched exactly, and Godot 4.3 loaded all ten OGGs with full-stream repeat. Headless results were 1,527/0 game, 17/0 ADP and 698/0 Signal/Carbon. A clean Git test installed 21 files, a repeat installed zero, and standalone artwork and SFX passed the same transfer and commit readback. Deliberate source and committed-byte corruption both failed verification. See the [procedure](operations/ASSET-PIPELINE-001.md) and [session report](operations/reports/2026-12-01-Codex.md). Listening review is pending.
+
+**Remote receipt:** Verified [`c64a7d9f`](https://github.com/Punkwork/REDLINE/commit/c64a7d9f84cd6aca87044db5a57c9d0c0cec303b) in an independent fetch. The 20 audio files and cue sheet matched the original archive members byte for byte. Validation details are in the session report.
