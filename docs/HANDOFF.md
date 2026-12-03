@@ -88,6 +88,10 @@ Both may start immediately on architecture-v2. Read AGENTS.md/CLAUDE.md and cano
 
 Designer-confirmed creative direction, 2026-11-23. Read [REDLINE_NULREM_BEHAVIOURAL_LOCK_IN.md](REDLINE_NULREM_BEHAVIOURAL_LOCK_IN.md), archived in f2b938b. Claude (design): reconcile with BOON-001, current NUL/REM canon, SIGNAL-001, local profile and core-loop rules; develop domain-specific knowledge/confidence/authority and intervention proposals for designer review. No implementation authorized. Claude Code: no build task yet.
 
+## PLAYTEST-ICE-001 — playtest ICE encounter Nodes (designer brief, 2026-12-03)
+
+Brief: Master Design PLAYTEST-ICE-001. Sequence: (1) **Claude**: design the ICE and Nodes against the brief, as `ice.json`-shaped records, using the designer's ChatGPT PDF for context (not yet in the repository); (2) **Claude Code**: build the pending rules the ICE need (DEADLOCK-PAIN-001 engine retirement of PARTING SHOT and LETHAL doubling; TRACE-003 engine step 1 and TRACE-002a; TRACE-TERM-001a), randomized 1–2-layer Node placement, the records; bot sims per Rustler; (3) designer approval, then the playtest build (RELEASE-002). *Open:* the working ID; the PDF.
+
 ## To build (approved, not yet in the build)
 
 ### ARCH-V2-008a: next build (designer, 2026-11-27 06:16)

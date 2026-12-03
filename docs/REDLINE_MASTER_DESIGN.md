@@ -4679,3 +4679,14 @@ Designer requested two separate master design documents and single sources of tr
 - **APPROVED (2):** where a doc table and the build disagree, the **game values** stand. The 26 drifting rows (CSA §8d, `evidence/csa-07/ice_drift.json`) become generated views of the records; history inside active docs is labelled historical. Implementation pending (Claude Code), wording reviewed by Claude.
 - **APPROVED (3):** the design statuses as recorded (MEMORY LANE `approved`; PATTERN ANALYSIS and the five PZ01 fixtures `experimental`; every other ICE `playtest`).
 - **Direction:** the playtest ICE are to be changed for the next build; requirements to follow from the designer. Not decided here.
+
+## PLAYTEST-ICE-001 — Playtest ICE encounter Nodes for the next build (designer brief, 2026-12-03)
+
+**Designer** (working ID PLAYTEST-ICE-001, to confirm): Claude designs "a series of ice encounter nodes based on the new Deadlock criteria, new trace rules - both corp with tracer and removal of lethal and parting shot, new suspend cards, and relationships between ice." Requirements:
+
+1. **Placement:** randomized; 1–2 layers per ICE Node; the left-to-right order of ICE doesn't matter.
+2. **Coverage:** randomly test **all** the new rules: DEADLOCK-PAIN-001 (the DEADLOCK shares its key with the main threat; no PARTING SHOT, no LETHAL doubling), TRACE-003 / TRACE-002a / TRACE-TERM-001a (corporate TRACER pools, shuffle, uncapped penetration and proportional consequences), the SUSPEND cards (SUSPEND-003; they can't target DEADLOCKs), and ICE relationships (AMPLIFY, GUARD, AMEND).
+3. **Constraints:** none beyond these STR ranges: FORTRESS 5–12, TUMBLER 3–9, VOID 2–8. Every DEADLOCK carries some threat, even a small one; mostly nothing very deadly, except THE HEARTH and, mildly, the Mini-Boss.
+4. **Open:** nothing further. Context: the designer's PDF of a ChatGPT design conversation on basic interactions and ICE relationships (not yet in the repository).
+
+Ownership: Claude designs the ICE and Nodes as records for `godot/data/ice.json` (CSA-07-ICE-001: the record is the single definition; `validate_ice.py` checks them). Claude Code builds the pending rules (DEADLOCK-PAIN-001, the TRACE-003 pool step, TRACE-TERM-001a), the randomized Node placement and the records, then runs bot sims per Rustler. Nothing is approved until the designer approves the designed ICE.
