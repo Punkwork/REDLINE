@@ -88,11 +88,11 @@ Both may start immediately on architecture-v2. Read AGENTS.md/CLAUDE.md and cano
 
 Designer-confirmed creative direction, 2026-11-23. Read [REDLINE_NULREM_BEHAVIOURAL_LOCK_IN.md](REDLINE_NULREM_BEHAVIOURAL_LOCK_IN.md), archived in f2b938b. Claude (design): reconcile with BOON-001, current NUL/REM canon, SIGNAL-001, local profile and core-loop rules; develop domain-specific knowledge/confidence/authority and intervention proposals for designer review. No implementation authorized. Claude Code: no build task yet.
 
-## PLAYTEST-ICE-001 — playtest ICE encounter Nodes (designer brief, 2026-12-03): ROSTER APPROVED (2026-12-03); TASER and the ACTIVITY REPORT loop open
+## PLAYTEST-ICE-001 — playtest ICE encounter Nodes (designer brief, 2026-12-03): ROSTER APPROVED (2026-12-03); ACTIVITY REPORT loop open
 
 Brief and full record: Master Design PLAYTEST-ICE-001. The designer chose "Claude Code, here" for the design. **Built** on `claude/wonderful-hypatia-fb7e7g`: `1b40955` (DEADLOCK-PAIN-001 and TRACE-003 in the engine; HALCYON's six TRACERs act at END TURN in hand) and `0f88593` (24 playtest ICE as Tier 1 / Tier 2 formations in `godot/data/ice.json`, randomized 1–2-layer Nodes, the exposure subroutine effects, a threat on every remaining bare DEADLOCK). Tests: `test_spec_playtest_rules.gd` (1620/0, in CI); all 42 Godot suites, the Python checks and the 12 CI screenshot fixtures pass. Bot sim: `godot/tests/sim_playtest_ice.gd` (results in Master Design).
 
-**Designer, 2026-12-03:** roster, formations and the six changed records approved; interpretations confirmed; SUSPEND cards for ECHO only in this playtest (SUSPEND-003 unchanged). On `architecture-v2` at `bf3a42f`. **Next:** (1) **Designer:** TASER: give it a new effect or retire it (it currently does nothing beyond breaking; the earlier "approved" answered a wrongly worded question). (2) **Designer:** the ACTIVITY REPORT feedback loop (at 40 TRACE each ACTIVITY REPORT held at END TURN adds another TRACER): accept for the playtest or change. (3) **Claude Code**, when asked: playtest build under RELEASE-002 (version bump, guide and checklist). (4) **Claude:** review the rules wording in Core Rules §5.2 "Exposure effects" and the TRACER line in §7.
+**Designer, 2026-12-03:** roster, formations and the six changed records approved; interpretations confirmed; SUSPEND cards for ECHO only in this playtest (SUSPEND-003 unchanged). On `architecture-v2` at `bf3a42f`. **Next:** (1) TASER: **decided**, designer "leave taser as is" (card unchanged). (2) **Designer:** the ACTIVITY REPORT feedback loop (at 40 TRACE each ACTIVITY REPORT held at END TURN adds another TRACER): accept for the playtest or change. (3) **Claude Code**, when asked: playtest build under RELEASE-002 (version bump, guide and checklist). (4) **Claude:** review the rules wording in Core Rules §5.2 "Exposure effects" and the TRACER line in §7.
 
 ## To build (approved, not yet in the build)
 
@@ -1052,7 +1052,7 @@ Designer decision 2026-12-02 (record: Master Design DEADLOCK-PAIN-001; rules: Co
 |---|---|---|
 | Docs: Core Rules, ICE Rules Bible, UI Design Bible, ICE Corp 1 | Claude | **DONE** (this commit) |
 | HALCYON ICE redesign: every DEADLOCK key carries its ICE's main threat; Puzzle 01 fixtures | Designer | **WAITING** (designer: "i will determine the ice subroutines and the puzzles") |
-| TASER: its only effect disables the PARTING SHOT; new effect or retire | Designer | **WAITING** |
+| TASER: its only effect disables the PARTING SHOT; new effect or retire | Designer | **DECIDED 2026-12-03:** "leave taser as is" (card unchanged; PLAYTEST-ICE-001) |
 | Engine: remove the PARTING SHOT (`_begin_parting_shot` and its `response_finish` path); after BREACH, END TURN runs end-of-turn effects (Extractors first) and ends the encounter. Keep the BREACH-turn extraction (EXPOSED-001a) | Claude Code | **TO BUILD** |
 | Engine: remove FORM-001's LETHAL doubling (`effect_value`). **Keep** the WARY / LETHAL form tracking (`_update_form`, `ice_form`) as presentation: avatars still change with STR and breaks (designer, 2026-12-02); change the "now deal double" log and announcement wording | Claude Code | **TO BUILD** |
 | Engine: remove calls home (from EXPOSED-001 above) | Claude Code | **TO BUILD** |
