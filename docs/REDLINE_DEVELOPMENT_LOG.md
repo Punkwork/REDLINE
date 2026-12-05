@@ -231,9 +231,7 @@ LOG-001 moved the oldest dated entries to the archive unchanged: 2026-12-01 — 
 
 LOG-001 moved the oldest dated entries to the archive unchanged: 2026-12-01 — GHOST-BUILD-002: eight more Ghostware (Claude Code); 2026-12-01 — SUSPEND-001 to SUSPEND-005, ECHO-007: SUSPEND and ECHO's 15-card starter (Claude Code); 2026-12-01 — BURNED-002 and SUSPEND-001a: BURNED lasts the Node; SUSPEND interpretations confirmed (Claude Code).
 
-## 2026-12-01 — CARD-ART-003 and CARD-ART-003b: card art compressed for the build (Claude Code)
-
-Designer: "compress them as much as possible for the build", then "yes please do that for the other 123 card images." Batch 1 of the SUSPEND art (MEMORY LEAK, OVERRIDE, COLD START, CROSS SIGNAL, DEEP FREEZE, DEFERRED EXECUTION, DESYNCHRONIZE) was cropped to 600×520 and saved at JPEG quality 40 with lossy import (commit `784c327`). The other 123 card images now use the same standard: repo 25.4 MB → 5.4 MB, build textures about 63 MB → about 7 MB (the folder's default lossless import had been storing about 470 KB per card). Reward-screen check: no visible loss at card size. `test_csa04_consumers.gd` checks every card JPEG is under 90 KB and imported lossy. Seven SUSPEND images still to come.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-01 — CARD-ART-003 and CARD-ART-003b: card art compressed for the build (Claude Code).
 
 ## 2026-12-01 — CARD-ART-003: second batch of SUSPEND art (Claude Code)
 
@@ -416,3 +414,23 @@ Checks:
 - 12 Xvfb fixtures with the expected counts.
 
 Pinned-value tests updated: `test_csa_cards.gd`, `test_csa04_consumers.gd`, `test_spec_memory_lane.gd`, `test_spec_trace_caps.gd`. Also fixed a stray indentation line in `cards.json` (PLAYTEST-ICE-001a).
+
+## 2026-12-05 — CARD-REVIEW-002: designer answers applied (Claude Code)
+
+The designer confirmed the SPAM FILTER, SKIMMER and TRACER interpretations. Applied the rest:
+- PAYDAY uses brackets, like every TRACE-cost card.
+- UNINSTALLER: BURN, then a DRAW 1 or GAIN 1 VITAE prompt (engine, app overlay and encounter choice overlay; VITAE capped).
+- SHATTER: wording changed, duration kept.
+- The 11 Rejects are now `historical`, so they are never rewards; BATTERING RAM is out of `core_pool`.
+- 12 Approves promoted to approved.
+
+Checks:
+- `validate_cards.py`: VALID.
+- `gen_card_docs.py` and `--check` in step.
+- `export_maps.py --check` in step.
+- Python: 139 OK.
+- All 44 Godot CI suites: 0 failures.
+- `test_spec_card_review_002.gd`: 85/0.
+- `test_csa_cards.gd`: 1224/0.
+- `SIM=1 test_game.gd`: 1612/0.
+- 12 Xvfb fixtures with the expected counts.

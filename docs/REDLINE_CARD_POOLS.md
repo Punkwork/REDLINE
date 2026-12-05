@@ -80,7 +80,7 @@ The original upgrade audit is preserved as historical design rationale in [the p
 |---|---|---|---|---|
 | **DATA SIPHON** | Common | PROGRAM — EXTRACTOR | 1 BW, 1 RAM | End of your turn: extract 6 CRED. |
 | **SKIMMER** | Uncommon | PROGRAM — EXTRACTOR | 0 BW, 1 RAM | When installed: extract 4 CRED. End of your turn: extract 4 CRED then uninstall this. |
-| **PAYDAY** | Rare | SCRIPT — EXTRACTOR, EXPLOIT | 1 BW, +4 TRACE | Extract 12 CRED. +4 TRACE. |
+| **PAYDAY** | Rare | SCRIPT — EXTRACTOR, EXPLOIT | 1 BW, +4 TRACE | Extract 12 CRED. (+4 TRACE) |
 <!-- /GENERATED -->
 
 ### 3.3 Defence (5)
@@ -141,7 +141,7 @@ The original upgrade audit is preserved as historical design rationale in [the p
 | Card | Rarity | Type / tags | Cost | Effect |
 |---|---|---|---|---|
 | **SPAM FILTER** | Common | PROTOCOL | 1 BW | The first Bloatware the corporation would INSERT each encounter is BURNED. |
-| **UNINSTALLER** | Uncommon | SCRIPT | 1 BW | Choose a Bloatware in your hand: it's BURNED. Draw 1. |
+| **UNINSTALLER** | Uncommon | SCRIPT | 1 BW | Choose a Bloatware in your hand: it's BURNED. DRAW 1 or GAIN 1 VITAE. |
 | **PATCH KIT** | Uncommon | SCRIPT | 1 BW | Heal 4 VITAE. BURNED. |
 <!-- /GENERATED -->
 

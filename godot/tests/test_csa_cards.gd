@@ -32,7 +32,9 @@ const APPROVED_TEXT := {
 	"GHOST_SIGNAL": "The first TRACE in the next Corporation Response becomes 0. BURNED.",
 	"HARDENED_SHELL": "+9 SHIELD.",
 	"STRESS_TEST": "−2 STR each ICE this encounter.",
-	"PAYDAY": "Extract 12 CRED. +4 TRACE.",
+	"PAYDAY": "Extract 12 CRED. (+4 TRACE)",
+	"UNINSTALLER": "Choose a Bloatware in your hand: it's BURNED. DRAW 1 or GAIN 1 VITAE.",
+	"SHATTER": "This turn, SLEDGE can break subroutines on target ICE of any type. At the end of your turn, SLEDGE STR = 0 for the rest of the encounter. (+3 TRACE)",
 	"PATIENCE": "+5 SHIELD if you've gained no TRACE this encounter; otherwise +2 SHIELD.",
 	"SPAM_FILTER": "The first Bloatware the corporation would INSERT each encounter is BURNED.",
 	"SKIMMER": "When installed: extract 4 CRED. End of your turn: extract 4 CRED then uninstall this.",
@@ -75,7 +77,13 @@ const MINIBOSS_CARDS := ["MEMORY"]
 const SUSPEND := ["PROCESS_INTERRUPT", "DEFERRED_EXECUTION", "ZERO_SIGNAL", "DESYNCHRONIZE", "SILENT_FREQUENCY", "STASIS",
 	"SIGNAL_LOOP", "COLD_START", "OVERRIDE", "SYSTEM_LAG", "MEMORY_LEAK", "DEEP_FREEZE", "TOTAL_OUTAGE", "CROSS_SIGNAL"]
 const ECHO_007 := ["PROCESS_INTERRUPT", "DEFERRED_EXECUTION", "CROSS_SIGNAL"]
-const EXPERIMENTAL := ["MINIMALIST", "SCALPEL", "ZERO_FOOTPRINT", "SMASH_AND_GRAB", "COVER_FIRE", "KILL_CHAIN", "HANDOFF"]
+const EXPERIMENTAL := []   # CARD-REVIEW-002 (designer 2026-12-05): ZERO FOOTPRINT and SMASH AND GRAB approved; the others rejected
+## CARD-REVIEW-002 (designer 2026-12-05): approved from experimental; still outside the core-loop pool.
+const APPROVED_FROM_EXPERIMENTAL := ["ZERO_FOOTPRINT", "SMASH_AND_GRAB"]
+## CARD-REVIEW-002 (designer 2026-12-05): "no longer to be in reward pools. They are rejected for being poorly designed
+## cards." Marked historical; handlers kept (history, compiled snapshots).
+const REJECTED := ["BATTERING_RAM", "GHOST_STEP", "DECOY_SIGNAL", "VANISH", "SIDE_CHANNEL", "ROLLING_RESTART",
+	"MINIMALIST", "SCALPEL", "COVER_FIRE", "KILL_CHAIN", "HANDOFF"]
 ## TRACE-003 (designer 2026-12-02): the 18 corporate TRACERs, recorded after the snapshot as experimental and not built
 ## (implementation "pending"), so the engine never deals, plays, rewards or sells them. Six per corporation.
 const TRACE_003 := {"HALCYON": ["TRACER_HALCYON_IDENTITY_CHECK", "TRACER_HALCYON_HOUSE_CALL", "TRACER_HALCYON_ACTIVITY_REPORT",
@@ -136,7 +144,7 @@ func _initialize() -> void:
 	for key in snap.pools:
 		var p: PackedStringArray = String(key).split("/")
 		var live: Array = CardDB.reward_pool(p[0], p[1])
-		check(same(live.filter(func(id): return not PLAYTEST.has(id)), snap.pools[key]), "reward_pool(%s) unchanged apart from the playtest cards" % key)   # SKELETON KEY stays a shared RARE
+		check(same(live.filter(func(id): return not PLAYTEST.has(id)), (snap.pools[key] as Array).filter(func(id): return not REJECTED.has(id))), "reward_pool(%s) unchanged apart from the playtest cards and the CARD-REVIEW-002 rejects" % key)   # SKELETON KEY stays a shared RARE
 		var added: Array = live.filter(func(id): return PLAYTEST.has(id))
 		check(same(added, PLAYTEST_REWARDS.get(key, [])), "reward_pool(%s) adds the approved playtest cards %s (SYNERGY-PLAYTEST-002)" % [key, added])
 	for r in snap.caps_of:
@@ -192,12 +200,19 @@ func _initialize() -> void:
 	# and join the core-loop reward pool (SYNERGY-PLAYTEST-002: obtainable through normal rewards).
 	for id in PLAYTEST:
 		check(CardDB.RECORDS.has(id) and CardDB.DEFS.has(id), "%s: built, dealt and played (UI-PROTOCOL-001)" % id)
-		check(CardDB.design_status(id) == "playtest" and CardDB.CORE_POOL.has(id),
-			"%s: a playtest card in CardDB.CORE_POOL (SYNERGY-PLAYTEST-002)" % id)
+		check(CardDB.design_status(id) == "approved" and CardDB.CORE_POOL.has(id),
+			"%s: approved (CARD-REVIEW-002), in CardDB.CORE_POOL (SYNERGY-PLAYTEST-002)" % id)
 	for pool in ["SHARED", "GENERALIST", "ECHO", "RIOT", "VECTOR"]:
 		for rar in ["COMMON", "UNCOMMON", "RARE"]:
 			for id in CardDB.reward_pool(pool, rar):
 				check(not PENDING_POOL.has(id) and not EXPERIMENTAL.has(id) and not String(id).begins_with("TRACER"), "reward_pool(%s/%s) offers no pending, experimental or TRACER card (%s)" % [pool, rar, id])
+	for id in APPROVED_FROM_EXPERIMENTAL:
+		check(CardDB.design_status(id) == "approved" and CardDB.DEFS.has(id), "%s: approved (CARD-REVIEW-002), built" % id)
+	for id in REJECTED:
+		check(CardDB.design_status(id) == "historical" and CardDB.DEFS.has(id) and not CardDB.CORE_POOL.has(id), "%s: rejected (CARD-REVIEW-002), historical, handler kept" % id)
+		for pool in ["SHARED", "GENERALIST", "ECHO", "RIOT", "VECTOR"]:
+			for rar in ["COMMON", "UNCOMMON", "RARE"]:
+				check(not CardDB.reward_pool(pool, rar).has(id), "%s is in no reward pool (%s %s)" % [id, pool, rar])
 	for id in EXPERIMENTAL:
 		check(CardDB.design_status(id) == "experimental" and CardDB.DEFS.has(id), "%s: experimental, its handler kept" % id)
 	for deck in [CardDB.STARTER_GENERALIST, CardDB.STARTER_ECHO, CardDB.STARTER_RIOT, CardDB.STARTER_VECTOR]:

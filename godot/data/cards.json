@@ -315,12 +315,13 @@
 			},
 			"text": "STR {pick.str}. Boost: {pick.boost_cost} BW → +{pick.boost_amt} STR. First break each turn free; then {pick.break_cost} BW per break.",
 			"status": {
-				"design": "approved",
+				"design": "historical",
 				"implementation": "implemented"
 			},
 			"decisions": [
 				"BASIC-001",
-				"CARD-003"
+				"CARD-003",
+				"CARD-REVIEW-002"
 			]
 		},
 		"JACKHAMMER": {
@@ -539,7 +540,7 @@
 			"bw": 1,
 			"trace_cost": 4,
 			"rarity": "RARE",
-			"text": "Extract 12 CRED. +{trace_cost} TRACE.",
+			"text": "Extract 12 CRED. (+{trace_cost} TRACE)",
 			"status": {
 				"design": "approved",
 				"implementation": "implemented"
@@ -876,7 +877,7 @@
 			"tags": [],
 			"bw": 1,
 			"rarity": "UNCOMMON",
-			"text": "Choose a Bloatware in your hand: it's BURNED. Draw {draw}.",
+			"text": "Choose a Bloatware in your hand: it's BURNED. DRAW {draw} or GAIN {vitae} VITAE.",
 			"status": {
 				"design": "approved",
 				"implementation": "implemented"
@@ -885,10 +886,12 @@
 				"BURNED-001",
 				"BURNED-001a",
 				"CARD-003",
-				"BURNED-002"
+				"BURNED-002",
+				"CARD-REVIEW-002"
 			],
 			"params": {
-				"draw": 1
+				"draw": 1,
+				"vitae": 1
 			},
 			"flavor": "Thank you for uninstalling. The exit survey is mandatory."
 		},
@@ -1205,11 +1208,12 @@
 			"pool": "ECHO",
 			"text": "Draw 2.",
 			"status": {
-				"design": "approved",
+				"design": "historical",
 				"implementation": "implemented"
 			},
 			"decisions": [
-				"CARD-005"
+				"CARD-005",
+				"CARD-REVIEW-002"
 			],
 			"params_in_code": true
 		},
@@ -1242,11 +1246,12 @@
 			"pool": "ECHO",
 			"text": "Until the end of your turn, VOID reactive abilities do nothing.",
 			"status": {
-				"design": "approved",
+				"design": "historical",
 				"implementation": "implemented"
 			},
 			"decisions": [
-				"CARD-005"
+				"CARD-005",
+				"CARD-REVIEW-002"
 			]
 		},
 		"SILENT_PARTNER": {
@@ -1297,14 +1302,15 @@
 			"pool": "ECHO",
 			"text": "During the next Corporation Response, TRACE effects add nothing. BURNED.",
 			"status": {
-				"design": "approved",
+				"design": "historical",
 				"implementation": "implemented"
 			},
 			"decisions": [
 				"BURNED-001",
 				"BURNED-001a",
 				"CARD-005",
-				"BURNED-002"
+				"BURNED-002",
+				"CARD-REVIEW-002"
 			]
 		},
 		"SIDE_CHANNEL": {
@@ -1326,12 +1332,13 @@
 			},
 			"text": "STR {pick.str}. Boost: {pick.boost_cost} BW → +{pick.boost_amt} STR. Break: {pick.break_cost} BW. Any ICE type.",
 			"status": {
-				"design": "approved",
+				"design": "historical",
 				"implementation": "implemented"
 			},
 			"decisions": [
 				"CONSISTENCY-001a",
-				"CARD-005"
+				"CARD-005",
+				"CARD-REVIEW-002"
 			]
 		},
 		"BLACKOUT": {
@@ -1483,7 +1490,7 @@
 			"trace_cost": 3,
 			"rarity": "STARTER",
 			"target": true,
-			"text": "This turn, SLEDGE can break subroutines on target ICE of any type. At the end of your turn, SLEDGE drops to STR 0 for the rest of the encounter. (+{trace_cost} TRACE)",
+			"text": "This turn, SLEDGE can break subroutines on target ICE of any type. At the end of your turn, SLEDGE STR = 0 for the rest of the encounter. (+{trace_cost} TRACE)",
 			"status": {
 				"design": "approved",
 				"implementation": "implemented"
@@ -1491,7 +1498,8 @@
 			"decisions": [
 				"RIOT-002",
 				"RIOT-003",
-				"RIOT-004"
+				"RIOT-004",
+				"CARD-REVIEW-002"
 			]
 		},
 		"LAY_LOW": {
@@ -1531,14 +1539,15 @@
 			"uninstall_cache": true,
 			"text": "End turn: extract {extract} CRED; +{extract_trace} TRACE if below {extract_trace_below}. 1 BW: uninstall this; CACHE another card in hand until the end of your next turn.",
 			"status": {
-				"design": "experimental",
+				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
 				"RIOT-005",
 				"CONSISTENCY-001a",
 				"RUSTLER-005",
-				"RUSTLER-007"
+				"RUSTLER-007",
+				"CARD-REVIEW-002"
 			],
 			"params_in_code": true
 		},
@@ -2577,12 +2586,13 @@
 			"tags": [],
 			"text": "Whenever you REBOOT: +1 AMP.",
 			"status": {
-				"design": "approved",
+				"design": "historical",
 				"implementation": "implemented"
 			},
 			"decisions": [
 				"DSY-007",
-				"DSY-CARDS-001"
+				"DSY-CARDS-001",
+				"CARD-REVIEW-002"
 			],
 			"params_in_code": true
 		},
@@ -2706,12 +2716,13 @@
 			"chain": "EXPLOIT",
 			"text": "+3 SHIELD. CHAIN EXPLOIT: +2 more.",
 			"status": {
-				"design": "experimental",
+				"design": "historical",
 				"implementation": "implemented"
 			},
 			"decisions": [
 				"CHAIN-PARK-001",
-				"CONSISTENCY-001a"
+				"CONSISTENCY-001a",
+				"CARD-REVIEW-002"
 			],
 			"params_in_code": true
 		},
@@ -2723,12 +2734,13 @@
 			"rarity": "RARE",
 			"text": "Whenever you get a CHAIN bonus, draw 1 (maximum 2 per turn).",
 			"status": {
-				"design": "experimental",
+				"design": "historical",
 				"implementation": "implemented"
 			},
 			"decisions": [
 				"CHAIN-PARK-001",
-				"CONSISTENCY-001a"
+				"CONSISTENCY-001a",
+				"CARD-REVIEW-002"
 			],
 			"params_in_code": true
 		},
@@ -2744,12 +2756,13 @@
 			"chain": "CLOAK",
 			"text": "−2 TRACE. CHAIN CLOAK: draw 1.",
 			"status": {
-				"design": "experimental",
+				"design": "historical",
 				"implementation": "implemented"
 			},
 			"decisions": [
 				"CHAIN-PARK-001",
-				"CONSISTENCY-001a"
+				"CONSISTENCY-001a",
+				"CARD-REVIEW-002"
 			],
 			"params_in_code": true
 		},
@@ -2772,11 +2785,12 @@
 			},
 			"text": "STR {pick.str}. Boost {pick.boost_cost} BW: +{pick.boost_amt} STR. Break {pick.break_cost} BW. OVERKILL {pick.overkill}: break costs 0 BW.",
 			"status": {
-				"design": "experimental",
+				"design": "historical",
 				"implementation": "implemented"
 			},
 			"decisions": [
-				"CONSISTENCY-001a"
+				"CONSISTENCY-001a",
+				"CARD-REVIEW-002"
 			]
 		},
 		"STACK_SMASH": {
@@ -2972,11 +2986,12 @@
 			"rarity": "UNCOMMON",
 			"text": "While GHOST, your first break each turn costs 0 BW.",
 			"status": {
-				"design": "experimental",
+				"design": "historical",
 				"implementation": "implemented"
 			},
 			"decisions": [
-				"CONSISTENCY-001a"
+				"CONSISTENCY-001a",
+				"CARD-REVIEW-002"
 			]
 		},
 		"ZERO_FOOTPRINT": {
@@ -2989,11 +3004,12 @@
 			"rarity": "RARE",
 			"text": "Reduce TRACE by cards below cap, maximum 10. BURNED.",
 			"status": {
-				"design": "experimental",
+				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
-				"CONSISTENCY-001a"
+				"CONSISTENCY-001a",
+				"CARD-REVIEW-002"
 			],
 			"params_in_code": true
 		},
@@ -3005,14 +3021,15 @@
 			"rarity": "UNCOMMON",
 			"text": "Whenever you play a card, gain {shield} SHIELD.",
 			"status": {
-				"design": "playtest",
+				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
 				"SYNERGY-PLAYTEST-001",
 				"SYNERGY-PLAYTEST-002",
 				"UI-PROTOCOL-001",
-				"CARD-REVIEW-001"
+				"CARD-REVIEW-001",
+				"CARD-REVIEW-002"
 			],
 			"params": {
 				"shield": 1
@@ -3037,14 +3054,15 @@
 			"rarity": "COMMON",
 			"text": "Whenever you play a CLOAK, reduce TRACE by {trace_down}.",
 			"status": {
-				"design": "playtest",
+				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
 				"SYNERGY-PLAYTEST-001",
 				"SYNERGY-PLAYTEST-002",
 				"UI-PROTOCOL-001",
-				"CARD-REVIEW-001"
+				"CARD-REVIEW-001",
+				"CARD-REVIEW-002"
 			],
 			"params": {
 				"trace_down": 1
@@ -3069,7 +3087,7 @@
 			"rarity": "UNCOMMON",
 			"text": "Upon playing your fourth card each turn, draw {draw} cards and gain {bw_gain} BW.",
 			"status": {
-				"design": "playtest",
+				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
@@ -3077,7 +3095,8 @@
 				"SYNERGY-PLAYTEST-002",
 				"SYNERGY-PLAYTEST-002a",
 				"UI-PROTOCOL-001",
-				"CARD-REVIEW-001"
+				"CARD-REVIEW-001",
+				"CARD-REVIEW-002"
 			],
 			"params": {
 				"nth": 4,
@@ -3104,14 +3123,15 @@
 			"rarity": "COMMON",
 			"text": "Whenever you ZERO an ICE for the first time, gain {bw_gain} BW.",
 			"status": {
-				"design": "playtest",
+				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
 				"SYNERGY-PLAYTEST-001",
 				"SYNERGY-PLAYTEST-002",
 				"UI-PROTOCOL-001",
-				"CARD-REVIEW-001"
+				"CARD-REVIEW-001",
+				"CARD-REVIEW-002"
 			],
 			"params": {
 				"bw_gain": 1
@@ -3139,14 +3159,15 @@
 			"rarity": "UNCOMMON",
 			"text": "First DEADLOCK broken each turn: return a selected discarded card to hand.",
 			"status": {
-				"design": "playtest",
+				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
 				"SYNERGY-PLAYTEST-001",
 				"SYNERGY-PLAYTEST-002",
 				"UI-PROTOCOL-001",
-				"CARD-REVIEW-001"
+				"CARD-REVIEW-001",
+				"CARD-REVIEW-002"
 			],
 			"flavor": "Obsolescence is a corporate invention.",
 			"strategy": {
@@ -3171,14 +3192,15 @@
 			"rarity": "COMMON",
 			"text": "Whenever you install a PROGRAM, gain {shield} SHIELD.",
 			"status": {
-				"design": "playtest",
+				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
 				"SYNERGY-PLAYTEST-001",
 				"SYNERGY-PLAYTEST-002",
 				"UI-PROTOCOL-001",
-				"CARD-REVIEW-001"
+				"CARD-REVIEW-001",
+				"CARD-REVIEW-002"
 			],
 			"params": {
 				"shield": 3
@@ -3206,14 +3228,15 @@
 			"target": true,
 			"text": "Target ICE −{str_down} STR, additional −{bonus} if previous card played was EXPLOIT.",
 			"status": {
-				"design": "playtest",
+				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
 				"SYNERGY-PLAYTEST-001",
 				"SYNERGY-PLAYTEST-002",
 				"UI-PROTOCOL-001",
-				"CARD-REVIEW-001"
+				"CARD-REVIEW-001",
+				"CARD-REVIEW-002"
 			],
 			"params": {
 				"str_down": 2,
@@ -3245,14 +3268,15 @@
 			"target": true,
 			"text": "Target ICE −{str_per} STR per EXPLOIT played this turn including itself.",
 			"status": {
-				"design": "playtest",
+				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
 				"SYNERGY-PLAYTEST-001",
 				"SYNERGY-PLAYTEST-002",
 				"UI-PROTOCOL-001",
-				"CARD-REVIEW-001"
+				"CARD-REVIEW-001",
+				"CARD-REVIEW-002"
 			],
 			"params": {
 				"str_per": 1
@@ -3283,14 +3307,15 @@
 			"rarity": "COMMON",
 			"text": "Gain {shield} SHIELD if at least three other cards played this turn.",
 			"status": {
-				"design": "playtest",
+				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
 				"SYNERGY-PLAYTEST-001",
 				"SYNERGY-PLAYTEST-002",
 				"UI-PROTOCOL-001",
-				"CARD-REVIEW-001"
+				"CARD-REVIEW-001",
+				"CARD-REVIEW-002"
 			],
 			"params": {
 				"shield": 4,
@@ -3319,7 +3344,7 @@
 			"rarity": "RARE",
 			"text": "ECHO the previous SCRIPT played this turn.",
 			"status": {
-				"design": "playtest",
+				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
@@ -3327,7 +3352,8 @@
 				"SYNERGY-PLAYTEST-002",
 				"UI-PROTOCOL-001",
 				"CARD-REVIEW-001",
-				"EFFECT-REPEAT-001"
+				"EFFECT-REPEAT-001",
+				"CARD-REVIEW-002"
 			],
 			"flavor": "Repetition is the mother of exploitation.",
 			"strategy": {
@@ -4172,7 +4198,6 @@
 		]
 	},
 	"core_pool": [
-		"BATTERING_RAM",
 		"JACKHAMMER",
 		"PASSKEY",
 		"RAINBOW_TABLE",
@@ -4244,7 +4269,8 @@
 	},
 	"core_pool_decisions": [
 		"STRIP-001",
-		"SYNERGY-PLAYTEST-002"
+		"SYNERGY-PLAYTEST-002",
+		"CARD-REVIEW-002"
 	],
 	"uplink": {
 		"about": "CSA-04g: the card side of the Black Market Uplink contract (UplinkContract). Services and the Clinic are Core Rules §8.3; stock rules are UPLINK-SPEC-001; card prices are UPL-008; CAP prices are on the CAP records.",

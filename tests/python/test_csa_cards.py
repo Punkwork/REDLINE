@@ -194,7 +194,13 @@ class LiveFile(unittest.TestCase):
         # CSA-04f: KEYLOGGER, STASH, QUANTUM CORE, HOT SWAP, JACK OF ALL TRADES (UI-PROTOCOL-001 built the ten playtest cards);
         # TRACE-003: the corporate TRACERs recorded but not built (HALCYON's six were built by PLAYTEST-ICE-001).
         self.assertEqual(sorted(reg["pending"]), sorted(["KEYLOGGER", "STASH", "QUANTUM_CORE", "HOT_SWAP", "JACK_OF_ALL_TRADES"] + sorted(set(TRACE_003) - BUILT)))
-        self.assertEqual(sorted(reg["experimental"]), sorted(["MINIMALIST", "SCALPEL", "ZERO_FOOTPRINT", "SMASH_AND_GRAB", "COVER_FIRE", "KILL_CHAIN", "HANDOFF"] + list(TRACE_003)))
+        # CARD-REVIEW-002 (designer 2026-12-05): ZERO FOOTPRINT and SMASH AND GRAB approved; the five other experimental
+        # cards rejected (historical, never rewards) with BATTERING RAM, GHOST STEP, DECOY SIGNAL, VANISH, SIDE CHANNEL, ROLLING RESTART.
+        self.assertEqual(sorted(reg["experimental"]), sorted(TRACE_003))
+        self.assertEqual(sorted(c for c, r in LIVE["cards"].items() if r["status"]["design"] == "historical"), sorted(
+            ["BATTERING_RAM", "GHOST_STEP", "DECOY_SIGNAL", "VANISH", "SIDE_CHANNEL", "ROLLING_RESTART", "COVER_FIRE", "KILL_CHAIN", "HANDOFF", "SCALPEL", "MINIMALIST"]))
+        for c in ["REACTIVE_ARMOUR", "COUNTERINTELLIGENCE", "OVERCLOCK", "FEEDBACK_LOOP", "SALVAGE", "ADAPTIVE_DEFENCE", "FOLLOW_THROUGH", "ESCALATION", "AFTERBURN", "REPRISE", "ZERO_FOOTPRINT", "SMASH_AND_GRAB"]:
+            self.assertEqual(LIVE["cards"][c]["status"]["design"], "approved", c)
         # CSA-04d aligned PIVOT; CARD-REVIEW-001's REPRISE, STACK SMASH, TASER and VOID ICEPICK were built on 2026-11-28.
         self.assertEqual(reg["divergent"], [])
         self.assertNotIn("PROBE", [c for c, _ in reg["divergent"]])   # CSA-04b: PROBE aligned
@@ -248,13 +254,25 @@ class CatchesMistakes(unittest.TestCase):
         self.assertIn("status must be", self.errors(lambda d: d["cards"]["PROBE"]["status"].update(design="final")))
 
     def test_experimental_card_in_starter_deck(self):
-        self.assertIn("starter cards must be current", self.errors(lambda d: d["starters"]["RIOT"].append("SMASH_AND_GRAB")))
+        def add(d):
+            d["cards"]["SMASH_AND_GRAB"]["status"]["design"] = "experimental"
+            d["starters"]["RIOT"].append("SMASH_AND_GRAB")
+        self.assertIn("starter cards must be current", self.errors(add))
+
+    def test_historical_card_in_starter_deck(self):
+        self.assertIn("starter cards must be current", self.errors(lambda d: d["starters"]["RIOT"].append("GHOST_STEP")))
 
     def test_pending_card_as_reward(self):
         self.assertIn("cannot be a reward", self.errors(lambda d: d["pool_extra"]["ECHO"].update(KEYLOGGER="RARE")))
 
     def test_experimental_card_in_core_pool(self):
-        self.assertIn("core_pool holds experimental", self.errors(lambda d: d["core_pool"].append("SCALPEL")))
+        def add(d):
+            d["cards"]["ZERO_FOOTPRINT"]["status"]["design"] = "experimental"
+            d["core_pool"].append("ZERO_FOOTPRINT")
+        self.assertIn("core_pool holds experimental", self.errors(add))
+
+    def test_historical_card_in_core_pool(self):
+        self.assertIn("core_pool holds historical", self.errors(lambda d: d["core_pool"].append("SCALPEL")))
 
     @staticmethod
     def make_divergent(d, card="DEFRAG"):

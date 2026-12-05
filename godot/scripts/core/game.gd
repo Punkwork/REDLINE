@@ -1524,12 +1524,10 @@ func _resolve_script(inst: Dictionary, target: int) -> bool:
 			for c in hand:
 				if CardDB.def(c.id).type == "BLOATWARE" and not CardDB.persistent(c.id):   # TRACE-002: PERSISTENT can't be BURNED
 					opts.append(c.uid)
-			if opts.is_empty():
-				draw_cards(CardDB.param("UNINSTALLER", "draw"))
-			else:
-				pending = {"kind": "uninstaller", "options": opts, "card_uid": inst.uid}
-				discard.append(inst)
-				phase = "CHOICE"
+			# CARD-REVIEW-002 (designer 2026-12-05): after the BURN, the Rustler chooses DRAW or GAIN VITAE (prompt every time).
+			pending = {"kind": "uninstaller" if not opts.is_empty() else "uninstaller_reward", "options": opts if not opts.is_empty() else [0, 1], "card_uid": inst.uid}
+			discard.append(inst)
+			phase = "CHOICE"
 		"FIELD_KIT":
 			var progs := []
 			for c in draw_pile:
@@ -2166,7 +2164,12 @@ func _choose(uid: int) -> void:
 		"uninstaller":
 			var c := _take_from(hand, uid)
 			burned.append(c)
-			draw_cards(CardDB.param("UNINSTALLER", "draw"))
+			pending = {"kind": "uninstaller_reward", "options": [0, 1], "card_uid": pending.get("card_uid", -1)}
+			return   # CARD-REVIEW-002: the DRAW-or-VITAE choice follows the BURN
+		"uninstaller_reward":
+			# CARD-REVIEW-002: 0 = DRAW, 1 = GAIN VITAE (never above maximum VITAE; allowed at full VITAE).
+			if uid == 1: heal(CardDB.param("UNINSTALLER", "vitae"))
+			else: draw_cards(CardDB.param("UNINSTALLER", "draw"))
 		"field_kit":
 			# HAND-MAX-001: a full hand leaves the card on the draw pile.
 			if hand.size() >= MAX_HAND:

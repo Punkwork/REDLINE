@@ -1624,6 +1624,14 @@ func _build_overlay() -> void:
 				"retrieve": _overlay_options("TAIL CALL", "Choose a SCRIPT from discard.", g.pending.options, g.discard, func(u): g.choose(u); refresh())
 				"discard": _overlay_options("DISCARD %d" % g.pending.n, "CAPTCHA: choose a card in your hand to discard.", g.hand.map(func(c): return c.uid), g.hand, func(u): g.choose(u); refresh())
 				"uninstaller": _overlay_options("UNINSTALLER", "Choose a Bloatware in your hand to BURN.", g.pending.options, g.hand, func(u): g.choose(u); refresh())
+				"uninstaller_reward":
+					var panel := _dim_box("UNINSTALLER", "Choose one.")
+					for option in [[0, "DRAW %d" % CardDB.param("UNINSTALLER", "draw")], [1, "GAIN %d VITAE" % CardDB.param("UNINSTALLER", "vitae")]]:
+						var b := Button.new()
+						b.text = option[1]
+						var uid := int(option[0])
+						b.pressed.connect(func(): g.choose(uid); refresh())
+						panel.add_child(b)
 				"field_kit": _overlay_options("FIELD KIT", "Choose a PROGRAM from your draw pile.", g.pending.options, g.draw_pile, func(u): g.choose(u); refresh())
 				"cache": _overlay_options(g.pending.get("title", "DEAD AIR"), g.pending.get("description", "Choose a card to CACHE: it stays in your hand at the end of your turn."), g.pending.options, g.hand, func(u): g.choose(u); refresh())
 		"DEEPER": _overlay_deeper()

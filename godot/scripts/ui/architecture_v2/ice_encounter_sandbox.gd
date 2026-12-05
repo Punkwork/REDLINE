@@ -292,6 +292,8 @@ func _build() -> void:
 			"skip_ready_rig": ctrl.request_skip_ready_rig()
 			"response_decline": ctrl.request_choice(-1)
 			"response_spoof": ctrl.request_choice(0)
+			"uninstaller_draw": ctrl.request_choice(0)   # CARD-REVIEW-002
+			"uninstaller_vitae": ctrl.request_choice(1)
 			"finish_scan": ctrl.request_finish_scan()
 			"finish_cull": ctrl.request_cull("")
 		refresh())
@@ -1301,6 +1303,10 @@ func _choice_spec() -> Dictionary:
 		"burn_hand": return {"kind": "burn_hand", "title": "GARBAGE COLLECT", "text": "BURN another hand card for this encounter, then draw 1.", "cards": cards_of.call(p.options, game.hand)}
 		"retrieve": return {"kind": "retrieve", "title": String(p.get("title", "TAIL CALL")), "text": String(p.get("text", "Choose a SCRIPT from discard.")), "cards": cards_of.call(p.options, game.discard)}
 		"uninstaller": return {"kind": "uninstaller", "title": "UNINSTALLER", "text": "Choose a Bloatware in your hand to BURN.", "cards": cards_of.call(p.options, game.hand)}
+		"uninstaller_reward":   # CARD-REVIEW-002: DRAW or GAIN VITAE after the BURN
+			return {"kind": "uninstaller_reward", "title": "UNINSTALLER", "text": "Choose one.",
+				"options": [{"label": "DRAW %d" % CardDB.param("UNINSTALLER", "draw"), "intent": "uninstaller_draw"},
+					{"label": "GAIN %d VITAE" % CardDB.param("UNINSTALLER", "vitae"), "intent": "uninstaller_vitae"}]}
 		"field_kit": return {"kind": "field_kit", "title": "FIELD KIT", "text": "Choose a PROGRAM from your draw pile.", "cards": cards_of.call(p.options, game.draw_pile)}
 		"cache": return {"kind": "cache", "title": String(p.get("title", "DEAD AIR")), "text": String(p.get("description", "Choose a card to CACHE: it stays in your hand at the end of your turn.")), "cards": cards_of.call(p.options, game.hand)}
 		"scan":

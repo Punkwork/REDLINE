@@ -163,7 +163,7 @@ It doesn't come from your hand, so your first hand stays full.
 | 1 | **SLEDGE** | PROGRAM — ICEPICK (FORTRESS) | 1 BW, 1 RAM | STR 2. Boost: 1 BW → +1 STR. First break each turn free; then 1 BW per break. Each break: +1 TRACE. |
 | 1 | **SKELETON KEY** | PROGRAM — ICEPICK | 1 BW, 2 RAM | STR 0; its STR can't be raised. 2 BW: choose one ICE of any type whose STR is 0. Break up to 3 of its visible subroutines, then uninstall this. |
 | 1 | **BRUTE FORCE** | SCRIPT — EXPLOIT | 1 BW, +4 TRACE | Break 1 subroutine on any ICE with STR 4 or less. (+4 TRACE) |
-| 1 | **SHATTER** | SCRIPT — EXPLOIT | 1 BW, +3 TRACE | This turn, SLEDGE can break subroutines on target ICE of any type. At the end of your turn, SLEDGE drops to STR 0 for the rest of the encounter. (+3 TRACE) |
+| 1 | **SHATTER** | SCRIPT — EXPLOIT | 1 BW, +3 TRACE | This turn, SLEDGE can break subroutines on target ICE of any type. At the end of your turn, SLEDGE STR = 0 for the rest of the encounter. (+3 TRACE) |
 | 1 | **OVERLOAD** | SCRIPT — EXPLOIT | 0 BW, +2 TRACE | Target ICE: −2 STR this encounter. (+2 TRACE) |
 | 4 | **PROBE** | SCRIPT — EXPLOIT | 0 BW | Choose one: Target ICE: −2 STR this encounter. OR Target VOID: Reveal all hidden subroutines. Costs 1 additional BW for each PROBE already played on the target ICE this turn. |
 | 1 | **FEEDBACK** | SCRIPT — EXPLOIT | 2 BW | Target ICE: −1 STR this encounter for every 10 TRACE you have. |

@@ -4743,11 +4743,13 @@ Initial register (audit 2026-12-05): `claude/dazzling-einstein-yrlx6h` supersede
 - TRACER text prefix: "BLOATWARE · DEAD CODE · PERSISTENT." (the card is already a BLOATWARE; display only). The manifest's base text was older than TRACE-002, so only the prefix was taken; the current TRACE-002 rules text is kept.
 - Requested literal numbers were written as placeholders where the value is in the record, so the cards render exactly as the manifest wrote them.
 
-**Not applied: open questions for the designer**:
-- UNINSTALLER "DRAW {draw} or GAIN 1 VITAE" (note: "Vitae cannot exceed maximum") is a new choice. How the choice is offered (a prompt, and when) is not decided.
-- SHATTER "At the end of your turn, SLEDGE STR = 0." drops "for the rest of the encounter". It's unclear whether the duration changes.
-- Rejects (BATTERING RAM, GHOST STEP, DECOY SIGNAL, VANISH, SIDE CHANNEL, ROLLING RESTART, COVER FIRE, KILL CHAIN, HANDOFF, SCALPEL, MINIMALIST): the manifest's own semantics say "preserve the canonical card unless explicitly removed by a separate decision". The cards are unchanged; the decision is whether to retire them from pools or mark them historical.
-- Approve on experimental or playtest cards (SMASH AND GRAB and ZERO FOOTPRINT, experimental; REACTIVE ARMOUR, COUNTERINTELLIGENCE, OVERCLOCK, FEEDBACK LOOP, SALVAGE, ADAPTIVE DEFENCE, FOLLOW THROUGH, ESCALATION, AFTERBURN and REPRISE, playtest): their design status is not promoted until the designer confirms that Approve means approved.
+**Designer answers (2026-12-05), applied:**
+- Interpretations confirmed: SPAM FILTER passes PERSISTENT cards; SKIMMER uninstalls to the discard pile; TRACER keeps its current TRACE-002 wording after the new prefix.
+- PAYDAY: "use one format for all"; every other TRACE-cost card uses brackets, so the text is "Extract 12 CRED. (+{trace_cost} TRACE)".
+- **UNINSTALLER:** "Choose a Bloatware in your hand: it's BURNED. DRAW {draw} or GAIN {vitae} VITAE." After the BURN, a prompt asks DRAW 1 or GAIN 1 VITAE every time. VITAE never goes above maximum, and GAIN is allowed at full VITAE. With no Bloatware in hand the prompt is still asked, as the old card still drew. This is an interpretation to confirm.
+- **SHATTER:** "At the end of your turn, SLEDGE STR = 0 for the rest of the encounter." The duration is kept and the rule is unchanged.
+- **Rejected:** "these are no longer to be in reward pools. They are rejected for being poorly designed cards." BATTERING RAM, GHOST STEP, DECOY SIGNAL, VANISH, SIDE CHANNEL, ROLLING RESTART, COVER FIRE, KILL CHAIN, HANDOFF, SCALPEL and MINIMALIST are now `historical`, which is the existing never-a-reward status. BATTERING RAM leaves the core-loop pool. Their handlers are kept, as history.
+- **Approve promotes:** SMASH AND GRAB and ZERO FOOTPRINT (experimental), and REACTIVE ARMOUR, COUNTERINTELLIGENCE, OVERCLOCK, FEEDBACK LOOP, SALVAGE, ADAPTIVE DEFENCE, FOLLOW THROUGH, ESCALATION, AFTERBURN and REPRISE (playtest), are now `approved`. SMASH AND GRAB and ZERO FOOTPRINT stay outside the core-loop reward pool, because no pool change was asked for.
 
 **No change written** (tool artefacts, not decisions):
 - Strategy reorders on 15 cards (14 Approve plus GHOST SIGNAL): same roles, different order.
