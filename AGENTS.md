@@ -16,6 +16,7 @@ This repository, Punkwork/REDLINE, is the shared source of truth for every agent
 6. **Every change carries a decision ID** (e.g. ARCH-001) in the design doc, `docs/HANDOFF.md` and `docs/REDLINE_DEVELOPMENT_LOG.md`.
 7. **Atomic, decision-grouped commits (ARCH-V2-002h).** Wherever practical, put all changes for one decision in one commit (or one small, clearly labelled series), with the decision ID in the message. This applies to all work, not only documentation consolidation. Don't mix unrelated decisions in one commit.
 8. **Protect `main` (ARCH-V2-002j).** Never commit, push, merge, rebase, force-push or delete on `main` or the `prototype-baseline` tag. If `main` has moved from `prototype-baseline`, stop and report it to the designer.
+9. **No stranded work (BRANCH-CHECK-001).** Work is not finished until it is on `architecture-v2`. When the designer asked for or approved the work, put it on `architecture-v2` yourself before the session ends (fast-forward, or merge the latest `architecture-v2` in first); don't end on a question about merging. If you can't, add a **STRANDED** line at the top of `docs/HANDOFF.md` with the branch and commit. Before building anything, check that it isn't already built on another branch. A branch whose work is deliberately left out gets a row in `docs/operations/BRANCHES.md` naming its decision; never add a row just to silence the check.
 
 Copies of design docs kept outside this repository, such as Claude Project docs or chat attachments, may be stale. When they disagree with this repository, this repository wins.
 
@@ -28,8 +29,8 @@ Copies of design docs kept outside this repository, such as Claude Project docs 
 
 ## 3. Session routine
 
-- **Start:** pull `architecture-v2`; read `docs/HANDOFF.md`, then the latest entries of `docs/REDLINE_DEVELOPMENT_LOG.md`, then `docs/ARCHITECTURE.md` before touching code.
-- **End:** in `docs/HANDOFF.md`, move finished items to *Done* or *Built* with the commit; add new items. Add a dated log entry tagged `(Claude Code)`, `(Claude)` or `(Codex)`. Note anything you had to decide yourself under **Interpretations to confirm**.
+- **Start:** pull `architecture-v2`; run `python3 tools/ops/branch_audit.py` (after `git fetch --unshallow origin` on a shallow clone) and report any UNSETTLED branch to the designer (BRANCH-CHECK-001); read `docs/HANDOFF.md`, then the latest entries of `docs/REDLINE_DEVELOPMENT_LOG.md`, then `docs/ARCHITECTURE.md` before touching code.
+- **End:** in `docs/HANDOFF.md`, move finished items to *Done* or *Built* with the commit; add new items. Add a dated log entry tagged `(Claude Code)`, `(Claude)` or `(Codex)`. Note anything you had to decide yourself under **Interpretations to confirm**. Confirm your commits are on `architecture-v2` (rule 9).
 - **Log size (LOG-001):** keep the development log under about 60 KB; move the oldest whole entries, unchanged, to the end of `docs/REDLINE_DEVELOPMENT_LOG_ARCHIVE.md` and note the move.
 
 ## 4. The code: guardrails
@@ -97,7 +98,7 @@ Use `SIM=1 "$GODOT" --headless --path godot --script res://tests/test_game.gd` t
 ## 5. Builds (RELEASE-002, designer 2026-11-25; replaces RELEASE-001)
 
 Only when the designer asks for a playtest build:
-1. **Prepare** one commit on `architecture-v2`: bump `config/version` in `godot/project.godot` (it must end in `-playtest.N`; the workflow names the build from it, RELEASE-002b) and update the bundled playtest guide and checklists.
+1. **Prepare** one commit on `architecture-v2`: bump `config/version` in `godot/project.godot` (it must end in `-playtest.N`; the workflow names the build from it, RELEASE-002b) and update the bundled playtest guide and checklists. First run `python3 tools/ops/branch_audit.py --check`: it must report 0 UNSETTLED (BRANCH-CHECK-001; the release CI runs the same gate and fails the build otherwise).
 2. **Check:** CI passes on that commit.
 3. **Cut:** fast-forward `release` to that commit and push. Never commit to `release` directly, and never move it backwards.
 4. **Verify the artifact:** `BUILD_COMMIT.txt` matches, `SHA256SUMS.txt` matches the `.exe`, and the guide and checklists are present. An export is not a playtest; the designer's first launch is the hands-on check.

@@ -222,6 +222,15 @@ jobs:
             /tmp/rules.log
             /tmp/shot*.log
           retention-days: 14
+      - name: Stranded-work gate (BRANCH-CHECK-001)
+        # A playtest build is cut only when no branch holds work that is missing from architecture-v2 and not recorded
+        # in docs/operations/BRANCHES.md (the 0d8d78d / Playtest 24 failure). Needs every branch's full history.
+        if: github.ref == 'refs/heads/release' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        shell: bash
+        run: |
+          git fetch --quiet --unshallow origin '+refs/heads/*:refs/remotes/origin/*' \
+            || git fetch --quiet origin '+refs/heads/*:refs/remotes/origin/*'
+          python3 tools/ops/branch_audit.py --check
       - name: Install matching Windows release template
         if: github.ref == 'refs/heads/release' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         shell: bash
