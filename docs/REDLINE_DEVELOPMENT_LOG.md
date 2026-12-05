@@ -233,9 +233,7 @@ LOG-001 moved the oldest dated entries to the archive unchanged: 2026-12-01 — 
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-01 — CARD-ART-003 and CARD-ART-003b: card art compressed for the build (Claude Code).
 
-## 2026-12-01 — CARD-ART-003: second batch of SUSPEND art (Claude Code)
-
-The designer sent the last seven SUSPEND images: PROCESS INTERRUPT, ZERO SIGNAL, SILENT FREQUENCY, STASIS, SIGNAL LOOP, SYSTEM LAG and TOTAL OUTAGE. They were centre-cropped from 1354×1161 to 600×520 and saved at JPEG quality 40 (48–65 KB) with lossy import. All 142 cards now have art. `test_csa04_consumers.gd` expects 137 JPEGs and no longer has an art-pending exception. SUSPEND captures were refreshed. The 123-image recompression is `f2080d3`.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-01 — CARD-ART-003: second batch of SUSPEND art (Claude Code).
 
 ## 2026-12-01 — ART-COMPRESS-001: illustrations compressed for the build (Claude Code)
 

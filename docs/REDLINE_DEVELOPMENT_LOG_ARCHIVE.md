@@ -358,3 +358,7 @@ Designer: "For burned, i would keep it for the node. We should place that rule i
 ## 2026-12-01 — CARD-ART-003 and CARD-ART-003b: card art compressed for the build (Claude Code)
 
 Designer: "compress them as much as possible for the build", then "yes please do that for the other 123 card images." Batch 1 of the SUSPEND art (MEMORY LEAK, OVERRIDE, COLD START, CROSS SIGNAL, DEEP FREEZE, DEFERRED EXECUTION, DESYNCHRONIZE) was cropped to 600×520 and saved at JPEG quality 40 with lossy import (commit `784c327`). The other 123 card images now use the same standard: repo 25.4 MB → 5.4 MB, build textures about 63 MB → about 7 MB (the folder's default lossless import had been storing about 470 KB per card). Reward-screen check: no visible loss at card size. `test_csa04_consumers.gd` checks every card JPEG is under 90 KB and imported lossy. Seven SUSPEND images still to come.
+
+## 2026-12-01 — CARD-ART-003: second batch of SUSPEND art (Claude Code)
+
+The designer sent the last seven SUSPEND images: PROCESS INTERRUPT, ZERO SIGNAL, SILENT FREQUENCY, STASIS, SIGNAL LOOP, SYSTEM LAG and TOTAL OUTAGE. They were centre-cropped from 1354×1161 to 600×520 and saved at JPEG quality 40 (48–65 KB) with lossy import. All 142 cards now have art. `test_csa04_consumers.gd` expects 137 JPEGs and no longer has an art-pending exception. SUSPEND captures were refreshed. The 123-image recompression is `f2080d3`.
