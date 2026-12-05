@@ -229,11 +229,11 @@ func run_walk() -> void:
 	var t1 := m.audible()
 	check(m.pool_for("ICE_STANDARD").has(t1) and m.starts == 2, "entering the Opening Node: a loop from the Tier 1 pool (%s)" % t1)
 	var s0: int = m.starts
-	# Several turns, responses, BREACH, the PARTING SHOT and the reward: no restart.
+	# Several turns, responses, BREACH, END TURN and the reward: no restart.
 	var guard := 0
 	while g.phase in ["PLAYER", "RESPONSE", "CHOICE"] and guard < 30:
 		guard += 1
-		if guard > 2:   # a few plain turns first, then break everything (BREACH, PARTING SHOT, reward)
+		if guard > 2:   # a few plain turns first, then break everything (BREACH, END TURN, reward)
 			for i in g.enc.ice.size():
 				for s in g.enc.ice[i].broken.size():
 					if g.phase == "PLAYER" and not g.enc.ice[i].broken[s]: g._do_break(i, s)

@@ -134,14 +134,7 @@ const FLYOUT := {
 		"font": FONT_FLYOUT_HEAVY, "px": 66, "kicker_font": FONT_FLYOUT_TRACKED, "kicker_px": 36, "kicker_tracking": 24.0, "kicker_ink": Color("#FFB84A"),
 		"acquire": [[0.0, 0.0], [0.03, 0.45], [0.07, 0.25], [0.10, 0.75], [0.15, 0.55], [0.20, 1.0]],
 		"slices": 7, "fizzle_shift": 90.0, "ease_in": 1.0, "ease_out": 1.8},
-	"parting_shot": {"text": "PARTING SHOT", "treatment": "corner_slingshot",
-		"timing": {"enter": 0.30, "reveal": 0.07, "hold": 0.55, "exit": 0.23},
-		"lines": ["PARTING", "SHOT"],
-		"ink": Color("#FFEBD0"), "edge": Color("#FF8A3A"), "band": Color("#3A1A06"),
-		## 85% of the original proposed 76 px flyout scale (designer 2026-11-27).
-		"font": FONT_FLYOUT_CONDENSED, "px": 65, "skew": 0.28, "angle_deg": -14.0, "stagger": Vector2(210, -66),
-		"apex": Vector2(0.40, 0.42), "corner": Vector2(-0.08, 1.10), "bulge": Vector2(-0.10, -0.20),
-		"ease_in": 0.4, "ease_out": 3.0},
+	## DEADLOCK-PAIN-001 (designer 2026-12-02): the PARTING SHOT flyout (Corner Slingshot) is retired with the PARTING SHOT.
 	"full_extraction": {"text": "RESERVE EXTRACTED", "treatment": "atomic_ascension",
 		## enter + reveal = RailLedger.ANTS_S + COUNT_S (1.35 s): EXTRACTED turns fully gold as the CRED
 		## readout lands on its new value (tested).

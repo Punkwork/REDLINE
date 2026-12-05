@@ -8,7 +8,7 @@ extends Control
 ## check. Prints "UI-TYPO-002 event fixture: PASS" and exits 0 when every check holds.
 
 const REF := Vector2i(1536, 864)
-const KINDS := ["rustler_turn", "corp_countermeasure", "breached", "lockdown", "mask_off", "parting_shot", "full_extraction"]
+const KINDS := ["rustler_turn", "corp_countermeasure", "breached", "lockdown", "mask_off", "full_extraction"]   # DEADLOCK-PAIN-001: no PARTING SHOT
 
 var sb: IceEncounterSandbox
 var motion_toggle: CheckButton
@@ -100,11 +100,11 @@ func capture() -> void:
 	expect(sb.lane.find_children("LethalLens", "LethalLens", true, false).filter(func(l): return l.active).size() == 1, "one LETHAL lens")
 	await shot("M06-lethal-lens")
 	ice["lethal"] = false; sb.refresh()
-	# Competing events: LOCKDOWN playing, MASK OFF and PARTING SHOT waiting their turn.
-	sb.flyout.announce("lockdown"); sb.flyout.announce("mask_off"); sb.flyout.announce("parting_shot")
+	# Competing events: LOCKDOWN playing, MASK OFF and RESERVE EXTRACTED waiting their turn.
+	sb.flyout.announce("lockdown"); sb.flyout.announce("mask_off"); sb.flyout.announce("full_extraction")
 	sb.flyout.set_process(false)
 	sb.flyout.advance(at("lockdown", "hold"))
-	expect(sb.flyout.kind == "lockdown" and sb.flyout.queued() == ["mask_off", "parting_shot"], "competing events queue in order")
+	expect(sb.flyout.kind == "lockdown" and sb.flyout.queued() == ["mask_off", "full_extraction"], "competing events queue in order")
 	await shot("M06-competing-queue")
 	# Input passes through a playing flyout: the real END TURN key still ends the turn.
 	var turn0 := int(sb.game.enc.turn)

@@ -9,7 +9,7 @@ extends RefCounted
 ##   STR, each signed as the Rustler sees it ("TRACE +4", "PULP −3", "ICE STR −2"). Only real changes
 ##   pop: nothing for a TRACE fully reduced to 0, or for a value that didn't move.
 ## * WHO (the pop's halo): Corporation-generated = while an ICE subroutine resolves (Corporation Response,
-##   PARTING SHOT, including a choice it asks for); Rustler-generated = the Rustler's own actions (cards,
+##   including a choice it asks for); Rustler-generated = the Rustler's own actions (cards,
 ##   breaks, programs, CAPS, choices). Changes at END TURN or the start of a turn (Bloatware such as
 ##   TRACER and MEMORY, ICE abilities, extraction) count as the Corporation's when they hurt the Rustler
 ##   and the Rustler's when they help. CRED is always the Rustler's (only extraction and spending move it).

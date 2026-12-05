@@ -8,7 +8,7 @@ extends SceneTree
 ## Strategies are key priorities: the bot breaks only the listed keys, in order, as soon as it can (Icepick or card), and
 ## plays STR reduction on the main FORTRESS first in WEAKEN. Labels: M = main FORTRESS, A = AMPLIFY ICE, G = GUARD ICE;
 ## S1/S2 printed keys (S1 = PULP / AMPLIFY / GUARD, S2 = DEADLOCK).
-##   01A  DIRECT  M S1, M S2           BREACH  M S2 (take the PARTING SHOT)      WEAKEN  STR first, then M S2
+##   01A  DIRECT  M S1, M S2           BREACH  M S2 (nothing fires after it)     WEAKEN  STR first, then M S2
 ##   01B  DIRECT  M S1, M S2, A S2     SUPPORT A S1, A S2, M S2                  WEAKEN  STR on M first, A S2, M S2
 ##        BREACH  A S2, M S2
 ##   01C  GUARD_FIRST G S1, A S1, G S2, A S2, M S2     RISK A S1 (through live GUARD), G S2, A S2, M S2

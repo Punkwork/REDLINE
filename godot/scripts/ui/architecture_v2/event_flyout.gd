@@ -155,8 +155,6 @@ func band_opacity() -> float:
 			return BAND_ALPHA * fade
 		"surveillance_convergence":
 			return BAND_ALPHA * (fade if reduced_motion else _lockdown_panel_level(p))
-		"corner_slingshot":
-			return 0.0
 	if reduced_motion:
 		return BAND_ALPHA * fade
 	return BAND_ALPHA * (1.0 - p.exit * 0.4)
@@ -213,7 +211,6 @@ func _draw() -> void:
 		"kinetic_breakthrough": _draw_breakthrough(p)
 		"surveillance_convergence": _draw_convergence(p)
 		"masked_revelation": _draw_mask_backdrop(p)
-		"corner_slingshot": _draw_slingshot(p)
 		"atomic_ascension": _draw_ascension(p)
 	_reset()
 
@@ -520,52 +517,6 @@ func _draw_mask_letters(ci: CanvasItem, ink: bool) -> void:
 	else:
 		ci.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color.WHITE)
 	ci.draw_set_transform_matrix(Transform2D.IDENTITY)
-
-# ----- PARTING SHOT · Corner Slingshot
-
-func _bezier(a: Vector2, c: Vector2, b: Vector2, u: float) -> Vector2:
-	return a.lerp(c, u).lerp(c.lerp(b, u), u)
-
-## Position on the slingshot curve (0 = the corner, 1 = the apex).
-func _sling(u: float) -> Vector2:
-	var S := _spec
-	var corner: Vector2 = Vector2(S.corner) * size
-	var apex: Vector2 = Vector2(S.apex) * size
-	var ctrl: Vector2 = (corner + apex) / 2.0 + Vector2(S.bulge) * size
-	return _bezier(corner, ctrl, apex, u)
-
-## Staggered, ascending diagonal type at 85% scale: a curved entry from the lower-left corner, a
-## readable hold at the apex, then a rapid, accelerating retraction with a simultaneous fade.
-func _draw_slingshot(p: Dictionary) -> void:
-	var S := _spec
-	var font: Font = S.font
-	var px: int = S.px
-	var lines: Array = S.lines
-	var edge: Color = S.edge
-	var angle := deg_to_rad(float(S.angle_deg))
-	var stagger: Vector2 = S.stagger
-	var lag := 0.22
-	for n in lines.size():
-		var u := 1.0
-		var a := _fade(p)
-		if not reduced_motion:
-			var e_in := clampf(p.enter * (1.0 + lag) - lag * n, 0.0, 1.0)      # second line trails the first
-			var e_out := clampf(p.exit * (1.0 + lag) - lag * (lines.size() - 1 - n), 0.0, 1.0)
-			u = _e(e_in, S.ease_in) * (1.0 - _e(e_out, S.ease_out))
-			a = minf(1.0, e_in * 2.5) * (1.0 - e_out)
-		if a <= 0.01: continue
-		var pos := _sling(u) + stagger.rotated(angle) * n
-		var rot := angle if reduced_motion else lerpf(angle * 2.4, angle, u)
-		var text := String(lines[n])
-		var tw := _width(font, text, px)
-		if not reduced_motion and u < 0.98:
-			for g in 3:   # trail along the curve while it travels
-				var gp := _sling(maxf(0.0, u - 0.07 * (g + 1))) + stagger.rotated(angle) * n
-				draw_set_transform_matrix(Transform2D(rot, Vector2.ONE, -float(S.skew), gp))
-				draw_string(font, Vector2(-tw / 2.0, px * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color(edge, 0.22 * a / (g + 1)))
-		draw_set_transform_matrix(Transform2D(rot, Vector2.ONE, -float(S.skew), pos))
-		_title(font, Vector2(-tw / 2.0, px * 0.36), text, px, S.ink, edge, a)
-	_reset()
 
 # ----- RESERVE EXTRACTED · Atomic Ascension
 

@@ -131,7 +131,7 @@ func test_rail() -> void:
 	# DEADLOCK-PAIN-001: after a BREACH nothing fires; the PULP meter and END TURN say so.
 	g.enc.breached = true; sb.refresh()
 	check(sb.meters.PULP.title.begins_with("BREACHED"), "PULP meter reads BREACHED: nothing incoming")
-	check(sb.end_key.lines.size() == 1 and String(sb.end_key.lines[0]).begins_with("Ends the encounter"), "END TURN hover: ends the encounter, nothing fires")
+	check(sb.end_key.lines.size() == 1 and String(sb.end_key.lines[0]).contains("Extractors pay") and String(sb.end_key.lines[0]).contains("Nothing fires"), "END TURN hover: the Extractors pay, then the encounter ends; nothing fires")
 	var dl := false
 	for c in sb.rail.steps(): dl = dl or String(c.model.kind) == "DEADLOCK"
 	check(not dl, "parting-shot rail has no DEADLOCK")

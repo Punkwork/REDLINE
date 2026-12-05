@@ -550,7 +550,18 @@ func _end_turn_label() -> void:
 	end_btn.text = "END TURN"
 	end_btn.tooltip_text = ""
 	if g != null and not g.enc.is_empty() and g.enc.get("breached", false) and g.phase == "PLAYER":
-		end_btn.tooltip_text = "BREACHED: END TURN ends the encounter. Nothing fires."
+		end_btn.tooltip_text = "BREACHED: your Extractors pay, then the encounter ends. Nothing fires."
+
+## DEADLOCK-PAIN-001 / EXPOSED-001a (from 0d8d78d): the BREACH turn's extraction, stated on the screen the encounter ends
+## on (DEEPER, PAYLOAD, REWARD). The CRED pop rises on the encounter screen underneath, so this line is where the payout
+## is seen. Presentation only: it reads the payout the rules recorded and changes nothing.
+func breach_payout_line() -> String:
+	if g == null or g.enc.is_empty() or not g.enc.get("breached", false): return ""
+	var paid := int(g.enc.get("turn_payout", 0))
+	if paid > 0: return "BREACH turn: your Extractors paid %d CRED." % paid
+	var extractors := g.installed.any(func(p): return CardDB.def(String(p.inst.id)).has("extract"))
+	if extractors and int(g.enc.get("reserve", 0)) == 0: return "BREACH turn: the reserve is empty, so your Extractors paid nothing."
+	return ""
 
 func refresh() -> void:
 	_end_turn_label()
@@ -1740,7 +1751,7 @@ func _overlay_deeper() -> void:
 	var nxt: Dictionary = g.node.layers[g.layer + 1]
 	var names: Array = nxt.ice.map(func(x): return IceDB.def(x).name)
 	var v := _dim_box("BREACHED · LAYER %d of %d" % [g.layer + 1, g.node.layers.size()],
-		"BREACH the final layer to earn this Node's card reward. Leave now to keep banked CRED, but forfeit the card and completion rewards. Next layer: %s · reserve %d." % [" + ".join(names), nxt.reserve], 900)
+		("%s\n" % breach_payout_line() if breach_payout_line() != "" else "") + "BREACH the final layer to earn this Node's card reward. Leave now to keep banked CRED, but forfeit the card and completion rewards. Next layer: %s · reserve %d." % [" + ".join(names), nxt.reserve], 900)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 16)
 	var a := Button.new()
@@ -1759,7 +1770,8 @@ func _overlay_deeper() -> void:
 
 ## HEARTH-001 (Core Rules §10.2): the Central Node's payload, an encrypted data core: choose 1 of 3 Ghostware, active at once.
 func _overlay_payload() -> void:
-	var v := _dim_box("PAYLOAD · ENCRYPTED DATA CORE", "Choose 1 Ghostware. It is active at once, for the rest of the run.\n" + g.reward_note, 1100)
+	var payout := breach_payout_line()
+	var v := _dim_box("PAYLOAD · ENCRYPTED DATA CORE", "Choose 1 Ghostware. It is active at once, for the rest of the run.\n" + g.reward_note + ("\n" + payout if payout != "" else ""), 1100)
 	var row := HBoxContainer.new(); row.name = "PayloadRow"
 	row.add_theme_constant_override("separation", 18)
 	v.add_child(row)
@@ -1793,6 +1805,8 @@ func _overlay_reward() -> void:
 			sub = "No cards offered this time. DECOMPILE a card or skip."
 	if g.reward_note != "":
 		sub += "\n" + g.reward_note
+	if breach_payout_line() != "":
+		sub += "\n" + breach_payout_line()
 	var v := _dim_box("CARD REWARD", sub, 900 if g.reward_options.size() <= 3 else 1200)   # GHOST-BUILD-002: LUCKY STRIKE's 4th card
 	if g.reward_cap != "":
 		# CAPS-002/CAPS-004: the Node's CAP when one is given (random, rarity weighted): the vial and its effect.

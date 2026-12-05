@@ -225,7 +225,7 @@ static func response_model(game: Game, ctrl: EncounterController) -> Array:
 ## RECHARGE-002 (designer 2026-12-01): on the Rustler's turn, an ICE that will recharge on the next Corporation
 ## Response already shows RECHARGING, so the Rustler can plan the turn. Same schedule as Game._begin_response
 ## (its Nth, 2Nth… response). False during the response (the rules' own flag shows it then), after a BREACH
-## (the PARTING SHOT isn't a response) and with BLACKOUT played (the response is skipped). A hidden PURGE can
+## (no Corporation Response follows it, DEADLOCK-PAIN-001) and with BLACKOUT played (the response is skipped). A hidden PURGE can
 ## still delay it: the PURGE limit is never shown, so the screen doesn't account for it.
 static func recharges_next(game: Game, i: int) -> bool:
 	if game.enc.is_empty() or i < 0 or i >= game.enc.ice.size() or game.phase == "RESPONSE": return false
@@ -236,10 +236,10 @@ static func recharges_next(game: Game, i: int) -> bool:
 	return per > 0 and (int(ice.get("corp_turns", 0)) + 1) % per == 0
 
 ## PULP the next Corporation Response will deal from subroutines the Rustler can see (hidden steps
-## are not counted, so the readout discloses nothing). Before SHIELD.
+## are not counted, so the readout discloses nothing). Before SHIELD. 0 after a BREACH (nothing fires, DEADLOCK-PAIN-001).
 static func incoming_pulp(game: Game) -> int:
 	var total := 0
-	if game.enc.is_empty(): return 0
+	if game.enc.is_empty() or game.enc.get("breached", false): return 0
 	for step in game.response_preview():
 		if step.skipped or step.hidden or recharges_next(game, int(step.ice)): continue   # RECHARGE-002
 		for source in step.effects:
@@ -249,6 +249,7 @@ static func incoming_pulp(game: Game) -> int:
 
 static func biggest_hit(game: Game) -> int:
 	var biggest := 0
+	if game.enc.get("breached", false): return 0   # DEADLOCK-PAIN-001: nothing fires after a BREACH
 	for step in game.response_preview():
 		if step.skipped or step.hidden or recharges_next(game, int(step.ice)): continue   # RECHARGE-002
 		for source in step.effects:
@@ -439,10 +440,10 @@ static func place_line(game: Game) -> String:
 	return "%s · %s · NODE %s %s%s" % [game.corporation, tier, String(n.get("id", "?")), String(n.get("name", "")), lay]
 
 ## PT11-UI / R03: what the next response deals. Visible steps only. PULP includes RETALIATE. DEADLOCK-PAIN-001: after a
-## BREACH nothing fires at END TURN (no PARTING SHOT); "parting" now only says the encounter is BREACHED (all zeros).
+## BREACH nothing fires at END TURN (no PARTING SHOT): everything is 0 and "breached" is true.
 static func incoming(game: Game) -> Dictionary:
-	var out := {"pulp": 0, "trace": 0, "cortex": 0, "parting": bool(game.enc.get("breached", false))}
-	if game.enc.is_empty() or out.parting: return out
+	var out := {"pulp": 0, "trace": 0, "cortex": 0, "breached": bool(game.enc.get("breached", false))}
+	if game.enc.is_empty() or out.breached: return out
 	for step in game.response_preview():
 		if step.skipped or step.hidden or recharges_next(game, int(step.ice)): continue   # RECHARGE-002
 		for source in step.effects:
