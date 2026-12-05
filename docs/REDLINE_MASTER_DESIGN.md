@@ -4775,3 +4775,47 @@ Presentation and bugs: (1) a BUILD tag (version · commit) in the bottom-left of
 
 *Interpretations to confirm:* (a) settled: a floor of 2 (half-STR keys too). (b) BUILD tag place (bottom-left, dark plate) and wording. (c) settled: UPLINK-FILL-001 as built. (d) Encounter hover panels close only when the encounter screen is left, not between its own turns. (e) The red lens is gone along with the text (not only the word).
 
+## TENSION-001 — The ICE should get meaner as the Rustler closes in (PROPOSED, Claude, 2026-12-05)
+
+**Status: PROPOSED.** Only the designer approves; nothing here changes a rule. Owner: Claude (design), then Claude Code if approved.
+
+**Designer (2026-12-05, after Playtest 25):** "in this new build encounters are more boring for some reason... the game mechanics are more fixed, smoother, but less intrigue"; then "when ice got nastier is what was more exciting for me, as i got closer to breaching the ice got meaner and did more damage, this is almost the opposite"; "yes please" to a write-up and a bot comparison.
+
+### 1. Diagnosis
+Under the current rules an encounter's damage **falls** as the Rustler wins: each break removes a threat, PULP = STR shrinks as STR is knocked down, and since DEADLOCK-PAIN-001 the BREACH turn itself is silent. LETHAL (FORM-001 doubling) and the PARTING SHOT (BREACH-001) both put the peak on the last stretch; with both retired, the last turns are the quietest. The bot data (§3) confirms it for every Rustler. It also shows the bot's encounters are **short** (1.6–2.8 Corporation Responses on average), so there is little room for an arc at all.
+
+### 2. Versions tested (bot only; the rules are unchanged)
+`godot/tests/sim_tension_curve.gd` adds each version in a Game subclass inside the script. Each adds PULP to the DEADLOCK key, on top of today's values:
+- **BREAKS / BREAKS3:** +2 / +3 PULP for each other subroutine already broken on that ICE.
+- **DEFICIT / DEFICIT_HALF:** + the amount (or half) the ICE's STR is below its printed STR: "the harder you hit it, the harder it hits back".
+- **CLIMB:** +1 PULP per response that ICE has already made.
+- **GATHER:** each broken subroutine's printed PULP, +1, moves onto the DEADLOCK key.
+- **STING:** the response is unchanged; instead each break deals PULP at once, 1 for each subroutine now broken on that ICE, so the final break stings most (the BREACH turn counts).
+
+### 3. Results (30 runs per Rustler and version, generated HALCYON maps, test_game.gd's bot)
+Subroutine PULP before SHIELD: first response → last response before the BREACH; how often the last is the biggest; average map row reached (16 rows; lower = deadlier).
+
+| Version | GENERALIST | ECHO | RIOT |
+|---|---|---|---|
+| BASE (today) | 5.4 → 1.9 · 11% · row 7.8 | 2.7 → 2.1 · 26% · 7.1 | 4.8 → 2.3 · 25% · 8.3 |
+| BREAKS | 5.5 → 2.9 · 12% · 6.6 | 2.7 → 2.5 · 35% · 7.0 | 4.6 → 3.1 · 35% · 7.4 |
+| BREAKS3 | 5.7 → 3.4 · 12% · 6.4 | 2.8 → 2.6 · 36% · 6.9 | 4.7 → 3.3 · 38% · 7.2 |
+| DEFICIT | 6.4 → 4.8 · 38% · 5.4 | **4.0 → 5.3 · 58%** · 6.2 | 6.0 → 4.7 · 37% · 5.6 |
+| DEFICIT_HALF | 5.9 → 3.3 · 5% · 6.5 | 3.4 → 4.0 · 40% · 6.8 | 5.4 → 3.6 · 22% · 7.1 |
+| CLIMB | 5.4 → 2.9 · 10% · 6.8 | 2.7 → 3.5 · 44% · 6.8 | 4.6 → 3.4 · 24% · 7.6 |
+| GATHER | 5.5 → 2.4 · 5% · 6.7 | 2.7 → 2.4 · 35% · 7.0 | 4.6 → 2.8 · 34% · 7.2 |
+| STING | 5.2 → 2.9 · 19% · 4.5 | 2.8 → 4.7 · 59% · 5.6 | 4.3 → 3.5 · 41% · 4.8 |
+
+**Caveats.** The bot is weak (it doesn't finish a run under any version) and doesn't adapt its order of play to a version. The bites sit on top of today's values, so every version is also harder; nothing has been rebalanced. 30 runs each. Read the table as curve shape, not balance.
+
+**What it says.** No simple add-on turns the curve upward for every Rustler while encounters last only about two responses. **DEFICIT** comes closest: the last hit is biggest 37–58% of the time (from 11–26%), and ECHO, whose fights run longest, gets a real climb. But it costs about two map rows of survival until the base values are lowered. Per-break bonuses (BREAKS, GATHER) roughly replace what each break removes, so they flatten the fall without reversing it.
+
+### 4. Recommendation
+1. **Playtest DEFICIT on the DEADLOCK key, in place of PULP = STR there:** *"PULP equal to the STR you've knocked off this ICE, +2"* (a floor of 2, as PULP-STR-002). It inverts today's problem, where weakening an ICE disarms it, and needs no new state or threshold (unlike LETHAL). Lower the base PULP of affected keys to keep survival near today's.
+2. **Make encounters long enough to have an arc.** An ICE fight that ends in one or two responses can't climb. Higher lock cost (STR, DEADLOCK ×2) in the HALCYON redesign would give the curve room; that's the designer's ICE design work (DEADLOCK-PAIN-001).
+3. **Open for the designer:** should the BREACH turn have a climax again? STING shows a "lashes out when hurt" cost on breaking can put the peak inside the Rustler's own turn without firing anything after the BREACH. It was too lethal at these values, and it is close in spirit to the PARTING SHOT, which the designer retired.
+
+### 5. Questions
+1. DEFICIT on the DEADLOCK key (recommended), BREAKS (closest to how LETHAL felt), or both in one playtest build as an A/B?
+2. Do you want a breach-turn climax (STING-like), or should the peak stay on the last response?
+3. Should the escalation show on the key as it grows (the forecast already shows PULP), or arrive unannounced?

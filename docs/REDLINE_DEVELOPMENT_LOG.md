@@ -457,3 +457,7 @@ Checks (Godot 4.3 headless, this tree):
 
 Designer (01:14): "decision - an ice at 0 strength would still do 2 pulp" and "uplink - good". PULP = STR (and half STR) now deals its value with a floor of 2 (`Game.PULP_STR_MIN`), not +2; the key's rule reads "minimum 2". Tests from `37b3552` returned to their pre-PT25 values (STR ≥ 2 unchanged); `test_pt25_feedback.gd` checks STR 7 → 7, STR 1 → 2, STR 0 → 2. Core Rules amendment row, ICE Corp 1, Master Design, HANDOFF updated. Checks: all 45 CI suites, 0 failures (`test_game` 1612/0, `test_pt25_feedback` 44/0); `shot_puzzle_01` 7 written, 0 failures.
 
+## 2026-12-05 — TENSION-001: encounter tension curve, bot comparison (Claude)
+
+The designer found Playtest 25's encounters "more boring": the ICE no longer got meaner as the BREACH neared. New sim `godot/tests/sim_tension_curve.gd` (not in CI; rules untouched) runs test_game.gd's bot on generated HALCYON maps with eight versions of a DEADLOCK-key bite in a Game subclass. It also handles the SUSPEND-004 choice the old bot can't. 30 runs per Rustler and version. Today's curve falls for all three Rustlers (first response 5.4 / 2.7 / 4.8 PULP → last 1.9 / 2.1 / 2.3). DEFICIT comes closest to climbing, at a survival cost. Results and recommendation: Master Design TENSION-001 (PROPOSED). Command: `RUNS=30 VARIANTS=BASE,DEFICIT "$GODOT" --headless --path godot --script res://tests/sim_tension_curve.gd`.
+
