@@ -336,6 +336,46 @@ func _build_layout() -> void:
 	card_inspector.z_index = 320
 	card_inspector.right_click_blocked = func() -> bool: return targeting >= 0   # PT23-FB-002: a right-click cancels targeting first
 	add_child(card_inspector)
+	_build_tag()
+
+## PT25-FB-001 (1) (designer, Playtest 25: "a build # reference somewhere so i can easily copy and paste it"):
+## the build's version and commit on every screen, small, in the bottom-left corner. A click copies the line.
+var build_tag: Button
+
+static func build_id() -> String:
+	var version := str(ProjectSettings.get_setting("application/config/version", ""))
+	var commit := "dev"
+	# Written by the release workflow before the export (godot-validation.yml); absent in the editor.
+	var info := LocalRecord.read("res://data/build_info.json")
+	if String(info.get("commit", "")) != "": commit = String(info.commit)
+	return "PANOPTICON %s · %s" % [version, commit]
+
+func _build_tag() -> void:
+	build_tag = Button.new(); build_tag.name = "BuildTag"
+	build_tag.text = "BUILD " + build_id().trim_prefix("PANOPTICON ")
+	build_tag.tooltip_text = ""
+	build_tag.focus_mode = Control.FOCUS_NONE
+	build_tag.add_theme_font_size_override("font_size", 11)
+	# A dark plate, so the line reads (≥ 4.5:1) on any screen, the encounter's cream note included.
+	for st in ["normal", "hover", "pressed"]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(PANEL, 0.88 if st == "normal" else 0.97)
+		sb.set_corner_radius_all(4)
+		sb.content_margin_left = 6; sb.content_margin_right = 6; sb.content_margin_top = 1; sb.content_margin_bottom = 1
+		build_tag.add_theme_stylebox_override(st, sb)
+	build_tag.add_theme_color_override("font_color", DIM)
+	build_tag.add_theme_color_override("font_hover_color", TEXT)
+	build_tag.add_theme_color_override("font_pressed_color", TEXT)
+	build_tag.z_index = 330   # above the dialogs (300) and the inspectors (310, 320)
+	build_tag.pressed.connect(_copy_build_id)
+	add_child(build_tag)
+	build_tag.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 2)
+
+func _copy_build_id() -> void:
+	DisplayServer.clipboard_set(build_id())
+	build_tag.text = "COPIED: " + build_id()
+	get_tree().create_timer(1.6).timeout.connect(func():
+		if is_instance_valid(build_tag): build_tag.text = "BUILD " + build_id().trim_prefix("PANOPTICON "))
 
 func _new_run() -> void:
 	carbon_open = false
@@ -563,8 +603,18 @@ func breach_payout_line() -> String:
 	if extractors and int(g.enc.get("reserve", 0)) == 0: return "BREACH turn: the reserve is empty, so your Extractors paid nothing."
 	return ""
 
+var _last_phase := ""
+
 func refresh() -> void:
 	_end_turn_label()
+	# PT25-FB-001 (5, 11) (designer, Playtest 25: a reward card's hover stayed over the SAFEHOUSE; "the hover menu
+	# still appears on screens it is not supposed to like the rustler selection screen"): a hover panel belongs to
+	# the screen it was opened on, so a phase change closes every one of them.
+	if g != null and g.phase != _last_phase:
+		_last_phase = g.phase
+		if is_instance_valid(card_inspector): card_inspector.clear()
+		# The encounter's own panel: only when the encounter screen is left (its turns keep their hover).
+		if v2 != null and is_instance_valid(v2.inspector) and g.phase not in ["PLAYER", "CHOICE", "RESPONSE"]: v2.inspector.clear()
 	# PT11-BUG-1: a pinned card closes when the screen moves on (reward, map, next encounter).
 	if inspection_pinned and g != null and g.phase != inspect_phase:
 		_show_inspect("")
@@ -2302,7 +2352,10 @@ func _tumble_reel(i: int, slot: int, sub: int, final_row: Control) -> Control:
 
 func _install_friendly() -> void:
 	for child in get_children():
-		if child is Control and child not in [overlay, inspect, blocker]: legacy_widgets.append(child)
+		# PT25-FB-001 (5, 11): the hover panel and the BUILD tag are not legacy widgets. The panel used to be in this list,
+		# so every refresh off the encounter screen made it visible again with its last card (TASER over SAFEHOUSE, a
+		# panel on the Rustler select screen); it shows and hides itself.
+		if child is Control and child not in [overlay, inspect, blocker, card_inspector, build_tag]: legacy_widgets.append(child)
 	friendly = FriendlyEncounter.new()
 	friendly.ui = self
 	friendly.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

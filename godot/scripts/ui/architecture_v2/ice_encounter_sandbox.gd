@@ -279,6 +279,8 @@ func _build() -> void:
 	## UI-TYPO-002 RESERVE EXTRACTED: EXTRACTED turns gold as the CRED readout lands (same clock).
 	flyout.started.connect(func(k: String): if k == "full_extraction" and ledger: ledger.sync_reward())
 	choice = ChoiceOverlay.new(); choice.name = "ChoiceOverlay"; choice.position = Vector2.ZERO; choice.size = REF
+	# PT25-FB-001 (2): menus draw above the hand (100) and the log (150), below the inspector (200).
+	choice.z_index = 170
 	choice.inspector = inspector
 	choice.chosen.connect(func(u): ctrl.request_choice(u); refresh())
 	choice.secondary.connect(func(intent):
@@ -302,6 +304,7 @@ func _build() -> void:
 	log_panel = HudWidgets.LogPanel.new(); stage.add_child(log_panel)
 	pile_view = ChoiceOverlay.new(); pile_view.name = "PileView"; pile_view.position = Vector2.ZERO; pile_view.size = REF
 	pile_view.inspector = inspector
+	pile_view.z_index = 175   # PT25-FB-001 (2): the deck / discard / burned viewers above the hand
 	pile_view.secondary.connect(func(_i): pile_view.open({}))
 	stage.add_child(pile_view)
 	## I12: a brief red wash for strikes and lethal ICE (never under reduced motion).

@@ -366,6 +366,8 @@ func enter_node(index: int) -> void:
 		phase = "UPLINK"
 		uplink = UplinkVisit.open(self)
 		_say("BLACK MARKET UPLINK." if uplink.error == "" else uplink.error)
+		if uplink.filled_from_shared > 0:   # UPLINK-FILL-001
+			_say("Uplink: %d shelf slot%s from the shared pool (%s's own pool is short)." % [uplink.filled_from_shared, "" if uplink.filled_from_shared == 1 else "s", rustler])
 		return
 	if node.kind == "SAFEHOUSE":
 		phase = "SAFEHOUSE"
@@ -922,8 +924,12 @@ func _rotate_tumblers() -> void:
 
 func _mark_seen() -> void:
 	for i in enc.ice.size():
-		if ice_definition(enc.ice[i]).type == "VOID":
-			continue   # VOID subroutines are revealed only when they fire
+		# VOID-003 (designer, Playtest 25: "void ice are supposed to show/unhide their subroutines during the rustler's
+		# turn so that they can prepare for what is coming"): a VOID's active subroutines, the ones its next response
+		# fires, are face up from the start of the Rustler's turn, recharge responses included. A Black ICE still
+		# setting up (TRACE-002) stays face down until it sets up.
+		if ice_definition(enc.ice[i]).type == "VOID" and enc.ice[i].get("setup", false):
+			continue
 		for s in active_subs(i):
 			enc.ice[i].seen[s] = true
 
@@ -2899,11 +2905,15 @@ func use_cap(uid: int, target: int = -1) -> bool:
 			_finish_node(false)
 	return true
 
-## CAPS-002: why a CAP can't be used right now ("" when it can). JACK OUT (UPL-003, as amended by TRACE-002): not at the
-## Central Node, not after a BREACH, not while a Black ICE has an unbroken subroutine.
+## CAPS-002: why a CAP can't be used right now ("" when it can). JACK OUT (UPL-003, as amended by TRACE-002 and
+## JACKOUT-LAST-001): not at the Central Node, not on a Node's last layer, not after a BREACH, not while a Black ICE
+## has an unbroken subroutine.
 func cap_blocked(id: String) -> String:
 	if id != "JACK_OUT": return ""
 	if node.get("central", false): return "there's no leaving the Central Node."
+	# JACKOUT-LAST-001 (designer, Playtest 25: "I was able to jackout on the last layer of an encounter... that is not
+	# supposed to be allowed"); like BYPASS-001, a Node's last layer (a one-layer Node's only one) can't be skipped.
+	if not node.is_empty() and layer >= node.get("layers", []).size() - 1: return "not on a Node's last layer."
 	if enc.get("breached", false): return "you've BREACHED: leave normally."
 	for ice in enc.ice:
 		if bool(ice_definition(ice).get("black", false)) and ice.broken.has(false): return "a Black ICE still holds you."
@@ -3395,6 +3405,8 @@ func virus_total(i: int) -> int:
 		t += int(enc.ice[i].virus[k])
 	return t
 
+const PULP_STR_BONUS := 2   # PULP-STR-002: PULP equal to STR (or half STR) deals 2 more
+
 func effect_value(ice: Dictionary, e: Dictionary) -> Dictionary:
 	## AMEND and RETALIATE adjust the printed value. (FORM-001's LETHAL doubling is retired: DEADLOCK-PAIN-001.)
 	var out := _effect_value_base(ice, e)
@@ -3425,8 +3437,8 @@ func _update_form(i: int) -> void:
 		if d.get("black", false):
 			ice["lethal_form"] = true   # the form only: Black ICE show no LETHAL lens
 			return
-		ice["lethal"] = true   # DEADLOCK-PAIN-001: presentation only (avatar, mood, lens); no value changes
-		_say("%s turns LETHAL." % d.name)
+		ice["lethal"] = true   # DEADLOCK-PAIN-001: presentation only (avatar mood); no value changes
+		# PT25-FB-001 (3): no "turns LETHAL" text on screen (log line, lens); the event stays for the avatar.
 		_event("ICE_LETHAL", {"ice": ice.id})
 
 func _effect_value_base(ice: Dictionary, e: Dictionary) -> Dictionary:
@@ -3453,6 +3465,9 @@ func _effect_value_base(ice: Dictionary, e: Dictionary) -> Dictionary:
 				e.v = ice_str(index) if index >= 0 else int(ice_definition(ice).str)
 				if e.get("half_str", false):
 					e.v = ceili(int(e.v) / 2.0)
+				# PULP-STR-002 (designer, Playtest 25: "the sub needs to do minimum 2 pulp. So STR +2"): +2, so a
+				# beaten-down ICE still hurts (an ICE at 0 STR deals 2).
+				e.v = int(e.v) + PULP_STR_BONUS
 			"CHARGE":
 				e["charges"] = int(ice.get("charge_counters", 0))
 				e.v = int(e.v) * int(e.charges)

@@ -91,6 +91,7 @@ jobs:
           "$GODOT" --headless --path godot --script res://tests/test_ui_inspector_001.gd 2>&1 | tee -a /tmp/rules.log
           # PT23-FB-002: the inspector opens on a right-click; a pointer-opened panel never outlives the pointer.
           "$GODOT" --headless --path godot --script res://tests/test_pt23_feedback.gd 2>&1 | tee -a /tmp/rules.log
+          "$GODOT" --headless --path godot --script res://tests/test_pt25_feedback.gd 2>&1 | tee -a /tmp/rules.log
           # Playtest 13 notes: ledger inset, queued voice clips on one shared channel.
           "$GODOT" --headless --path godot --script res://tests/test_pt13_feedback.gd 2>&1 | tee -a /tmp/rules.log
           # CSA-04: canonical card records reach their consumers (Inspector contract, Uplink contract).
@@ -247,6 +248,8 @@ jobs:
         shell: bash
         run: |
           mkdir -p build/windows
+          # PT25-FB-001 (1): the commit inside the build, for the on-screen BUILD tag (copied on click).
+          printf '{"commit": "%s"}\n' "$(git rev-parse --short HEAD)" > godot/data/build_info.json
           "Godot_v${GODOT_VERSION}-stable_linux.x86_64" --headless --path godot \
             --export-release 'Windows Desktop' ../build/windows/PANOPTICON_HALCYON_slice.exe \
             2>&1 | tee /tmp/export.log

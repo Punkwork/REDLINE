@@ -235,21 +235,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-01 — CA
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-01 — CARD-ART-003: second batch of SUSPEND art (Claude Code).
 
-## 2026-12-01 — ART-COMPRESS-001: illustrations compressed for the build (Claude Code)
-
-Designer: "yes lets compress the illustrations in the game. leave the small icons alone." Eleven art folders (181 PNGs) now import lossy at 0.5, the CARD-ART-003 standard. The source PNGs are unchanged; small icons, plates and CAP art stay lossless. Imported game files: about 194 MB → about 63 MB (the largest folders were backgrounds 46 → 3 MB, V2 controls 28 → about 3 MB, chrome 19 → 2 MB, avatars 15 → 2 MB, mascots 11 → 1 MB). Check: all 11 CI screenshot fixtures were captured before and after (122 images). The median difference is about 38 dB PSNR. The one outlier, `suspend_05_due`, is a different card draw, not compression. 1:1 crops of avatars, map paper, the header, the rail and the meter rack show no visible change; the map paper loses a little fine grain. New `test_art_compress.gd` (36 checks, mutation-checked) added to CI.
-
-## 2026-12-01 — HALCYON-AVATAR-001: the remaining ICE avatars (Claude Code)
-
-The designer connected the folder `PANOPTICON art\Halcyon Ice` on their PC, and I pulled the images through the desktop app. 37 avatars installed, downscaled from 1254 px to 576 px with Lanczos and imported lossy: three moods for 11 ICE that had none, HOUSE CALL (cheery, wary and the new lethal) and TERMS OF SERVICE wary. All 24 HALCYON ICE now have all three moods. A contact sheet confirmed the moods read correctly. PANIC BUTTON wary had a semi-opaque white haze in its background; it was cleared, with a before/after check. `test_art_compress.gd` now also checks every HALCYON ICE avatar (present, 576 px, transparent); a mutation check (one avatar's import moved aside) fails it. The folder's `DUPES` subfolder and the older space-named RECURRING DREAM set were not used.
-
-## 2026-12-01 — RELEASE-002: HALCYON PLAYTEST 20 prepared (Claude Code)
-
-Designer: "Ok build this version for playtesting." Step 1 of RELEASE-002: `config/version` 0.20.0-playtest.20; the selection screen reads HALCYON PLAYTEST 20. The bundled guide gains "New in 20": ICE PUZZLE 01, SUSPEND and ECHO's 15-card starter, BURNED lasting the Node, node music and the audio settings, LUCKY STRIKE / MONEY MULE / HEARTH KEY / AD BLOCKER, complete card art and ICE avatars, smaller download. The build-19 block moves under "Playtest 19 notes", and the old BURNED line is updated (BURNED-002). The core-loop checklist gains a Playtest 20 section, and its ICE PUZZLE 01 section is marked new in 20. Known issue, still not fixed: the Playtest 18 freeze beside MOTION SENSOR. Contents since playtest-19 (`54b40be`): 19 commits, `31eece6`..`07c0180`.
-
-## 2026-12-01 — RELEASE-002: HALCYON PLAYTEST 20 cut (Claude Code)
-
-Build commit `66c3e6e` (0.20.0-playtest.20). `architecture-v2` CI passed ([run 46793097193](https://github.com/Punkwork/REDLINE/actions/runs/46793097193)). The local clone was shallow, so the ancestry check first failed; after unshallowing, `54b40be` was confirmed an ancestor of `66c3e6e` and `release` was fast-forwarded `54b40be` → `66c3e6e` (`main` still `21922ad`). Release CI passed with the Windows export ([run 46794051019](https://github.com/Punkwork/REDLINE/actions/runs/46794051019)). Artifact `PANOPTICON-HALCYON-PLAYTEST-20-0.20.0-playtest.20-Windows-x86_64` ([15563501390](https://github.com/Punkwork/REDLINE/actions/runs/46794051019/artifacts/15563501390)) is 92,945,718 bytes, zip SHA-256 `b02593a9…a3bf17b` per the upload log. Playtest 19's was 273,794,630 bytes; the drop comes from CARD-ART-003 and ART-COMPRESS-001. **Download not verified:** Actions served it from `productionresultssa15.blob.core.windows.net`, which the session network refuses (403, policy; not retried). From the job log: checkout at `66c3e6e`; the export step (bash `-e -o pipefail`) wrote `BUILD_COMMIT.txt` from `git rev-parse HEAD`, copied the guide as `README.md` and both checklists from that checkout, and wrote `SHA256SUMS.txt` for the `.exe`; 6 files uploaded. The byte comparison and `sha256sum -c` wait until the host is allowed. The designer's first launch remains the hands-on check.
+LOG-001 moved the oldest dated entries to the archive unchanged: 2026-12-01 — ART-COMPRESS-001: illustrations compressed for the build (Claude Code), 2026-12-01 — HALCYON-AVATAR-001: the remaining ICE avatars (Claude Code), 2026-12-01 — RELEASE-002: HALCYON PLAYTEST 20 prepared (Claude Code), 2026-12-01 — RELEASE-002: HALCYON PLAYTEST 20 cut (Claude Code).
 
 ## 2026-12-01 — BRANCH-MERGE-001 and RELEASE-002: HALCYON PLAYTEST 21 prepared (Claude Code)
 
@@ -444,3 +430,26 @@ The designer created `playtest-25` on GitHub, as the pre-release "HALCYON PLAYTE
 ## 2026-12-05 — BRANCH-CHECK-001: card review tool stays a separate branch (Claude Code)
 
 Designer: "i would leave it as a separate branch". `codex/card-review-tool` (`980a7dc`) stays unmerged. Its register row in `docs/operations/BRANCHES.md` now records the decision, and the HANDOFF open item is closed.
+
+## 2026-12-05 — PT25-FB-001: Playtest 25 notes (Claude, building as Claude Code)
+
+The designer's eleven Playtest 25 notes (Master Design PT25-FB-001, quoted there). Causes found and fixed:
+- **(1) BUILD tag:** bottom-left on every screen, on a dark plate; a click copies `PANOPTICON <version> · <commit>`. The release workflow writes `godot/data/build_info.json` (short commit) before the export; it is git-ignored, so the editor shows `dev`.
+- **(2)** The pile viewers and the choice menu had z 0 under the raised hand (100): now 175 and 170, under the inspector (200).
+- **(3)** LETHAL lens, text and the "turns LETHAL." log line removed; the avatar mood stays.
+- **(4) PULP-STR-002:** PULP = STR (and half STR) +2; the key's rule says "+ 2".
+- **(5, 11)** The app's hover panel was in `legacy_widgets`, which every refresh off the encounter screen sets visible, so its last card reappeared over SAFEHOUSE and the select screen. Excluded; phase changes now also close it; the inspector watches a source that joins the tree after it opened.
+- **(6, 7, 9) VOID-003:** VOID subroutines were revealed only as they fired, and a recharge response fired none, so the next ones stayed hidden and then all fired at once. `_mark_seen` now reveals a VOID's active subroutines at the start of each Rustler turn (Black ICE setup excepted).
+- **(8) JACKOUT-LAST-001:** `cap_blocked` refuses JACK OUT on a Node's last layer; CAP text updated.
+- **(10) UPLINK-FILL-001:** ECHO (1) and RIOT (0) have fewer Rustler-pool cards than the shelf's 2 Rustler slots, so `UplinkVisit` returned an error and no cards. Those slots now fill from the shared pool, with a log line.
+
+Docs: Core Rules §5.6, §8.2 and a Playtest 25 amendments table; Uplink §2.1 and the UPLINK-SPEC-001 line; ICE Corp 1 STR PULP; UI Bible LETHAL row. LOG-001: four 2026-12-01 entries moved to the archive.
+
+Checks (Godot 4.3 headless, this tree):
+- Import exit 0; all 45 CI suites, 0 failures (new `test_pt25_feedback.gd` 43/0, in CI); `test_game` 1612/0, also with `SIM=1`; ADP 17/0; SIGNAL/CARBON 750/0.
+- Fixtures under Xvfb: the three main ones and the nine-script loop with their expected counts; `ui_typo_event_fixture` 28 · PASS.
+- `validate_cards.py` VALID; `gen_card_docs.py --check` and `export_maps.py --check` in step; Python 139 OK.
+- Tests updated for the new values: `test_game`, `test_spec_puzzle_01`, `test_spec_playtest_rules`, `test_spec_deadlock_pain`, `test_ui_typo_002`, `shot_puzzle_01`, `ui_typo_event_fixture`.
+
+*Interpretations to confirm:* Master Design PT25-FB-001 (a)–(e). Not a build: no version bump.
+

@@ -97,13 +97,13 @@ func puzzle_a() -> void:
 	var g := fight(0)
 	check(g.phase == "PLAYER" and g.enc.ice.map(func(x): return x.id) == ["PZ01_FORTRESS"], "01A: one FORTRESS")
 	check(int(g.enc.reserve) == 15, "01A: reserve 15")
-	check(g.ice_str(0) == 7 and pulp_of(g, 0) == 7, "01A: STR 7, PULP forecast 7")
-	check(VisibleStateAdapter.incoming_pulp(g) == 7, "01A: incoming PULP readout 7")
+	check(g.ice_str(0) == 7 and pulp_of(g, 0) == 9, "01A: STR 7, PULP forecast 9 (STR + 2, PULP-STR-002)")
+	check(VisibleStateAdapter.incoming_pulp(g) == 9, "01A: incoming PULP readout 9")
 	g.reduce_ice_str(0, 2)
-	check(g.ice_str(0) == 5 and pulp_of(g, 0) == 5 and VisibleStateAdapter.incoming_pulp(g) == 5, "01A: −2 STR → PULP forecast 5")
+	check(g.ice_str(0) == 5 and pulp_of(g, 0) == 7 and VisibleStateAdapter.incoming_pulp(g) == 7, "01A: −2 STR → PULP forecast 7")
 	var v: int = g.vitae
 	g.end_turn()
-	check(v - g.vitae == 5, "01A: the response deals the current STR (5), not the printed 7 (took %d)" % (v - g.vitae))
+	check(v - g.vitae == 7, "01A: the response deals the current STR + 2 (7), not the printed 7 + 2 (took %d)" % (v - g.vitae))
 
 func puzzle_b() -> void:
 	var g := fight(1)
@@ -111,8 +111,8 @@ func puzzle_b() -> void:
 	var m := idx(g, "PZ01_FORTRESS")
 	check(a == 0 and m == 1, "01B: AMPLIFY support left of the main FORTRESS")
 	check(g.active_subs(a) == [0, 1] and g.enc.ice[a].seen == [true, true], "01B: both support keys visible and active")
-	check(g.ice_str(a) == 3 and g.ice_str(m) == 9 and pulp_of(g, m) == 9, "01B: main effective STR 9 (7 + AMPLIFY 2), PULP 9")
-	check(VisibleStateAdapter.incoming_pulp(g) == 9, "01B: incoming PULP readout 9")
+	check(g.ice_str(a) == 3 and g.ice_str(m) == 9 and pulp_of(g, m) == 11, "01B: main effective STR 9 (7 + AMPLIFY 2), PULP 11")
+	check(VisibleStateAdapter.incoming_pulp(g) == 11, "01B: incoming PULP readout 11")
 	# Not accumulated, never fired, unaffected by RECHARGE (the support recharges every 2nd response).
 	g.vitae = 999; g.max_vitae = 999
 	var q := g.response_preview().filter(func(st): return st.ice == a and st.sub == 0)
@@ -125,7 +125,7 @@ func puzzle_b() -> void:
 	var h := fight(1)
 	h.events.clear()
 	h._do_break(a, 0)
-	check(h.ice_str(m) == 7 and pulp_of(h, m) == 7 and VisibleStateAdapter.incoming_pulp(h) == 7, "01B: AMPLIFY broken → main STR 7, PULP 7 at once")
+	check(h.ice_str(m) == 7 and pulp_of(h, m) == 9 and VisibleStateAdapter.incoming_pulp(h) == 9, "01B: AMPLIFY broken → main STR 7, PULP 9 at once")
 	var off := evs(h, "AMPLIFY_OFF")
 	check(off.size() == 1 and int(off[0].v) == 2 and String(off[0].target) == "PZ01_FORTRESS" and int(off[0].str) == 7, "01B: one AMPLIFY_OFF event (−2, now 7)")
 	check(evs(h, "GUARD_HIT").is_empty(), "01B: no GUARD in this formation")
@@ -151,7 +151,7 @@ func puzzle_c() -> void:
 	var a := idx(g, "PZ01C_AMPLIFIER")
 	var m := idx(g, "PZ01C_FORTRESS")
 	check([gu, a, m] == [0, 1, 2], "01C: GUARD, AMPLIFY, main left to right")
-	check(g.ice_str(m) == 8 and pulp_of(g, m) == 8, "01C: main effective STR 8, PULP 8")
+	check(g.ice_str(m) == 8 and pulp_of(g, m) == 10, "01C: main effective STR 8, PULP 10")
 	check(g.ice_str(gu) == 3 and g.ice_str(a) == 3, "01C: supports STR 3 (AMPLIFY only boosts the FORTRESS)")
 	check(is_same(g.guard_for(g.enc.ice[a], 0).get("ice", {}), g.enc.ice[gu]), "01C: GUARD protects the AMPLIFY key (middle S1)")
 	check(g.guard_for(g.enc.ice[a], 1).is_empty(), "01C: the AMPLIFY ICE's DEADLOCK is not GUARDed")
@@ -160,7 +160,7 @@ func puzzle_c() -> void:
 	g.events.clear()
 	g._do_break(a, 0)
 	check(g.shield == 0 and g.vitae == 28 and evs(g, "GUARD_HIT").size() == 1, "01C: AMPLIFY through live GUARD → PULP 3 (1 SHIELD, 2 VITAE)")
-	check(g.ice_str(m) == 6 and pulp_of(g, m) == 6, "01C: main STR 6 after AMPLIFY breaks")
+	check(g.ice_str(m) == 6 and pulp_of(g, m) == 8, "01C: main STR 6 after AMPLIFY breaks, PULP 8")
 	# GUARD broken first: no hit.
 	var s := fight(2)
 	s._do_break(gu, 0)

@@ -4032,7 +4032,7 @@
 			"name": "JACK OUT",
 			"rarity": "UNCOMMON",
 			"price": 35,
-			"text": "Leave the encounter now and move forward. You keep banked CRED but get no card reward or Node completion reward. −5 TRACE. Not at the Central Node, after a BREACH, or while a Black ICE has an unbroken subroutine.",
+			"text": "Leave the encounter now and move forward. You keep banked CRED but get no card reward or Node completion reward. −5 TRACE. Not at the Central Node, on a Node's last layer, after a BREACH, or while a Black ICE has an unbroken subroutine.",
 			"status": {
 				"design": "approved",
 				"implementation": "implemented"
@@ -4041,7 +4041,8 @@
 				"UPL-002",
 				"UPL-003",
 				"CAPS-002",
-				"TRACE-002"
+				"TRACE-002",
+				"JACKOUT-LAST-001"
 			]
 		},
 		"REFRESH": {

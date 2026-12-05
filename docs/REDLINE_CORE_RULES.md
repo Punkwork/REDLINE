@@ -206,6 +206,7 @@ SUSPEND temporarily disables one ICE subroutine **without breaking it**.
 ### 5.6 VOID reveal [NEW, VOID-001]
 
 - **[CHANGED by VOID-002, designer 2026-12-01]** A VOID starts **each encounter** with its **first subroutine revealed**, so it can be broken before it fires; its other subroutines start **face-down**. Its 1st Corporation Response fires subroutine 1; the 2nd fires subroutines 1 and 2 (subroutine 2 revealed as it fires); and so on until all fire every response. *(Was: every subroutine started face-down, subroutine 1 revealed as it first fired, VOID-001.)*
+- **[CHANGED by VOID-003, designer 2026-12-05, Playtest 25]** What a VOID's next response will fire is **face up on the Rustler's turn**: at the start of each Rustler turn, every subroutine the VOID's next response fires is revealed, so it can be broken or prepared for before it fires. A recharge response still counts as one of the VOID's responses, so after a recharge the next subroutine is revealed too. (Was: revealed only as it fired, so a VOID that recharged could reveal several at once and hit with all of them.) A PURGE or BLACKOUT turn still reveals nothing new.
 - A revealed subroutine stays revealed for the encounter; face-down ones can't be broken.
 - The response preview shows a face-down firing as "? (hidden)". Black ICE HOUSE CALL is a VOID and follows the same rule from the moment it joins, except that joining isn't the start of an encounter: it joins with every subroutine face-down and reveals its first when it sets up (§7, TRACE-002).
 
@@ -277,7 +278,7 @@ After you BREACH a layer that isn't the last, choose:
 
 *(TRACE-002: there is no LOCKDOWN any more, so leaving early is always allowed.)*
 
-**JACK OUT CAP [CHANGED]:** use it **during** an encounter to escape immediately, as if you'd left after BREACH. You **move forward**, not back. This keeps the run strictly forward-only and fixes the old conflict with JACK OUT retreating. JACK OUT gives −5 TRACE and has timing limits (not during the Corporation Response, while a Black ICE has an unbroken subroutine, at the Central Node, or after BREACH; the LOCKDOWN limit went with TRACE-002): see `REDLINE_UPLINK_AND_CAPS.md` §2.1 (UPL-003).
+**JACK OUT CAP [CHANGED]:** use it **during** an encounter to escape immediately, as if you'd left after BREACH. You **move forward**, not back. This keeps the run strictly forward-only and fixes the old conflict with JACK OUT retreating. JACK OUT gives −5 TRACE and has timing limits (not during the Corporation Response, while a Black ICE has an unbroken subroutine, at the Central Node, **on a Node's last layer** (JACKOUT-LAST-001), or after BREACH; the LOCKDOWN limit went with TRACE-002): see `REDLINE_UPLINK_AND_CAPS.md` §2.1 (UPL-003).
 
 ### 8.3 Other Nodes: the Node authority (NODE-AUTHORITY-001)
 
@@ -697,3 +698,11 @@ REPRISE is the first approved application; its card-specific eligibility and tar
 | DEADLOCK-PAIN-001 | **The DEADLOCK is the pain:** every DEADLOCK shares its key with its ICE's main threat (§5.2). **BREACH ends the encounter at END TURN**, after end-of-turn effects, with nothing firing (§4). **Retired:** the PARTING SHOT (BREACH-001), LETHAL's doubling (FORM-001; Master Design) and EXPOSED (EXPOSED-001). |
 
 | TRACE-003 | **APPROVED 2026-12-02:** persistent exposure and corporation-specific random TRACER pools; current rules in §7, replacing TRACE-002's automatic reset and single-card profile. TRACE-TERM-001/a and TRACE-002a shuffle remain in force except the superseded reset. |
+
+### Later amendments (2026-12-05, designer, Playtest 25; decision records in Master Design PT25-FB-001)
+
+| ID | Change |
+|---|---|
+| VOID-003 | **A VOID's next firing is face up on the Rustler's turn:** at the start of each Rustler turn, the subroutines its next response fires are revealed (recharge responses included), so they can be broken before they fire (§5.6). Black ICE setting up (TRACE-002) is unchanged. |
+| PULP-STR-002 | **PULP = STR deals 2 more:** a subroutine whose PULP equals its ICE's current STR (or half of it, rounded up) deals that value **+2**, so an ICE at 0 STR still deals 2. The key's rule says "+ 2". |
+| JACKOUT-LAST-001 | **No JACK OUT on a Node's last layer** (a one-layer Node's only layer included), like BYPASS-001 (§8.2; `REDLINE_UPLINK_AND_CAPS.md` §2.1). |

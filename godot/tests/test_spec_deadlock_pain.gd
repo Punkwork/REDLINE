@@ -231,8 +231,8 @@ func retired_rules() -> void:
 	g._sync_strengths()
 	check(g.ice_form(0) == "LETHAL" and bool(ice.get("lethal", false)), "FORM-001: the ICE turns LETHAL (form and lens flag)")
 	check(VisibleStateAdapter.mood(g, 0) == "lethal", "its avatar mood is lethal")
-	check(g.events.any(func(e): return String(e.get("t", "")) == "ICE_LETHAL"), "ICE_LETHAL is announced (the lens)")
-	check(g.log.has("SPEC WALL turns LETHAL.") and not g.log.any(func(l): return String(l).contains("double")), "the log says it turns LETHAL, with no \"double\"")
+	check(g.events.any(func(e): return String(e.get("t", "")) == "ICE_LETHAL"), "ICE_LETHAL is still an event (the avatar mood)")
+	check(not g.log.any(func(l): return String(l).contains("LETHAL") or String(l).contains("double")), "PT25-FB-001 (3): no LETHAL line in the log, and no \"double\"")
 	check(int(g.effect_value(ice, {"k": "PULP", "v": 2}).v) == 2 and int(g.effect_value(ice, {"k": "TRACE", "v": 2}).v) == 2, "LETHAL changes no value: PULP 2 and TRACE 2 as printed")
 	check(respond(g) == [2, 0], "the LETHAL ICE's response deals its printed PULP 2")
 

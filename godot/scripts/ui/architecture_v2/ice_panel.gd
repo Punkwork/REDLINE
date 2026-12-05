@@ -256,7 +256,9 @@ func set_model(m: Dictionary) -> void:
 	lethal_lens.reduced_motion = reduced_motion
 	lethal_lens.position = lethal_lens_origin(compact)
 	_place_lens.call_deferred()
-	lethal_lens.set_active(bool(m.get("lethal", false)))
+	# PT25-FB-001 (3) (designer, Playtest 25: "the lethal text still appears on screen"): no LETHAL lens or text.
+	# The LETHAL avatar mood stays (DEADLOCK-PAIN-001: forms are presentation).
+	lethal_lens.set_active(false)
 	recharge_plate.visible = bool(m.get("recharging", false))
 	if recharge_plate.visible:
 		recharge_plate.reset_size()

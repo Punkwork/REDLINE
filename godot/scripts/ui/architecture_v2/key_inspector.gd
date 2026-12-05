@@ -252,6 +252,10 @@ func _tick(dt: float) -> void:
 		_hide_now(); return   # the source was removed
 	# HOVER-STUCK-001 (designer, Playtest 19: "i quit a game and the hover still is persistent"): a screen that is
 	# freed, hidden or taken out of the tree sends no mouse_exited, so the inspector watches its source while open.
+	# PT25-FB-001 (5): a source that joins the tree after the panel opened (a card built and focused in the same
+	# frame) is watched from then on, so it too closes the panel when its screen goes.
+	if not _subject_in_tree and state != "hidden" and subject is CanvasItem and (subject as CanvasItem).is_inside_tree():
+		_subject_in_tree = true
 	if _subject_in_tree and subject is CanvasItem and not ((subject as CanvasItem).is_inside_tree() and (subject as CanvasItem).is_visible_in_tree()):
 		_hide_now(); return
 	match state:

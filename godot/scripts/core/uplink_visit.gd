@@ -23,6 +23,7 @@ var cards: Array = []       # [{id, base, price, sale, sold}]
 var caps: Array = []        # [{id, price, sold}]
 var ghostware: Array = []   # [{id, price, sold}]
 var error := ""             # a stock configuration error, or ""
+var filled_from_shared := 0 # UPLINK-FILL-001: Rustler slots stocked from the shared pool (the Rustler's pool was short)
 var sold_log: Array = []    # [{kind, id, price}], this visit
 
 ## Developer-only: if not empty, the card shelf is exactly these IDs (prices from canonical data).
@@ -77,9 +78,16 @@ func _pick_cards(shelf: Dictionary) -> Array:
 		var taken := {}
 		var out := []
 		var ok := true
+		filled_from_shared = 0
 		for k in slots.size():
 			var pool := UplinkContract.card_pool(game.rustler, slots[k])
 			var cands: Array = (pool.rustler if own.has(k) else pool.shared).filter(func(id): return not taken.has(id))
+			# UPLINK-FILL-001 (designer, Playtest 25: "there were no cards for sale in the uplink"): a Rustler whose
+			# own pool can't fill its slots (ECHO and RIOT today) gets shared cards there instead of an empty shelf.
+			# Reported in `note` (and the log), not silent.
+			if cands.is_empty() and own.has(k):
+				cands = pool.shared.filter(func(id): return not taken.has(id))
+				if not cands.is_empty(): filled_from_shared += 1
 			if cands.is_empty():
 				ok = false
 				break

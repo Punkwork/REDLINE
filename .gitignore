@@ -219,3 +219,4 @@ __marimo__/
 .streamlit/secrets.toml
 build/
 godot/.godot/
+godot/data/build_info.json

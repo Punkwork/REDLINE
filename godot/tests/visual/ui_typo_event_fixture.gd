@@ -90,15 +90,15 @@ func capture() -> void:
 	sb.flyout.hold_at("full_extraction", at("full_extraction", "reveal", 0.5))
 	await shot("M06-full_extraction-illuminating")
 	sb.flyout.advance(10.0)
-	# LETHAL: the lens on one ICE only, no flyout.
+	# LETHAL: no flyout, and since PT25-FB-001 (3) no lens or text either; only the avatar mood.
 	var ice: Dictionary = sb.game.enc.ice[1 if sb.game.enc.ice.size() > 1 else 0]
 	ice["lethal"] = true
 	sb.game._event("ICE_LETHAL", {"ice": ice.id})
 	sb.refresh()
 	for l in sb.lane.find_children("LethalLens", "LethalLens", true, false): (l as LethalLens).advance(2.0)
 	expect(not sb.flyout.playing, "LETHAL makes no global announcement")
-	expect(sb.lane.find_children("LethalLens", "LethalLens", true, false).filter(func(l): return l.active).size() == 1, "one LETHAL lens")
-	await shot("M06-lethal-lens")
+	expect(sb.lane.find_children("LethalLens", "LethalLens", true, false).filter(func(l): return l.active).is_empty(), "no LETHAL lens or text (PT25-FB-001)")
+	await shot("M06-lethal-no-lens")
 	ice["lethal"] = false; sb.refresh()
 	# Competing events: LOCKDOWN playing, MASK OFF and RESERVE EXTRACTED waiting their turn.
 	sb.flyout.announce("lockdown"); sb.flyout.announce("mask_off"); sb.flyout.announce("full_extraction")

@@ -295,7 +295,7 @@ func test_triggering() -> void:
 	check(sb.flash.color.a == 0.0, "LETHAL has no global red wash")
 	var lenses := sb.lane.find_children("LethalLens", "LethalLens", true, false)
 	var on := lenses.filter(func(l): return (l as LethalLens).active)
-	check(lenses.size() == g.enc.ice.size() and on.size() == 1, "one lens lit, on the LETHAL ICE (%d of %d)" % [on.size(), lenses.size()])
+	check(on.is_empty(), "PT25-FB-001 (3): no LETHAL lens or text, even on a LETHAL ICE (%d lit)" % on.size())
 	if on.size() == 1:
 		var panel := (on[0] as Node).get_parent() as IcePanel
 		check(panel.ice_ref == ice, "the lens is on the affected ICE")
@@ -305,7 +305,7 @@ func test_triggering() -> void:
 		var lens_rect := Rect2((on[0] as Control).position, (on[0] as Control).size)
 		check(panel.key_rects().all(func(k): return not lens_rect.intersects(k)), "the lens stays clear of the subroutine keys")
 	sb.refresh()
-	check(sb.lane.find_children("LethalLens", "LethalLens", true, false).filter(func(l): return l.active).size() == 1, "the lens persists while LETHAL")
+	check(sb.lane.find_children("LethalLens", "LethalLens", true, false).filter(func(l): return l.active).is_empty(), "PT25-FB-001 (3): still no lens after a refresh")
 	# Response phase: CORP COUNTERMEASURE; the sequencer holds while it plays (no reorder).
 	sb.queue_free(); await frames()
 	sb = sandbox(); await frames(); g = sb.game
