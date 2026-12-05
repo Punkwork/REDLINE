@@ -1,12 +1,25 @@
 # PANOPTICON — HALCYON PLAYTEST 25
 
-**Build:** HALCYON PLAYTEST 25, `0.25.0-playtest.25`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 25 · CORE LOOP · 0.25.0-playtest.25**.
+**Build:** HALCYON PLAYTEST 25, `0.25.1-playtest.25` (re-cut 2026-12-05 with the card review; the earlier untagged `0.25.0-playtest.25` is replaced), cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 25 · CORE LOOP · 0.25.1-playtest.25**.
 
-Playtest 25 is **Playtest 24 plus the DEADLOCK-PAIN-001 work from 2 December that 24 missed**. The rules are the same as 24. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`: the Playtest 25 and 24 questions first. Where older notes mention the PARTING SHOT, LETHAL doubling or TRACE resetting to 20, they are out of date.
+Playtest 25 is **Playtest 24 plus the DEADLOCK-PAIN-001 work from 2 December that 24 missed, plus your card review (CARD-REVIEW-002)**. The ICE rules are the same as 24; some cards changed (below). Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`: the Playtest 25 and 24 questions first. Where older notes mention the PARTING SHOT, LETHAL doubling or TRACE resetting to 20, they are out of date.
 
 **New in 25: you can see what your Extractors paid on the BREACH turn.** The log says "Extractors pay N CRED." every time they pay. After the BREACH turn, the screen you land on (go deeper, the payload or the card reward) says "BREACH turn: your Extractors paid N CRED.", or that the reserve was empty.
 
 **New in 25:** after a BREACH, END TURN's hover reads "BREACHED: your Extractors pay, then the encounter ends. Nothing fires.", and nothing is forecast as incoming. The last of the PARTING SHOT banner is gone.
+
+**New in 25: your card review (CARD-REVIEW-002).**
+- HARDENED SHELL is +9 SHIELD.
+- STRESS TEST is −2 STR each ICE.
+- CO-PROCESSOR costs 1 BW.
+- RAM UPGRADE is +2 RAM.
+- PAYDAY is +4 TRACE.
+- PATIENCE is +5 SHIELD.
+- SPAM FILTER BURNs the first Bloatware inserted each encounter; a PERSISTENT TRACER passes it.
+- SKIMMER uninstalls after its end-of-turn extract.
+- UNINSTALLER asks DRAW 1 or GAIN 1 VITAE after the BURN.
+- GHOST SIGNAL, SHATTER and TRACER have new wording.
+- The eleven rejected cards are never offered as rewards: BATTERING RAM, GHOST STEP, DECOY SIGNAL, VANISH, SIDE CHANNEL, ROLLING RESTART, COVER FIRE, KILL CHAIN, HANDOFF, SCALPEL and MINIMALIST.
 
 Please note: after a BREACH, did you see what your Extractors paid?
 

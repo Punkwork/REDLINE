@@ -434,3 +434,7 @@ Checks:
 - `test_csa_cards.gd`: 1224/0.
 - `SIM=1 test_game.gd`: 1612/0.
 - 12 Xvfb fixtures with the expected counts.
+
+## 2026-12-05 — RELEASE-002: HALCYON PLAYTEST 25 re-cut with CARD-REVIEW-002 (Claude Code)
+
+Designer: "yes for uninstaller - please build playtest 25". The UNINSTALLER no-Bloatware prompt is confirmed. The first Playtest 25 cut (`bb4d2bb`, `0.25.0-playtest.25`) was never tagged, so Playtest 25 is re-cut forward as `0.25.1-playtest.25`, adding CARD-REVIEW-002. The guide (New in 25, card review) and the checklist (Playtest 25 items 4–5) are updated. `branch_audit.py --check`: 0 unsettled. The cut and CI runs follow below.

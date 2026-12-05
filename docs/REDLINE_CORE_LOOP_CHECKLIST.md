@@ -92,6 +92,8 @@ Rustler played: Generalist / ECHO / RIOT (circle one per run).
 1. After a BREACH, the next screen (go deeper, payload or card reward) told you what your Extractors paid, or that the reserve was empty.
 2. The log showed "Extractors pay N CRED." each turn they paid.
 3. Anything about BREACH or END TURN that still looked like the old PARTING SHOT: ______
+4. Card review (CARD-REVIEW-002): the changed cards (HARDENED SHELL, STRESS TEST, CO-PROCESSOR, RAM UPGRADE, PAYDAY, PATIENCE, SPAM FILTER, SKIMMER, UNINSTALLER) felt right. Any that felt too strong or too weak: ______
+5. UNINSTALLER's DRAW-or-VITAE prompt was clear. None of the rejected cards was offered as a reward: ______
 
 ## Playtest 24: DEADLOCK, BREACH, TRACERs and the new ICE (1–5, 5 = strongly yes)
 1. It was clear which subroutine was the DEADLOCK and what it would do to you each turn until you broke it.
