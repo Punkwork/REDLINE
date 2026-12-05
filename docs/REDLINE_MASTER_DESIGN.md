@@ -4726,6 +4726,8 @@ Ownership: Claude designs the ICE and Nodes as records for `godot/data/ice.json`
 
 Initial register (audit 2026-12-05): `claude/dazzling-einstein-yrlx6h` superseded (BRANCH-MERGE-001), `claude/hearth-central-node-boss-equfkp` superseded (`b34e15f` rebuilt as `74f9add`), `codex/card-review-tool` a standalone tool not merged (designer's call), `review/cards-002` archived (CARDS-003). Tests: `tests/python/test_branch_audit.py` (throwaway repositories: merged, cherry-picked, stranded, registered, moved, deleted, shallow).
 
+**Designer (2026-12-05):** "i would leave it as a separate branch". `codex/card-review-tool` stays unmerged and registered (the tool exports the card review manifest; CARD-REVIEW-002).
+
 ## CARD-REVIEW-002 — Card review manifest applied (designer review, 2026-12-05)
 
 **Source:** the designer's card review tool export `PANOPTICON_card_review_manifest.json` (schema `panopticon-card-review/v1`; snapshot = `cards.json` blob `3d59541`, i.e. commit `16e3c91`). There are 127 actionable records: 104 Approve, 12 Modify, 11 Reject; 29 of them carry `changedAttributes`. The designer's handoff said to apply only Approve, Modify and Reject; to validate Modify against the schema; and not to invent missing decisions. Full per-card report: `docs/operations/2026-12-05-card-review-002.md`.

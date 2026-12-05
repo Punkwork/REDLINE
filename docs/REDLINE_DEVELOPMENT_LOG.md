@@ -440,3 +440,7 @@ Designer: "yes for uninstaller - please build playtest 25". The UNINSTALLER no-B
 ## 2026-12-05 — RELEASE-002: `playtest-25` tag verified (Claude Code)
 
 The designer created `playtest-25` on GitHub, as the pre-release "HALCYON PLAYTEST 25". The tag resolves to `fc72d8f`, the re-cut build that includes CARD-REVIEW-002, and matches `release`.
+
+## 2026-12-05 — BRANCH-CHECK-001: card review tool stays a separate branch (Claude Code)
+
+Designer: "i would leave it as a separate branch". `codex/card-review-tool` (`980a7dc`) stays unmerged. Its register row in `docs/operations/BRANCHES.md` now records the decision, and the HANDOFF open item is closed.
