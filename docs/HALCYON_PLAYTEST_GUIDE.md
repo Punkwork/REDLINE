@@ -1,8 +1,20 @@
-# PANOPTICON — HALCYON PLAYTEST 24
+# PANOPTICON — HALCYON PLAYTEST 25
 
-**Build:** HALCYON PLAYTEST 24, `0.24.0-playtest.24`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 24 · CORE LOOP · 0.24.0-playtest.24**.
+**Build:** HALCYON PLAYTEST 25, `0.25.0-playtest.25`, cut from `architecture-v2` (RELEASE-002; the source revision is in `BUILD_COMMIT.txt`). The selection screen shows **HALCYON PLAYTEST 25 · CORE LOOP · 0.25.0-playtest.25**.
 
-Still the **core-loop test** on the 16-row HALCYON map with the Generalist, ECHO and RIOT, but **the rules for BREACH and TRACE have changed and most ICE are new**. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`: the Playtest 24 questions first, then the older ones you haven't answered. The earlier notes follow; where they mention the PARTING SHOT, LETHAL doubling or TRACE resetting to 20, they are out of date.
+Playtest 25 is **Playtest 24 plus the DEADLOCK-PAIN-001 work from 2 December that 24 missed**. The rules are the same as 24. Fill in `REDLINE_CORE_LOOP_CHECKLIST.md`: the Playtest 25 and 24 questions first. Where older notes mention the PARTING SHOT, LETHAL doubling or TRACE resetting to 20, they are out of date.
+
+**New in 25: you can see what your Extractors paid on the BREACH turn.** The log says "Extractors pay N CRED." every time they pay. After the BREACH turn, the screen you land on (go deeper, the payload or the card reward) says "BREACH turn: your Extractors paid N CRED.", or that the reserve was empty.
+
+**New in 25:** after a BREACH, END TURN's hover reads "BREACHED: your Extractors pay, then the encounter ends. Nothing fires.", and nothing is forecast as incoming. The last of the PARTING SHOT banner is gone.
+
+Please note: after a BREACH, did you see what your Extractors paid?
+
+---
+
+# Playtest 24 notes (still apply)
+
+**Build 24:** `0.24.0-playtest.24`; its notes follow.
 
 **New in 24: the DEADLOCK is the pain (DEADLOCK-PAIN-001).** Every DEADLOCK now shares its key with a threat, so an unbroken DEADLOCK hurts you every Corporation Response; breaking it stops both. The Opening starts, REJECT ALL, MEMORY LANE and THE HEARTH got a threat on their DEADLOCK too (small on the starts, deadly on THE HEARTH).
 

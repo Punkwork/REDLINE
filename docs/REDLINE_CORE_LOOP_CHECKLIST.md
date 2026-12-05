@@ -88,6 +88,11 @@ Rustler played: Generalist / ECHO / RIOT (circle one per run).
 4. Bugs or anything hard to read: one line each.
 
 
+## Playtest 25: the BREACH-turn payout (1–5, 5 = strongly yes)
+1. After a BREACH, the next screen (go deeper, payload or card reward) told you what your Extractors paid, or that the reserve was empty.
+2. The log showed "Extractors pay N CRED." each turn they paid.
+3. Anything about BREACH or END TURN that still looked like the old PARTING SHOT: ______
+
 ## Playtest 24: DEADLOCK, BREACH, TRACERs and the new ICE (1–5, 5 = strongly yes)
 1. It was clear which subroutine was the DEADLOCK and what it would do to you each turn until you broke it.
 2. After BREACH, END TURN ending the encounter with nothing firing felt clear and fair.
