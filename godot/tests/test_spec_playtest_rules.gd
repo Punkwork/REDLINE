@@ -373,7 +373,7 @@ func relationships() -> void:
 	# AMPLIFY: RANGE EXTENDER +2 STR on SMART HUB; SMART HUB's PULP is half its STR.
 	var a := fight(["RANGE_EXTENDER", "SMART_HUB"])
 	check(a.ice_str(1) == 8, "AMPLIFY: SMART HUB 6 + 2 = 8 (%d)" % a.ice_str(1))
-	check(int(a.effect_value(a.enc.ice[1], IceDB.def("SMART_HUB").subs[0][0]).v) == 6, "SMART HUB PULP = half of 8, +2 (PULP-STR-002) = 6")
+	check(int(a.effect_value(a.enc.ice[1], IceDB.def("SMART_HUB").subs[0][0]).v) == 4, "SMART HUB PULP = half of 8 = 4")
 	a._do_break(0, 0)
 	a._sync_strengths()
 	check(a.ice_str(1) == 6, "AMPLIFY broken: back to 6")

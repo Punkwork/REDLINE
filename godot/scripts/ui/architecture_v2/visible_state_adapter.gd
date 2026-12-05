@@ -314,8 +314,8 @@ static func effect_rule(e: Dictionary) -> String:
 			t = "Lose %d VITAE (SHIELD blocks)." % v
 			match String(e.get("pulp_mode", "")):
 				"STR":
-					var formula := "half this ICE's current STR, rounded up," if e.get("half_str", false) else "this ICE's current STR"
-					t = "Inflict PULP equal to %s + %d (currently %d after modifiers)." % [formula, Game.PULP_STR_BONUS, v]
+					var formula := "half this ICE's current STR, rounded up" if e.get("half_str", false) else "this ICE's current STR"
+					t = "Inflict PULP equal to %s, minimum %d (currently %d after modifiers)." % [formula, Game.PULP_STR_MIN, v]
 				"CHARGE": t = "If this ICE has no Charge Counters, put one on it. Otherwise, remove them all and inflict 3 PULP per counter. Current counters %d." % int(e.get("charges", 0))
 				"DEADLOCK": t = "Inflict 2 PULP plus 2 if any of this ICE's DEADLOCK subroutines are unbroken (currently %d after modifiers)." % v
 				"PROGRAM": t = "Inflict %d PULP unless the Rustler uninstalls an installed PROGRAM of their choice." % v

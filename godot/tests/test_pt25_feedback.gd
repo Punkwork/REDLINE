@@ -1,6 +1,6 @@
 extends SceneTree
 ## PT25-FB-001 (designer, Playtest 25 notes, 2026-12-05): the build tag, menus above the hand, no LETHAL text,
-## PULP = STR + 2 (PULP-STR-002), VOID subroutines face up on the Rustler's turn, recharge included (VOID-003),
+## PULP = STR with a floor of 2 (PULP-STR-002), VOID subroutines face up on the Rustler's turn, recharge included (VOID-003),
 ## JACK OUT not on a Node's last layer (JACKOUT-LAST-001), a full Uplink shelf for every Rustler
 ## (UPLINK-FILL-001), and hover panels closed when the screen changes.
 
@@ -34,13 +34,15 @@ func run() -> void:
 	var id := preload("res://scripts/ui/main.gd").build_id()
 	check(id.begins_with("PANOPTICON ") and id.contains(str(ProjectSettings.get_setting("application/config/version"))) and id.contains(" · "), "(1) build id names the version and commit (%s)" % id)
 
-	# (4) PULP-STR-002: PULP equal to STR deals STR + 2, so an ICE at 0 STR still deals 2.
+	# (4) PULP-STR-002 (designer: "an ice at 0 strength would still do 2 pulp"): PULP = STR, never below 2.
 	var p := fight(["PZ01_FORTRESS"])
 	var pulp := func(g: Game) -> int: return int(g.effect_value(g.enc.ice[0], IceDB.def("PZ01_FORTRESS").subs[0][0]).v)
-	check(pulp.call(p) == p.ice_str(0) + 2, "(4) PULP = STR + 2 (%d at STR %d)" % [pulp.call(p), p.ice_str(0)])
+	check(pulp.call(p) == p.ice_str(0), "(4) PULP = STR above the floor (%d at STR %d)" % [pulp.call(p), p.ice_str(0)])
+	p.reduce_ice_str(0, p.ice_str(0) - 1)
+	check(p.ice_str(0) == 1 and pulp.call(p) == 2, "(4) at 1 STR it deals 2 (%d)" % pulp.call(p))
 	p.reduce_ice_str(0, 50)
 	check(p.ice_str(0) == 0 and pulp.call(p) == 2, "(4) at 0 STR it still deals 2 (%d)" % pulp.call(p))
-	check(VisibleStateAdapter.effect_rule({"k": "PULP", "v": 2, "pulp_mode": "STR"}).contains("+ 2"), "(4) the key's rule says STR + 2")
+	check(VisibleStateAdapter.effect_rule({"k": "PULP", "v": 2, "pulp_mode": "STR"}).contains("minimum 2"), "(4) the key's rule says minimum 2")
 
 	# (6, 7, 9) VOID-003: what a VOID fires next is face up on the Rustler's turn, through a recharge too.
 	var v := fight(["BABY_MONITOR"])   # VOID, 3 subroutines, recharges every 2nd response

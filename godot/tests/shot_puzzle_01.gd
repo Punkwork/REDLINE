@@ -1,10 +1,10 @@
 extends SceneTree
 ## ICE-PUZZLE-001 screenshot fixture (controlled access: Game.use_puzzle_map, through the app's V2 screen), to SHOT_DIR:
-##   puzzle_01a_str_pulp       01A: one FORTRESS STR 7 (ICE-PUZZLE-001b); its PULP key hovered (PULP = current STR + 2, now 9; PULP-STR-002)
-##   puzzle_01a_weakened       01A after −2 STR: STR badge 5, PULP key and incoming readout 7
+##   puzzle_01a_str_pulp       01A: one FORTRESS STR 7 (ICE-PUZZLE-001b); its PULP key hovered (PULP = current STR, minimum 2; now 7)
+##   puzzle_01a_weakened       01A after −2 STR: STR badge 5, PULP key and incoming readout 5
 ##   puzzle_01b_amplify        01B: AMPLIFY key hovered (names PUZZLE FORTRESS, +2); FORTRESS STR badge 6 (+2), link badges
 ##   puzzle_01b_amplified_chip 01B: the FORTRESS's passive chip hovered: AMPLIFIED +2 STR by PUZZLE AMPLIFIER (S1)
-##   puzzle_01b_broken         01B: AMPLIFY broken: the "STR −2" pop, FORTRESS STR 7, PULP 9
+##   puzzle_01b_broken         01B: AMPLIFY broken: the "STR −2" pop, FORTRESS STR 7, PULP 7
 ##   puzzle_01c_guard          01C: GUARD key hovered, naming PUZZLE AMPLIFIER's key S1; main STR 8
 ##   puzzle_01c_guard_hit      01C: AMPLIFY broken through live GUARD: the GUARD hit and STR −2 rising; main STR 6
 ## Checks: the inspector wording, badges, STR and forecast after each change, and the feedback nodes.
@@ -93,15 +93,15 @@ func run() -> void:
 	check(g.enc.ice.map(func(x): return x.id) == ["PZ01_FORTRESS"], "the app enters 01A")
 	var pk := key(app, g, "PZ01_FORTRESS", 0)
 	var w: String = await hover(app, pk)
-	check(w.contains("current STR + 2 (currently 9"), "01A PULP key: current STR + 2, 9 (PULP-STR-002) (%s)" % w)
+	check(w.contains("current STR, minimum 2 (currently 7"), "01A PULP key: current STR (minimum 2), 7 (%s)" % w)
 	await shot("puzzle_01a_str_pulp")
 	unhover(app, pk)
 	g.reduce_ice_str(0, 2)
 	app.refresh()
 	await frames()
-	check(VisibleStateAdapter.incoming_pulp(g) == 7 and int(app.v2.lane.panel_for(g.enc.ice[0]).model.str) == 5, "01A after −2: STR badge 5, forecast 7")
+	check(VisibleStateAdapter.incoming_pulp(g) == 5 and int(app.v2.lane.panel_for(g.enc.ice[0]).model.str) == 5, "01A after −2: STR badge and forecast 5")
 	w = await hover(app, key(app, g, "PZ01_FORTRESS", 0))
-	check(w.contains("currently 7"), "01A PULP key now 7 (%s)" % w)
+	check(w.contains("currently 5"), "01A PULP key now 5 (%s)" % w)
 	await shot("puzzle_01a_weakened")
 	unhover(app, key(app, g, "PZ01_FORTRESS", 0))
 	# 01B
@@ -124,7 +124,7 @@ func run() -> void:
 	await frames(2)
 	var af = app.v2.find_child("AmplifyFeedback", true, false)
 	check(af != null and String(af.text) == "STR −2", "01B: the AMPLIFY feedback reads STR −2 (designer 2026-12-01)")
-	check(int(app.v2.lane.panel_for(g.enc.ice[1]).model.str) == 7 and VisibleStateAdapter.incoming_pulp(g) == 9, "01B after the break: STR 7, forecast 9")
+	check(int(app.v2.lane.panel_for(g.enc.ice[1]).model.str) == 7 and VisibleStateAdapter.incoming_pulp(g) == 7, "01B after the break: STR 7, forecast 7")
 	freeze_pops(app)   # UI-TYPO-003 pops last 0.65 s; hold them at 0.2 s so the capture shows them (as shot_ui_typo_003 does)
 	await shot("puzzle_01b_broken")
 	await clear_pops(app)

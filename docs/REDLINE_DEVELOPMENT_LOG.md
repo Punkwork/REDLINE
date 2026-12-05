@@ -453,3 +453,7 @@ Checks (Godot 4.3 headless, this tree):
 
 *Interpretations to confirm:* Master Design PT25-FB-001 (a)–(e). Not a build: no version bump.
 
+## 2026-12-05 — PULP-STR-002 settled as a floor; UPLINK-FILL-001 confirmed (Claude, building as Claude Code)
+
+Designer (01:14): "decision - an ice at 0 strength would still do 2 pulp" and "uplink - good". PULP = STR (and half STR) now deals its value with a floor of 2 (`Game.PULP_STR_MIN`), not +2; the key's rule reads "minimum 2". Tests from `37b3552` returned to their pre-PT25 values (STR ≥ 2 unchanged); `test_pt25_feedback.gd` checks STR 7 → 7, STR 1 → 2, STR 0 → 2. Core Rules amendment row, ICE Corp 1, Master Design, HANDOFF updated. Checks: all 45 CI suites, 0 failures (`test_game` 1612/0, `test_pt25_feedback` 44/0); `shot_puzzle_01` 7 written, 0 failures.
+

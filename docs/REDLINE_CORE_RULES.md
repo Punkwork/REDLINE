@@ -704,5 +704,5 @@ REPRISE is the first approved application; its card-specific eligibility and tar
 | ID | Change |
 |---|---|
 | VOID-003 | **A VOID's next firing is face up on the Rustler's turn:** at the start of each Rustler turn, the subroutines its next response fires are revealed (recharge responses included), so they can be broken before they fire (§5.6). Black ICE setting up (TRACE-002) is unchanged. |
-| PULP-STR-002 | **PULP = STR deals 2 more:** a subroutine whose PULP equals its ICE's current STR (or half of it, rounded up) deals that value **+2**, so an ICE at 0 STR still deals 2. The key's rule says "+ 2". |
+| PULP-STR-002 | **PULP = STR is never below 2:** a subroutine whose PULP equals its ICE's current STR (or half of it, rounded up) deals that value, **minimum 2**, so an ICE at 0 STR still deals 2. The key's rule says "minimum 2". *(Designer 2026-12-05: "an ice at 0 strength would still do 2 pulp"; a floor, not +2.)* |
 | JACKOUT-LAST-001 | **No JACK OUT on a Node's last layer** (a one-layer Node's only layer included), like BYPASS-001 (§8.2; `REDLINE_UPLINK_AND_CAPS.md` §2.1). |

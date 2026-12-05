@@ -3405,7 +3405,7 @@ func virus_total(i: int) -> int:
 		t += int(enc.ice[i].virus[k])
 	return t
 
-const PULP_STR_BONUS := 2   # PULP-STR-002: PULP equal to STR (or half STR) deals 2 more
+const PULP_STR_MIN := 2   # PULP-STR-002: PULP equal to STR (or half STR) is never below 2
 
 func effect_value(ice: Dictionary, e: Dictionary) -> Dictionary:
 	## AMEND and RETALIATE adjust the printed value. (FORM-001's LETHAL doubling is retired: DEADLOCK-PAIN-001.)
@@ -3465,9 +3465,9 @@ func _effect_value_base(ice: Dictionary, e: Dictionary) -> Dictionary:
 				e.v = ice_str(index) if index >= 0 else int(ice_definition(ice).str)
 				if e.get("half_str", false):
 					e.v = ceili(int(e.v) / 2.0)
-				# PULP-STR-002 (designer, Playtest 25: "the sub needs to do minimum 2 pulp. So STR +2"): +2, so a
-				# beaten-down ICE still hurts (an ICE at 0 STR deals 2).
-				e.v = int(e.v) + PULP_STR_BONUS
+				# PULP-STR-002 (designer 2026-12-05: "an ice at 0 strength would still do 2 pulp"): a floor of 2, so a
+				# beaten-down ICE still hurts; at 2 STR and above it deals its STR as before.
+				e.v = maxi(int(e.v), PULP_STR_MIN)
 			"CHARGE":
 				e["charges"] = int(ice.get("charge_counters", 0))
 				e.v = int(e.v) * int(e.charges)

@@ -1332,7 +1332,7 @@ func test_tier2_attacks() -> void:
 	fire.call("NANNY_CAM", 0)
 	g.reduce_ice_str(0, 2)
 	fire.call("NANNY_CAM", 0)
-	check(g.vitae == 28, "STR PULP follows current ICE strength, +2 (PULP-STR-002): 7 then 5")
+	check(g.vitae == 32, "STR PULP follows current ICE strength")
 	g.vitae = 40
 	var program := g._new_inst("BASIC_EXTRACTOR")
 	g.installed = [{"inst": program}]
@@ -1390,5 +1390,5 @@ func test_tier2_attack_edges() -> void:
 		g.phase = "RESPONSE"
 		g.response_queue = [{"ref": ice, "sub": 0, "effects": definition.subs[0]}]
 		g.response_step()
-		var expected_vitae := 38 if half_str else 37   # PULP-STR-002: +2 before SCRAMBLE and SHIELD
-		check(g.vitae == expected_vitae and g.shield == 0, "STR 3 uses %s +2, then SCRAMBLE and SHIELD" % ("rounded-up half" if half_str else "full STR"))
+		var expected_vitae := 40 if half_str else 39   # half of 3 = 2 (PULP-STR-002 floor 2), then SCRAMBLE and SHIELD
+		check(g.vitae == expected_vitae and g.shield == 0, "STR 3 uses %s, then SCRAMBLE and SHIELD" % ("rounded-up half" if half_str else "full STR"))
