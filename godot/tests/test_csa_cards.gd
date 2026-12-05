@@ -27,13 +27,23 @@ const APPROVED_TEXT := {
 	"SPAM": "Can't be played normally. Pay 1 BW to clear it: it disappears for good.",   # CSA-04c, BURNED-001b
 	"PIVOT": "Target ICE −1 STR this encounter. If target ICE STR is 0, break one of the target ICE subroutines for no cost.",   # CSA-04d, CHAIN-PARK-001; PIVOT-001 wording
 	"BORROWED_CREDENTIALS": "Choose a FORTRESS or VOID. This turn, HUSH can break its subroutines using normal Strength requirements, boosts and break costs. (+3 TRACE)",   # CRED-COST-001; ECHO-006 (designer 2026-11-30): the TRACE cost in the text, as on other TRACE-cost cards
-	"TRACER": "DEAD CODE. PERSISTENT. If TRACER is in your hand at the end of your turn: +3 TRACE, and Black ICE joins the encounter if there is none.",   # TRACE-002 (designer 2026-11-29)
+	"TRACER": "BLOATWARE · DEAD CODE · PERSISTENT. If TRACER is in your hand at the end of your turn: +3 TRACE, and Black ICE joins the encounter if there is none.",   # TRACE-002 (designer 2026-11-29); CARD-REVIEW-002 prefix
+	# CARD-REVIEW-002 (designer card review manifest, 2026-12-05):
+	"GHOST_SIGNAL": "The first TRACE in the next Corporation Response becomes 0. BURNED.",
+	"HARDENED_SHELL": "+9 SHIELD.",
+	"STRESS_TEST": "−2 STR each ICE this encounter.",
+	"PAYDAY": "Extract 12 CRED. +4 TRACE.",
+	"PATIENCE": "+5 SHIELD if you've gained no TRACE this encounter; otherwise +2 SHIELD.",
+	"SPAM_FILTER": "The first Bloatware the corporation would INSERT each encounter is BURNED.",
+	"SKIMMER": "When installed: extract 4 CRED. End of your turn: extract 4 CRED then uninstall this.",
+	"RAM_UPGRADE": "+2 RAM.",
 }
 ## Approved value changes on single cards since the snapshot: id -> {field: new value}. A compiled
 ## card's BW is the sum of its parts' BW, so it follows its parts.
 const APPROVED_VALUES := {"NULL_POINTER": {"bw": 1},   # NULL-POINTER-001 (designer 2026-11-24): 2 BW -> 1 BW
 	"GHOST_SIGNAL": {"bw": 1},   # CARD-REVIEW-001 Generalist review (designer 2026-11-28): 2 BW -> 1 BW
-	"BORROWED_CREDENTIALS": {"trace_cost": 3}}   # ECHO-006 (designer 2026-11-30): +3 TRACE instead of 8 CRED
+	"BORROWED_CREDENTIALS": {"trace_cost": 3},   # ECHO-006 (designer 2026-11-30): +3 TRACE instead of 8 CRED
+	"CO_PROCESSOR": {"bw": 1}, "RAM_UPGRADE": {"ram_bonus": 2}, "PAYDAY": {"trace_cost": 4}}   # CARD-REVIEW-002 (designer 2026-12-05)
 ## CAPS-002 (designer 2026-11-29): CAPS added after the snapshot, in record order.
 const CAPS_ADDED := ["JACK_OUT", "REFRESH", "MEMORY_SPIKE", "STABILIZER", "ZERO_DAY", "SYSTEM_RESTORE", "NEW_IDENTITY"]
 ## Fields CSA-03 C2 adds to records. Every other field must equal the snapshot.

@@ -79,8 +79,8 @@ The original upgrade audit is preserved as historical design rationale in [the p
 | Card | Rarity | Type / tags | Cost | Effect |
 |---|---|---|---|---|
 | **DATA SIPHON** | Common | PROGRAM — EXTRACTOR | 1 BW, 1 RAM | End of your turn: extract 6 CRED. |
-| **SKIMMER** | Uncommon | PROGRAM — EXTRACTOR | 0 BW, 1 RAM | When installed: extract 4 CRED. End of your turn: extract 4 CRED. |
-| **PAYDAY** | Rare | SCRIPT — EXTRACTOR, EXPLOIT | 1 BW, +2 TRACE | Extract 12 CRED now. (+2 TRACE) |
+| **SKIMMER** | Uncommon | PROGRAM — EXTRACTOR | 0 BW, 1 RAM | When installed: extract 4 CRED. End of your turn: extract 4 CRED then uninstall this. |
+| **PAYDAY** | Rare | SCRIPT — EXTRACTOR, EXPLOIT | 1 BW, +4 TRACE | Extract 12 CRED. +4 TRACE. |
 <!-- /GENERATED -->
 
 ### 3.3 Defence (5)
@@ -89,7 +89,7 @@ The original upgrade audit is preserved as historical design rationale in [the p
 
 | Card | Rarity | Type / tags | Cost | Effect |
 |---|---|---|---|---|
-| **HARDENED SHELL** | Common | SCRIPT — CLOAK | 2 BW | +7 SHIELD. |
+| **HARDENED SHELL** | Common | SCRIPT — CLOAK | 2 BW | +9 SHIELD. |
 | **FLINCH** | Common | SCRIPT — CLOAK | 0 BW | +2 SHIELD. BURNED. |
 | **MIRROR** | Uncommon | SCRIPT — CLOAK | 1 BW | +3 SHIELD. Draw 1. |
 | **SURGE PROTECTOR** | Uncommon | PROTOCOL | 1 BW | Start of each of your turns: +2 SHIELD. |
@@ -103,7 +103,7 @@ The original upgrade audit is preserved as historical design rationale in [the p
 | Card | Rarity | Type / tags | Cost | Effect |
 |---|---|---|---|---|
 | **DEEP PROBE** | Common | SCRIPT — EXPLOIT | 2 BW | Target ICE: −5 STR this encounter. |
-| **STRESS TEST** | Uncommon | SCRIPT — EXPLOIT | 1 BW | Every ICE: −1 STR this encounter. |
+| **STRESS TEST** | Uncommon | SCRIPT — EXPLOIT | 1 BW | −2 STR each ICE this encounter. |
 | **KEYLOGGER** *(not built yet)* | Uncommon | PROGRAM — EXPLOIT | 1 BW, 1 RAM | Start of your turn: choose an ICE; it gets −1 STR this encounter. |
 <!-- /GENERATED -->
 
@@ -119,7 +119,7 @@ The original upgrade audit is preserved as historical design rationale in [the p
 | **STASH** *(not built yet)* | Common | SCRIPT — CLOAK | 1 BW | CACHE up to 2 cards in your hand. |
 | **STIM PATCH** | Uncommon | SCRIPT | 0 BW, +2 TRACE | Draw 2. (+2 TRACE) |
 | **BURST** | Uncommon | SCRIPT | 3 BW | Gain 5 BW. Each time you play this card this encounter, it costs 1 more BW for the rest of the encounter. |
-| **CO-PROCESSOR** | Uncommon | PROGRAM — HARDWARE | 2 BW | +1 RAM. |
+| **CO-PROCESSOR** | Uncommon | PROGRAM — HARDWARE | 1 BW | +1 RAM. |
 | **QUANTUM CORE** *(not built yet)* | Rare | PROGRAM — HARDWARE | 2 BW, 1 RAM | Start of your turn: gain 1 BW. |
 <!-- /GENERATED -->
 
@@ -140,7 +140,7 @@ The original upgrade audit is preserved as historical design rationale in [the p
 
 | Card | Rarity | Type / tags | Cost | Effect |
 |---|---|---|---|---|
-| **SPAM FILTER** | Common | PROTOCOL | 1 BW | The first Bloatware the corporation would INSERT each encounter goes to your discard pile instead. |
+| **SPAM FILTER** | Common | PROTOCOL | 1 BW | The first Bloatware the corporation would INSERT each encounter is BURNED. |
 | **UNINSTALLER** | Uncommon | SCRIPT | 1 BW | Choose a Bloatware in your hand: it's BURNED. Draw 1. |
 | **PATCH KIT** | Uncommon | SCRIPT | 1 BW | Heal 4 VITAE. BURNED. |
 <!-- /GENERATED -->
@@ -159,7 +159,7 @@ The original upgrade audit is preserved as historical design rationale in [the p
 | **BALANCED LOAD** | Common | SCRIPT — CLOAK, EXPLOIT | 1 BW | +2 SHIELD. Target ICE: −1 STR this encounter. |
 | **HOT SWAP** *(not built yet)* | Common | SCRIPT | 0 BW | Unload one of your PROGRAMS, then install a PROGRAM from your hand for 0 BW. |
 | **ADAPTER** | Uncommon | PROGRAM | 1 BW, 1 RAM | Your Icepicks can break subroutines on any ICE type, for +1 BW per break. |
-| **RAM UPGRADE** | Uncommon | PROGRAM — HARDWARE | 1 BW | +1 RAM. |
+| **RAM UPGRADE** | Uncommon | PROGRAM — HARDWARE | 1 BW | +2 RAM. |
 | **READY STANCE** | Uncommon | PROTOCOL | 2 BW | On the first turn of each encounter, draw 1 extra card. |
 | **MULTITOOL** | Rare | PROGRAM — ICEPICK (any type) | 1 BW, 1 RAM | STR 2. Boost: 1 BW → +1 STR. Break: 2 BW. |
 | **JACK OF ALL TRADES** *(not built yet)* | Rare | SCRIPT — EXPLOIT | 2 BW | If you have a FORTRESS, a TUMBLER and a VOID Icepick installed: on every ICE, break 1 subroutine for 0 BW using your matching Icepick. Each Icepick still needs enough STR. |
@@ -176,7 +176,7 @@ The original upgrade audit is preserved as historical design rationale in [the p
 |---|---|---|---|---|
 | **MUFFLE** | Common | SCRIPT — CLOAK | 0 BW | −2 TRACE. |
 | **GHOST STEP** | Common | SCRIPT — CLOAK | 1 BW | Draw 2. |
-| **PATIENCE** | Common | SCRIPT — CLOAK | 1 BW | +4 SHIELD if you've gained no TRACE this encounter; otherwise +2 SHIELD. |
+| **PATIENCE** | Common | SCRIPT — CLOAK | 1 BW | +5 SHIELD if you've gained no TRACE this encounter; otherwise +2 SHIELD. |
 | **DECOY SIGNAL** | Common | SCRIPT | 1 BW | Until the end of your turn, VOID reactive abilities do nothing. |
 | **SILENT PARTNER** | Uncommon | PROGRAM — EXTRACTOR | 1 BW, 1 RAM | End of your turn: extract 2 CRED for each CLOAK card you played this turn. |
 | **LONG GAME** | Uncommon | PROTOCOL | 1 BW | While your TRACE is under 10, your Extractors extract +2 CRED each. |

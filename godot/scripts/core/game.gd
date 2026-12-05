@@ -1411,7 +1411,7 @@ func _resolve_script(inst: Dictionary, target: int) -> bool:
 				phase = "CHOICE"
 		"MUFFLE": trace = maxi(0, trace - 2)
 		"GHOST_STEP": draw_cards(2)
-		"PATIENCE": shield += 4 if enc.trace_gained_enc == 0 else 2
+		"PATIENCE": shield += 5 if enc.trace_gained_enc == 0 else 2   # CARD-REVIEW-002 (designer 2026-12-05): +4 -> +5
 		"DECOY_SIGNAL": enc.decoy = true
 		"VANISH":
 			enc.vanish = true
@@ -1650,6 +1650,7 @@ func _end_turn_effects() -> void:
 	var frozen := _corporate_tracers_end_turn()
 	var long_game: int = 2 * _rack_count("LONG_GAME") if trace < 10 else 0
 	var cred_before := cred
+	var skimmed: Array = []
 	for p in installed:
 		if frozen: break
 		var d := CardDB.def(p.inst.id)
@@ -1658,6 +1659,7 @@ func _end_turn_effects() -> void:
 			if d.has("extract_quiet") and enc.trace_gained_enc == 0:
 				amt = d.extract_quiet + amp
 			extract(extractor_amount(amt + long_game))
+			if p.inst.id == "SKIMMER": skimmed.append(p.inst.uid)   # CARD-REVIEW-002: pays once, then uninstalls
 			if d.get("extract_trace", 0) > 0 and trace < d.get("extract_trace_below", 9999):
 				add_trace(d.extract_trace, false)
 		elif p.inst.id == "SILENT_PARTNER":
@@ -1669,6 +1671,10 @@ func _end_turn_effects() -> void:
 		enc["turn_payout"] = cred - cred_before
 		if int(enc.turn_payout) > 0:
 			_say("Extractors pay %d CRED." % int(enc.turn_payout))
+	# CARD-REVIEW-002 (designer 2026-12-05): SKIMMER uninstalls after its end-of-turn extract (to the discard pile, §3.1).
+	for u in skimmed:
+		_discard_program(u)
+		_say("SKIMMER uninstalls.")
 	# TRACE-002 (designer 2026-11-29; legacy profile, used only by a corporation without a TRACER pool): each TRACER in hand: +3 TRACE; then Black ICE joins if there is none (not after BREACH).
 	var tracers := hand.filter(func(c): return c.id == "TRACER").size()
 	for _t in tracers:
@@ -2086,9 +2092,11 @@ func _apply_effect(e: Dictionary) -> void:
 				# TRACER doesn't (_trace_overload).
 				if ghostware.has("AD_BLOCKER") and String(CardDB.def(e.card).type) == "BLOATWARE":
 					discard.append(inst)
-				elif not enc.spam_filter_used and _rack_has("SPAM_FILTER"):
+				elif not enc.spam_filter_used and _rack_has("SPAM_FILTER") and not CardDB.persistent(e.card):
+					# CARD-REVIEW-002 (designer 2026-12-05): SPAM FILTER BURNs the first inserted Bloatware instead of
+					# discarding it. PERSISTENT cards can't be BURNED (TRACE-002), so they pass the filter untouched.
 					enc.spam_filter_used = true
-					discard.append(inst)
+					burned.append(inst)
 				elif e.to == "draw":
 					draw_pile.insert(rng.randi_range(0, draw_pile.size()), inst)
 				else:

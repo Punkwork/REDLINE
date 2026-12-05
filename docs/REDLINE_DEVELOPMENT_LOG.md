@@ -400,3 +400,19 @@ Designer: "yes build BRANCH-CHECK-001". Built: AGENTS.md = CLAUDE.md rule 9 (wor
 ## 2026-12-05 — RELEASE-002: HALCYON PLAYTEST 25 cut (Claude Code)
 
 Prep `bb4d2bb` (after BRANCH-MERGE-002 `5f75646` / `79a663c`). `architecture-v2` CI passed ([run 47456828780](https://github.com/Punkwork/REDLINE/actions/runs/47456828780)); `release` fast-forwarded `3759cbd` → `bb4d2bb`; release CI passed with the Windows export ([run 47457921207](https://github.com/Punkwork/REDLINE/actions/runs/47457921207)). Artifact `PANOPTICON-HALCYON-PLAYTEST-25-0.25.0-playtest.25-Windows-x86_64` ([15906437387](https://github.com/Punkwork/REDLINE/actions/runs/47457921207/artifacts/15906437387)), 98,992,817 bytes, zip SHA-256 `2f475581…cafea0`. Checked from the job log only (download host blocked): built from `bb4d2bb`, 6 files, BUILD_COMMIT.txt and SHA256SUMS.txt written, guide and checklists copied, no script errors. Cut before the BRANCH-CHECK-001 gate was added; the manual full-history audit the same day found no other stranded work. Next: the designer tags `playtest-25`.
+
+## 2026-12-05 — CARD-REVIEW-002: card review manifest applied (Claude Code)
+
+The designer's review tool export has 127 records: 104 Approve, 12 Modify, 11 Reject. Applied the 10 schema-valid Modify cards, data plus engine (PATIENCE, SPAM FILTER, SKIMMER). UNINSTALLER and SHATTER are held as open questions, along with what Reject means and whether Approve promotes non-approved cards. Strategy reorders, truncated STIM PATCH/ROAR texts and SKELETON KEY's empty `pick.itype` are tool artefacts and were not written. Full report: `docs/operations/2026-12-05-card-review-002.md`.
+
+Checks:
+- `validate_cards.py`: VALID.
+- `gen_card_docs.py` regenerated CARD_POOLS and RUSTLERS; `--check` in step.
+- `export_maps.py --check` in step.
+- Python: 137 OK.
+- Godot: import plus all 44 CI suites, 0 failures.
+- `test_spec_card_review_002.gd`: 28/0 (new, in CI).
+- `SIM=1 test_game.gd`: 1614/0.
+- 12 Xvfb fixtures with the expected counts.
+
+Pinned-value tests updated: `test_csa_cards.gd`, `test_csa04_consumers.gd`, `test_spec_memory_lane.gd`, `test_spec_trace_caps.gd`. Also fixed a stray indentation line in `cards.json` (PLAYTEST-ICE-001a).

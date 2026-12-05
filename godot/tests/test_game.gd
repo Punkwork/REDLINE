@@ -675,7 +675,7 @@ func test_spam_and_filter() -> void:
 	g.play_card(sf)
 	g.end_turn()   # turn 1: ACCEPT ALL −1 BW
 	g.end_turn()   # turn 2: ACCEPT ALL inserts SPAM into draw pile -> filtered to discard
-	check(g.enc.spam_filter_used, "SPAM FILTER sent the SPAM to the discard pile")
+	check(g.enc.spam_filter_used and uid_of(g, g.burned, "SPAM") > 0 and uid_of(g, g.discard, "SPAM") < 0, "SPAM FILTER BURNED the SPAM (CARD-REVIEW-002)")
 	var sp := put_in_hand(g, "SPAM")
 	var bw0 := g.bw
 	g.play_card(sp)

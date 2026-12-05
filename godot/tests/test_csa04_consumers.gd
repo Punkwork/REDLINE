@@ -182,7 +182,7 @@ func test_templates() -> void:
 	check(raw.is_empty(), "no card shows a raw {placeholder} (%s)" % [raw])
 	check(off.is_empty(), "rules_text() equals the loaded text for every record (%s)" % [off])
 	check(CardDB.def("BRUTE_FORCE").text == "Break 1 subroutine on any ICE with STR 4 or less. (+4 TRACE)", "a templated card reads exactly as approved (BRUTE FORCE)")
-	check(CardDB.def("SKIMMER").text == "When installed: extract 4 CRED. End of your turn: extract 4 CRED.", "two fields with the same value render in place (SKIMMER)")
+	check(CardDB.def("SKIMMER").text == "When installed: extract 4 CRED. End of your turn: extract 4 CRED then uninstall this.", "two fields with the same value render in place (SKIMMER)")
 	check(String(CardDB.RECORDS.PROBE.modes[0].label) == "−2 STR this encounter", "PROBE's mode label renders from its params")
 	check(CardDB.RECORDS.PULP_SHIELD.text_template == "+{shield} SHIELD.", "the template is kept for tools and tests")
 	# Every CardDB.param("ID", "path") in the scripts resolves against the live record.

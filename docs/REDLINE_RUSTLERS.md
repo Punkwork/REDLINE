@@ -78,7 +78,7 @@ VECTOR's available starter and reward cards are defined in [cards.json](../godot
 | 1 | **CORTEX BUFFER** | PROGRAM | 1 BW, 1 RAM | Once per encounter, prevent 1 CORTEX. |
 | 3 | **PULP Shield** | SCRIPT — CLOAK | 1 BW | +3 SHIELD. |
 | 3 | **PROBE** | SCRIPT — EXPLOIT | 0 BW | Choose one: Target ICE: −2 STR this encounter. OR Target VOID: Reveal all hidden subroutines. Costs 1 additional BW for each PROBE already played on the target ICE this turn. |
-| 1 | **GHOST SIGNAL** | SCRIPT — CLOAK | 1 BW | The first TRACE added in the next Corporation Response becomes 0. BURNED. |
+| 1 | **GHOST SIGNAL** | SCRIPT — CLOAK | 1 BW | The first TRACE in the next Corporation Response becomes 0. BURNED. |
 | 1 | **SKELETON KEY** | PROGRAM — ICEPICK | 1 BW, 2 RAM | STR 0; its STR can't be raised. 2 BW: choose one ICE of any type whose STR is 0. Break up to 3 of its visible subroutines, then uninstall this. |
 <!-- /GENERATED -->
 
@@ -119,7 +119,7 @@ It doesn't come from your hand, so your first hand stays full.
 | 3 | **PULP Shield** | SCRIPT — CLOAK | 1 BW | +3 SHIELD. |
 | 1 | **SMOKESCREEN** | SCRIPT — CLOAK | 1 BW | +2 SHIELD. The first TRACE you gain during the next Corporation Response is reduced by 2. |
 | 1 | **DEAD AIR** | SCRIPT — CLOAK | 0 BW | CACHE 1 card in your hand. |
-| 1 | **GHOST SIGNAL** | SCRIPT — CLOAK | 1 BW | The first TRACE added in the next Corporation Response becomes 0. BURNED. |
+| 1 | **GHOST SIGNAL** | SCRIPT — CLOAK | 1 BW | The first TRACE in the next Corporation Response becomes 0. BURNED. |
 | 1 | **PROCESS INTERRUPT** | SCRIPT — EXPLOIT | 0 BW | Target ICE: −1 STR this encounter. If its STR is 0, SUSPEND one of its subroutines. BURNED. |
 | 1 | **DEFERRED EXECUTION** | SCRIPT — CLOAK | 0 BW | SUSPEND one subroutine. During the Corporation Response after the one in which it was suspended, that subroutine resolves twice if it remains unbroken. BURNED. |
 | 1 | **CROSS SIGNAL** | SCRIPT — CLOAK | 0 BW | If you broke a subroutine on an ICE this turn, SUSPEND one subroutine on another ICE with lower STR. BURNED. |
@@ -214,7 +214,7 @@ It doesn't come from your hand, so your first hand stays full.
 | 1 | **PROBE** | SCRIPT — EXPLOIT | 0 BW | Choose one: Target ICE: −2 STR this encounter. OR Target VOID: Reveal all hidden subroutines. Costs 1 additional BW for each PROBE already played on the target ICE this turn. |
 | 2 | **PULP Shield** | SCRIPT — CLOAK | 1 BW | +3 SHIELD. |
 | 1 | **Basic Extractor** | PROGRAM — EXTRACTOR | 1 BW, 1 RAM | End of your turn: extract 3 CRED. |
-| 1 | **GHOST SIGNAL** | SCRIPT — CLOAK | 1 BW | The first TRACE added in the next Corporation Response becomes 0. BURNED. |
+| 1 | **GHOST SIGNAL** | SCRIPT — CLOAK | 1 BW | The first TRACE in the next Corporation Response becomes 0. BURNED. |
 <!-- /GENERATED -->
 
 **Signature:** STINGER. **Fallback:** RUNTIME ERROR.

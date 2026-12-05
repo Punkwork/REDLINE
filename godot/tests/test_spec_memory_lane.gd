@@ -133,12 +133,12 @@ func cadence() -> void:
 	check(h.hand.filter(func(c): return c.id == "MEMORY").size() == hand_mem and h.draw_pile.filter(func(c): return c.id == "MEMORY").size() == draw_mem + 2, "the batch goes into the draw pile; the hand drawn before the response is unchanged")
 	# A response whose threat keys are all broken still counts.
 	check(int(h.enc.responses_done) == 2, "a response with every threat key broken still counts")
-	# SPAM FILTER (an insertion modifier) applies: the encounter's first Bloatware goes to the discard pile.
+	# SPAM FILTER (an insertion modifier) applies: the encounter's first Bloatware is BURNED (CARD-REVIEW-002).
 	var f := fight(12)
 	quiet(f)
 	f.rack.append(f._new_inst("SPAM_FILTER"))
 	f.end_turn(); f.end_turn()
-	check(f.discard.filter(func(c): return c.id == "MEMORY").size() >= 1, "SPAM FILTER sends the first MEMORY to the discard pile")
+	check(f.burned.filter(func(c): return c.id == "MEMORY").size() == 1, "SPAM FILTER BURNs the first MEMORY (CARD-REVIEW-002)")
 
 func skipped_and_duplicates() -> void:
 	var g := fight()

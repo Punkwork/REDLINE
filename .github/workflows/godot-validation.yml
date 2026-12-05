@@ -121,6 +121,7 @@ jobs:
           "$GODOT" --headless --path godot --script res://tests/test_spec_rules_20261129.gd 2>&1 | tee -a /tmp/rules.log
           # DEADLOCK-PAIN-001: the BREACH turn extracts, then nothing fires and the encounter ends; DEADLOCK + threat keys.
           "$GODOT" --headless --path godot --script res://tests/test_spec_deadlock_pain.gd 2>&1 | tee -a /tmp/rules.log
+          "$GODOT" --headless --path godot --script res://tests/test_spec_card_review_002.gd 2>&1 | tee -a /tmp/rules.log
           # HEARTH-001: THE HEARTH, HALCYON's Central Node (GUARD, BREACH heal, victory CRED, payload).
           "$GODOT" --headless --path godot --script res://tests/test_spec_hearth.gd 2>&1 | tee -a /tmp/rules.log
           # ICE-PUZZLE-001 / EXP-X014: Puzzle 01 fixtures (AMPLIFY-001, GUARD, strength-dependent PULP, map placement).

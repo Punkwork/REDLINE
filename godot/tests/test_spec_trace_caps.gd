@@ -78,7 +78,7 @@ func overload() -> void:
 func tracer_card() -> void:
 	var d := CardDB.def("TRACER")
 	check(d.type == "BLOATWARE" and d.get("unplayable", false) and CardDB.persistent("TRACER"), "TRACER: Bloatware, DEAD CODE, PERSISTENT")
-	check(String(d.text) == "DEAD CODE. PERSISTENT. If TRACER is in your hand at the end of your turn: +3 TRACE, and Black ICE joins the encounter if there is none.", "TRACER text")
+	check(String(d.text) == "BLOATWARE · DEAD CODE · PERSISTENT. If TRACER is in your hand at the end of your turn: +3 TRACE, and Black ICE joins the encounter if there is none.", "TRACER text")
 	check(String(CardDB.def("MEMORY").text).begins_with("DEAD CODE."), "MEMORY is DEAD CODE too")
 	var g := fight()
 	var t: Dictionary = g._new_inst("TRACER"); g.hand.append(t)

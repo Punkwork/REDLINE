@@ -4725,3 +4725,34 @@ Ownership: Claude designs the ICE and Nodes as records for `godot/data/ice.json`
 4. Deleting merged branches: offered, not approved; not done.
 
 Initial register (audit 2026-12-05): `claude/dazzling-einstein-yrlx6h` superseded (BRANCH-MERGE-001), `claude/hearth-central-node-boss-equfkp` superseded (`b34e15f` rebuilt as `74f9add`), `codex/card-review-tool` a standalone tool not merged (designer's call), `review/cards-002` archived (CARDS-003). Tests: `tests/python/test_branch_audit.py` (throwaway repositories: merged, cherry-picked, stranded, registered, moved, deleted, shallow).
+
+## CARD-REVIEW-002 — Card review manifest applied (designer review, 2026-12-05)
+
+**Source:** the designer's card review tool export `PANOPTICON_card_review_manifest.json` (schema `panopticon-card-review/v1`; snapshot = `cards.json` blob `3d59541`, i.e. commit `16e3c91`). There are 127 actionable records: 104 Approve, 12 Modify, 11 Reject; 29 of them carry `changedAttributes`. The designer's handoff said to apply only Approve, Modify and Reject; to validate Modify against the schema; and not to invent missing decisions. Full per-card report: `docs/operations/2026-12-05-card-review-002.md`.
+
+**APPROVED by the designer (Modify) and applied** (`cards.json` plus engine where the value lives in code; status stays approved/implemented):
+- GHOST SIGNAL text: "The first TRACE in the next Corporation Response becomes 0. BURNED." (wording only).
+- HARDENED SHELL: +7 → **+9 SHIELD** (`params.shield`).
+- STRESS TEST: −1 → **−2 STR**; the text now reads "−{str_down} STR each ICE this encounter."
+- CO-PROCESSOR: 2 → **1 BW**.
+- RAM UPGRADE: +1 → **+2 RAM** (`ram_bonus`).
+- PAYDAY: +2 → **+4 TRACE** (`trace_cost`); the text now reads "Extract 12 CRED. +{trace_cost} TRACE."
+- PATIENCE: clean +4 → **+5 SHIELD** (engine).
+- SPAM FILTER: the first inserted Bloatware each encounter is **BURNED** instead of going to the discard pile (engine). A PERSISTENT card can't be BURNED (TRACE-002), so it passes the filter and doesn't use it up. This is an interpretation to confirm.
+- SKIMMER: after its end-of-turn extract it **uninstalls** to the discard pile (Core Rules §3.1) (engine). "When installed" is unchanged.
+- TRACER text prefix: "BLOATWARE · DEAD CODE · PERSISTENT." (the card is already a BLOATWARE; display only). The manifest's base text was older than TRACE-002, so only the prefix was taken; the current TRACE-002 rules text is kept.
+- Requested literal numbers were written as placeholders where the value is in the record, so the cards render exactly as the manifest wrote them.
+
+**Not applied: open questions for the designer**:
+- UNINSTALLER "DRAW {draw} or GAIN 1 VITAE" (note: "Vitae cannot exceed maximum") is a new choice. How the choice is offered (a prompt, and when) is not decided.
+- SHATTER "At the end of your turn, SLEDGE STR = 0." drops "for the rest of the encounter". It's unclear whether the duration changes.
+- Rejects (BATTERING RAM, GHOST STEP, DECOY SIGNAL, VANISH, SIDE CHANNEL, ROLLING RESTART, COVER FIRE, KILL CHAIN, HANDOFF, SCALPEL, MINIMALIST): the manifest's own semantics say "preserve the canonical card unless explicitly removed by a separate decision". The cards are unchanged; the decision is whether to retire them from pools or mark them historical.
+- Approve on experimental or playtest cards (SMASH AND GRAB and ZERO FOOTPRINT, experimental; REACTIVE ARMOUR, COUNTERINTELLIGENCE, OVERCLOCK, FEEDBACK LOOP, SALVAGE, ADAPTIVE DEFENCE, FOLLOW THROUGH, ESCALATION, AFTERBURN and REPRISE, playtest): their design status is not promoted until the designer confirms that Approve means approved.
+
+**No change written** (tool artefacts, not decisions):
+- Strategy reorders on 15 cards (14 Approve plus GHOST SIGNAL): same roles, different order.
+- STIM PATCH and ROAR texts that lost their closing ")".
+- SKELETON KEY `pick: {"itype": ""}` (an empty field the card never had).
+- 85 Approve records with no changes on cards that are already approved: confirmed as they stand.
+
+**Evidence:** `godot/tests/test_spec_card_review_002.gd` (expectations taken from the manifest, not from the data) in CI; canonical data checks and Godot suites in the development log.

@@ -272,7 +272,7 @@
 			],
 			"bw": 1,
 			"rarity": "STARTER",
-			"text": "The first TRACE added in the next Corporation Response becomes 0. BURNED.",
+			"text": "The first TRACE in the next Corporation Response becomes 0. BURNED.",
 			"status": {
 				"design": "approved",
 				"implementation": "implemented"
@@ -283,7 +283,8 @@
 				"CONSISTENCY-001a",
 				"BURNED-001a",
 				"CARD-REVIEW-001",
-				"BURNED-002"
+				"BURNED-002",
+				"CARD-REVIEW-002"
 			],
 			"flavor": "Please disregard the absence of evidence.",
 			"strategy": {
@@ -518,13 +519,14 @@
 			"rarity": "UNCOMMON",
 			"extract": 4,
 			"extract_on_install": 4,
-			"text": "When installed: extract {extract_on_install} CRED. End of your turn: extract {extract} CRED.",
+			"text": "When installed: extract {extract_on_install} CRED. End of your turn: extract {extract} CRED then uninstall this.",
 			"status": {
 				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
-				"CARD-003"
+				"CARD-003",
+				"CARD-REVIEW-002"
 			]
 		},
 		"PAYDAY": {
@@ -535,15 +537,16 @@
 				"EXPLOIT"
 			],
 			"bw": 1,
-			"trace_cost": 2,
+			"trace_cost": 4,
 			"rarity": "RARE",
-			"text": "Extract 12 CRED now. (+{trace_cost} TRACE)",
+			"text": "Extract 12 CRED. +{trace_cost} TRACE.",
 			"status": {
 				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
-				"CARD-003"
+				"CARD-003",
+				"CARD-REVIEW-002"
 			],
 			"params_in_code": true
 		},
@@ -561,10 +564,11 @@
 				"implementation": "implemented"
 			},
 			"decisions": [
-				"CARD-003"
+				"CARD-003",
+				"CARD-REVIEW-002"
 			],
 			"params": {
-				"shield": 7
+				"shield": 9
 			}
 		},
 		"FLINCH": {
@@ -675,16 +679,17 @@
 			],
 			"bw": 1,
 			"rarity": "UNCOMMON",
-			"text": "Every ICE: −{str_down} STR this encounter.",
+			"text": "−{str_down} STR each ICE this encounter.",
 			"status": {
 				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
-				"CARD-003"
+				"CARD-003",
+				"CARD-REVIEW-002"
 			],
 			"params": {
-				"str_down": 1
+				"str_down": 2
 			}
 		},
 		"JAMMER": {
@@ -775,7 +780,7 @@
 			"tags": [
 				"HARDWARE"
 			],
-			"bw": 2,
+			"bw": 1,
 			"ram": 0,
 			"rarity": "UNCOMMON",
 			"ram_bonus": 1,
@@ -785,7 +790,8 @@
 				"implementation": "implemented"
 			},
 			"decisions": [
-				"CARD-003"
+				"CARD-003",
+				"CARD-REVIEW-002"
 			]
 		},
 		"SCRUB": {
@@ -854,13 +860,14 @@
 			"tags": [],
 			"bw": 1,
 			"rarity": "COMMON",
-			"text": "The first Bloatware the corporation would INSERT each encounter goes to your discard pile instead.",
+			"text": "The first Bloatware the corporation would INSERT each encounter is BURNED.",
 			"status": {
 				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
-				"CARD-003"
+				"CARD-003",
+				"CARD-REVIEW-002"
 			]
 		},
 		"UNINSTALLER": {
@@ -997,14 +1004,15 @@
 			"ram": 0,
 			"rarity": "UNCOMMON",
 			"pool": "GENERALIST",
-			"ram_bonus": 1,
+			"ram_bonus": 2,
 			"text": "+{ram_bonus} RAM.",
 			"status": {
 				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
-				"CARD-004"
+				"CARD-004",
+				"CARD-REVIEW-002"
 			]
 		},
 		"READY_STANCE": {
@@ -1214,13 +1222,14 @@
 			"bw": 1,
 			"rarity": "COMMON",
 			"pool": "ECHO",
-			"text": "+4 SHIELD if you've gained no TRACE this encounter; otherwise +2 SHIELD.",
+			"text": "+5 SHIELD if you've gained no TRACE this encounter; otherwise +2 SHIELD.",
 			"status": {
 				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
-				"CARD-005"
+				"CARD-005",
+				"CARD-REVIEW-002"
 			],
 			"params_in_code": true
 		},
@@ -2064,14 +2073,15 @@
 			"rarity": "BLOAT",
 			"unplayable": true,
 			"persistent": true,
-			"text": "DEAD CODE. PERSISTENT. If TRACER is in your hand at the end of your turn: +3 TRACE, and Black ICE joins the encounter if there is none.",
+			"text": "BLOATWARE · DEAD CODE · PERSISTENT. If TRACER is in your hand at the end of your turn: +3 TRACE, and Black ICE joins the encounter if there is none.",
 			"status": {
 				"design": "approved",
 				"implementation": "implemented"
 			},
 			"decisions": [
 				"ICE-004",
-				"TRACE-002"
+				"TRACE-002",
+				"CARD-REVIEW-002"
 			],
 			"params_in_code": true
 		},
@@ -2147,7 +2157,7 @@
 				"TRACE-002",
 				"TRACE-003",
 				"PLAYTEST-ICE-001",
-   "PLAYTEST-ICE-001a"
+				"PLAYTEST-ICE-001a"
 			],
 			"timing": "END_TURN_IN_HAND"
 		},
