@@ -2,16 +2,20 @@
 
 This repository, Punkwork/REDLINE, is the shared source of truth for every agent working on PANOPTICON (a Godot 4.3 deck-building roguelike; the repo and file prefix are REDLINE, the game is PANOPTICON).
 
-**Branches (ARCH-V2-002, designer 2026-11-25):** `architecture-v2` is the canonical active branch for all project work: code, design docs, philosophy and narrative, experimental records, governance, operations, tests and reference assets. `main` is the preserved legacy prototype and historical reference (tag `prototype-baseline` = `21922ad`); no new work goes to `main`. `release` holds designer-authorized builds only.
+**Branches (CORE-RESET-002, designer 2026-12-05):** **`core-v2` is the canonical active branch.** All new work goes there. **This branch, `architecture-v2`, is preserved as the pre-reset trunk:** the old encounter rules (STR, DEADLOCK, Icepick type-matching, BOOST, PARTING SHOT) and every build up to Playtest 25. Do not start new work here. **Read `AGENTS.md` on `core-v2` for the working agreement that now applies** — the one below describes the preserved core and is kept for reference. `main` is the preserved legacy prototype and historical reference (tag `prototype-baseline` = `21922ad`). `release` holds designer-authorized builds only.
+
+Why: the designer judged the base encounter rules unsound ("many rules were tacked on to other rules to fix inherent problems with the base rules") and approved a reset to a new core, **Crack, Cover, Cut**, tested on paper and in a browser kit before any Godot work. Record: Master Design CORE-RESET-002.
+
+*Superseded by the above (kept for the preserved core):* **Branches (ARCH-V2-002, designer 2026-11-25):** `architecture-v2` is the canonical active branch for all project work: code, design docs, philosophy and narrative, experimental records, governance, operations, tests and reference assets; no new work goes to `main`.
 
 `AGENTS.md` and `CLAUDE.md` must remain identical. Edit both together, word for word.
 
 ## 1. Rules for every agent
 
-1. **Start from the latest `architecture-v2` (ARCH-V2-001, ARCH-V2-002).** Pull before beginning work. `main` is the preserved legacy prototype; do not push new work of any kind to `main`.
+1. **Start from the latest `core-v2` (CORE-RESET-002).** Pull before beginning work. `architecture-v2` and `main` are preserved; do not push new work to either. The rules below apply to the preserved core; `core-v2`'s own `AGENTS.md` governs new work.
 2. **Record design decisions in `docs/REDLINE_MASTER_DESIGN.md`.** Other docs and chat transcripts do not count as decisions until they are in the master document.
 3. **Report the commit.** When work is finished, tell the user the commit hash where it lives.
-4. **Branch policy (ARCH-V2-001, ARCH-V2-002):** all work lands on `architecture-v2`, which is also the repository default branch (switched by the designer 2026-11-25). Ask before creating any further branches, merging into `main`, changing the default branch, or cutting a release. `main` was merged into `architecture-v2` once (ARCH-V2-002) and is otherwise left unchanged.
+4. **Branch policy (CORE-RESET-002, supersedes ARCH-V2-001/002):** all new work lands on `core-v2`. `architecture-v2` remains the repository default branch until the designer changes it, and is not merged into `core-v2` or the other way round. The branch audit (BRANCH-CHECK-001) now targets `origin/core-v2` and is run from there. Ask before creating any further branches, merging into `main` or `architecture-v2`, changing the default branch, or cutting a release. `main` was merged into `architecture-v2` once (ARCH-V2-002) and is otherwise left unchanged.
 5. **Only the designer approves.** A proposal stays PROPOSED until the designer approves it in a session. Never mark anything APPROVED yourself.
 6. **Every change carries a decision ID** (e.g. ARCH-001) in the design doc, `docs/HANDOFF.md` and `docs/REDLINE_DEVELOPMENT_LOG.md`.
 7. **Atomic, decision-grouped commits (ARCH-V2-002h).** Wherever practical, put all changes for one decision in one commit (or one small, clearly labelled series), with the decision ID in the message. This applies to all work, not only documentation consolidation. Don't mix unrelated decisions in one commit.

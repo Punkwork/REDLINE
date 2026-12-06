@@ -4819,3 +4819,25 @@ Subroutine PULP before SHIELD: first response → last response before the BREAC
 1. DEFICIT on the DEADLOCK key (recommended), BREAKS (closest to how LETHAL felt), or both in one playtest build as an A/B?
 2. Do you want a breach-turn climax (STING-like), or should the peak stay on the last response?
 3. Should the escalation show on the key as it grows (the forecast already shows PULP), or arrive unannounced?
+
+
+## CORE-RESET-002 — The new core moves to `core-v2` (designer approved, 2026-12-05)
+
+**Approved:** create the branch and move all new work to it. **Not approved by this record:** any rule of the new core. The Crack, Cover, Cut rules are still being playtested and are not frozen; nothing here authorises a rules change on the preserved core either.
+
+**Why.** Designer, 2026-12-05: the recent rules work "cleaned up a game system that was imo broken because many rules were tacked on to other rules to fix inherent problems with the base rules. So perhaps the base rules themselves just aren't good enough for a compelling game." The direction (CORE-RESET-001, Claude's first-principles proposal) replaces the encounter core with three verbs — **CRACK** the ICE's LOCK, **COVER** the coming response, **CUT** a subroutine for good — so that advancing and surviving stop being the same act. Four playtests so far: paper 1 and 2, browser 3 and 4, two wins and one death. The designer, 2026-12-05: "winning felt definitely earned - a much better puzzle"; "just so much fun."
+
+**Why a branch and not a clean repo.** Designer: "a new branch makes sense if we will be reusing assets." The reuse is near-total — backgrounds, ICE avatars and their moods, Rustler portraits, the UI kit, Jost, the validated MAP-003f V5 generator and its 20 maps, the map board, the Uplink room, the three Node rooms, and the NUL/REM dialogue data. The designer also notes the card art "can be repurposed with just a filename change… a lot of the artwork is generic enough, the corporations retain their look and theme." A branch keeps the assets, the history, CI and the issue register; the first commits can still leave a clean working tree.
+
+**What is preserved on `architecture-v2`.** The encounter engine (`game.gd`, `cards.gd`, `ice.gd`), the 127 card records' mechanics, the spec tests for retired rules, and every build up to Playtest 25. Paused, not deleted, and not to be reconciled further while the reset runs.
+
+**What carries to `core-v2`.** All art and assets; the map generator, map board, Uplink and Node rooms; dialogue and world docs; CI; the `cards.json` + loader + drift-check pattern, to be refilled with new records; UI-INSPECTOR-001 and UI-TYPO-002 as specifications to reimplement.
+
+**Three conditions the designer and Claude agreed decide the workload** (recorded here so they are not lost in week two):
+1. **One source of truth for rules and data.** The browser kit's rules module is the executable spec; the Godot build reads the same card and ICE data and is validated against it by a parity test, as Architecture V2 was validated against the prototype. Re-typing the rules into GDScript is the failure mode.
+2. **No high-fidelity UI before the rules freeze.** A functional encounter screen first; VAS-001 fidelity after. Rules that move invalidate polished UI.
+3. **A thin process while the rules are unfrozen.** The CSA gates, the reconciliation gate and the documentation-migration gate were built for a settled system with real drift risk; they are suspended on `core-v2` and return when the rules freeze. See `AGENTS.md` on `core-v2`.
+
+**Freeze gate (proposed, not yet met).** One kit version survives about eight designer runs and a bot pass with no rule change; content changes do not break the gate. The deliverable is a short core rules document replacing the patched one. Only then does the Godot encounter core get built against it.
+
+**Owners.** Claude: the kit, the rules module, design records. Claude Code: the Godot build on `core-v2`, tests, CI, the asset inventory. Designer: approvals and the freeze.

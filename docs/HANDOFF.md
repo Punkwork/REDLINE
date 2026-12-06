@@ -1,6 +1,14 @@
 # PANOPTICON — HANDOFF (shared to-do for Codex and Claude)
 **Started:** 2026-11-15 · **Owner of decisions:** the designer (John Stevers)
 
+
+> **CORE-RESET-002 (designer 2026-12-05): new work has moved to `core-v2`.**
+> This branch is preserved as the pre-reset trunk. The encounter rules it describes — STR, DEADLOCK,
+> Icepick type-matching, BOOST, PARTING SHOT and everything built on them — are **paused**, not
+> cancelled. Open items below that depend on them are paused with them; items about art, the map,
+> Node rooms, the Uplink, dialogue and the world carry forward to `core-v2`.
+> The live to-do list is `docs/HANDOFF.md` on `core-v2`. Record: Master Design CORE-RESET-002.
+
 This is the one list of work that has been **decided but not finished**, so Codex and Claude never work from different pictures of the game. The design docs say *what* the game is; the development log says *what happened*; this file says *what's next and who does it*.
 
 ---
