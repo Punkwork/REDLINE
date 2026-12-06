@@ -62,6 +62,9 @@ class BranchAudit(unittest.TestCase):
         self.tmp.cleanup()
 
     def audit(self, **kw):
+        # the fixture's own trunk, named explicitly so these tests don't move when the
+        # production default does (CORE-RESET-002 retargeted it to origin/core-v2)
+        kw.setdefault("target", "origin/architecture-v2")
         return branch_audit.audit(cwd=self.work, register=self.register, **kw)
 
     def test_merged_and_copied_branches_are_settled(self):
@@ -98,9 +101,10 @@ class BranchAudit(unittest.TestCase):
         try:
             import contextlib, io
             with contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(branch_audit.main(["--check"]), 1)
-                self.assertEqual(branch_audit.main([]), 0, "without --check it only reports")
-                self.assertEqual(branch_audit.main(["--check", "--exclude", "stranded"]), 0)
+                tgt = ["--target", "origin/architecture-v2"]
+                self.assertEqual(branch_audit.main(["--check", *tgt]), 1)
+                self.assertEqual(branch_audit.main(tgt), 0, "without --check it only reports")
+                self.assertEqual(branch_audit.main(["--check", "--exclude", "stranded", *tgt]), 0)
         finally:
             branch_audit.ROOT, branch_audit.REGISTER = old_root, old_reg
 
@@ -109,6 +113,16 @@ class BranchAudit(unittest.TestCase):
         run(Path(self.tmp.name), "clone", "-q", "--depth", "1", "--no-single-branch", "file://" + str(self.origin), str(shallow))
         with self.assertRaises(SystemExit):
             branch_audit.audit(cwd=shallow, register=self.register)
+
+    def test_default_target_is_the_canonical_branch(self):
+        """CORE-RESET-002: the audit's default target must be the branch AGENTS.md calls canonical."""
+        import argparse, re
+        canon = re.search(r"\*\*Branches \([A-Z0-9-]+, designer [^)]+\):\*\*.*?`([a-z0-9./-]+)`",
+                          (branch_audit.ROOT / "AGENTS.md").read_text(encoding="utf-8"), re.S).group(1)
+        ap = argparse.ArgumentParser()
+        ap.add_argument("--target", default="origin/core-v2")
+        self.assertEqual(branch_audit.audit.__defaults__[0], "origin/" + canon,
+                         "branch_audit's default target and AGENTS.md's canonical branch disagree")
 
     def test_live_register_parses(self):
         rows = branch_audit.read_register(branch_audit.REGISTER)
