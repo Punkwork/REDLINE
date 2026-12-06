@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """BRANCH-CHECK-001: find work stranded on other branches.
 
-Lists every remote branch whose changes are not in the target (default: origin/architecture-v2). A change counts as in
+Lists every remote branch whose changes are not in the target (default: origin/core-v2, CORE-RESET-002). A change counts as in
 the target when the same patch is there, even under another commit hash (git cherry). A branch is settled when all of
 its changes are in the target, or when docs/operations/BRANCHES.md records it with its current tip and a disposition
 (superseded, archived, tool, ...). A registered branch that has moved past its recorded tip is unsettled again.
 
   python3 tools/ops/branch_audit.py                 # report, exit 0
   python3 tools/ops/branch_audit.py --check         # exit 1 if any branch is unsettled (release gate)
-  python3 tools/ops/branch_audit.py --target HEAD --exclude architecture-v2 --check   # CI on release
+  python3 tools/ops/branch_audit.py --target HEAD --exclude core-v2 --check   # CI on release
 
 Needs the full history of every branch (git fetch --unshallow, or checkout with fetch-depth: 0); a shallow clone
 gives wrong answers, so it stops with exit 2.
@@ -61,7 +61,7 @@ def missing_commits(target: str, branch_ref: str, cwd: Path) -> list:
     return out
 
 
-def audit(target: str = "origin/architecture-v2", remote: str = "origin", exclude=(), register: Path = None,
+def audit(target: str = "origin/core-v2", remote: str = "origin", exclude=(), register: Path = None,
           cwd: Path = None) -> dict:
     register = REGISTER if register is None else register
     cwd = ROOT if cwd is None else cwd
@@ -93,7 +93,7 @@ def audit(target: str = "origin/architecture-v2", remote: str = "origin", exclud
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--target", default="origin/architecture-v2")
+    ap.add_argument("--target", default="origin/core-v2")
     ap.add_argument("--remote", default="origin")
     ap.add_argument("--exclude", action="append", default=[], help="branch name to skip (repeatable)")
     ap.add_argument("--check", action="store_true", help="exit 1 if any branch is unsettled")
