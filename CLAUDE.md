@@ -2,6 +2,23 @@
 
 This repository, Punkwork/REDLINE, is the shared source of truth for every agent working on PANOPTICON (a Godot 4.3 deck-building roguelike; the repo and file prefix are REDLINE, the game is PANOPTICON).
 
+## CORE-RESET-003 — clean V2 rebuild; asset-only carryover (designer-directed 2026-12-07)
+
+This section supersedes every conflicting carryover statement elsewhere in this file, including CORE-RESET-002's earlier list of systems and documents said to carry over.
+
+The old architecture is not the foundation of the V2 game. Build the game anew. Reuse only individually approved original assets: graphics and illustrations, UI artwork and visual reference assets, audio/music/sound effects, and fonts where redistribution rights are verified. The asset inventory must identify each approved item and its provenance.
+
+Do not carry over or treat as implementation authority any legacy scripts, scenes, game code, mechanics, rules, card/ICE data, attributes, map logic or generated maps, Node/Uplink systems, dialogue datasets, world/lore documents, tests, schemas, or architecture. These remain historical reference material only unless the designer separately approves a specific item. New gameplay systems, mechanics, content, attributes, progression, world/lore, map logic, UI implementation, tests, and Godot project architecture are built anew.
+
+Canonical V2 authority model:
+1. rules/v2/ — executable rules module extracted from the reviewed V2 browser kit; authoritative mechanics specification.
+2. data/v2/ — canonical, stable-ID registries for cards, ICE, subroutines, Rustlers, effects, attributes, resources, rewards, and encounters.
+3. assets/asset_manifest.json — sole authoritative asset registry, including stable asset IDs, source and canonical paths, type, provenance/licence, status, hash, and consumers.
+4. docs/rules/RULEBOOK.md — human-readable rulebook generated from or checked against the executable rules and canonical registries; not a second hand-maintained mechanics source.
+5. godot_v2/ — clean Godot implementation consuming canonical registries and validated against rules/v2/ by parity tests.
+
+No gameplay values or rule text are to be invented while scaffolding these folders. The browser kit and its run exports must be reviewed before the registries or executable module are populated. The current legacy godot/ tree is not the new V2 implementation.
+
 **Branches (CORE-RESET-002, designer 2026-12-05):** **this branch, `core-v2`, is canonical for all new work.** `architecture-v2` is the preserved pre-reset trunk: the old encounter rules (STR, DEADLOCK, Icepick type-matching, BOOST, PARTING SHOT) and every build up to Playtest 25. It is not merged into this branch or the other way round, and it stays the repository default branch until the designer changes it. `main` is the preserved legacy prototype (tag `prototype-baseline` = `21922ad`). `release` holds designer-authorized builds only.
 
 **What this branch is for.** The designer judged the base encounter rules unsound — "many rules were tacked on to other rules to fix inherent problems with the base rules" — and approved a reset to a new core, **Crack, Cover, Cut**: CRACK the ICE's LOCK to win, COVER to survive the coming response, CUT a subroutine for good. Advancing and surviving stop being the same act. The world, corporations, art, NUL/REM, the map and the Node types all carry over unchanged. Record: Master Design CORE-RESET-002; direction and playtests: CORE-RESET-001.

@@ -14,17 +14,29 @@ The live to-do list for the new core. One list, thin on purpose while the rules 
 | ID | What | Owner | Status |
 |---|---|---|---|
 | CORE-RESET-002 | Cut `core-v2`; amend `AGENTS.md` = `CLAUDE.md`; retarget the branch audit; this HANDOFF | Claude | **DONE** (this commit; signpost on `architecture-v2` is `ec4bc43`) |
-| KIT-V2-001 | Browser kit v2: 6 new ICE (POP-UP, LOYALTY CARD, PRIVACY POLICY, PAYWALL, THE AUDITOR, THE CURATOR), 16 new cards incl. the RECKLESS family, GHOSTWARE as the elite's reward (7 pieces), CONCEALED subroutines, the playtest-2 rulings, PRY BAR as a second HARD 3 answer and an Uplink staple, full effect logging and per-run JSON export | Claude | **BUILT**, with the designer. Machine-tested: 60 random runs, 25 forced runs covering every card, ICE, Ghostware, elite and boss, 300 greedy-bot runs; no console or page errors |
+| KIT-V2-001 | Browser kit v2: 6 new ICE, 16 new cards incl. the RECKLESS family, 7 Ghostware rewards, CONCEALED subroutines, playtest-2 rulings, PRY BAR, effect logging and per-run JSON export | Claude | REPORTED BUILT; machine-test results recorded. Exact kit source is not present in the tracked core-v2 tree as of 2026-12-07; review awaits HTML/JS source and run exports |
 | KIT-V2-002 | Playtest kit v2, 6–8 runs, download the runs | Designer | **IN PROGRESS**, to 2026-12-08 evening |
-| RULES-MODULE-001 | Pull the kit's rules out of the page into one module the kit and the bot both run on. **This is the executable spec** the Godot core is later validated against (`AGENTS.md` §1a condition 1) | Claude | TO DO, 2026-12-08 |
+| RULES-MODULE-001 | After kit review, extract its rules into one executable module used by the kit and bot; Godot later proves parity against it | Claude | TO DO; blocked on KIT-SOURCE-001 review |
 | BOT-001 | Bot over ~10k runs on the rules module: win rates, must-pick cards (BRIBE is the suspect), never-played cards, encounter length, the HEAT curve | Claude | TO DO, after KIT-V2-002 |
 | RUSTLER-002 | A second Rustler, to test the shared-6 + identity-6 starter split. **WAITING:** which one returns first — ECHO, RIOT or VECTOR? | Claude | WAITING on the designer |
-| ASSET-INV-001 | Asset inventory on this branch: which art maps to something kit v2 still has, which is orphaned, what is missing. The designer notes most card art can be re-pointed by filename, so the deliverable is a **rename manifest**, not a gap list. No rules dependency — can run now | Claude Code | TO DO |
-| GODOT-D1-001 | Godot skeleton on this branch: project, asset import, CI. No rules dependency — can run now | Claude Code | TO DO |
+| ASSET-INV-001 | Inventory only individually approved legacy graphics/illustrations, UI artwork/reference assets, audio, sound effects, music and redistributable fonts. Record source/canonical path, stable ID, provenance/licence, hash and status. No code, scenes, mechanics, maps, dialogue or game data carry over | Claude Code | TO DO; no rules dependency |
+| GODOT-D1-001 | Create a clean Godot project under godot_v2/; import only assets explicitly approved in ASSET-INV-001; establish CI. No legacy scripts, scenes or gameplay data | Claude Code | TO DO |
 | FREEZE-001 | Freeze gate: one kit version survives ~8 designer runs and a bot pass with no rule change. Deliverable: a short core rules doc replacing the patched one | Designer approves | WAITING |
 | GODOT-D2-001 | The encounter core in Godot, built to the frozen rules doc, with a parity test against the rules module | Claude Code | BLOCKED by FREEZE-001 |
 | GODOT-D3-001 | Port the map (MAP-003f V5 generator and its 20 maps), the Uplink room, the three Node rooms and the reward screen | Claude Code | TO DO, after GODOT-D2-001 |
 | OLD-CORE-DELETE-001 | Delete the paused encounter engine and its retired-rule tests from this branch, as one reviewable commit with the file list named in advance. Git history and `architecture-v2` keep them | Claude Code | **WAITING** on the designer |
+
+## CORE-RESET-003 — clean rebuild boundary (designer-directed 2026-12-07)
+
+The old architecture is a source of approved binary/visual/audio assets only. All game systems, mechanics, data, attributes, world/lore, map logic, tests and Godot implementation are new. See docs/rules/SOURCE_OF_TRUTH.md. The existing godot/ project is legacy reference, not the new V2 implementation.
+
+| ID | What | Owner | Status |
+|---|---|---|---|
+| CORE-RESET-003 | Establish asset-only legacy carryover and clean V2 rebuild boundary; create canonical rule/data/asset authority structure | ChatGPT (structure), designer (decisions) | RECORDED |
+| KIT-SOURCE-001 | Locate and place the exact Claude V2 browser-kit source (HTML/JS/module) and representative run JSON exports in the repository or provide them for review | Claude / designer | BLOCKED — source not present in tracked core-v2 tree |
+| RULEBOOK-001 | Review KIT-V2-001 and playtest-2 rulings; populate the new rulebook from verified kit behaviour, marking unresolved rulings | Claude + designer | WAITING on KIT-SOURCE-001 |
+| CANONICAL-DATA-001 | Finalize schemas and populate stable-ID registries from reviewed kit source; no speculative values | Claude (rules/content), Claude Code (validation) | WAITING on KIT-SOURCE-001 |
+| GODOT-REBUILD-001 | Build new Godot implementation against canonical registries and executable rules module | Claude Code | WAITING on rules freeze and GODOT-D1-001 |
 
 ## Open questions for the designer
 

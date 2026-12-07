@@ -443,3 +443,14 @@ Designer, 2026-12-05: "lets create the infrastructure now then and amend properl
 Playtests behind the decision: paper 1 and 2 and browser 3 and 4 of the Crack, Cover, Cut kit (CORE-RESET-001). Kit v2 — six new ICE, sixteen new cards, Ghostware as the elite's reward, concealed subroutines and per-run JSON export — was published for the designer the same evening and is being playtested until 2026-12-08.
 
 *Interpretations to confirm:* the branch name `core-v2`; `architecture-v2` stays the repository default branch until the designer changes it (agents are pointed at `core-v2` by the agent files rather than by the default); the old encounter code is left in place on `core-v2` for now, with its deletion proposed as a separate reviewable commit.
+
+
+## 2026-12-07 — CORE-RESET-003: clean V2 rebuild and canonical source infrastructure
+
+Designer clarified that the preserved architecture is to be used only as a source of individually approved graphics/illustrations, UI artwork/reference assets, audio/music/sound effects and legally redistributable fonts. All game mechanics, systems, gameplay data, attributes, progression, world/lore, map logic, tests, UI implementation and Godot architecture are to be built anew. Legacy code, scenes, data, rules, maps, dialogue datasets and design documents are not implementation authorities or automatic carryovers.
+
+Established the initial canonical structure on core-v2: executable rules module under rules/v2/; stable-ID registries under data/v2/; the sole asset register at assets/asset_manifest.json; human-readable rulebook under docs/rules/; schemas and validation/test/tool scaffolding; and a clean Godot target under godot_v2/. The registries are intentionally empty. No gameplay rules or values were copied or invented.
+
+Kit review limitation: docs/HANDOFF.md reports KIT-V2-001 as built and records its machine-test counts, but the recursive tracked-file inventory of core-v2 contains no browser-kit HTML/JS source or run exports. The exact artifact is therefore required before a substantive rules review or RULES-MODULE-001 extraction. This is a source-availability finding, not a dispute of the reported test results.
+
+No legacy game code, rules, data or assets were modified or imported. No rule freeze, gameplay approval or Godot implementation is claimed.

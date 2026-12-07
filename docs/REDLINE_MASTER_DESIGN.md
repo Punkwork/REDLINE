@@ -4841,3 +4841,20 @@ Subroutine PULP before SHIELD: first response → last response before the BREAC
 **Freeze gate (proposed, not yet met).** One kit version survives about eight designer runs and a bot pass with no rule change; content changes do not break the gate. The deliverable is a short core rules document replacing the patched one. Only then does the Godot encounter core get built against it.
 
 **Owners.** Claude: the kit, the rules module, design records. Claude Code: the Godot build on `core-v2`, tests, CI, the asset inventory. Designer: approvals and the freeze.
+
+
+## CORE-RESET-003 — Clean V2 rebuild; asset-only carryover (designer-directed, 2026-12-07)
+
+Direction: the preserved Architecture V2 implementation is not the foundation of the new game. The new V2 game is built anew. The only legacy material eligible for reuse is individually approved original assets: graphics and illustrations, UI artwork and visual reference assets, audio/music/sound effects, and fonts whose redistribution rights are verified.
+
+Explicitly excluded from carryover: legacy source code, scripts, scenes, mechanics, rules, card and ICE data, attributes, map logic or generated maps, Node/Uplink systems, dialogue datasets, world/lore documents, tests, schemas and architecture. These remain historical references only unless the designer separately approves a specific item. New gameplay systems, content, attributes, progression, world/lore, map logic, UI implementation, tests and Godot architecture are developed from scratch.
+
+Single-source-of-truth infrastructure:
+- rules/v2/: executable rules module extracted from the reviewed V2 browser kit; canonical mechanics authority.
+- data/v2/: stable-ID canonical registries for all gameplay entities and attributes.
+- assets/asset_manifest.json: one canonical registry for all approved assets and their provenance, paths, licensing, hashes, status and consumers.
+- docs/rules/RULEBOOK.md: human-readable rulebook generated from or checked against the executable rules and registries; not an independent rules authority.
+- godot_v2/: clean Godot implementation consuming canonical data and tested for parity against the executable rules module.
+
+This direction does not approve or invent any particular gameplay rule, card value, ICE value, attribute, balance value or unresolved playtest ruling. The V2 browser kit and its run exports must be reviewed before canonical registries or the executable rules module are populated. The current legacy godot/ tree is not the new implementation.
+
