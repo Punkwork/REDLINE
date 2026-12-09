@@ -261,9 +261,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-03 — RE
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-05 — RELEASE-002: `playtest-24` tag verified (Claude Code).
 
-## 2026-12-05 — BRANCH-MERGE-002: the 2026-12-02 DEADLOCK-PAIN-001 build brought in (Claude Code)
-
-Designer: Playtest 24 lacked the 2026-12-02 DEADLOCK-PAIN-001 build (`0d8d78d`, `170ab17` on `claude/deadlock-pain-001-engine-8l2auh`, never pushed to `architecture-v2`); "YES. do that now." Full-history branch audit (every remote branch, patch-equivalence against `release`): this was the only game work missing; `claude/dazzling-einstein-yrlx6h` was settled by BRANCH-MERGE-001, `claude/hearth-central-node-boss-equfkp`'s `b34e15f` was rebuilt as `74f9add`, `codex/card-review-tool` is an unmerged standalone HTML tool, `review/cards-002` is archived. `0d8d78d` applied on top of `architecture-v2`; 17 conflicted files resolved by keeping the current code and porting what it lacked (BREACH-turn payout log and screen line, PARTING SHOT flyout wiring, `breached` forecast key, zero PULP forecast after BREACH, END TURN hover, calls-home count removed, comments); its clean changes kept as they were (flyout and token retirement, `test_spec_deadlock_pain.gd`, CI, fixture 28, docs). `test_arch_v2_batch3.gd`'s END TURN hover check follows the merged wording. HANDOFF's DEADLOCK-PAIN-001 and EXPOSED-001 build rows, never updated, now BUILT / FIXED / NOT BUILT. Checks: Godot import 0; all 43 CI suites 0 failed (`test_spec_deadlock_pain` 149/0, `test_game` 1614/0, `test_spec_playtest_rules` 1622/0); 12 CI screenshot fixtures at their counts; UI-TYPO-002 event fixture 28 · PASS. Master Design BRANCH-MERGE-002.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-05 — BRANCH-MERGE-002: the 2026-12-02 DEADLOCK-PAIN-001 build brought in (Claude Code).
 
 ## 2026-12-05 — RELEASE-002: prepare HALCYON PLAYTEST 25 (Claude Code)
 
@@ -480,3 +478,7 @@ The labels stay below the top bar, where the approved version had them. The imag
 Designer: "approved". `2026-12-09_encounter_mockup_redo_fixed.webp` is now the screen reference in ART-ASSET-001 §1 and §15, MOCKUP-ASSETS-001 and the reference README. The README also lost a stray blank line that had split its table. The first approved file is kept as history. HANDOFF: MOCKUP-002 and MOCKUP-002d DONE; ART-WAVE-1 points to the new file. Master Design records the approval.
 
 *Interpretations to confirm:* the frame colours in the image (steel, copper-rose) are placeholders until the palette sheet sets the family tints (§6.2), not a decision on them.
+
+## 2026-12-09 — DIFFICULTY-001: kit v2.1 is too easy (Claude Code)
+
+The designer confirmed the mockup's frame colours are placeholders until the colour palette is made; the MOCKUP-002d interpretation is closed. The designer also finds kit v2.1 "a little too easy" against kit v2's "difficult but not impossible", and will play at least 15 runs to show it. This is recorded as DIFFICULTY-001 in Master Design and HANDOFF, with the levers to measure and the freeze consequence of each kind of fix. KIT-V21-PT is IN PROGRESS with the designer. Nothing in the kit was changed.
