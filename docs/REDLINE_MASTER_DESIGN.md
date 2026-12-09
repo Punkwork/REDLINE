@@ -4888,3 +4888,33 @@ This direction does not approve or invent any particular gameplay rule, card val
 **Analysis and proposals:** `docs/art-production/MOCKUP-ASSETS-001_IMAGE_ASSET_LIST.md` (MOCKUP-ASSETS-001): what the screen must show beyond the mockup, a full image-asset list in three production waves tied to rules stability, and what the art must allow for animation in Godot (layered characters, emissive layers, 9-slice panels, no text in images). **PROPOSED, for the designer:** Q1 FORTRESS / TUMBLER / VOID as visual-only classes with a mapping of the 15 kit v2 ICE; Q2 a colour key that keeps number colours off the class lighting; Q3 one tintable card frame with family glyphs; Q4 the foreground figure (same Rustler, or dropped); Q5 the Rustler's three pips; Q6 how many corporate marks.
 
 Nothing here changes a rule, and the no-high-fidelity-UI-before-the-freeze condition (CORE-RESET-002) stands: art production can start; the Godot screen stays plain until the freeze.
+
+## ART-DECISIONS-001 — The six art decisions from the mockups (designer, 2026-12-09) — APPROVED
+
+The designer answered MOCKUP-ASSETS-001 §3 on 2026-12-09:
+
+| Q | Proposal | Designer |
+|---|---|---|
+| 1 | ICE classes FORTRESS / TUMBLER / VOID are visual only (rules never read them), with the mapping of kit v2's 15 ICE in MOCKUP-ASSETS-001 §3; standard ICE are variants of their class master | "100% agreed, only in visual state" |
+| 2 | Colour key: each number keeps one hue everywhere and always appears with its icon (PULP red, TRACE magenta, VITAE pale with a heartbeat, COVER cyan, CRED gold, BW white); class lighting stays on the characters, never on numbers or UI text | "agreed" |
+| 3 | One card frame, greyscale, tinted per family in the engine, with the family glyph bottom left | "absolutely" |
+| 4 | The foreground figure is the same hooded Rustler seen from behind | "I like the rustler seen from behind, it gives more personality" |
+| 5 | The Rustler's three pips are Ghostware slots | "I like ghostware slots, that is a good purpose" |
+| 6 | Corporate marks | "we only need 1, though not necessary for now (at all)" |
+
+**Also approved:** the animation approach of MOCKUP-ASSETS-001 §5 — layered characters, an emissive layer per character, shaders and particles instead of frame sequences, 9-slice panels, no text in images ("Agreed with your points re: making it play like an animated thriller").
+
+**Recorded as consequences, not new rules:** three Ghostware slots are room on screen; in kit v2 a run holds at most one Ghostware, and any cap would be a rules decision. No corporate mark is made in any wave; plates and signs stay unbranded until one is asked for.
+
+## VISUAL-TARGET-001a — The old core's terms are not used at all (designer, 2026-12-09)
+
+**Designer, 2026-12-09:** "to be clear, the terms come from the old game, and are not to be used at all. That is on chatgpt which is often forgetful of the current state. the mockups should show LOCK, MEANER, ICE intents, SUB chips, COVER, choices (ALL Just as you highlighted)."
+
+**Recorded:** no old-core term appears in the new build's mockups, image prompts, art or UI. The list of terms to keep out, and a brief for the corrected mockup in kit v2's own words, are in MOCKUP-ASSETS-001 §2a; when unsure, the word has to appear in kit v2. ART-ASSET-001 still lists old-core items (MOCKUP-ASSETS-001 §7); where it differs, this decision and ART-DECISIONS-001 win.
+
+## ASSET-RESET-001a — Images only, for now; the old fonts don't fit (designer, 2026-12-09)
+
+**Designer, 2026-12-09,** asked whether ASSET-RESET-001 also covers the audio and fonts: "for now only images. However, the fonts do not work with this new artistic direction."
+
+**Recorded:** ASSET-RESET-001 covers images. The audio on `core-v2` stays usable for now. The earlier builds' fonts (`godot/assets/fonts/`) are not used in the new build because they don't fit the direction; new typefaces are needed. **FONT-RESET-001 (PROPOSED):** three roles (labels, rules text, tabular numbers) plus a gothic face for the title only, open-licensed, with candidates in MOCKUP-ASSETS-001 §4.7; chosen alongside art wave 1 and applied when the UI gets its look after the rules freeze (CORE-RESET-002).
+

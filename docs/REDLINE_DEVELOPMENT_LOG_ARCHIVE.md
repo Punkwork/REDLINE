@@ -436,3 +436,19 @@ Tests: all 40 `test_*.gd` suites match the pre-change run (the only non-zero exi
 ## 2026-12-02 — EXPOSED-001: EXPOSED replaces DEADLOCK calls home (Claude)
 
 Designer session on the stall problem: with only DEADLOCKs unbroken, "the player doesn't have anything to fear." We weighed calls home on a 1, 2, 3… ladder against a damaging effect on every DEADLOCK (stall cost over five responses for every HALCYON ICE; flat PULP is shielded almost every turn), then traced the cause to the design: extraction rewards staying while breaks only lower the threat. Designer's rule, named EXPOSED: while the only revealed, unbroken subroutines are DEADLOCKs, each CRED extracted also adds 1 TRACE. Calls home is retired. Recorded in Master Design, Core Rules (§5.1, §5.2, §7, §9.2, amendments), UI Design Bible and ICE Corp 1; build items and interpretations in HANDOFF. EXPOSED-001a (same session): EXPOSED is checked at the end of the turn, right after Extractors pay; Extractors pay on the BREACH turn too, then the encounter ends. The playtest report of no extraction on a BREACH turn is handed to Claude Code to reproduce (the engine already pays before the BREACH branch).
+
+## 2026-12-02 — DEADLOCK-PAIN-001: the DEADLOCK is the pain (Claude)
+
+Same session as EXPOSED-001. The designer judged EXPOSED, the PARTING SHOT and LETHAL to be three patches on one design gap (the lock and the danger on different keys) and chose one structural change instead: every DEADLOCK shares its key with its ICE's main threat, and BREACH ends the encounter at END TURN with nothing firing. PARTING SHOT (BREACH-001), LETHAL's doubling (FORM-001) and EXPOSED (EXPOSED-001, never built) are retired; EXPOSED-001a's end-of-turn order stays. Recorded in Master Design, Core Rules, ICE Rules Bible, UI Design Bible and ICE Corp 1. The designer redesigns the HALCYON ICE and puzzles; engine, UI and test work and the TASER question are in HANDOFF.
+
+## 2026-12-02 — TRACE-TERM-001: TRACE terminology (ChatGPT)
+
+Designer approved four TRACE terms; added the canonical definitions in Core Rules §7, approval record in Master Design and pending implementation/clarifications in HANDOFF. No engine or card changes; runtime not tested.
+
+## 2026-12-02 — TRACE-TERM-001a: uncapped penetration (ChatGPT)
+
+Designer approved the clarification: penetration is independent of meter capacity, zero penetration prevents TRACE-dependent consequences, and consequences precede the existing TRACER/reset passive effect. Reconciled Core Rules §7, Master Design decision record and HANDOFF implementation assignment. Documentation only; no card or engine changes, runtime validation pending.
+
+## 2026-12-02 — TRACE-002a: TRACER draw-pile shuffle (ChatGPT)
+
+Designer approved shuffling the threshold-generated TRACER into the existing draw pile rather than guaranteed top placement. Recorded in Core Rules §7, Master Design and HANDOFF. Documentation only; no engine/card changes or runtime tests.

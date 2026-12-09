@@ -243,21 +243,7 @@ LOG-001 moved the oldest dated entries to the archive unchanged: 2026-12-02 — 
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-02 — EXPOSED-001: EXPOSED replaces DEADLOCK calls home (Claude).
 
-## 2026-12-02 — DEADLOCK-PAIN-001: the DEADLOCK is the pain (Claude)
-
-Same session as EXPOSED-001. The designer judged EXPOSED, the PARTING SHOT and LETHAL to be three patches on one design gap (the lock and the danger on different keys) and chose one structural change instead: every DEADLOCK shares its key with its ICE's main threat, and BREACH ends the encounter at END TURN with nothing firing. PARTING SHOT (BREACH-001), LETHAL's doubling (FORM-001) and EXPOSED (EXPOSED-001, never built) are retired; EXPOSED-001a's end-of-turn order stays. Recorded in Master Design, Core Rules, ICE Rules Bible, UI Design Bible and ICE Corp 1. The designer redesigns the HALCYON ICE and puzzles; engine, UI and test work and the TASER question are in HANDOFF.
-
-## 2026-12-02 — TRACE-TERM-001: TRACE terminology (ChatGPT)
-
-Designer approved four TRACE terms; added the canonical definitions in Core Rules §7, approval record in Master Design and pending implementation/clarifications in HANDOFF. No engine or card changes; runtime not tested.
-
-## 2026-12-02 — TRACE-TERM-001a: uncapped penetration (ChatGPT)
-
-Designer approved the clarification: penetration is independent of meter capacity, zero penetration prevents TRACE-dependent consequences, and consequences precede the existing TRACER/reset passive effect. Reconciled Core Rules §7, Master Design decision record and HANDOFF implementation assignment. Documentation only; no card or engine changes, runtime validation pending.
-
-## 2026-12-02 — TRACE-002a: TRACER draw-pile shuffle (ChatGPT)
-
-Designer approved shuffling the threshold-generated TRACER into the existing draw pile rather than guaranteed top placement. Recorded in Core Rules §7, Master Design and HANDOFF. Documentation only; no engine/card changes or runtime tests.
+LOG-001 moved the oldest dated entries to the archive unchanged: 2026-12-02 — DEADLOCK-PAIN-001: the DEADLOCK is the pain (Claude), 2026-12-02 — TRACE-TERM-001: TRACE terminology (ChatGPT), 2026-12-02 — TRACE-TERM-001a: uncapped penetration (ChatGPT), 2026-12-02 — TRACE-002a: TRACER draw-pile shuffle (ChatGPT).
 
 ## 2026-12-02 — TRACE-003: persistent exposure and corporate TRACER pools (ChatGPT)
 
@@ -461,3 +447,14 @@ The designer sent a character sheet (the hooded Rustler; FORTRESS, TUMBLER and V
 No rules, data, Godot code or game assets changed. Checks: see the commit message.
 
 *Interpretations to confirm:* the references live in `docs/art-production/reference/` rather than `assets/` (they are not game assets); the class mapping and colour key are proposals only.
+
+
+## 2026-12-09 — ART-DECISIONS-001, VISUAL-TARGET-001a, ASSET-RESET-001a: the designer's answers on the art (Claude Code)
+
+The designer answered MOCKUP-ASSETS-001 §3 and approved all six proposals and the animation approach (Master Design ART-DECISIONS-001): ICE classes visual only, with the 15-ICE mapping; the colour key; one tintable card frame; the Rustler from behind in the foreground; the three pips as Ghostware slots; no corporate mark for now. Also ruled: the old core's terms are not used at all — "That is on chatgpt which is often forgetful of the current state" (VISUAL-TARGET-001a) — and ASSET-RESET-001 covers images only for now, but the old fonts don't fit (ASSET-RESET-001a).
+
+`docs/art-production/MOCKUP-ASSETS-001_IMAGE_ASSET_LIST.md`: answers recorded per question; new §2a, a brief for the corrected mockup in kit v2's printed words (example values from PAYWALL, POP-UP and the starter cards, checked against the kit source) with the do-not-use list; RUS-CHR-003 kept, Ghostware slot added to UI-RUS, plates and signs unbranded; new §4.7, typefaces by role with open-licence candidates (FONT-RESET-001, PROPOSED); §7 lists what in ART-ASSET-001 is out of date. ART-ASSET-001 not edited: its §18 keeps ChatGPT's and Claude's files apart (open question 8).
+
+HANDOFF: ART-DECISIONS-001 done; MOCKUP-002, ART-ASSET-001-UPD and FONT-RESET-001 added; ART-WAVE-1 unblocked; open questions 7 and 8 replaced by the font choice and who updates ART-ASSET-001. The designer approved fast-forwarding `core-v2` to this work (BRANCH-CHECK-001).
+
+*Interpretations to confirm:* "100% agreed" on Q1 taken to approve the 15-ICE mapping as well as visual-only classes; three Ghostware slots are display, not a cap (kit v2 runs hold at most one); fonts are chosen now but applied after the rules freeze, the greybox using Godot's default.
