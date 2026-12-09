@@ -251,9 +251,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-03 — CS
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-03 — PLAYTEST-ICE-001, DEADLOCK-PAIN-001, TRACE-003: playtest ICE and the new rules built for review (Claude Code).
 
-## 2026-12-03 — PLAYTEST-ICE-001: designer decisions recorded (Claude Code)
-
-`architecture-v2` fast-forwarded `218c39a` → `bf3a42f` (designer: "Yes ff architecture v2"). Designer: playtest roster and the six changed ICE records approved; interpretations confirmed; SUSPEND cards for ECHO only in this playtest. TASER: Claude Code's question asked to approve a "new effect" that does not exist; the designer then said "leave taser as is" (card unchanged). The ACTIVITY REPORT feedback loop stays open. Recorded in Master Design PLAYTEST-ICE-001 and HANDOFF. Docs only; no code or data changed.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-03 — PLAYTEST-ICE-001: designer decisions recorded (Claude Code).
 
 ## 2026-12-03 — PLAYTEST-ICE-001a: ACTIVITY REPORT earns no TRACER; TASER left as is (Claude Code)
 
@@ -461,3 +459,9 @@ Designer: "save mockup B as a skill too". Saved as `.claude/skills/p-o-image-b/S
 The designer sent three results from the Mockup A prompt: one from ChatGPT and two from ludo.ai. The ChatGPT image got every label, number and exclusion right. It went wrong in four places: the foreground Rustler's hood was down; the card frames were tinted by effect, not by kit family, and SNIP's was red (against ART-ASSET-001 §6.2); the discard pile was a trash can; POP-UP's intent pips were unlit. Its LOCK and TRACE tracks were also not to scale. The ludo.ai images had garbled text and the wrong cards, and one had "PAYWALL" painted on the machine. ludo.ai suits scenes with no UI at best. At the designer's word, `p-o-image` now asks for each fix explicitly and names the kit families. It also carries a fix-up prompt to send in the same conversation. `p-o-image-b` gained the same checks; its UI comes from Mockup A's "UI STYLE" section, which now holds the frame and discard rules. No image was saved: MOCKUP-002 waits for the designer to approve a result.
 
 *Interpretations to confirm:* the general frame, discard and to-scale rules went into Mockup A's UI STYLE section, so that Mockup B inherits them; the card-art repetition (three skylines) was left alone, as fine for a mockup.
+
+## 2026-12-09 — MOCKUP-002: the corrected encounter mockup approved (Claude Code)
+
+Designer: "I approve the chatgpt mockup." The image is byte-identical to the ChatGPT result reviewed under MOCKUP-002c (sha256 `f815c04a…74a8a`). It is saved as `docs/art-production/reference/2026-12-09_encounter_mockup_approved.webp` and listed in the reference README with its source: ChatGPT, from the `p-o-image` prompt. The licence is left for the designer to record, as for the first references. ART-ASSET-001 §1 now names it as the screen reference, and §15's note on wave 1 now says it is approved. MOCKUP-ASSETS-001 lists it as the result. In HANDOFF, MOCKUP-002 is DONE and ART-WAVE-1 is unblocked. It is a reference, not a game asset, so it has no manifest entry.
+
+*Interpretations to confirm:* the approval covers the image's look, layout and composition, and the five MOCKUP-002c corrections still apply where it differs from them (hood, frame tints, discard icon, intent pips, tracks to scale).

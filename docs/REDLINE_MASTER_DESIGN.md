@@ -4955,3 +4955,11 @@ Where a proposal offered options, the recommended or first-listed one was built 
 **Designer, 2026-12-09:** after a review of three generated mockups (one ChatGPT, two ludo.ai), "yes, update the skill with the fixes".
 
 **Done:** the ChatGPT result had every word and number right but four faults. The foreground Rustler had her hood down, so she did not read as the portrait. The card frames were tinted by effect, not by kit family, and SNIP's was red, against ART-ASSET-001 §6.2. The discard pile was a trash can, which reads as removing a card from the deck. POP-UP had no intent pip lit. The LOCK and TRACE tracks were not to scale. `p-o-image` now asks for each of these explicitly, names the kit families (PROBE and GHOST CORE; SNIP, DEEP PROBE and QUICK FINGERS GEN), and carries a fix-up prompt for a result that is otherwise right. `p-o-image-b` inherits the corrections through "same UI style as before" and gains the same checks. The ludo.ai results were unusable for a UI screen (garbled text, wrong cards, a name painted on the machine). The ChatGPT image is not yet the corrected mockup: MOCKUP-002 stays open until the designer approves a result.
+
+## MOCKUP-002 — The corrected encounter mockup approved (designer, 2026-12-09) — APPROVED
+
+**Designer, 2026-12-09:** "I approve the chatgpt mockup."
+
+**The approved image:** `docs/art-production/reference/2026-12-09_encounter_mockup_approved.webp` (1672 × 941). The designer made it with ChatGPT from the `p-o-image` prompt (MOCKUP-002a). It shows Row 4, PAYWALL (FORTRESS) and POP-UP (TUMBLER) on turn 4, every label in kit v2.1's words. It replaces the first gameplay mockup (VISUAL-TARGET-001) as the screen reference: ART-ASSET-001 §1, and wave 1 is drawn for it. The first mockup stays in the folder as history.
+
+**Corrections that still apply:** the five MOCKUP-002c fixes, which the designer approved for the prompt the same day, still govern production where the image differs. The foreground Rustler wears her hood up, as in the portrait (ART-DECISIONS-001 Q4). Card frames are tinted by kit family and never in a number colour (ART-ASSET-001 §6.2). The discard pile is not a trash can. The intent pips are lit. The tracks are drawn to scale.
