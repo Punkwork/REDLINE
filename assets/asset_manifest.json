@@ -1,4 +1,31 @@
 {
-  "schema_version": 1,
-  "records": []
+ "schema_version": 1,
+ "records": [
+  {
+   "id": "FONT-001",
+   "kind": "font",
+   "canonical_path": "assets/fonts/Saira-Variable.ttf",
+   "licence_path": "assets/fonts/Saira-OFL.txt",
+   "media_type": "font/ttf",
+   "description": "Saira, variable (wdth 50-125, wght 100-900): the one typeface of the new build (labels, rules text, numbers)",
+   "provenance": {
+    "family": "Saira",
+    "version": "1.101",
+    "designer": "Hector Gatti with the Omnibus-Type team",
+    "copyright": "Copyright 2020 The Saira Project Authors (https://github.com/Omnibus-Type/Saira)",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/saira/Saira%5Bwdth,wght%5D.ttf",
+    "original_filename": "Saira[wdth,wght].ttf",
+    "retrieved": "2026-12-09",
+    "modified": false
+   },
+   "licence": "SIL Open Font License 1.1 (no Reserved Font Name declared)",
+   "sha256": "9d050fc5a01c85f74c4257c207d50b55d1e40c37308c642f974a2c5003231dde",
+   "status": "chosen",
+   "decision": "FONT-RESET-001 (chosen by Claude Code at the designer's direction, 2026-12-09)",
+   "consumers": [
+    "godot_v2 (not yet created)"
+   ],
+   "notes": "The default instance is Thin (wght 100): set weight and width through a Godot FontVariation (variation_opentype wght/wdth) and turn on tnum for numbers. Usage: assets/fonts/README.md."
+  }
+ ]
 }
