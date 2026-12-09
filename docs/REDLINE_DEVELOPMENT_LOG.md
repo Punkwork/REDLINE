@@ -465,3 +465,7 @@ The designer sent three results from the Mockup A prompt: one from ChatGPT and t
 Designer: "I approve the chatgpt mockup." The image is byte-identical to the ChatGPT result reviewed under MOCKUP-002c (sha256 `f815c04a…74a8a`). It is saved as `docs/art-production/reference/2026-12-09_encounter_mockup_approved.webp` and listed in the reference README with its source: ChatGPT, from the `p-o-image` prompt. The licence is left for the designer to record, as for the first references. ART-ASSET-001 §1 now names it as the screen reference, and §15's note on wave 1 now says it is approved. MOCKUP-ASSETS-001 lists it as the result. In HANDOFF, MOCKUP-002 is DONE and ART-WAVE-1 is unblocked. It is a reference, not a game asset, so it has no manifest entry.
 
 *Interpretations to confirm:* the approval covers the image's look, layout and composition, and the five MOCKUP-002c corrections still apply where it differs from them (hood, frame tints, discard icon, intent pips, tracks to scale).
+
+## 2026-12-09 — MOCKUP-002d: a corrected redo of the approved mockup (Claude Code)
+
+The designer confirmed that the MOCKUP-002c corrections apply to the approved mockup, and will request a redo from ChatGPT with them. The interpretation recorded under MOCKUP-002 is confirmed. Track scale was the one correction missing from the fix-up prompt in `p-o-image`, so it was added as a fifth point. HANDOFF: MOCKUP-002 is APPROVED subject to the corrections; MOCKUP-002d (the redo) is TO DO. The reference README marks the current file to be replaced by the redo.
