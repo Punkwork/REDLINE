@@ -455,3 +455,9 @@ HANDOFF: kit v2.1 and the export BUILT, KIT-V21-PT (designer runs) added, ART-WA
 Designer: "save mockup A prompt as a skill called p-o-image". Saved as a project skill, `.claude/skills/p-o-image/SKILL.md`, so it lives in the repository rather than in one container: the prompt verbatim (Row 4, PAYWALL FORTRESS and POP-UP TUMBLER on turn 4, kit v2.1 words and numbers, the EXCLUDE list), instructions to hand it out unchanged and to keep any variation consistent with the kit, and the usage tips. MOCKUP-ASSETS-001 §2a points to it. In Claude Code, `/p-o-image` prints it. No code, rules or data changed.
 
 *Interpretations to confirm:* saved as a project skill in the repository (any agent session on this checkout gets it) rather than a personal skill, which would have been lost with this cloud container; the short ludo.ai version and Mockup B were not included, as asked.
+
+## 2026-12-09 — MOCKUP-002b: the Mockup B prompt saved as the skill `p-o-image-b` (Claude Code)
+
+Designer: "save mockup B as a skill too". Saved as `.claude/skills/p-o-image-b/SKILL.md`. It holds the prompt verbatim: PRIVACY POLICY (VOID) on turn 1, a CONCEALED chip, and OPT-OUT choosable during a PRY BAR CUT choice. Its values were checked against kit v2.1: PRY BAR costs 2, SCALPEL 0, PRIVACY POLICY has LOCK 24 and DRIP 2. Because the prompt says "same … as before", the skill tells the agent to use it after Mockup A in the same conversation, or to put it together with Mockup A's setting, Rustler, UI style and EXCLUDE sections to stand alone. `p-o-image` and MOCKUP-ASSETS-001 §2a point to it. No code, rules or data changed.
+
+*Interpretations to confirm:* the name `p-o-image-b` (none was given); the stand-alone assembly from Mockup A's sections.

@@ -65,7 +65,7 @@ Same look and composition as the mockup; kit v2's content and words. Labels belo
 
 **Not kit v2 vocabulary — do not use anywhere** (mockups, prompts, art, UI): STR, strength as a stat, ACTIONS, RAM, CORPORATION RESPONSE, DEADLOCK, Icepick, BOOST, PARTING SHOT, Suspend, Negate, AMPLIFY, Cortex, Breaker, Program, CAPS, Bypass, Guard, Fortify; old card names (BACKCHANNEL, GHOST NEEDLE, PULP SHIELD, TRACE SPOOF). When unsure, the word has to appear in kit v2.
 
-**Ready-made prompt (MOCKUP-002a):** the project skill `p-o-image` (`.claude/skills/p-o-image/SKILL.md`) holds a full image-generator prompt for this brief — Row 4, PAYWALL and POP-UP on turn 4, with kit v2.1's words and numbers. In Claude Code, `/p-o-image` prints it.
+**Ready-made prompt (MOCKUP-002a):** the project skill `p-o-image` (`.claude/skills/p-o-image/SKILL.md`) holds a full image-generator prompt for this brief — Row 4, PAYWALL and POP-UP on turn 4, with kit v2.1's words and numbers. In Claude Code, `/p-o-image` prints it. **Mockup B (MOCKUP-002b):** the skill `p-o-image-b` (`/p-o-image-b`) covers what Row 4 can't show: PRIVACY POLICY (VOID) on turn 1, a CONCEALED chip, and OPT-OUT lit as choosable during a PRY BAR CUT choice.
 
 ## 3. Decisions (designer, 2026-12-09: ART-DECISIONS-001)
 

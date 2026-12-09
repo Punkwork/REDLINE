@@ -7,6 +7,8 @@ description: The PANOPTICON encounter-screen image prompt (Mockup A — Row 4, P
 
 Saved at the designer's request, 2026-12-09 (MOCKUP-002a). It serves HANDOFF item MOCKUP-002: a corrected gameplay mockup to the brief in `docs/art-production/MOCKUP-ASSETS-001_IMAGE_ASSET_LIST.md` §2a.
 
+Mockup B (a VOID-class ICE, a CONCEALED chip and a CUT choice) is the skill `p-o-image-b`; it follows this one in the same image-generator conversation.
+
 ## What to do
 
 1. Give the prompt below **verbatim**, in one ```text code block, so it can be copied whole. Do not reword it, shorten it or add terms.
