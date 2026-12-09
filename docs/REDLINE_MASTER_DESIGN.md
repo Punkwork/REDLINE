@@ -4938,3 +4938,8 @@ Where a proposal offered options, the recommended or first-listed one was built 
 
 **Chosen: Saira** (variable, SIL OFL 1.1; `assets/fonts/Saira-Variable.ttf`, manifest `FONT-001`), one font for labels (semi-condensed, 600, capitals), rules text and the log (normal width, 400, 13–15 px) and numbers (600, tabular figures); usage in `assets/fonts/README.md`. It replaces the three-role proposal recorded under ASSET-RESET-001a: the PANOPTICON wordmark is art, so no separate title face is needed. Evidence: eight open-licence candidates rendered at game sizes on the mockup's panels (`docs/art-production/typeface/`); Saira keeps I / l / 1 and O / 0 apart at 12 px, has tabular figures and a width axis, and covers the characters the game prints. Applied when the UI gets its look after the rules freeze (CORE-RESET-002); the greybox uses Godot's default until then.
 
+## MOCKUP-002a — The Mockup A prompt saved as a project skill (designer, 2026-12-09)
+
+**Designer, 2026-12-09:** "save mockup A prompt as a skill called p-o-image".
+
+**Done:** `.claude/skills/p-o-image/SKILL.md` holds the image-generator prompt for the corrected mockup (MOCKUP-002, brief in MOCKUP-ASSETS-001 §2a): Row 4, PAYWALL (FORTRESS) and POP-UP (TUMBLER) on turn 4, every word and number from kit v2.1, with the exclusion list and the usage tips. It is a working tool, not a rule or an approval of any mockup: when kit wording or numbers change, the skill is updated with them.

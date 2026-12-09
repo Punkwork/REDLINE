@@ -247,13 +247,7 @@ LOG-001 moved the oldest dated entries to the archive unchanged: 2026-12-02 — 
 
 LOG-001 moved the oldest dated entries to the archive unchanged: 2026-12-02 — TRACE-003: persistent exposure and corporate TRACER pools (ChatGPT), 2026-12-02 — DESIGN-PHILOSOPHY-001: deep game, simple foundations (ChatGPT), 2026-12-02 — TRIGGER-AUTHORITY-001 / UPGRADE-AUTHORITY-001 (ChatGPT), 2026-12-02 — TRACE-003: 18 corporate TRACER card records (Claude Code).
 
-## 2026-12-03 — CSA-07 ICE C1: canonical ICE records (Claude Code)
-
-Designer 2026-12-02: "yes please start on CSA-07 first" (ICE). Moved every ICE table out of `ice.gd` into `godot/data/ice.json` (`panopticon.ice/1`): 35 ICE records with `status`, `decisions` and `note` (the old comments), HALCYON's roster (Tier 1, Tier 2, Mini-Boss, Central Node, victory CRED, PURGE), the slice map, the OPEN-003 starts, the Puzzle 01 formations, CRED reserves and PULP curves. FOND MEMORIES' numbers are now MEMORY LANE's `signature_params`. `IceDB` loads the file read-only with its API unchanged and gains `design_status()`. No ICE value, roster or rule changed.
-
-Checks added: `test_csa_ice.gd` (parity with `tests/csa_icedb_snapshot.txt`, written from the old constants before the move; 195 checks), `tools/csa/validate_ice.py` (schema, effects and their parameters, links, rosters, decisions, copy guards; CI) with 21 tests in `tests/python/test_validate_ice.py`. A mutation (CAPTCHA STR 6 → 7, a start reserve 23 → 24) fails the parity test; each validator rule has a negative test. Two consumers of the old shape updated: `test_spec_puzzle_01.gd` (read the experimental mark as a string; it hit a SCRIPT ERROR that still exited 0) and `test_csa_cards.py` (looked for HOUSE CALL in `ice.gd`). Read-only drift scan `tools/csa/scan_ice_drift.py`: 89 ICE table rows in 10 active docs, 26 with a STR that differs from the build (Core Loop, ICE Corp 1, Upgrades/Events/Escape); evidence `docs/architecture-v2/evidence/csa-07/ice_drift.json`. Retiring or generating those tables waits for the designer (HANDOFF, CSA-07).
-
-Results (base = `dc3af09`, run from a clean worktree): import exit 0; all 40 CI rules suites give the same pass counts as the base (e.g. `test_game` 1560/0, `test_arch_v2_parity` 3933/0, `test_spec_puzzle_01` 277/0, `test_map_tier` 195/0, `test_spec_memory_lane` 139/0, `test_spec_hearth` 125/0), plus the new `test_csa_ice` 195/0; `SIM=1 test_game` 1560/0; no SCRIPT ERROR, Parse Error or Assertion failed. Python: `validate_cards.py` VALID, `validate_ice.py` valid, `gen_card_docs.py --check` and `export_maps.py --check` in step, `unittest discover` 127 OK. Screenshot fixtures (Xvfb, the 12 script fixtures in CI's list): all exit 0, no errors, with CI's expected counts (ARCH-V2 ICE 42, CRED COST 4/0, UI-PROTOCOL-001 6, UPLINK ROOM 4, NODE MAP 6, SIGNAL BARCODES 4, MEMORY LANE 4, HALCYON REVEAL 33, HEARTH 4, PUZZLE 01 7, SUSPEND 5, UI-TYPO-003 4); the UI-TYPO-002 scene fixture was not run. LOG-001: four 2026-12-01 entries archived (note above). Commit `bc8e040`.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-03 — CSA-07 ICE C1: canonical ICE records (Claude Code).
 
 ## 2026-12-03 — PLAYTEST-ICE-001, DEADLOCK-PAIN-001, TRACE-003: playtest ICE and the new rules built for review (Claude Code)
 
@@ -455,3 +449,9 @@ The designer approved every kit v2.1 proposal, assigned the ART-ASSET-001 update
 HANDOFF: kit v2.1 and the export BUILT, KIT-V21-PT (designer runs) added, ART-WAVE-2 added, FREEZE-001 names v2.1 as candidate; open questions 3, 4 and 6–8 answered and removed.
 
 *Interpretations to confirm:* where a proposal had options, the recommended or first one was built (PAYWALL 5 / 5 rather than POP-UP's cap 4; the Uplink scrub rather than a TRACE-absorbing card; the SNIP fallback on SNIP only); SNIP now counts as a CRACK card for CAPTCHA's PUZZLE, as SURGICAL STRIKE already did; the font file was renamed `Saira-Variable.ttf` (unmodified; original name in the manifest); its manifest status is "chosen", not "approved".
+
+## 2026-12-09 — MOCKUP-002a: the Mockup A prompt saved as the skill `p-o-image` (Claude Code)
+
+Designer: "save mockup A prompt as a skill called p-o-image". Saved as a project skill, `.claude/skills/p-o-image/SKILL.md`, so it lives in the repository rather than in one container: the prompt verbatim (Row 4, PAYWALL FORTRESS and POP-UP TUMBLER on turn 4, kit v2.1 words and numbers, the EXCLUDE list), instructions to hand it out unchanged and to keep any variation consistent with the kit, and the usage tips. MOCKUP-ASSETS-001 §2a points to it. In Claude Code, `/p-o-image` prints it. No code, rules or data changed.
+
+*Interpretations to confirm:* saved as a project skill in the repository (any agent session on this checkout gets it) rather than a personal skill, which would have been lost with this cloud container; the short ludo.ai version and Mockup B were not included, as asked.
