@@ -4949,3 +4949,9 @@ Where a proposal offered options, the recommended or first-listed one was built 
 **Designer, 2026-12-09:** "save mockup B as a skill too".
 
 **Done:** `.claude/skills/p-o-image-b/SKILL.md` holds the second mockup prompt. It shows PRIVACY POLICY (VOID) on turn 1, a CONCEALED chip, and OPT-OUT lit as choosable during a PRY BAR CUT choice. Every word and number is from kit v2.1. It follows Mockup A (`p-o-image`, MOCKUP-002a) in the same image-generator conversation; for use on its own, the skill says how to add Mockup A's setting, Rustler, UI style and exclusions. Like MOCKUP-002a, it is a working tool, not a rule or an approval of any mockup.
+
+## MOCKUP-002c — The mockup prompts corrected after the first results (designer, 2026-12-09)
+
+**Designer, 2026-12-09:** after a review of three generated mockups (one ChatGPT, two ludo.ai), "yes, update the skill with the fixes".
+
+**Done:** the ChatGPT result had every word and number right but four faults. The foreground Rustler had her hood down, so she did not read as the portrait. The card frames were tinted by effect, not by kit family, and SNIP's was red, against ART-ASSET-001 §6.2. The discard pile was a trash can, which reads as removing a card from the deck. POP-UP had no intent pip lit. The LOCK and TRACE tracks were not to scale. `p-o-image` now asks for each of these explicitly, names the kit families (PROBE and GHOST CORE; SNIP, DEEP PROBE and QUICK FINGERS GEN), and carries a fix-up prompt for a result that is otherwise right. `p-o-image-b` inherits the corrections through "same UI style as before" and gains the same checks. The ludo.ai results were unusable for a UI screen (garbled text, wrong cards, a name painted on the machine). The ChatGPT image is not yet the corrected mockup: MOCKUP-002 stays open until the designer approves a result.
