@@ -9,8 +9,9 @@ damage curve. Standard library only; it never changes the input.
     python3 tools/v2/kit_runs_report.py docs/playtests/kit-v2/runs-33.json
 
 The kit logs plain sentences, so this parser follows the kit v2 wording
-(docs/playtests/kit-v2/kit-v2-source.html). A later kit that changes those
-sentences needs this parser updated in the same commit.
+(docs/playtests/kit-v2/kit-v2-source.html); kit v2.1 keeps it
+(docs/playtests/kit-v2.1/). A later kit that changes those sentences needs
+this parser updated in the same commit.
 """
 import collections
 import json
@@ -95,7 +96,7 @@ def main(path):
     parsed = [parse(r) for r in runs]
     n = len(runs)
     wins = sum(r["won"] for r in runs)
-    edited = sum(r["numbers"] != "kit v2" for r in runs)
+    edited = sum(r["numbers"] == "edited" for r in runs)
     print(f"# Kit run report — {n} runs, {wins} won ({100 * wins / n:.0f}%); runs on edited numbers: {edited}\n")
 
     # Where runs end

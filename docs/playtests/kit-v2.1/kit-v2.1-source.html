@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panopticon Paper Kit</title>
+<meta name="claude:search" content="A playable paper kit for a cyberpunk deck-building card game: crack the ICE's LOCK, cover against its response and cut its subroutines across a run of eight stops. White game-table layout with teal ICE cards, colour-banded cards, a forecast and a log. Each finished run downloads as JSON with its seed and choices for replay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the paper kit moved onto a screen; terse and calm, so it reads like a game table, not an app
+   IDEA: the printed kit itself: deep teal ICE cards and colour-banded cards on a white table
+   PICTURE: the ICE row is the board: big LOCK tracks, the MEANER line, this turn's intent
+   COLOUR and TYPE: white table, deep teal ICE, PULP red, TRACE magenta, CRED gold; Chakra Petch + IBM Plex Sans
+   LAYOUT: run track and meters on top, ICE board, your rig and forecast, then your hand beside the log */
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f4,#101315);--ink:light-dark(#18191c,#e9ebec);--mut:light-dark(#5d6167,#9ca3a8);--line:light-dark(#d9dad5,#2b3135);--card:light-dark(#fff,#191d20);--ice:light-dark(#1d4f57,#1b525a);--elite:light-dark(#7c1d22,#7a2328);--pulp:light-dark(#c8322b,#ff6e61);--trace:light-dark(#a3367a,#e07cc0);--cred:light-dark(#8f6a06,#e3b33c);--cov:light-dark(#22737c,#5cc2cc);--gw:light-dark(#3c4f80,#8fa6dd);--hi:#f2c94c;--disp:"Chakra Petch","Arial Narrow",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:var(--disp),system-ui,sans-serif;font-weight:700;line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[data-a]:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:12px max(4vw,14px);border-bottom:1px solid var(--line);background:var(--card)}
+.top h1{margin:0;font-size:22px}.top h1 span{font-family:"IBM Plex Sans",sans-serif;font-weight:400;font-size:14px;color:var(--mut);margin-left:8px}
+.track{display:flex;gap:4px;flex-wrap:wrap}
+.stop{font-size:13px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--mut);white-space:nowrap}
+.stop.now{background:var(--ink);color:var(--bg);border-color:var(--ink)}.stop.done{opacity:.55}
+.meters{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-end}
+.meter .lab{font-size:13px;color:var(--mut)}.meter .val{font-family:var(--disp);font-weight:700;font-size:24px;line-height:1.1;white-space:nowrap}
+.bar{height:6px;width:120px;background:var(--line);border-radius:3px;position:relative;margin-top:4px}.bar i{display:block;height:100%;border-radius:3px}.bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.5}
+.rig2{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.gwchip{font-size:13px;padding:2px 9px;border-radius:999px;border:1.5px solid var(--gw);color:var(--gw);font-weight:600;white-space:nowrap}
+</style>
+<header class="top" id="top"><h1>PANOPTICON <span>kit v2.1</span></h1></header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:16px max(4vw,14px) 40px}
+.note{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin:0 0 12px}.note h2{margin:0;font-size:24px}.note span{color:var(--mut)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),580px));gap:14px}
+.ice{background:var(--ice);color:#eef6f6;border-radius:14px;padding:14px 16px;position:relative;border:3px solid transparent;cursor:pointer}
+.ice.elite{background:var(--elite)}.ice.tgt{border-color:var(--hi)}.ice.out{opacity:.4;cursor:default}
+.ice h3{margin:0;font-size:22px;padding-right:70px}.ice .row{font-size:13px;opacity:.8}
+.tag{position:absolute;right:12px;top:12px;font-family:var(--disp);font-weight:700;font-size:13px;background:var(--hi);color:#18191c;padding:2px 8px;border-radius:6px}
+.stamp{position:absolute;right:14px;top:40%;font-family:var(--disp);font-weight:700;font-size:28px;border:3px solid currentColor;padding:2px 10px;border-radius:8px;transform:rotate(-8deg)}
+.lock{display:flex;align-items:baseline;gap:10px;margin:10px 0 6px;flex-wrap:wrap}.lock b{font-family:var(--disp);font-size:42px;line-height:1}.lock span{font-size:14px;opacity:.85}
+.ltrack{height:10px;background:rgba(255,255,255,.18);border-radius:5px;position:relative}.ltrack i{position:absolute;left:0;top:0;bottom:0;background:#eef6f6;border-radius:5px;transition:width .3s}.ltrack u{position:absolute;top:-5px;bottom:-5px;width:3px;background:#ff8a7a;border-radius:2px}
+.intent{margin:12px 0 8px;padding:10px 12px;background:rgba(0,0,0,.24);border-radius:10px}
+.intent .lab{font-size:13px;opacity:.8}.intent .big{font-family:var(--disp);font-weight:700;font-size:26px;line-height:1.15}
+.ip{color:#ff9d93}.it{color:#f3aede}
+.steps{display:flex;gap:5px;flex-wrap:wrap;font-size:13px;margin-top:6px}.steps span{padding:1px 7px;border-radius:6px;background:rgba(255,255,255,.1);white-space:nowrap}.steps .on{background:#eef6f6;color:#13363b;font-weight:600}
+.mean{font-size:14px;margin-top:8px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.08)}.mean.on{background:#c8322b;color:#fff;font-weight:600}
+.subs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.sub{display:block;width:100%;text-align:left;background:rgba(255,255,255,.08);border:2px solid transparent;border-radius:8px;padding:7px 10px;font-size:14px;line-height:1.35;color:inherit}
+.sub.cut{opacity:.45;text-decoration:line-through}.sub.hid{background:rgba(255,255,255,.04);border-style:dashed;border-color:rgba(255,255,255,.3);font-style:italic}
+.sub .h{font-family:var(--disp);font-weight:700;margin-right:6px;white-space:nowrap}
+button.sub{border-color:var(--hi);background:rgba(242,201,76,.18)}button.sub:hover{background:rgba(242,201,76,.32)}
+.ice .foot{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-top:10px;opacity:.9}
+</style>
+<main class="wrap" id="app"><p>Loading the kit…</p></main>
+
+<style>
+.choice{background:var(--hi);color:#18191c;border-radius:12px;padding:12px 16px;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600}
+.choice .btn{border-color:#18191c;color:#18191c}
+.rig{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;align-items:center;margin:14px 0;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.rigrow{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.pips{display:flex;gap:6px;align-items:center}.pip{width:20px;height:20px;border-radius:50%;background:var(--cov)}.pip.off{background:var(--line)}
+.k{font-size:13px;color:var(--mut);display:block}.v{font-family:var(--disp);font-weight:700;font-size:22px;line-height:1.1}
+.fc{margin-top:8px;font-size:15px}.fc b{font-family:var(--disp);font-size:18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{border:0;background:none;padding:6px 10px;min-height:36px;font-size:14px}.seg .on{background:var(--ink);color:var(--bg)}
+.end{background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:12px 26px;font-family:var(--disp);font-weight:700;font-size:20px;min-height:52px}
+.end:disabled{opacity:.4}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{font-size:13px;padding:2px 9px;border-radius:999px;border:1.5px solid var(--f);white-space:nowrap}
+.msg{color:var(--pulp);font-weight:600;font-size:14px}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.hand{display:flex;flex-wrap:wrap;gap:10px}
+.card{width:152px;min-height:200px;background:var(--card);color:var(--ink);border:2px solid var(--f);border-radius:12px;padding:0;text-align:left;display:flex;flex-direction:column;overflow:hidden;transition:transform .12s}
+.card:hover:not(:disabled){transform:translateY(-4px)}.card:disabled{opacity:.45;cursor:not-allowed}
+.card .hd{background:var(--f);color:#fff;display:flex;align-items:center;gap:8px;padding:7px 9px;min-height:44px}
+.cost{width:26px;height:26px;border-radius:50%;background:#fff;color:#18191c;display:grid;place-items:center;font-family:var(--disp);font-weight:700;flex:none}.cost.up{background:var(--hi)}.cost.dn{background:#8fe3a6}
+.card .nm{font-family:var(--disp);font-weight:700;font-size:14px;line-height:1.1}
+.card .ty{font-size:13px;color:var(--mut);padding:6px 10px 0}.card .tx{padding:2px 10px 10px;font-size:14px;line-height:1.35}
+.card .ft{margin-top:auto;padding:6px 10px;font-size:13px;border-top:1px solid var(--line);font-weight:600}
+.gwcard{width:200px;min-height:140px;background:var(--card);border:2px solid var(--gw);border-radius:12px;text-align:left;padding:0;display:flex;flex-direction:column;overflow:hidden}
+.gwcard .hd{background:var(--gw);color:#fff;padding:8px 10px;font-family:var(--disp);font-weight:700;min-height:40px}
+.gwcard .tx{padding:8px 10px;font-size:14px;line-height:1.35}.gwcard .ft{margin-top:auto;padding:6px 10px;font-size:13px;border-top:1px solid var(--line);font-weight:600}
+.side h3{margin:0 0 6px;font-size:16px}
+.log{font-size:13px;color:var(--mut);max-height:320px;overflow:auto;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}.log li{padding:4px 0;border-bottom:1px solid var(--line)}.log li:first-child{color:var(--ink)}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:32px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);margin-bottom:16px}.panel h2{margin:0 0 8px;font-size:28px}
+.btn{border:1.5px solid var(--ink);background:none;border-radius:10px;padding:9px 16px;min-height:44px;font-weight:600}.btn.pri{background:var(--ink);color:var(--bg)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.big2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
+.big2 button{text-align:left;padding:18px;border-radius:14px;border:2px solid var(--line);background:var(--bg);min-height:120px}.big2 button:hover{border-color:var(--ink)}.big2 b{font-family:var(--disp);font-size:22px;display:block;margin-bottom:4px}
+.curve{display:flex;gap:6px;align-items:flex-end;height:90px;margin:10px 0 4px}.curve div{width:26px;display:flex;flex-direction:column-reverse;align-items:stretch;font-size:13px;text-align:center}.curve i{display:block}.cp{background:var(--pulp)}.ct{background:var(--trace)}
+.legend{font-size:13px;color:var(--mut)}.legend i{display:inline-block;width:10px;height:10px;margin:0 4px 0 10px;vertical-align:middle}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}
+textarea{width:100%;min-height:260px;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
+.rules{font-size:15px;max-width:72ch}.rules li{margin:3px 0}
+@media(max-width:900px){.lower{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rig{grid-template-columns:minmax(0,1fr)}.end{width:100%}.card{width:calc(50% - 5px)}.gwcard{width:100%}.bar{width:90px}.lock b{font-size:34px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut)}}
+</style>
+<section class="wrap" style="padding-top:0">
+<details class="rules"><summary>Rules in short (kit v2.1)</summary>
+<ul>
+<li><b>New in v2.1:</b> HEAT only starts at a fight's 4th response. THE AUDITOR is gentler, PAYWALL hits for 5, SNIP CRACKs when it has nothing to CUT, and the Uplink can scrub TRACE.</li>
+<li><b>Your turn:</b> draw 5, get 3 BW. Click an ICE to target it, click cards to play them. Unspent BW is lost.</li>
+<li><b>CRACK n</b> lowers the target's LOCK; at 0 it's BREACHED and out. <b>COVER n</b> absorbs PULP and TRACE in the coming response. <b>CUT n</b> removes <i>one</i> live subroutine with HARD n or less. CUTs don't add together; spare strength is lost.</li>
+<li><b>Response:</b> each standing ICE does its intent; COVER absorbs it point for point (choose PULP or TRACE first). Then, from the fight's 4th response on, +1 TRACE of HEAT. Each standing ICE drips its CRED, and markers move on.</li>
+<li><b>MEANER</b> adds to every intent once LOCK is at or below the line, <i>even to an intent that only deals the other kind of damage</i>.</li>
+<li><b>CONCEALED subroutines</b> (row 3 and later) are hidden until the ICE's first response. They work the whole time: you find out what hit you. You can't CUT one you can't see.</li>
+<li><b>HOUSE RULES</b> lowers every CRACK your cards make, Protocol triggers included (PATIENCE does nothing).</li>
+<li><b>You lose</b> at VITAE 0 or TRACE 30. At TRACE 10 and 20 a TRACER joins your deck.</li>
+<li><b>Between fights:</b> pick 1 of 3 reward cards. <b>Beating an elite</b> pays 1 of 3 <b>GHOSTWARE</b> (a permanent rig upgrade, not a card), 1 of 5 cards and +10 CRED. SAFEHOUSE: +10 VITAE or −8 TRACE. UPLINK: 4 cards at 8 CRED, PRY BAR always in stock at 10, remove a card for 6 (once), +5 VITAE for 4 (once), −5 TRACE for 6 (once). VITAE can't go above 40.</li>
+<li><b>OVERCLOCK</b> doubles the first Script you play each turn (a Protocol played first uses it up). CASH OUT doubled asks for a second spend.</li>
+<li>At the end of a run, <b>download the run</b> as JSON on the last screen. Every finished run is kept in this browser for the batch download. A run records its seed and every choice you make, so it can be replayed exactly.</li>
+</ul></details>
+<details><summary>Change numbers in pen</summary>
+<p class="legend" style="margin-left:-10px">Edit any number below and press Apply. Card and ICE text update from the numbers. Saved in this browser only.</p>
+<textarea id="cfg" spellcheck="false" aria-label="Kit numbers as JSON"></textarea>
+<div class="btns"><button class="btn pri" data-a="apply">Apply and start a new run</button><button class="btn" data-a="reset">Reset to kit v2.1</button><span class="msg" id="cfgmsg"></span></div>
+</details>
+</section>
+
+<script>
+{
+const DEF={
+rules:{vitae:40,vitaeMax:40,traceMax:30,tracerAt:[10,20],bw:3,draw:5,heat:1,heatFrom:4,rewardChoices:3,eliteChoices:5,eliteGhost:3,eliteCred:10,safeHeal:10,safeTrace:8,shopCards:4,shopPrice:8,staple:"prybar",staplePrice:10,removePrice:6,healPrice:4,healAmount:5,scrubPrice:6,scrubAmount:5},
+cards:{
+probe:{name:"PROBE",cost:1,type:"SCRIPT",fam:"CORE",crack:3,text:"CRACK {crack}."},
+ghost:{name:"GHOST",cost:1,type:"SCRIPT",fam:"CORE",cover:4,text:"COVER {cover}."},
+snip:{name:"SNIP",cost:1,type:"SCRIPT",fam:"GEN",cut:2,n:2,text:"CUT {cut}. If there is nothing it can CUT, CRACK {n} instead."},
+deep:{name:"DEEP PROBE",cost:2,type:"SCRIPT",fam:"GEN",crack:7,text:"CRACK {crack}."},
+quick:{name:"QUICK FINGERS",cost:0,type:"SCRIPT",fam:"GEN",draw:2,text:"Draw {draw} cards."},
+steady:{name:"STEADY HAND",cost:1,type:"SCRIPT",fam:"GEN",cover:3,crack:2,text:"COVER {cover}. CRACK {crack}."},
+patience:{name:"PATIENCE",cost:1,type:"PROTOCOL",fam:"GEN",n:1,text:"At the start of each of your turns, CRACK {n}."},
+scalpel:{name:"SCALPEL",cost:0,type:"SCRIPT",fam:"CUT",cut:1,draw:1,text:"CUT {cut}. Draw {draw} card."},
+salvage:{name:"SALVAGE ROUTINE",cost:1,type:"PROTOCOL",fam:"CUT",n:1,text:"Whenever you CUT, gain {n} BW."},
+trophy:{name:"TROPHY",cost:1,type:"PROTOCOL",fam:"CUT",n:3,text:"Whenever you CUT, CRACK {n} on that ICE."},
+surgical:{name:"SURGICAL STRIKE",cost:1,type:"SCRIPT",fam:"CUT",cut:2,n:6,text:"CUT {cut}. If that ICE has no live subroutines left, CRACK {n}."},
+dissect:{name:"DISSECT",cost:2,type:"SCRIPT",fam:"CUT",cut:3,text:"CUT {cut}. Draw 1 card for each subroutine cut on that ICE."},
+nerve:{name:"EXPOSED NERVE",cost:2,type:"PROTOCOL",fam:"CUT",n:1,text:"Your CRACKs on an ICE do +{n} for each of its subroutines you have cut."},
+prybar:{name:"PRY BAR",cost:2,type:"SCRIPT",fam:"CUT",cut:3,text:"CUT {cut}."},
+tourniquet:{name:"TOURNIQUET",cost:1,type:"PROTOCOL",fam:"CUT",n:4,text:"Whenever you CUT, COVER {n}."},
+slowburn:{name:"SLOW BURN",cost:1,type:"PROTOCOL",fam:"LONG",text:"At the start of each of your turns, CRACK 1 for each turn this encounter has already lasted."},
+bide:{name:"BIDE",cost:1,type:"SCRIPT",fam:"LONG",cover:3,n:2,retain:true,gro:"cover",text:"COVER {cover}. RETAIN. At the end of each turn it stays in your hand, it gets +{n} COVER."},
+longgame:{name:"LONG GAME",cost:1,type:"PROTOCOL",fam:"LONG",n:1,text:"Draw {n} extra card at the start of each of your turns."},
+dropbox:{name:"DROP BOX",cost:1,type:"SCRIPT",fam:"LONG",cover:4,n:1,text:"COVER {cover}. Next turn, +{n} BW."},
+pressure:{name:"PRESSURE",cost:1,type:"SCRIPT",fam:"LONG",crack:2,n:2,text:"CRACK {crack}, +{n} for each Protocol you have in play."},
+siege:{name:"SIEGE ENGINE",cost:2,type:"PROTOCOL",fam:"LONG",n:2,text:"Whenever you play a card with COVER, CRACK {n}."},
+grind:{name:"GRIND",cost:0,type:"SCRIPT",fam:"LONG",crack:1,n:2,retain:true,gro:"crack",text:"CRACK {crack}. RETAIN. At the end of each turn it stays in your hand, it gets +{n} CRACK."},
+deepcover:{name:"DEEP COVER",cost:2,type:"PROTOCOL",fam:"LONG",text:"COVER you don't spend stays for the next turn instead of draining away."},
+skim:{name:"SKIM",cost:0,type:"SCRIPT",fam:"GREED",cred:3,trace:1,text:"Gain {cred} CRED. +{trace} TRACE."},
+bribe:{name:"BRIBE",cost:1,type:"SCRIPT",fam:"GREED",pay:5,cut:3,text:"Pay {pay} CRED: CUT {cut}."},
+hothands:{name:"HOT HANDS",cost:1,type:"SCRIPT",fam:"GREED",crack:2,text:"CRACK {crack}, +1 for every 5 TRACE you have."},
+launder:{name:"LAUNDER",cost:1,type:"SCRIPT",fam:"GREED",pay:3,n:4,text:"Pay {pay} CRED: −{n} TRACE."},
+insidejob:{name:"INSIDE JOB",cost:1,type:"PROTOCOL",fam:"GREED",n:1,text:"Each standing ICE drips {n} more CRED at the end of each turn."},
+cashout:{name:"CASH OUT",cost:1,type:"SCRIPT",fam:"GREED",text:"Spend any CRED: CRACK 1 for every 2 CRED spent."},
+fence:{name:"FENCE",cost:1,type:"PROTOCOL",fam:"GREED",n:4,text:"Whenever you CUT, gain {n} CRED."},
+markup:{name:"MARKUP",cost:0,type:"SCRIPT",fam:"GREED",n:2,trace:1,text:"Gain {n} CRED for each standing ICE. +{trace} TRACE."},
+jackin:{name:"JACK IN",cost:0,type:"SCRIPT",fam:"RECKLESS",crack:4,trace:2,text:"CRACK {crack}. +{trace} TRACE."},
+bloodprice:{name:"BLOOD PRICE",cost:0,type:"SCRIPT",fam:"RECKLESS",vit:3,crack:8,text:"Lose {vit} VITAE: CRACK {crack}."},
+adrenaline:{name:"ADRENALINE",cost:1,type:"SCRIPT",fam:"RECKLESS",draw:3,vit:2,text:"Draw {draw} cards. Lose {vit} VITAE."},
+noturning:{name:"NO TURNING BACK",cost:1,type:"PROTOCOL",fam:"RECKLESS",n:1,trace:2,text:"At the start of each of your turns, +{n} BW and +{trace} TRACE."},
+openwound:{name:"OPEN WOUND",cost:1,type:"PROTOCOL",fam:"RECKLESS",n:2,text:"Whenever PULP gets through to you, CRACK {n} on your target."},
+laststand:{name:"LAST STAND",cost:1,type:"SCRIPT",fam:"RECKLESS",n:5,text:"CRACK 1 for every {n} VITAE you are missing."},
+scorch:{name:"SCORCH",cost:2,type:"SCRIPT",fam:"RECKLESS",crack:6,n:3,text:"CRACK {crack}. That ICE's intents deal +{n} PULP for the rest of this encounter."},
+panic:{name:"PANIC",cost:0,type:"SCRIPT",fam:"RECKLESS",cover:6,text:"COVER {cover}. Discard the rest of your hand."},
+overclock:{name:"OVERCLOCK",cost:2,type:"PROTOCOL",fam:"RARE",text:"The first card you play each turn happens twice."},
+zeroday:{name:"ZERO DAY",cost:3,type:"SCRIPT",fam:"RARE",crack:10,burn:true,text:"CRACK {crack}. CUT every subroutine with HARD 1 on that ICE. BURN."},
+coldboot:{name:"COLD BOOT",cost:2,type:"SCRIPT",fam:"RARE",draw:3,burn:true,text:"Shuffle your discard pile back into your draw pile, then draw {draw} cards. BURN."},
+backdoor:{name:"BACK DOOR",cost:2,type:"SCRIPT",fam:"RARE",burn:true,text:"Drop the target ICE's LOCK to its MEANER line, if that is lower. BURN."},
+spam:{name:"SPAM",cost:"–",type:"JUNK",fam:"JUNK",text:"Unplayable. Pay 1 BW: set it aside until the encounter ends."},
+tracer:{name:"TRACER",cost:"–",type:"JUNK",fam:"JUNK",text:"Unplayable. They know your face."}},
+gw:{
+heartbeat:{name:"HEARTBEAT",n:4,text:"At the end of each encounter, heal {n} VITAE."},
+scrambled:{name:"SCRAMBLED ID",n:4,text:"At the end of each encounter, −{n} TRACE."},
+proxy:{name:"PROXY CHAIN",n:1,text:"The first card you play each turn costs {n} less BW."},
+minimal:{name:"MINIMAL INSTALL",n:1,text:"Draw {n} extra card on the first turn of each encounter."},
+garbage:{name:"GARBAGE COLLECT",text:"Setting junk aside costs 0 BW, and TRACER can be set aside too."},
+deadreck:{name:"DEAD RECKONING",text:"A rolled intent is shown before you play, even while SENSOR is live."},
+insideline:{name:"INSIDE LINE",n:1,text:"Each standing ICE drips {n} more CRED at the end of each turn."}},
+starter:[["probe",3],["ghost",3],["snip",2],["deep",1],["quick",1],["steady",1],["patience",1]],
+rewards:["scalpel","salvage","trophy","surgical","dissect","nerve","prybar","tourniquet","slowburn","bide","longgame","dropbox","pressure","siege","grind","deepcover","skim","bribe","hothands","launder","insidejob","cashout","fence","markup","jackin","bloodprice","adrenaline","noturning","openwound","laststand","scorch","panic","overclock","zeroday","coldboot","backdoor"],
+ice:{
+cookie:{name:"COOKIE BANNER",row:"Row 1",lock:14,drip:1,intents:[{p:3},{t:2}],subs:[{name:"NAG",hard:1,kind:"pulpAll",n:1,text:"+{n} PULP on every intent."}],meaner:{line:7,pulp:2}},
+captcha:{name:"CAPTCHA",row:"Row 1",lock:15,drip:1,intents:[{p:4},{p:4},{t:3}],subs:[{name:"PUZZLE",hard:2,kind:"puzzle",n:2,text:"The first CRACK card you play each turn CRACKs {n} less."}],meaner:{line:7,pulp:2}},
+popup:{name:"POP-UP",row:"Row 1",lock:13,drip:1,intents:[{p:2},{p:2},{t:4}],subs:[{name:"CLOSE BUTTON",hard:1,kind:"coverCap",n:3,text:"Your COVER can't go above {n}."}],meaner:{line:6,pulp:2}},
+consent:{name:"CONSENT WALL",row:"Row 2",lock:18,drip:2,intents:[{p:5},{t:3},{p:3,t:2}],subs:[{name:"FINE PRINT",hard:1,kind:"traceAll",n:1,text:"+{n} TRACE on every intent."},{name:"REFRESH",hard:3,kind:"regen",n:2,text:"After each response, LOCK +{n} (never above its starting LOCK)."}],meaner:{line:9,pulp:2}},
+doorbell:{name:"DOORBELL CAM",row:"Row 2",lock:16,drip:2,intents:[{t:4},{p:5}],subs:[{name:"RECORDING",hard:1,kind:"recording",n:1,text:"Each card with COVER you play: +{n} TRACE at once."},{name:"MOTION ALERT",hard:2,kind:"motion",n:12,text:"Its MEANER line is {n} instead."}],meaner:{line:8,trace:3}},
+loyalty:{name:"LOYALTY CARD",row:"Row 2",lock:17,drip:3,intents:[{t:3},{p:4},{t:3}],subs:[{name:"SMALL PRINT",hard:1,kind:"traceAll",n:1,text:"+{n} TRACE on every intent."},{name:"POINTS",hard:2,kind:"drain",n:2,text:"At the end of each turn, you lose {n} CRED."}],meaner:{line:8,trace:3}},
+tnc:{name:"TERMS & CONDITIONS",row:"Row 3",lock:22,drip:2,intents:[{p:4},{p:6},{t:4}],subs:[{name:"AMENDMENT",hard:3,kind:"amend",n:1,text:"After each response, add a token here. Every intent +{n} PULP per token."},{name:"ARBITRATION",hard:2,kind:"arbitration",text:"Your COVER can't absorb this ICE's TRACE."}],meaner:{line:11,pulp:3}},
+hub:{name:"SMART HUB",row:"Row 3",lock:20,drip:2,roll:[{p:4},{p:4},{t:4},{t:4},{p:7},{p:7}],subs:[{name:"SENSOR",hard:2,kind:"sensor",text:"Its intent is rolled at the response, after you've played. Once cut, it's rolled at the start of your turn."},{name:"LINKED",hard:2,kind:"linked",n:2,text:"+{n} PULP on every intent of each other ICE here."}],meaner:{line:10,rollPlus:2}},
+privacy:{name:"PRIVACY POLICY",row:"Row 3",lock:24,drip:2,intents:[{p:3},{t:5},{p:6}],subs:[{name:"CLAUSE 7",hard:2,hidden:true,kind:"shield",n:2,text:"The first {n} CRACK on it each turn is absorbed."},{name:"OPT-OUT",hard:3,kind:"cull",n:1,text:"At the start of each of your turns, discard {n} card at random."}],meaner:{line:12,pulp:3}},
+trial:{name:"FREE TRIAL",row:"Row 4",lock:18,drip:1,intents:[{p:2},{p:4},{p:6},{p:8}],subs:[{name:"AUTO-RENEW",hard:2,kind:"autorenew",text:"When its marker goes back to step 1, a SPAM joins your deck for the run."}],meaner:{line:9,jump:4}},
+paywall:{name:"PAYWALL",row:"Row 4",lock:20,drip:2,intents:[{p:5},{p:5},{t:5}],subs:[{name:"SUBSCRIPTION",hard:2,kind:"tax",n:1,text:"Every card you play costs {n} more BW."}],meaner:{line:10,pulp:4}},
+housecall:{name:"HOUSE CALL",row:"Elite (optional)",elite:true,lock:30,drip:3,intents:[{p:5},{p:3,t:3},{p:7}],subs:[{name:"HOUSE RULES",hard:3,kind:"houserules",n:1,text:"Your CRACK cards CRACK {n} less (Protocols included)."},{name:"NURSE",hard:2,kind:"regen",n:3,text:"After each response, LOCK +{n} (never above its starting LOCK)."},{name:"ALARM",hard:1,kind:"traceAll",n:2,text:"+{n} TRACE on every intent."}],meaner:{line:15,pulp:3}},
+auditor:{name:"THE AUDITOR",row:"Elite (optional)",elite:true,lock:32,drip:3,intents:[{p:4,t:2},{p:8},{t:4}],subs:[{name:"FOOTNOTE",hard:1,hidden:true,kind:"traceAll",n:1,text:"+{n} TRACE on every intent."},{name:"PAPER TRAIL",hard:2,kind:"thorns",n:2,text:"Whenever you CUT here, +{n} TRACE."},{name:"FULL REVIEW",hard:3,kind:"drawDown",n:2,text:"You draw {n} fewer cards each turn."}],meaner:{line:16,trace:4}},
+concierge:{name:"THE CONCIERGE",row:"Boss",elite:true,lock:40,drip:0,intents:[{p:6},{p:2,t:4},{p:9}],subs:[{name:"VALET",hard:2,kind:"pulpAll",n:2,text:"+{n} PULP on every intent."},{name:"GUEST LIST",hard:3,kind:"guestlist",n:1,text:"The first card you play each turn costs {n} more BW."},{name:"TURNDOWN",hard:3,kind:"regen",n:3,text:"After each response, LOCK +{n} (never above its starting LOCK)."}],meaner:{line:20,pulp:2,line2:10,trace2:2}},
+curator:{name:"THE CURATOR",row:"Boss",elite:true,lock:38,drip:0,intents:[{p:5},{p:5,t:3},{p:10}],subs:[{name:"ACQUISITION",hard:2,kind:"regen",n:4,text:"After each response, LOCK +{n} (never above its starting LOCK)."},{name:"FRAME",hard:3,kind:"shield",n:3,text:"The first {n} CRACK on it each turn is absorbed."},{name:"PROVENANCE",hard:3,hidden:true,kind:"pulpAll",n:3,text:"+{n} PULP on every intent."}],meaner:{line:18,pulp:3,line2:8,trace2:3}}},
+run:[{label:"Row 1",kind:"roll",opts:[["cookie"],["captcha"],["popup"]]},
+{label:"Row 2",kind:"roll",opts:[["consent"],["doorbell"],["loyalty"]]},
+{label:"Fork",kind:"fork",elites:["housecall","auditor"]},
+{label:"Row 3",kind:"roll",opts:[["tnc"],["hub","cookie"],["privacy"]]},
+{label:"Uplink",kind:"uplink"},
+{label:"Row 4",kind:"roll",opts:[["trial","captcha"],["paywall","popup"]]},
+{label:"Safehouse",kind:"safe"},
+{label:"Boss",kind:"roll",opts:[["concierge"],["curator"]]}]};
+
+const FAM={CORE:"#7d7f87",GEN:"#24818a",CUT:"#b8332e",LONG:"#338040",GREED:"#b5860f",RECKLESS:"#a8431f",RARE:"#733f9e",JUNK:"#2e2e33"};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let CFG;try{const s=localStorage.getItem("pano-kit-cfg-v21");CFG=s?JSON.parse(s):clone(DEF)}catch(e){CFG=clone(DEF)}
+const R=()=>CFG.rules,C=id=>CFG.cards[id],G=id=>CFG.gw[id];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fill=(t,o)=>String(t).replace(/\{(\w+)\}/g,(m,k)=>o[k]!=null?o[k]:m);
+const kw=s=>esc(s).replace(/\b(CRACK|COVER|CUT|PULP|TRACE|HARD|BURN|RETAIN|BW|CRED|VITAE|GHOSTWARE|CONCEALED)\b/g,"<b>$1</b>");
+/* KIT-EXPORT-002: every random draw comes from one seeded generator (mulberry32), so a seed plus the recorded actions replays a run exactly */
+let RS=0;const rnd=()=>{RS=(RS+0x6D2B79F5)|0;let x=RS;x=Math.imul(x^(x>>>15),x|1);x^=x+Math.imul(x^(x>>>7),x|61);return((x^(x>>>14))>>>0)/4294967296};
+const newSeed=()=>{try{return crypto.getRandomValues(new Uint32Array(1))[0]}catch(e){return Math.floor(Math.random()*4294967296)}};
+const d6=()=>1+Math.floor(rnd()*6);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let uid=0;const mk=id=>({uid:++uid,id,acc:0});
+const itx=s=>[s.p&&"PULP "+s.p,s.t&&"TRACE "+s.t].filter(Boolean).join(" + ")||"nothing";
+const itxH=s=>[s.p&&`<span class="ip">PULP ${s.p}</span>`,s.t&&`<span class="it">TRACE ${s.t}</span>`].filter(Boolean).join(" + ")||"nothing";
+const rollTxt=a=>{const g=[];a.forEach((s,n)=>{const t=itx(s),l=g[g.length-1];if(l&&l.t===t)l.b=n+1;else g.push({a:n+1,b:n+1,t})});return g.map(x=>`${x.a}${x.b>x.a?"–"+x.b:""} ${x.t}`).join(" · ")};
+const meanTxt=m=>[m.pulp&&`+${m.pulp} PULP on every intent, even a TRACE-only one`,m.trace&&`+${m.trace} TRACE on every intent, even a PULP-only one`,m.rollPlus&&`+${m.rollPlus} to whatever it rolls`,m.jump&&`the first time, its marker jumps to step ${m.jump}`,m.line2!=null&&`at LOCK ${m.line2} or less, also +${m.trace2} TRACE`].filter(Boolean).join("; ");
+
+let S;
+const E=()=>S.enc;
+const logl=s=>{S.log.unshift(s);if(S.log.length>900)S.log.pop()};
+const standing=i=>i.lock>0;
+const hasGW=id=>S.gw.includes(id);
+const seen=(i,s)=>!s.hidden||i.seen;
+const live=(i,k)=>i.d.subs.some((s,n)=>s.kind===k&&!i.cut.includes(n));
+const liveOn=(i,k)=>i.d.subs.reduce((a,s,n)=>a+(s.kind===k&&!i.cut.includes(n)?(s.n||1):0),0);
+const liveSum=k=>E().ice.filter(standing).reduce((a,i)=>a+liveOn(i,k),0);
+const liveSubs=k=>{const o=[];E().ice.forEach(i=>{if(standing(i))i.d.subs.forEach((s,n)=>{if(s.kind===k&&!i.cut.includes(n))o.push({i,s})})});return o};
+const coverCap=()=>{const c=liveSubs("coverCap").map(x=>x.s.n);return c.length?Math.min(...c):Infinity};
+const count=id=>E().play.filter(c=>c.id===id).length;
+const mLine=i=>{const s=i.d.subs.find((s,n)=>s.kind==="motion"&&!i.cut.includes(n));return s?s.n:i.d.meaner.line};
+const mean=i=>standing(i)&&i.lock<=mLine(i);
+const tIdx=()=>{const e=E();if(e.ice[e.tgt]&&standing(e.ice[e.tgt]))return e.tgt;return e.ice.findIndex(standing)};
+const target=()=>E().ice[tIdx()];
+const lost=()=>S.vitae<=0||S.trace>=R().traceMax;
+const pick=a=>a[Math.floor(rnd()*a.length)];
+
+const rec=(a,o)=>{if(S)S.actions.push({a,stop:S.stop+1,turn:S.enc?S.enc.turn:null,...o})};
+const nm=id=>C(id).name;
+function newRun(seed){
+  uid=0;const sd=seed!=null?seed>>>0:newSeed();RS=sd;
+  S={seed:sd,actions:[],offers:[],path:[],vitae:R().vitae,trace:0,cred:0,deck:[],gw:[],rdeck:shuffle([...CFG.rewards]),gdeck:shuffle(Object.keys(CFG.gw)),stop:-1,tracer:{},screen:"",log:[],hist:[],cur:null,enc:null,choice:null,busy:false,offer:[],goffer:[],shop:null,msg:"",result:"",elite:null,plays:{},acquired:[],started:new Date().toISOString()};
+  CFG.starter.forEach(([id,n])=>{for(let i=0;i<n;i++)S.deck.push(mk(id))});
+  logl("New run. VITAE "+S.vitae+", deck of "+S.deck.length+".");
+  nextStop();
+}
+function nextStop(){
+  S.stop++;S.offer=[];S.goffer=[];S.shop=null;S.elite=null;const st=CFG.run[S.stop];
+  if(!st){S.screen="won";S.result="Run won";record();render();return}
+  S.path.push({n:S.stop+1,label:st.label,vitae:S.vitae,trace:S.trace,cred:S.cred});
+  if(st.kind==="roll"){const r=d6(),k=Math.min(st.opts.length-1,Math.floor((r-1)*st.opts.length/6));startEnc(st.opts[k],`${st.label} · rolled ${r}`)}
+  else if(st.kind==="fight")startEnc(st.ice,st.label);
+  else if(st.kind==="fork"){const r=d6();S.elite=st.elites[Math.min(st.elites.length-1,Math.floor((r-1)*st.elites.length/6))];S.offers.push({stop:S.stop+1,kind:"fork",items:[CFG.ice[S.elite].name,"SAFEHOUSE"]});S.screen="fork"}
+  else if(st.kind==="safe")S.screen="safe";
+  else if(st.kind==="uplink"){S.offer=S.rdeck.splice(0,R().shopCards);S.shop={bought:[],staple:false,removed:false,healed:false,scrubbed:false};S.offers.push({stop:S.stop+1,kind:"uplink",items:S.offer.map(nm)});S.screen="uplink"}
+  render();
+}
+function startEnc(ids,note,elite){
+  S.deck.forEach(c=>c.acc=0);
+  const ice=ids.map(id=>({id,d:CFG.ice[id],lock:CFG.ice[id].lock,step:0,cut:[],tokens:0,roll:null,jumped:false,abs:0,scorch:0,seen:false}));
+  S.enc={ice,draw:shuffle([...S.deck]),disc:[],hand:[],play:[],aside:[],turn:0,bw:0,cover:0,tgt:0,played:0,crackPlayed:0,pendBW:0,note,elite:!!elite,pri:"pulp"};
+  S.cur={n:S.stop+1,label:CFG.run[S.stop].label,ice:ice.map(i=>i.d.name).join(" + "),dmg:[],cuts:0,cred:0,took:"",gw:"",turns:0};
+  S.hist.push(S.cur);S.screen="enc";
+  logl(`— ${note}: ${S.cur.ice}`);
+  startTurn();
+  render();   // every caller must see the board, not only the ones that go through nextStop
+}
+function drawN(n,src){const e=E();let got=0;for(let k=0;k<n;k++){if(!e.draw.length){if(!e.disc.length)break;e.draw=shuffle(e.disc);e.disc=[];logl("Draw pile empty: discard pile shuffled back in")}e.hand.push(e.draw.pop());got++}
+  if(src&&got)logl(`${src}: drew ${got} card${got>1?"s":""} (hand ${e.hand.length})`);return got}
+function startTurn(){
+  const e=E();e.turn++;S.cur.turns=e.turn;e.played=0;e.crackPlayed=0;e.ice.forEach(i=>i.abs=0);
+  let dn=R().draw+count("longgame")*(C("longgame").n||1)-liveSum("drawDown");
+  if(count("longgame"))logl(`LONG GAME: +${count("longgame")*(C("longgame").n||1)} card`);
+  liveSubs("drawDown").forEach(({s})=>logl(`${s.name}: −${s.n} cards drawn`));
+  if(hasGW("minimal")&&e.turn===1)dn+=G("minimal").n;
+  drawN(Math.max(1,dn));
+  e.bw=R().bw+e.pendBW;if(e.pendBW)logl(`DROP BOX: +${e.pendBW} BW this turn`);e.pendBW=0;
+  const nt=count("noturning");if(nt){const d=C("noturning");e.bw+=nt*(d.n||0);logl(`NO TURNING BACK: +${nt*(d.n||0)} BW`);addTrace(nt*(d.trace||0),"NO TURNING BACK")}
+  liveSubs("cull").forEach(({s})=>{for(let k=0;k<(s.n||1);k++){if(!e.hand.length)break;const j=Math.floor(rnd()*e.hand.length),c=e.hand.splice(j,1)[0];e.disc.push(c);logl(`${s.name}: discarded ${C(c.id).name} at random`)}});
+  e.ice.forEach(i=>{if(i.d.roll&&standing(i)&&(!live(i,"sensor")||hasGW("deadreck"))){i.roll=d6();logl(`${i.d.name} rolls ${i.roll}: ${itx(i.d.roll[i.roll-1])}`)}});
+  for(let k=0;k<count("patience");k++)crack(target(),C("patience").n,"PATIENCE");
+  for(let k=0;k<count("slowburn");k++)if(e.turn>1)crack(target(),e.turn-1,"SLOW BURN");
+  logl(`Turn ${e.turn}: ${e.bw} BW, ${e.hand.length} cards in hand`);
+  checkEnd();
+}
+function crack(i,n,src){
+  const e=E();if(!i||!standing(i))i=target();if(!i)return;
+  let x=n-liveSum("houserules")+count("nerve")*(C("nerve").n||1)*i.cut.length;x=Math.max(0,x);
+  const sh=liveOn(i,"shield");let abs=0;
+  if(sh>0&&x>0){abs=Math.min(x,Math.max(0,sh-i.abs));i.abs+=abs;x-=abs}
+  i.lock=Math.max(0,i.lock-x);
+  logl(`${src}: CRACK ${x} on ${i.d.name}${abs?` (${abs} absorbed)`:""}, LOCK ${i.lock}`);
+  if(i.d.meaner.jump&&!i.jumped&&mean(i)){i.jumped=true;i.step=i.d.meaner.jump-1;logl(`${i.d.name} turns MEANER: marker jumps to step ${i.d.meaner.jump}`)}
+  if(i.lock===0)logl(`${i.d.name} BREACHED`);
+}
+function addTrace(n,src){
+  if(!n)return;S.trace=Math.max(0,S.trace+n);
+  if(src)logl(`${src}: ${n>0?"+":""}${n} TRACE (${S.trace})`);
+  R().tracerAt.forEach(th=>{if(S.trace>=th&&!S.tracer[th]){S.tracer[th]=1;addJunk("tracer",`TRACE ${th}`)}});
+}
+function addJunk(id,why){const c=mk(id);S.deck.push(c);if(S.enc){S.enc.draw.push(c);shuffle(S.enc.draw)}logl(`${why}: a ${C(id).name} joins your deck`)}
+function ask(o){return new Promise(res=>{S.choice={...o,res};render()})}
+function answer(v){const c=S.choice;if(!c)return;S.choice=null;c.res(v)}
+function cutOpts(max){
+  const e=E(),opts=[];
+  e.ice.forEach((i,ii)=>{if(standing(i))i.d.subs.forEach((s,k)=>{if(!i.cut.includes(k)&&s.hard<=max&&seen(i,s))opts.push([ii,k])})});
+  return opts;
+}
+async function cutChoice(max,src){
+  const e=E(),opts=cutOpts(max);
+  if(!opts.length){logl(`${src}: nothing visible with HARD ${max} or less to CUT`);return null}
+  const p=opts.length===1?opts[0]:await ask({kind:"cut",max,opts,src});
+  if(!p)return null;const i=e.ice[p[0]];doCut(i,p[1],src);return i;
+}
+function doCut(i,k,src){
+  if(!standing(i)||i.cut.includes(k))return;const s=i.d.subs[k];i.cut.push(k);S.cur.cuts++;
+  logl(`${src}: CUT ${s.name} (HARD ${s.hard}) on ${i.d.name}`);
+  const e=E(),sv=count("salvage");if(sv){const g=sv*(C("salvage").n||1);e.bw+=g;logl(`SALVAGE ROUTINE: +${g} BW (${e.bw})`)}
+  const fe=count("fence");if(fe){const g=fe*(C("fence").n||1);S.cred+=g;S.cur.cred+=g;logl(`FENCE: +${g} CRED (${S.cred})`)}
+  for(let t=0;t<count("tourniquet");t++)cover(C("tourniquet").n,"TOURNIQUET");
+  const th=liveOn(i,"thorns");if(th)addTrace(th,`${i.d.name} PAPER TRAIL`);
+  for(let t=0;t<count("trophy");t++)crack(i,C("trophy").n,"TROPHY");
+}
+const isCrack=d=>d.type==="SCRIPT"&&/CRACK/.test(d.text);
+function costOf(c){const d=C(c.id),e=E();if(d.type==="JUNK")return 0;
+  let x=d.cost+liveSum("tax")+(e.played===0?liveSum("guestlist"):0);
+  if(hasGW("proxy")&&e.played===0)x-=G("proxy").n;
+  return Math.max(0,x)}
+function playable(c){
+  const e=E(),d=C(c.id);if(S.busy||S.choice)return false;
+  if(d.type==="JUNK"){const free=hasGW("garbage");if(c.id==="tracer"&&!free)return false;return free||e.bw>=1}
+  return e.bw>=costOf(c)&&(!d.pay||S.cred>=d.pay)&&(c.id!=="cashout"||S.cred>=2);
+}
+async function play(u){
+  const e=E();if(!e)return;const c=e.hand.find(x=>x.uid===u);if(!c||!playable(c))return;const d=C(c.id);S.msg="";
+  if(d.type==="JUNK"){rec("play",{v:c.uid,card:d.name});const cost=hasGW("garbage")?0:1;e.bw-=cost;e.hand.splice(e.hand.indexOf(c),1);e.aside.push(c);logl(`Set ${d.name} aside (${cost} BW)`);render();return}
+  rec("play",{v:c.uid,card:d.name});
+  S.busy=true;e.bw-=costOf(c);e.hand.splice(e.hand.indexOf(c),1);
+  S.plays[c.id]=(S.plays[c.id]||0)+1;
+  const twice=count("overclock")>0&&e.played===0&&d.type!=="PROTOCOL";e.played++;
+  let pen=0;if(isCrack(d)){if(e.crackPlayed===0)pen=liveSum("puzzle");e.crackPlayed++}
+  logl(`Play ${d.name}${twice?" (OVERCLOCK: twice)":""}${pen?` (PUZZLE: CRACK −${pen})`:""}`);
+  for(let k=0;k<(twice?2:1);k++)await fx(c,d,pen);
+  if(d.cover&&S.enc){const r=liveSum("recording");if(r)addTrace(r,"RECORDING");for(let k=0;k<count("siege");k++)crack(target(),C("siege").n,"SIEGE ENGINE")}
+  if(d.type==="PROTOCOL"){e.play.push(c);logl(`PROTOCOL in play: ${d.name} — ${fill(d.text,d)}`)}
+  else if(d.burn){e.aside.push(c);logl(`${d.name} BURNED: out of the deck for this run`)}
+  else e.disc.push(c);
+  c.acc=0;S.busy=false;checkEnd();render();
+}
+async function fx(c,d,pen){
+  const e=E(),T=target();
+  switch(c.id){
+    case "surgical":{const i=(await cutChoice(d.cut,d.name))||T;if(i&&standing(i)&&i.d.subs.every((s,k)=>i.cut.includes(k)))crack(i,d.n-pen,d.name);break}
+    case "snip":{if(cutOpts(d.cut).length)await cutChoice(d.cut,d.name);else{logl(`${d.name}: nothing it can CUT, so CRACK ${d.n} instead`);crack(T,d.n-pen,d.name)}break}
+    case "dissect":{const i=(await cutChoice(d.cut,d.name))||T;if(i)drawN(i.cut.length,"DISSECT");break}
+    case "bide":cover(d.cover+c.acc,d.name);break;
+    case "grind":crack(T,d.crack+c.acc-pen,d.name);break;
+    case "dropbox":cover(d.cover,d.name);e.pendBW+=d.n;break;
+    case "pressure":crack(T,d.crack+d.n*e.play.length-pen,d.name);break;
+    case "skim":S.cred+=d.cred;S.cur.cred+=d.cred;logl(`SKIM: +${d.cred} CRED (${S.cred})`);addTrace(d.trace,"SKIM");break;
+    case "markup":{const n=e.ice.filter(standing).length*d.n;S.cred+=n;S.cur.cred+=n;logl(`MARKUP: +${n} CRED (${S.cred})`);addTrace(d.trace,"MARKUP");break}
+    case "bribe":if(S.cred>=d.pay){S.cred-=d.pay;logl(`BRIBE: pay ${d.pay} CRED (${S.cred} left)`);await cutChoice(d.cut,d.name)}break;
+    case "hothands":crack(T,d.crack+Math.floor(S.trace/5)-pen,d.name);break;
+    case "launder":if(S.cred>=d.pay){S.cred-=d.pay;logl(`LAUNDER: pay ${d.pay} CRED`);addTrace(-d.n,"LAUNDER")}break;
+    case "cashout":{if(S.cred<2)break;const a=await ask({kind:"cash",val:S.cred-S.cred%2,src:d.name});S.cred-=a;logl(`CASH OUT: spend ${a} CRED`);if(a>=2)crack(target(),Math.floor(a/2)-pen,d.name);break}
+    case "zeroday":{crack(T,d.crack-pen,d.name);if(T&&standing(T))T.d.subs.forEach((s,k)=>{if(s.hard<=1&&seen(T,s))doCut(T,k,d.name)});break}
+    case "bloodprice":S.vitae-=d.vit;logl(`BLOOD PRICE: −${d.vit} VITAE (${S.vitae})`);crack(T,d.crack-pen,d.name);break;
+    case "laststand":{const n=Math.floor((R().vitaeMax-S.vitae)/d.n);logl(`LAST STAND: ${R().vitaeMax-S.vitae} VITAE missing`);crack(T,Math.max(0,n-pen),d.name);break}
+    case "scorch":{crack(T,d.crack-pen,d.name);if(T){T.scorch+=d.n;logl(`SCORCH: ${T.d.name} intents +${T.scorch} PULP for the rest of this encounter`)}break}
+    case "panic":{cover(d.cover,d.name);const n=e.hand.length;e.hand.forEach(x=>e.disc.push(x));e.hand=[];if(n)logl(`PANIC: discarded ${n} card${n>1?"s":""}`);break}
+    case "coldboot":{if(e.disc.length){logl(`COLD BOOT: ${e.disc.length} cards shuffled back in`);e.draw=shuffle(e.draw.concat(e.disc));e.disc=[]}drawN(d.draw,"COLD BOOT");break}
+    case "backdoor":{if(T){const l=mLine(T);if(l<T.lock){logl(`BACK DOOR: ${T.d.name} LOCK ${T.lock} → ${l}`);T.lock=l;if(T.d.meaner.jump&&!T.jumped&&mean(T)){T.jumped=true;T.step=T.d.meaner.jump-1;logl(`${T.d.name} turns MEANER: marker jumps to step ${T.d.meaner.jump}`)}}else logl(`BACK DOOR: ${T.d.name} is already at or past its MEANER line`)}break}
+    default:
+      if(d.cover)cover(d.cover,d.name);
+      if(d.crack)crack(T,d.crack-pen,d.name);
+      if(d.cut)await cutChoice(d.cut,d.name);
+      if(d.draw)drawN(d.draw,d.name);
+      if(d.trace)addTrace(d.trace,d.name);
+      if(d.vit){S.vitae-=d.vit;logl(`${d.name}: −${d.vit} VITAE (${S.vitae})`)}
+  }
+}
+function cover(n,src){
+  const e=E(),cap=coverCap(),was=e.cover;e.cover=Math.min(cap,e.cover+n);
+  const got=e.cover-was;
+  logl(`${src}: COVER ${got}${got<n?` (${n-got} lost to the cap of ${cap})`:""} (total ${e.cover})`);
+}
+function resolve(sim){
+  const e=E();let cov=e.cover,P=0,T=0;const unk=[],rows=[];
+  for(const i of e.ice){if(!standing(i))continue;
+    if(!sim&&i.d.roll&&i.roll==null){i.roll=d6();logl(`${i.d.name} rolls ${i.roll}`)}
+    const it=intent(i);if(!it){unk.push(i.d.name);continue}
+    let p=it.p,t=it.t;const arb=live(i,"arbitration");
+    const bp=()=>{const a=Math.min(cov,p);p-=a;cov-=a},bt=()=>{if(arb)return;const a=Math.min(cov,t);t-=a;cov-=a};
+    if(e.pri==="pulp"){bp();bt()}else{bt();bp()}
+    P+=p;T+=t;rows.push([i,it,p,t]);
+  }
+  return {P,T,unk,rows,left:cov};
+}
+function intent(i){
+  let b;if(i.d.roll){if(i.roll==null)return null;b=i.d.roll[i.roll-1]}else b=i.d.intents[i.step];
+  let p=(b.p||0)+(i.scorch||0),t=b.t||0;
+  i.d.subs.forEach((s,k)=>{if(i.cut.includes(k))return;if(s.kind==="pulpAll")p+=s.n;if(s.kind==="traceAll")t+=s.n;if(s.kind==="amend")p+=i.tokens*s.n});
+  const m=i.d.meaner;if(mean(i)){p+=m.pulp||0;t+=m.trace||0;if(m.rollPlus){if(b.p)p+=m.rollPlus;else t+=m.rollPlus}if(m.line2!=null&&i.lock<=m.line2)t+=m.trace2||0}
+  E().ice.forEach(o=>{if(o!==i&&standing(o))o.d.subs.forEach((s,k)=>{if(s.kind==="linked"&&!o.cut.includes(k))p+=s.n})});
+  return {p,t};
+}
+function endTurn(){
+  const e=E();if(!e||S.busy||S.choice)return;S.msg="";rec("end");
+  e.hand=e.hand.filter(c=>{const d=C(c.id);if(d.retain){c.acc+=(d.n||0);logl(`${d.name} stays in hand (now ${d.gro==="crack"?"CRACK "+(d.crack+c.acc):"COVER "+(d.cover+c.acc)})`);return true}e.disc.push(c);return false});
+  const r=resolve(false);
+  r.rows.forEach(([i,it,p,t])=>logl(`${i.d.name}: ${itx(it)}; through: PULP ${p}, TRACE ${t}`));
+  S.vitae-=r.P;addTrace(r.T);
+  if(count("deepcover")&&r.left){e.cover=r.left;logl(`DEEP COVER: ${r.left} COVER stays`)}else e.cover=0;
+  if(e.turn>=(R().heatFrom||1))addTrace(R().heat,"HEAT");
+  if(r.P>0)for(let k=0;k<count("openwound");k++)crack(target(),C("openwound").n,"OPEN WOUND");
+  let drip=0;e.ice.forEach(i=>{if(standing(i))drip+=i.d.drip+count("insidejob")*(C("insidejob").n||1)+(hasGW("insideline")?G("insideline").n:0)});
+  if(drip){S.cred+=drip;S.cur.cred+=drip;logl(`DRIP: +${drip} CRED (${S.cred})`)}
+  liveSubs("drain").forEach(({s})=>{const n=Math.min(S.cred,s.n||1);if(n){S.cred-=n;logl(`${s.name}: −${n} CRED (${S.cred})`)}});
+  e.ice.forEach(i=>{if(!standing(i))return;
+    i.d.subs.forEach((s,k)=>{if(i.cut.includes(k))return;if(s.kind==="regen"&&i.lock<i.d.lock){i.lock=Math.min(i.d.lock,i.lock+s.n);logl(`${s.name}: ${i.d.name} LOCK +${s.n} (${i.lock})`)}if(s.kind==="amend")i.tokens++});
+    if(!i.d.roll){i.step=(i.step+1)%i.d.intents.length;if(i.step===0&&live(i,"autorenew"))addJunk("spam","AUTO-RENEW")}
+    i.roll=null;
+    if(!i.seen&&i.d.subs.some(s=>s.hidden)){i.seen=true;logl(`${i.d.name}: CONCEALED revealed — ${i.d.subs.filter(s=>s.hidden).map(s=>s.name).join(", ")}`)}});
+  S.cur.dmg.push([r.P,r.T]);
+  if(checkEnd()){render();return}
+  startTurn();render();
+}
+function checkEnd(){
+  if(lost()){S.result=(S.vitae<=0?"Out of VITAE":"Caught at TRACE "+R().traceMax)+` at stop ${S.stop+1} (${CFG.run[S.stop].label})`;logl(S.result);S.screen="over";S.enc=null;S.choice=null;S.busy=false;record();return true}
+  if(S.enc&&S.enc.ice.every(i=>!standing(i))){won();return true}
+  return false;
+}
+function won(){
+  const e=E();logl(`All ICE BREACHED on turn ${e.turn}`);const elite=e.elite,names=e.ice.map(i=>i.d.name).join(" + ");S.enc=null;S.deck.forEach(c=>c.acc=0);
+  if(hasGW("heartbeat")){S.vitae=Math.min(R().vitaeMax,S.vitae+G("heartbeat").n);logl(`HEARTBEAT: VITAE ${S.vitae}`)}
+  if(hasGW("scrambled")){S.trace=Math.max(0,S.trace-G("scrambled").n);logl(`SCRAMBLED ID: TRACE ${S.trace}`)}
+  if(S.stop===CFG.run.length-1){S.screen="won";S.result=`Run won: ${names} breached`;record();return}
+  if(elite){S.cred+=R().eliteCred;S.cur.cred+=R().eliteCred;logl(`Elite: +${R().eliteCred} CRED`);
+    S.goffer=S.gdeck.filter(g=>!hasGW(g)).slice(0,R().eliteGhost);S.gdeck=S.gdeck.filter(g=>!S.goffer.includes(g));}
+  S.offer=S.rdeck.splice(0,elite?R().eliteChoices:R().rewardChoices);
+  if(S.goffer.length)S.offers.push({stop:S.stop+1,kind:"ghostware",items:S.goffer.map(g=>G(g).name)});
+  S.offers.push({stop:S.stop+1,kind:elite?"elite cards":"cards",items:S.offer.map(nm)});
+  S.screen=S.goffer.length?"ghost":"reward";
+}
+const deckSum=()=>{const m={};S.deck.forEach(c=>{const n=C(c.id).name;m[n]=(m[n]||0)+1});return Object.entries(m).map(([n,k])=>k>1?`${n} ×${k}`:n).join(", ")};
+function runData(){
+  const ids=[...new Set(S.deck.map(c=>c.id))];
+  return{kit:"v2.1",seed:S.seed,started:S.started,ended:new Date().toISOString(),numbers:JSON.stringify(CFG)===JSON.stringify(DEF)?"kit v2.1":"edited",
+    won:S.screen==="won",result:S.result||"in progress",vitae:Math.max(0,S.vitae),trace:S.trace,cred:S.cred,
+    ghostware:S.gw.map(g=>G(g).name),deck:S.deck.map(c=>C(c.id).name),deckSize:S.deck.length,
+    stops:S.hist.map(h=>({n:h.n,label:h.label,ice:h.ice,turns:h.turns,cuts:h.cuts,cred:h.cred,took:h.took||null,ghostware:h.gw||null,responses:h.dmg.map(d=>({pulp:d[0],trace:d[1]}))})),
+    acquired:S.acquired,plays:S.plays,
+    path:S.path,offers:S.offers,actions:S.actions,
+    neverPlayed:ids.filter(id=>!S.plays[id]).map(id=>C(id).name),
+    log:[...S.log].reverse()};
+}
+function record(){
+  try{const k="pano-kit-runs-v21",a=JSON.parse(localStorage.getItem(k)||"[]");a.push(runData());while(a.length>80)a.shift();localStorage.setItem(k,JSON.stringify(a))}catch(e){}
+}
+function savedRuns(){try{return JSON.parse(localStorage.getItem("pano-kit-runs-v21")||"[]")}catch(e){return[]}}
+function savedV2(){try{return JSON.parse(localStorage.getItem("pano-kit-runs-v2")||"[]")}catch(e){return[]}}
+let DLCAP=null;try{if(window.claude&&claude.use)claude.use("downloads").then(d=>{DLCAP=d},()=>{})}catch(e){}
+async function dl(name,text){
+  if(DLCAP){try{await DLCAP.save({filename:name,data:text});return true}catch(e){return false}}
+  try{const b=new Blob([text],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);return true}catch(e){return false}}
+function report(){
+  const L=[`PANOPTICON kit v2.1 · ${new Date().toLocaleString()}`,`Seed: ${S.seed}`,`Numbers: ${JSON.stringify(CFG)===JSON.stringify(DEF)?"kit v2.1":"edited"}`,`Result: ${S.result||"in progress"} · VITAE ${Math.max(0,S.vitae)} · TRACE ${S.trace} · CRED ${S.cred}`,`Ghostware: ${S.gw.map(g=>G(g).name).join(", ")||"none"}`,"","Stop | ICE | turns | damage per response (PULP/TRACE) | cuts | CRED | taken"];
+  S.hist.forEach(h=>L.push(`${h.n} ${h.label} | ${h.ice} | ${h.turns} | ${h.dmg.map(d=>d[0]+"/"+d[1]).join(" ")||"-"} | ${h.cuts} | +${h.cred} | ${[h.took,h.gw].filter(Boolean).join(" + ")||"-"}`));
+  const np=runData().neverPlayed;
+  L.push("","Deck: "+deckSum(),"Never played this run: "+(np.join(", ")||"nothing"),"","Log (oldest first):",...[...S.log].reverse());return L.join("\n");
+}
+
+/* ---------- rendering ---------- */
+const $=id=>document.getElementById(id);
+function cardH(c,attrs,dis,foot){
+  const d=C(c.id),inEnc=S.enc&&attrs.indexOf('data-a="play"')>=0,cost=inEnc?costOf(c):d.cost;
+  const up=inEnc&&d.type!=="JUNK"&&cost>d.cost,dn=inEnc&&d.type!=="JUNK"&&cost<d.cost;
+  const extra=d.retain&&c.acc?` (now ${d.gro==="crack"?"CRACK "+(d.crack+c.acc):"COVER "+(d.cover+c.acc)})`:"";
+  return `<button class="card" style="--f:${FAM[d.fam]}" ${attrs} ${dis?"disabled":""}><span class="hd"><span class="cost${up?" up":""}${dn?" dn":""}">${esc(d.type==="JUNK"?"–":cost)}</span><span class="nm">${esc(d.name)}</span></span><span class="ty">${esc(d.type)}</span><span class="tx">${kw(fill(d.text,d)+extra)}</span>${foot?`<span class="ft">${foot}</span>`:""}</button>`;
+}
+function gwH(id,attrs,foot){const g=G(id);return `<button class="gwcard" ${attrs||""}><span class="hd">${esc(g.name)}</span><span class="tx">${kw(fill(g.text,g))}</span>${foot?`<span class="ft">${foot}</span>`:""}</button>`}
+function topH(){
+  const r=R(),tr=CFG.run.map((s,k)=>`<span class="stop ${k===S.stop?"now":k<S.stop?"done":""}">${k+1} ${esc(s.label)}</span>`).join("");
+  const ticks=r.tracerAt.map(t=>`<u style="left:${t/r.traceMax*100}%"></u>`).join("");
+  const gw=S.gw.length?`<div class="rig2">${S.gw.map(g=>`<span class="gwchip" title="${esc(fill(G(g).text,G(g)))}">${esc(G(g).name)}</span>`).join("")}</div>`:"";
+  return `<h1>PANOPTICON <span>kit v2.1</span></h1><div class="track" aria-label="Run track">${tr}</div>${gw}
+  <div class="meters"><div class="meter"><div class="lab">VITAE</div><div class="val" style="color:var(--pulp)">${Math.max(0,S.vitae)}<small style="font-size:14px;color:var(--mut)"> / ${r.vitaeMax}</small></div><div class="bar"><i style="width:${Math.max(0,S.vitae)/r.vitaeMax*100}%;background:var(--pulp)"></i></div></div>
+  <div class="meter"><div class="lab">TRACE</div><div class="val" style="color:var(--trace)">${S.trace}<small style="font-size:14px;color:var(--mut)"> / ${r.traceMax}</small></div><div class="bar"><i style="width:${Math.min(100,S.trace/r.traceMax*100)}%;background:var(--trace)"></i>${ticks}</div></div>
+  <div class="meter"><div class="lab">CRED</div><div class="val" style="color:var(--cred)">${S.cred}</div><div class="bar" style="visibility:hidden"></div></div>
+  <button class="btn" data-a="newrun">New run</button></div>`;
+}
+function iceH(i,k){
+  const e=E(),out=!standing(i),many=e.ice.filter(standing).length>1,tg=!out&&many&&k===tIdx();
+  const it=out?null:intent(i),line=mLine(i),on=mean(i),m=i.d.meaner;
+  const steps=i.d.roll?`<div class="steps"><span>Roll: ${esc(rollTxt(i.d.roll))}</span></div>`:`<div class="steps">${i.d.intents.map((s,n)=>`<span class="${n===i.step?"on":""}">${n+1} ${esc(itx(s))}</span>`).join("")}</div>`;
+  const now=out?"":it?`<div class="big">${itxH(it)}</div>`:`<div class="big">?</div><div class="lab">Rolled at the response, after you play</div>`;
+  const subs=i.d.subs.map((s,n)=>{const cut=i.cut.includes(n),hid=!seen(i,s),pk=S.choice&&S.choice.kind==="cut"&&S.choice.opts.some(o=>o[0]===k&&o[1]===n);
+    if(hid)return `<li class="sub hid"><span class="h">HARD ?</span><b>CONCEALED</b> · You find out what this does when it answers you.</li>`;
+    const inner=`<span class="h">HARD ${s.hard}</span><b>${esc(s.name)}</b> · ${kw(fill(s.text,s))}${s.kind==="amend"&&i.tokens?` <b>(${i.tokens} token${i.tokens>1?"s":""})</b>`:""}${s.kind==="shield"&&i.abs?` <b>(${i.abs} absorbed this turn)</b>`:""}${cut?" · CUT":""}`;
+    return pk?`<li><button class="sub" data-a="cut" data-v="${k}:${n}">${inner}</button></li>`:`<li class="sub${cut?" cut":""}">${inner}</li>`}).join("");
+  return `<div class="ice${i.d.elite?" elite":""}${tg?" tgt":""}${out?" out":""}" ${out?"":`data-a="tgt" data-v="${k}" tabindex="0" role="button" aria-label="Target ${esc(i.d.name)}"`}>
+  ${tg?`<span class="tag">TARGET</span>`:""}${out?`<span class="stamp">BREACHED</span>`:""}
+  <h3>${esc(i.d.name)}</h3><div class="row">${esc(i.d.row)}</div>
+  <div class="lock"><b>${i.lock}</b><span>LOCK of ${i.d.lock} · MEANER at ${line} or less${i.scorch?` · SCORCHED +${i.scorch} PULP`:""}</span></div>
+  <div class="ltrack"><i style="width:${i.lock/i.d.lock*100}%"></i><u style="left:calc(${Math.min(100,line/i.d.lock*100)}% - 1px)"></u></div>
+  ${out?"":`<div class="intent"><div class="lab">Intent this turn</div>${now}${steps}</div>`}
+  <div class="mean${on?" on":""}">MEANER${on?" now":""}: ${kw(meanTxt(m))}</div>
+  <ul class="subs">${subs}</ul>
+  <div class="foot"><span>DRIP ${i.d.drip} CRED a turn</span>${i.d.roll&&i.roll?`<span>Rolled ${i.roll}</span>`:""}</div></div>`;
+}
+function encH(){
+  const e=E(),f=resolve(true),drip=e.ice.filter(standing).reduce((a,i)=>a+i.d.drip+count("insidejob")*(C("insidejob").n||1)+(hasGW("insideline")?G("insideline").n:0),0);
+  let ch="";
+  if(S.choice&&S.choice.kind==="cut")ch=`<div class="choice" role="status">${esc(S.choice.src)}: choose a subroutine with HARD ${S.choice.max} or less to CUT (highlighted on the ICE).<button class="btn" data-a="skip">Don't cut</button></div>`;
+  if(S.choice&&S.choice.kind==="cash"){const v=S.choice.val;ch=`<div class="choice" role="status">CASH OUT: spend <span class="disp" style="font-size:22px">${v}</span> CRED for CRACK ${Math.floor(v/2)}<button class="btn" data-a="cash" data-v="-2" aria-label="Spend 2 less">−2</button><button class="btn" data-a="cash" data-v="2" aria-label="Spend 2 more">+2</button><button class="btn" data-a="cashok" style="background:#18191c;color:#fff">Spend</button></div>`}
+  const pips=Array.from({length:Math.max(e.bw,R().bw)},(_,n)=>`<span class="pip${n<e.bw?"":" off"}"></span>`).join("");
+  const cap=coverCap();
+  const prot=e.play.length?`<div class="chips">${e.play.map(c=>`<span class="chip" style="--f:${FAM[C(c.id).fam]}" title="${esc(fill(C(c.id).text,C(c.id)))}">${esc(C(c.id).name)}</span>`).join("")}</div>`:"";
+  const hand=e.hand.map(c=>cardH(c,`data-a="play" data-v="${c.uid}"`,!playable(c))).join("")||`<p class="legend">No cards in hand.</p>`;
+  return `<div class="note"><h2>${esc(e.note)}</h2><span>Turn ${e.turn}${e.ice.filter(standing).length>1?" · click an ICE to target it":""}</span></div>
+  <div class="board">${e.ice.map(iceH).join("")}</div>${ch}
+  <div class="rig"><div><div class="rigrow">
+   <div><span class="k">BW</span><span class="pips">${pips}<span class="v">${e.bw}</span></span></div>
+   <div><span class="k">COVER${cap<9e9?` (cap ${cap})`:""}</span><span class="v" style="color:var(--cov)">${e.cover}</span></div>
+   <div><span class="k">Draw · discard</span><span class="v">${e.draw.length} · ${e.disc.length}</span></div>
+   <div><span class="k">COVER blocks first</span><span class="seg"><button class="${e.pri==="pulp"?"on":""}" data-a="pri" data-v="pulp">PULP</button><button class="${e.pri==="trace"?"on":""}" data-a="pri" data-v="trace">TRACE</button></span></div></div>
+   <div class="fc">If you end your turn now: <b style="color:var(--pulp)">${f.P} PULP</b> and <b style="color:var(--trace)">${f.T} TRACE</b> get through, ${e.turn>=(R().heatFrom||1)?`+${R().heat} HEAT`:`no HEAT yet (it starts at response ${R().heatFrom})`}${f.unk.length?`, plus ${esc(f.unk.join(", "))}'s roll`:""} · DRIP +${drip} CRED</div>
+   ${prot}${S.msg?`<div class="msg">${esc(S.msg)}</div>`:""}</div>
+   <button class="end" data-a="end" ${S.busy||S.choice?"disabled":""}>End turn</button></div>
+  <div class="lower"><div><div class="hand">${hand}</div></div>
+  <aside class="side"><h3>Log</h3><ul class="log">${S.log.slice(0,40).map(l=>`<li>${esc(l)}</li>`).join("")}</ul>
+  <details><summary>Your deck (${S.deck.length})</summary><p class="legend" style="margin-left:-10px">${esc(deckSum())}</p></details></aside></div>`;
+}
+function curveH(d){
+  if(!d.length)return `<p class="legend" style="margin-left:-10px">No responses: breached on turn 1.</p>`;
+  const mx=Math.max(1,...d.map(x=>x[0]+x[1]));
+  return `<div class="curve">${d.map((x,n)=>`<div title="Response ${n+1}: PULP ${x[0]}, TRACE ${x[1]}"><i class="cp" style="height:${x[0]/mx*70}px"></i><i class="ct" style="height:${x[1]/mx*70}px"></i><span>${n+1}</span></div>`).join("")}</div><div class="legend" style="margin-left:-10px"><i class="cp"></i>PULP through<i class="ct"></i>TRACE through, per response</div>`;
+}
+function histH(){
+  return `<table class="stack"><thead><tr><th>Stop</th><th>ICE</th><th>Turns</th><th>Damage per response</th><th>Cuts</th><th>CRED</th><th>Taken</th></tr></thead><tbody>${S.hist.map(h=>`<tr><td data-l="Stop">${h.n} ${esc(h.label)}</td><td data-l="ICE">${esc(h.ice)}</td><td data-l="Turns">${h.turns}</td><td data-l="Damage">${h.dmg.map(d=>d[0]+"/"+d[1]).join(" ")||"–"}</td><td data-l="Cuts">${h.cuts}</td><td data-l="CRED">+${h.cred}</td><td data-l="Taken">${esc([h.took,h.gw].filter(Boolean).join(" + ")||"–")}</td></tr>`).join("")}</tbody></table>`;
+}
+function screenH(){
+  const r=R();
+  switch(S.screen){
+    case "enc":return encH();
+    case "ghost":return `<div class="panel"><h2>Elite down</h2><p>+${r.eliteCred} CRED. Take one piece of <b>GHOSTWARE</b>: a permanent change to your rig, for the rest of the run. It is not a card and never clogs your deck.</p>
+      <div class="hand" style="gap:12px">${S.goffer.map((g,n)=>gwH(g,`data-a="takegw" data-v="${n}"`,"Install")).join("")}</div></div>`;
+    case "reward":return `<div class="panel"><h2>Breached in ${S.cur.turns} turn${S.cur.turns>1?"s":""}</h2><p>${S.cur.cuts} cut${S.cur.cuts===1?"":"s"} · +${S.cur.cred} CRED this fight.</p>${curveH(S.cur.dmg)}
+      <h3 style="margin-top:18px">Add one card to your deck, or skip</h3><div class="hand">${S.offer.map((id,n)=>cardH({id,acc:0},`data-a="take" data-v="${n}"`,false,"Take")).join("")}</div>
+      <div class="btns"><button class="btn" data-a="take" data-v="-1">Skip</button></div></div>`;
+    case "fork":{const el=CFG.ice[S.elite];return `<div class="panel"><h2>Fork</h2><p>Rest now, or take on the elite for a better reward.</p><div class="big2">
+      <button data-a="fork" data-v="safe"><b>SAFEHOUSE</b>Heal ${r.safeHeal} VITAE, or lose ${r.safeTrace} TRACE.</button>
+      <button data-a="fork" data-v="elite"><b>ELITE: ${esc(el.name)}</b>LOCK ${el.lock}, ${el.subs.length} subroutines, DRIP ${el.drip}. Win: 1 of ${r.eliteGhost} GHOSTWARE, 1 of ${r.eliteChoices} cards, +${r.eliteCred} CRED.</button></div>
+      <p class="legend" style="margin-top:14px">Ghostware is a permanent rig upgrade and the only place it comes from.</p></div>`}
+    case "safe":return `<div class="panel"><h2>SAFEHOUSE</h2><p>Lie low for a while.</p><div class="big2">
+      <button data-a="safe" data-v="heal"><b>Heal ${r.safeHeal} VITAE</b>${S.vitae} → ${Math.min(r.vitaeMax,S.vitae+r.safeHeal)}</button>
+      <button data-a="safe" data-v="trace"><b>Lose ${r.safeTrace} TRACE</b>${S.trace} → ${Math.max(0,S.trace-r.safeTrace)}</button></div></div>`;
+    case "uplink":{const sh=S.shop,st=r.staple;return `<div class="panel"><h2>UPLINK</h2><p>You have <b style="color:var(--cred)">${S.cred} CRED</b>. Cards ${r.shopPrice} each.</p>
+      <div class="hand">${S.offer.map((id,n)=>sh.bought.includes(n)?cardH({id,acc:0},"",true,"Bought"):cardH({id,acc:0},`data-a="buy" data-v="${n}"`,S.cred<r.shopPrice,`Buy for ${r.shopPrice}`)).join("")}
+      ${st?cardH({id:st,acc:0},sh.staple?"":`data-a="staple"`,sh.staple||S.cred<r.staplePrice,sh.staple?"Bought":`Always in stock · ${r.staplePrice}`):""}</div>
+      <h3 style="margin-top:20px">Remove a card for ${r.removePrice} CRED${sh.removed?" (done)":" (once)"}</h3>
+      <div class="chips">${sh.removed?"":S.deck.map(c=>`<button class="btn" style="min-height:36px;padding:4px 10px" data-a="rem" data-v="${c.uid}" ${S.cred<r.removePrice?"disabled":""}>${esc(C(c.id).name)}</button>`).join("")}</div>
+      <div class="btns"><button class="btn" data-a="heal" ${sh.healed||S.cred<r.healPrice||S.vitae>=r.vitaeMax?"disabled":""}>Heal ${r.healAmount} VITAE for ${r.healPrice} CRED${sh.healed?" (done)":""}</button><button class="btn" data-a="scrub" ${sh.scrubbed||S.cred<r.scrubPrice||S.trace<=0?"disabled":""}>Scrub ${r.scrubAmount} TRACE for ${r.scrubPrice} CRED${sh.scrubbed?" (done)":""}</button><button class="btn pri" data-a="leave">Leave the Uplink</button></div></div>`}
+    case "over":case "won":{const n=savedRuns().length;return `<div class="panel"><h2>${S.screen==="won"?"Run won":"Run over"}</h2><p>${esc(S.result)}. VITAE ${Math.max(0,S.vitae)} · TRACE ${S.trace} · CRED ${S.cred}.</p>
+      <p class="legend" style="margin-left:-10px">Ghostware: ${esc(S.gw.map(g=>G(g).name).join(", ")||"none")} · Seed ${S.seed}</p>
+      ${S.cur?`<h3>Last fight</h3>${curveH(S.cur.dmg)}`:""}<h3 style="margin-top:18px">This run</h3>${histH()}
+      <p class="legend" style="margin-left:-10px">Deck: ${esc(deckSum())}<br>Never played this run: ${esc(runData().neverPlayed.join(", ")||"nothing")}</p>
+      <div class="btns"><button class="btn pri" data-a="newrun">New run</button><button class="btn" data-a="dlrun">Download this run (JSON)</button><button class="btn" data-a="dlall">Download all ${n} saved run${n===1?"":"s"}</button>${savedV2().length?`<button class="btn" data-a="dlv2">Download the ${savedV2().length} kit v2 runs</button>`:""}<button class="btn" data-a="copy">Copy the run log</button></div>
+      ${S.showRep?`<textarea readonly aria-label="Run log">${esc(report())}</textarea>`:""}${S.msg?`<p class="msg">${esc(S.msg)}</p>`:""}</div>`}
+  }
+  return "";
+}
+function render(){$("top").innerHTML=topH();$("app").innerHTML=screenH()}
+
+const act={
+  tgt:v=>{if(S.enc){rec("tgt",{v:+v});S.enc.tgt=+v;render()}},
+  play:v=>play(+v),
+  cut:v=>{if(!S.choice||S.choice.kind!=="cut")return;const [a,b]=v.split(":").map(Number);rec("cut",{v,sub:E().ice[a].d.subs[b].name});answer([a,b])},
+  skip:()=>{if(!S.choice||S.choice.kind!=="cut")return;rec("skip");answer(null)},
+  cash:v=>{const c=S.choice;if(!c)return;c.val=Math.max(0,Math.min(S.cred-S.cred%2,c.val+ +v));render()},
+  cashok:()=>{if(S.choice&&S.choice.kind==="cash"){rec("cashok",{v:S.choice.val});answer(S.choice.val)}},
+  pri:v=>{if(!S.enc)return;rec("pri",{v});S.enc.pri=v;render()},
+  end:()=>endTurn(),
+  takegw:v=>{const id=S.goffer[+v];if(!id)return;rec("takegw",{v:+v,ghostware:G(id).name});S.gw.push(id);S.cur.gw=G(id).name;S.acquired.push({what:G(id).name,how:"elite ghostware",stop:S.stop+1});logl(`Installed ${G(id).name}: ${fill(G(id).text,G(id))}`);S.gdeck.push(...S.goffer.filter(g=>g!==id));S.goffer=[];S.screen="reward";render()},
+  take:v=>{const n=+v;rec("take",{v:n,card:n>=0?nm(S.offer[n]):null});if(n>=0){const id=S.offer[n];S.deck.push(mk(id));S.cur.took=C(id).name;S.acquired.push({what:C(id).name,how:"reward",stop:S.stop+1});logl(`Took ${C(id).name}`)}else logl("Skipped the card reward");S.rdeck.push(...S.offer.filter((_,k)=>k!==n));nextStop()},
+  fork:v=>{rec("fork",{v});if(v==="safe"){S.screen="safe";render()}else{startEnc([S.elite],`Fork · elite ${CFG.ice[S.elite].name}`,true);render()}},
+  safe:v=>{rec("safe",{v});const r=R();if(v==="heal"){S.vitae=Math.min(r.vitaeMax,S.vitae+r.safeHeal);logl(`SAFEHOUSE: VITAE ${S.vitae}`)}else{S.trace=Math.max(0,S.trace-r.safeTrace);logl(`SAFEHOUSE: TRACE ${S.trace}`)}nextStop()},
+  buy:v=>{const n=+v,r=R();if(S.cred<r.shopPrice||S.shop.bought.includes(n))return;rec("buy",{v:n,card:nm(S.offer[n])});S.cred-=r.shopPrice;S.shop.bought.push(n);const id=S.offer[n];S.deck.push(mk(id));S.acquired.push({what:C(id).name,how:"uplink",stop:S.stop+1});logl(`Bought ${C(id).name} for ${r.shopPrice} CRED`);render()},
+  staple:()=>{const r=R();if(S.shop.staple||S.cred<r.staplePrice)return;rec("staple",{card:nm(r.staple)});S.cred-=r.staplePrice;S.shop.staple=true;S.deck.push(mk(r.staple));S.acquired.push({what:C(r.staple).name,how:"uplink staple",stop:S.stop+1});logl(`Bought ${C(r.staple).name} for ${r.staplePrice} CRED`);render()},
+  rem:v=>{const r=R(),i=S.deck.findIndex(c=>c.uid===+v);if(i<0||S.shop.removed||S.cred<r.removePrice)return;rec("rem",{v:+v,card:C(S.deck[i].id).name});S.cred-=r.removePrice;S.shop.removed=true;logl(`Removed ${C(S.deck[i].id).name}`);S.deck.splice(i,1);render()},
+  heal:()=>{const r=R();if(S.shop.healed||S.cred<r.healPrice)return;rec("heal");S.cred-=r.healPrice;S.shop.healed=true;S.vitae=Math.min(r.vitaeMax,S.vitae+r.healAmount);logl(`Uplink heal: VITAE ${S.vitae}`);render()},
+  scrub:()=>{const r=R();if(S.shop.scrubbed||S.cred<r.scrubPrice||S.trace<=0)return;rec("scrub");S.cred-=r.scrubPrice;S.shop.scrubbed=true;S.trace=Math.max(0,S.trace-r.scrubAmount);logl(`Uplink scrub: TRACE ${S.trace}`);render()},
+  leave:()=>{rec("leave");S.rdeck.push(...S.offer.filter((_,k)=>!S.shop.bought.includes(k)));nextStop()},
+  newrun:()=>newRun(),
+  dlrun:async()=>{if(!await dl(`panopticon-run-${Date.now()}.json`,JSON.stringify(runData(),null,1))){S.showRep=true;S.msg="The download did not go through: copy the log instead."}render()},
+  dlall:async()=>{const a=savedRuns();if(!a.length){S.msg="No saved runs yet.";render();return}if(!await dl(`panopticon-runs-${a.length}.json`,JSON.stringify(a,null,1)))S.msg="The download did not go through: copy the log instead.";render()},
+  dlv2:async()=>{const a=savedV2();if(!a.length)return;if(!await dl(`panopticon-runs-v2-${a.length}.json`,JSON.stringify(a,null,1)))S.msg="The download did not go through.";render()},
+  copy:()=>{try{navigator.clipboard.writeText(report()).then(()=>{S.msg="Run log copied. Paste it into the chat.";render()},()=>{S.showRep=true;render()})}catch(e){S.showRep=true;render()}},
+  apply:()=>{try{const c=JSON.parse($("cfg").value);if(!c.rules||!c.cards||!c.ice||!c.run||!c.gw)throw new Error("missing rules, cards, gw, ice or run");CFG=c;try{localStorage.setItem("pano-kit-cfg-v21",JSON.stringify(c))}catch(e){}$("cfgmsg").textContent="Applied.";newRun()}catch(err){$("cfgmsg").textContent="Couldn't read that: "+err.message}},
+  reset:()=>{CFG=clone(DEF);try{localStorage.removeItem("pano-kit-cfg-v21")}catch(e){}$("cfg").value=JSON.stringify(CFG,null,1);$("cfgmsg").textContent="Back to kit v2.1.";newRun()}
+};
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-a]");if(!b||b.disabled)return;const f=act[b.dataset.a];if(f)f(b.dataset.v)});
+document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("div[data-a]")){ev.preventDefault();ev.target.click()}});
+$("cfg").value=JSON.stringify(CFG,null,1);
+window.__kit={get S(){return S},act,answer,newRun,endTurn,play,playable,E,C,G,runData,report,savedRuns,CFG:()=>CFG,DEF};
+newRun();
+}
+</script>
+</body>
+</html>
