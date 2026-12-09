@@ -488,3 +488,9 @@ The designer confirmed the mockup's frame colours are placeholders until the col
 Designer asked to continue the V2 kit in Godot in the new look and found the mock-ups on `core-v2` (pushed 05:14). Built `godot_v2/` look layer: Saira via FontVariation, code-drawn chamfered panels, LOCK track with MEANER notch, SUB chips (live/CUT/CONCEALED/choosable), forecast with PULP/TRACE toggle, tinted cards, placeholder stage and figures labelled by asset ID. It reads a presentation fixture, not canonical data (registries still empty). `test_look.gd`: 76 passed, 0 failed (fonts, 4.5:1 contrast, old-core vocabulary scan, screen builds).
 
 *Interpretations to confirm:* (a) built before FREEZE-001 on the designer's direction, presentation only; (b) card glyphs follow the Bible (type top-left, family bottom-left), not the mockup's single icon; (c) card art window ~2:1 as in the mockup, not 7:5; (d) family tints are provisional; (e) fixture shows run stop 6 as in the mockup though the brief says Row 4.
+
+## 2026-12-09 — ART-PROMPTS-001: wave 1 prompt pack (Claude Code)
+
+Designer: image assets must be as close to the mockups as possible, made with Nano Banana or ChatGPT; Ludo is not suited. Wrote `docs/art-production/WAVE1_PROMPT_PACK.md`: style sheets first, then Rustler, ICE class masters with emissive and parts sheets, ENV-001, family fallback art, 23 icons and 9 effect textures, with an acceptance list. No code changed.
+
+*Interpretations to confirm:* layered assets need hand cutting from flat generations; interface frames are recommended to stay drawn in code, which departs from ART-ASSET-001 §8 and §11.
