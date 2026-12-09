@@ -255,9 +255,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-03 — PL
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-03 — PLAYTEST-ICE-001a: ACTIVITY REPORT earns no TRACER; TASER left as is (Claude Code).
 
-## 2026-12-03 — RELEASE-002: prepare HALCYON PLAYTEST 24 (Claude Code)
-
-Designer: "cut a playtest build". Prep commit on `architecture-v2`: `config/version` 0.24.0-playtest.24, selection-screen label, bundled guide (New in 24: DEADLOCK-PAIN-001, BREACH ends the encounter, TRACE-003 TRACERs listed, the PLAYTEST-ICE-001 roster and relationships, ECHO's SUSPEND cards; known issue carried), core-loop checklist Playtest 24 section, HANDOFF row. Checks on the prep tree: Godot import 0; all 42 CI rules suites 0 failed; the 12 CI screenshot fixtures and the UI-TYPO-002 event fixture write their expected counts; card, ICE, generated-doc and map checks pass; Python unittest OK. The cut (release fast-forward, CI runs, artifact check) follows in the next entry.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-03 — RELEASE-002: prepare HALCYON PLAYTEST 24 (Claude Code).
 
 ## 2026-12-03 — RELEASE-002: HALCYON PLAYTEST 24 cut (Claude Code)
 
@@ -471,3 +469,12 @@ The designer confirmed that the MOCKUP-002c corrections apply to the approved mo
 ## 2026-12-09 — MOCKUP-002d: the first redo reviewed (Claude Code)
 
 The designer's first redo got three fixes right. The foreground Rustler's hood is up, with the same coat and red lining as the portrait. The card frames are grouped by kit family: PROBE and GHOST steel, the GEN cards copper-rose. POP-UP's first pip is lit. The LOCK bars are close to scale; the TRACE meter still is not. One fix went wrong: the new discard icon replaced the PATIENCE Protocol chip, and the trash can stayed on the discard pile. Every label and number is unchanged, and the backdrop has no readable text. A second, two-point fix-up was given to the designer. `p-o-image`'s fix-up point 3 now names the piles panel and keeps the PATIENCE chip, and its tips warn of this slip. Not saved yet: MOCKUP-002d stays TO DO until the designer accepts a redo.
+
+## 2026-12-09 — MOCKUP-002d: three parts of the redo redrawn (Claude Code)
+
+The designer found ChatGPT unreliable for targeted edits and asked me to redraw the remaining faults on its redo. The result is `docs/art-production/reference/2026-12-09_encounter_mockup_redo_fixed.webp` (1672 × 941). Three parts were redrawn, everything else left as it was:
+- **PATIENCE chip:** the panel interior was pasted back from the approved first version. The panel sits at the same position in both, and an octagon mask keeps the redo's border.
+- **Discard pile:** the trash can was inpainted out with OpenCV. The redo's own fanned-cards-with-arrow icon, lifted by luminance and scaled to 27 px high, was drawn in its place.
+- **TRACE meter:** the old bar, ticks and labels were cleared and the meter redrawn to scale: fill to 14/30, major ticks at 10 and 20, minor ticks at 5, 15 and 25, labels in Saira 600 at 87.5 width.
+
+The labels stay below the top bar, where the approved version had them. The images were checked at 3× zoom. The script was a one-off in the session scratchpad and is not kept; the method is recorded here. HANDOFF: MOCKUP-002d BUILT, awaiting the designer's acceptance before it replaces the screen reference. Also advised (no change made): image generators for scenes and characters only, with the UI drawn exactly in code.
