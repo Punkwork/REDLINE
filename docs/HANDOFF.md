@@ -24,7 +24,9 @@ The live to-do list for the new core. One list, thin on purpose while the rules 
 | RUSTLER-002 | A second Rustler, to test the shared-6 + identity-6 starter split. **WAITING:** which one returns first — ECHO, RIOT or VECTOR? | Claude | WAITING on the designer |
 | ASSET-INV-001 | Inventory only individually approved legacy graphics/illustrations, UI artwork/reference assets, audio, sound effects, music and redistributable fonts. Record source/canonical path, stable ID, provenance/licence, hash and status. No code, scenes, mechanics, maps, dialogue or game data carry over | Claude Code | **SUPERSEDED** by ASSET-RESET-001 (designer 2026-12-09: no previous assets this iteration) |
 | GODOT-D1-001 | Create a clean Godot project under godot_v2/; establish CI. No legacy scripts, scenes, gameplay data or assets (ASSET-RESET-001). Proposed scope, none of it needing the freeze: data loader and validation, shared seeded PRNG, parity-harness scaffold, greybox app flow with placeholder art keyed by asset ID, asset pipeline (review §4 steps 5–10) | Claude Code | TO DO; scope PROPOSED |
-| MOCKUP-ASSETS-001 | Analyse the designer's new mockup play screens and derive the image-asset list for the new build (ASSET-RESET-001), against the kit v2 content list (review §5) and ART-ASSET-001 | Claude Code | TO DO; designer is sending the mockups |
+| MOCKUP-ASSETS-001 | Analyse the designer's new mockup play screens and derive the image-asset list for the new build (ASSET-RESET-001), against the kit v2 content list (review §5) and ART-ASSET-001 | Claude Code | **DONE** (this commit): `docs/art-production/MOCKUP-ASSETS-001_IMAGE_ASSET_LIST.md`; references in `docs/art-production/reference/` (VISUAL-TARGET-001) |
+| ART-DECISIONS-001 | Designer answers MOCKUP-ASSETS-001 §3: Q1 ICE classes (visual only) and the 15-ICE mapping, Q2 colour key, Q3 one tintable card frame, Q4 foreground figure, Q5 Rustler pips, Q6 corporate marks | Designer | **WAITING**: PROPOSED |
+| ART-WAVE-1 | Produce wave 1 (MOCKUP-ASSETS-001 §6): style, palette and model sheets; Rustler; three layered class masters with emissive layers; one layered plate; card frame set and glyphs; UI panels; 23 icons; 9 effect textures. Each asset gets a manifest entry with provenance and licence | Designer / art (ChatGPT per ART-ASSET-001) | TO DO; needs Q1–Q3 for the class masters, frames and colours |
 | FREEZE-001 | Freeze gate: one kit version survives ~8 designer runs and a bot pass with no rule change. Deliverable: a short core rules doc replacing the patched one | Designer approves | WAITING |
 | GODOT-D2-001 | The encounter core in Godot, built to the frozen rules doc, with a parity test against the rules module | Claude Code | BLOCKED by FREEZE-001 |
 | GODOT-D3-001 | Port the map (MAP-003f V5 generator and its 20 maps), the Uplink room, the three Node rooms and the reward screen | Claude Code | TO DO, after GODOT-D2-001 |
@@ -55,6 +57,7 @@ The old architecture is a source of approved binary/visual/audio assets only. Al
 | 5 | Should `architecture-v2` stop being the repository default branch, and `core-v2` take its place? Left alone for now | 2026-12-05 |
 | 6 | Which kit v2.1 changes (KIT-V21-001…006, KIT-EXPORT-002) go in? KIT-V21-001 is a rule change and restarts the freeze count | 2026-12-09 |
 | 7 | ASSET-RESET-001: does "no previous assets" cover the audio loops and fonts already on `core-v2` (`assets/audio/`), or images only? | 2026-12-09 |
+| 8 | MOCKUP-ASSETS-001 §3, Q1–Q6: ICE classes and mapping, colour key, card frame, foreground figure, Rustler pips, corporate marks (ART-DECISIONS-001) | 2026-12-09 |
 
 ## Paused with the old core
 

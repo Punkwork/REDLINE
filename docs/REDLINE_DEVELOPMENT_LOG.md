@@ -241,9 +241,7 @@ LOG-001 moved the oldest dated entries to the archive unchanged: 2026-12-01 — 
 
 LOG-001 moved the oldest dated entries to the archive unchanged: 2026-12-02 — UI-TYPO-003 app check; RELEASE-002: HALCYON PLAYTEST 23 prepared (Claude Code), 2026-12-02 — HALCYON-AVATAR-001: Rustler start avatars (Claude Code), 2026-12-02 — PT23-FB-001..003: Playtest 23 feedback (Claude).
 
-## 2026-12-02 — EXPOSED-001: EXPOSED replaces DEADLOCK calls home (Claude)
-
-Designer session on the stall problem: with only DEADLOCKs unbroken, "the player doesn't have anything to fear." We weighed calls home on a 1, 2, 3… ladder against a damaging effect on every DEADLOCK (stall cost over five responses for every HALCYON ICE; flat PULP is shielded almost every turn), then traced the cause to the design: extraction rewards staying while breaks only lower the threat. Designer's rule, named EXPOSED: while the only revealed, unbroken subroutines are DEADLOCKs, each CRED extracted also adds 1 TRACE. Calls home is retired. Recorded in Master Design, Core Rules (§5.1, §5.2, §7, §9.2, amendments), UI Design Bible and ICE Corp 1; build items and interpretations in HANDOFF. EXPOSED-001a (same session): EXPOSED is checked at the end of the turn, right after Extractors pay; Extractors pay on the BREACH turn too, then the encounter ends. The playtest report of no extraction on a BREACH turn is handed to Claude Code to reproduce (the engine already pays before the BREACH branch).
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-02 — EXPOSED-001: EXPOSED replaces DEADLOCK calls home (Claude).
 
 ## 2026-12-02 — DEADLOCK-PAIN-001: the DEADLOCK is the pain (Claude)
 
@@ -448,3 +446,18 @@ The designer finished playtesting kit v2 and sent the 33-run export, asking for 
 No rules, data registries, Godot code or assets changed. Checks: `python3 -m unittest discover -s tests/python` 140 tests OK (the first run caught the review's Fork table as a second Node table under NODE-AUTHORITY-001; its rest row is now labelled "Rested (SAFEHOUSE)" and the scan reports 0 documentation findings); `python3 tools/ops/branch_audit.py`: 0 UNSETTLED; `AGENTS.md` = `CLAUDE.md` unchanged.
 
 *Interpretations to confirm:* the files live in a new `docs/playtests/kit-v2/` folder (evidence, not a rules authority); ASSET-RESET-001's reach over audio and fonts (open question 7).
+
+
+## 2026-12-09 — VISUAL-TARGET-001, MOCKUP-ASSETS-001: the image-asset list from the designer's mockups (Claude Code)
+
+The designer sent a character sheet (the hooded Rustler; FORTRESS, TUMBLER and VOID ICE) and a gameplay mockup: "this is the desired direction and end result … a game that looks like this and plays like an animated cyberpunk thriller." Recorded as VISUAL-TARGET-001; both images are in `docs/art-production/reference/` (references only, not game assets).
+
+`docs/art-production/MOCKUP-ASSETS-001_IMAGE_ASSET_LIST.md`:
+- **Mockup against kit v2:** the mockup's labels and cards are old core (STR, ACTIONS, RAM, "Suspend", "Negate 1 hit"). Kit v2 also needs a LOCK track with the MEANER line, intents, subroutine chips in four states, a target marker, COVER, the forecast, piles, Protocols, a choice bar, a log and the run track — none drawn yet. The mockup's two Rustlers are different people; its TRACE-red clashes with kit v2's PULP-red and with the red FORTRESS lighting.
+- **List:** characters, plates, cards and Ghostware, encounter UI, 23 icons, 9 effect textures, with on-screen sizes measured from the mockup, master and runtime sizes, counts from kit v2 and three waves (about 105 / 50 / 60 files) tied to rules stability. Card art is landscape (≈ 7:5), as the mockup's art window, not ART-ASSET-001's portrait; noted for the designer, ART-ASSET-001 not edited.
+- **Animation in Godot:** layered characters, an emissive layer per character, shaders and particles in place of frame sequences; 9-slice panels; no text in images; runtime images about 2× their 1080p size, masters outside `godot_v2/`.
+- **PROPOSED** (HANDOFF ART-DECISIONS-001, open question 8): ICE classes as visual only, with a mapping of the 15 kit ICE; a colour key; one tintable card frame; the foreground figure; the Rustler's pips; corporate marks.
+
+No rules, data, Godot code or game assets changed. Checks: see the commit message.
+
+*Interpretations to confirm:* the references live in `docs/art-production/reference/` rather than `assets/` (they are not game assets); the class mapping and colour key are proposals only.
