@@ -4,7 +4,7 @@
 **Inputs:**
 - `reference/2026-12-09_character_sheet.webp` (1536 × 1024): four 768 × 512 panels — the Rustler; FORTRESS, TUMBLER and VOID ICE.
 - `reference/2026-12-09_gameplay_mockup.webp` (1672 × 941): the target encounter screen.
-- Result: `reference/2026-12-09_encounter_mockup_approved.webp` (1672 × 941), the corrected mockup to the §2a brief, **approved by the designer on 2026-12-09** (MOCKUP-002), with the MOCKUP-002c corrections still applying.
+- Result: `reference/2026-12-09_encounter_mockup_redo_fixed.webp` (1672 × 941), the corrected mockup to the §2a brief with the MOCKUP-002c corrections in, **approved by the designer on 2026-12-09** (MOCKUP-002d). The first approved version, `reference/2026-12-09_encounter_mockup_approved.webp`, is kept as history.
 - The kit v2 content list (`docs/playtests/kit-v2/KIT-V2-REVIEW-001.md` §5) — what the game actually has to show.
 - ART-ASSET-001 (`PANOPTICON_IMAGE_ASSET_BIBLE.md`) — the production spec. This list keeps its ID families and naming, and supplies the counts it leaves to the design data (its §17.2). It does not change ART-ASSET-001.
 - ASSET-RESET-001: no images are reused from earlier builds; for now the audio is kept, and the old fonts don't fit this direction (ASSET-RESET-001a, §4.7).

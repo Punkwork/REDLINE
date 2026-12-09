@@ -257,13 +257,9 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-03 — PL
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-03 — RELEASE-002: prepare HALCYON PLAYTEST 24 (Claude Code).
 
-## 2026-12-03 — RELEASE-002: HALCYON PLAYTEST 24 cut (Claude Code)
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-03 — RELEASE-002: HALCYON PLAYTEST 24 cut (Claude Code).
 
-Prep `3759cbd` (replayed on top of two ChatGPT OPS-001 commits that landed on `architecture-v2` during the prep; content unchanged from `7cc18d7`). `architecture-v2` CI passed ([run 47031313464](https://github.com/Punkwork/REDLINE/actions/runs/47031313464)). `release` fast-forwarded `f9701d8` → `3759cbd`; release CI passed with the Windows export ([run 47032322076](https://github.com/Punkwork/REDLINE/actions/runs/47032322076)). Artifact `PANOPTICON-HALCYON-PLAYTEST-24-0.24.0-playtest.24-Windows-x86_64` ([15683809367](https://github.com/Punkwork/REDLINE/actions/runs/47032322076/artifacts/15683809367)), 98,994,544 bytes, zip SHA-256 `587b8229…6688c3a`. The download host `productionresultssa31.blob.core.windows.net` is blocked by the session network, so it was checked from the job log only: the job checked out `3759cbd`; the export step wrote BUILD_COMMIT.txt and SHA256SUMS.txt and copied the guide and both checklists; 6 files uploaded; no SCRIPT ERROR or Parse Error. Not verified hands-on; the designer's first launch is the check. Next: the designer tags `playtest-24`.
-
-## 2026-12-05 — RELEASE-002: `playtest-24` tag verified (Claude Code)
-
-The designer created tag `playtest-24` with the GitHub pre-release [HALCYON PLAYTEST 24](https://github.com/Punkwork/REDLINE/releases/tag/playtest-24). Verified: the tag points at `3759cbd` (the `release` head and the Playtest 24 prep commit), pre-release, not a draft. Noted for the designer: `playtest-22` (`4df35c4`) and `playtest-23` (`f9701d8`) were cut but never tagged.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-05 — RELEASE-002: `playtest-24` tag verified (Claude Code).
 
 ## 2026-12-05 — BRANCH-MERGE-002: the 2026-12-02 DEADLOCK-PAIN-001 build brought in (Claude Code)
 
@@ -478,3 +474,9 @@ The designer found ChatGPT unreliable for targeted edits and asked me to redraw 
 - **TRACE meter:** the old bar, ticks and labels were cleared and the meter redrawn to scale: fill to 14/30, major ticks at 10 and 20, minor ticks at 5, 15 and 25, labels in Saira 600 at 87.5 width.
 
 The labels stay below the top bar, where the approved version had them. The images were checked at 3× zoom. The script was a one-off in the session scratchpad and is not kept; the method is recorded here. HANDOFF: MOCKUP-002d BUILT, awaiting the designer's acceptance before it replaces the screen reference. Also advised (no change made): image generators for scenes and characters only, with the UI drawn exactly in code.
+
+## 2026-12-09 — MOCKUP-002d approved: the corrected mockup is the screen reference (Claude Code)
+
+Designer: "approved". `2026-12-09_encounter_mockup_redo_fixed.webp` is now the screen reference in ART-ASSET-001 §1 and §15, MOCKUP-ASSETS-001 and the reference README. The README also lost a stray blank line that had split its table. The first approved file is kept as history. HANDOFF: MOCKUP-002 and MOCKUP-002d DONE; ART-WAVE-1 points to the new file. Master Design records the approval.
+
+*Interpretations to confirm:* the frame colours in the image (steel, copper-rose) are placeholders until the palette sheet sets the family tints (§6.2), not a decision on them.
