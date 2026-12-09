@@ -245,25 +245,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-02 — EX
 
 LOG-001 moved the oldest dated entries to the archive unchanged: 2026-12-02 — DEADLOCK-PAIN-001: the DEADLOCK is the pain (Claude), 2026-12-02 — TRACE-TERM-001: TRACE terminology (ChatGPT), 2026-12-02 — TRACE-TERM-001a: uncapped penetration (ChatGPT), 2026-12-02 — TRACE-002a: TRACER draw-pile shuffle (ChatGPT).
 
-## 2026-12-02 — TRACE-003: persistent exposure and corporate TRACER pools (ChatGPT)
-
-Designer approved no automatic reset at 40, random corporate TRACERs on threshold and further penetrating attempts at maximum, corporation-long persistence and corporate identities. Updated Core Rules §7, Master Design (18 experimental concepts) and HANDOFF. Card data and runtime unchanged; implementation, dependency reconciliation and tests pending.
-
-## 2026-12-02 — DESIGN-PHILOSOPHY-001: deep game, simple foundations (ChatGPT)
-
-Designer approved the permanent guiding principle and supporting mechanical design guidelines. Recorded in Master Design §1 and linked from HANDOFF. Documentation only; no gameplay or card changes.
-
-## 2026-12-02 — TRIGGER-AUTHORITY-001 / UPGRADE-AUTHORITY-001 (ChatGPT)
-
-Designer requested distinct canonical master specifications. Created both, migrated PATCHWORK §1, summarized existing trigger foundations, linked owners and recorded experimental design frameworks. Full dependency reconciliation and runtime validation pending; no gameplay/card changes.
-
-## 2026-12-02 — TRACE-003: 18 corporate TRACER card records (Claude Code)
-
-Designer assignment (TRACE-003, database only). The 18 corporation-specific TRACERs are records in `godot/data/cards.json`, six per corporation, with the assigned IDs, names and experimental effects. They are design `experimental`, implementation `pending`, so `CardDB` keeps them out of `DEFS` and nothing deals, plays, rewards or sells them. Schema mapping: tag `TRACER`, a new `corp` field, `unplayable` and `persistent` with the keywords at the start of the text, BLOATWARE of rarity BLOAT, numbers in `params`, and open points in `unresolved` (`timing` on all 18, so no timing is assumed). The legacy `TRACER` record is unchanged; the build still runs TRACE-002 (TRACE 40 adds the legacy TRACER and sets TRACE to 20), and PANIC BUTTON still inserts it. Validator changes: experimental designs may be `pending`; TRACER family rules; a record with unresolved points can't be `implemented`. Generator: `tracers corp=…` blocks build each pool from the records, shown in Card Pools §7A. Core Rules §7 now points to the records and the view. Master Design (implementation record under TRACE-003) and HANDOFF hold the open decisions, the migration order and the interpretations to confirm.
-
-Audit: the legacy TRACER is read by `game.gd` (overload, end of turn, BURN guards, NEW IDENTITY, SYSTEM RESTORE, Node-end clear), `ice.gd` (PANIC BUTTON), the Friendly Lie and V2 encounter screens and `main.gd`'s response preview, plus the tests and fixtures listed in HANDOFF. No run saves exist. Name collisions besides HOUSE CALL: MEMORY LEAK (a SUSPEND card; the read-only `scan_card_drift.py` keys by name and now counts 159 names for 160 records), SLEEP PARALYSIS (LUCIDA ICE) and INTRUSIVE THOUGHT (LUCIDA Bloatware). TRACE-002 and TRACE-003 each name two decisions in Master Design.
-
-Checks: `validate_cards.py` VALID (160 cards); `gen_card_docs.py --check` in step; `export_maps.py --check` in step; Python unittests 106 OK (88 before); Godot import exit 0; all 40 CI rules suites pass with the same results as the base commit `d0ec2f2`, except `test_csa_cards` 806 → 951 (new TRACER checks); `test_spec_suspend`'s pinned total moved from 142 to 160. The 13 CI screenshot fixtures pass under Xvfb with CI's expected counts. A mutation (one TRACER marked implemented) fails both the validator and the Godot test. Comparing against `d0ec2f2`, `cards.json` gained only the 18 records; no other record or section changed. Commit `07b52f1`.
+LOG-001 moved the oldest dated entries to the archive unchanged: 2026-12-02 — TRACE-003: persistent exposure and corporate TRACER pools (ChatGPT), 2026-12-02 — DESIGN-PHILOSOPHY-001: deep game, simple foundations (ChatGPT), 2026-12-02 — TRIGGER-AUTHORITY-001 / UPGRADE-AUTHORITY-001 (ChatGPT), 2026-12-02 — TRACE-003: 18 corporate TRACER card records (Claude Code).
 
 ## 2026-12-03 — CSA-07 ICE C1: canonical ICE records (Claude Code)
 
@@ -458,3 +440,18 @@ The designer answered MOCKUP-ASSETS-001 §3 and approved all six proposals and t
 HANDOFF: ART-DECISIONS-001 done; MOCKUP-002, ART-ASSET-001-UPD and FONT-RESET-001 added; ART-WAVE-1 unblocked; open questions 7 and 8 replaced by the font choice and who updates ART-ASSET-001. The designer approved fast-forwarding `core-v2` to this work (BRANCH-CHECK-001).
 
 *Interpretations to confirm:* "100% agreed" on Q1 taken to approve the 15-ICE mapping as well as visual-only classes; three Ghostware slots are display, not a cap (kit v2 runs hold at most one); fonts are chosen now but applied after the rules freeze, the greybox using Godot's default.
+
+
+## 2026-12-09 — KIT-V21-001…006, KIT-EXPORT-002, ART-ASSET-001a, FONT-RESET-001: kit v2.1, the asset bible, the typeface (Claude Code)
+
+The designer approved every kit v2.1 proposal, assigned the ART-ASSET-001 update to Claude Code, and asked for a font "which looks good in this setting and also legible at small font sizes."
+
+**Kit v2.1** (`docs/playtests/kit-v2.1/`, published to the kit artifact as version `1796782980-088d`; the served file's sha256 matches the repo copy): HEAT from a fight's 4th response; THE AUDITOR's TRACE down (FOOTNOTE +1, intent 4, PAPER TRAIL +2); PAYWALL 5 / 5; boss held; SNIP CRACKs 2 when it has nothing to CUT; Uplink scrub 5 TRACE for 6 CRED. KIT-EXPORT-002: one seeded generator (mulberry32) for every random draw, and every export carries the seed, every action, every offer and VITAE / TRACE / CRED on arrival at each stop. New browser keys keep v2 and v2.1 runs apart; saved v2 runs stay downloadable. Checks in headless Chromium with a simple bot (not BOT-001): 300 runs, no page errors; HEAT never before response 4; SNIP fallback and scrub fire; **40 of 40 runs replay exactly from seed and actions**. Same bot on v2 vs v2.1: TRACE deaths 277 → 155 of 300, runs reaching the boss 0 → 27 — direction only. `tools/v2/kit_runs_report.py` reads v2.1 exports (and now counts only "edited" runs as edited). The rules docs point to v2.1 as the current kit and the freeze candidate.
+
+**ART-ASSET-001a:** the bible rewritten to the 2026-12-09 decisions and made the one production list (sizes, layers, counts, waves); MOCKUP-ASSETS-001 keeps the analysis and no longer repeats the list. Retired IDs listed in its §19. Map markers retired too: Node types belong to Core Rules §8.3 (NODE-AUTHORITY-001), so my earlier note calling "Training" and "Bypass" old-core terms was corrected. Wave 2 unblocked (kit v2.1 changed numbers only).
+
+**FONT-RESET-001: Saira** (variable, SIL OFL 1.1) in `assets/fonts/` with its licence, a usage note and the first asset-manifest record (FONT-001). Eight open-licence candidates rendered at game sizes on the mockup's panels; Saira keeps I / l / 1 and O / 0 apart at 12 px, has tabular figures and a width axis, and covers − · × … ’ — →. Chakra Petch (the kit's heading face) draws O and 0 alike at small sizes. Specimen and comparison in `docs/art-production/typeface/`. One font, no title face: the wordmark is art.
+
+HANDOFF: kit v2.1 and the export BUILT, KIT-V21-PT (designer runs) added, ART-WAVE-2 added, FREEZE-001 names v2.1 as candidate; open questions 3, 4 and 6–8 answered and removed.
+
+*Interpretations to confirm:* where a proposal had options, the recommended or first one was built (PAYWALL 5 / 5 rather than POP-UP's cap 4; the Uplink scrub rather than a TRACE-absorbing card; the SNIP fallback on SNIP only); SNIP now counts as a CRACK card for CAPTCHA's PUZZLE, as SURGICAL STRIKE already did; the font file was renamed `Saira-Variable.ttf` (unmodified; original name in the manifest); its manifest status is "chosen", not "approved".

@@ -4918,3 +4918,23 @@ The designer answered MOCKUP-ASSETS-001 §3 on 2026-12-09:
 
 **Recorded:** ASSET-RESET-001 covers images. The audio on `core-v2` stays usable for now. The earlier builds' fonts (`godot/assets/fonts/`) are not used in the new build because they don't fit the direction; new typefaces are needed. **FONT-RESET-001 (PROPOSED):** three roles (labels, rules text, tabular numbers) plus a gothic face for the title only, open-licensed, with candidates in MOCKUP-ASSETS-001 §4.7; chosen alongside art wave 1 and applied when the UI gets its look after the rules freeze (CORE-RESET-002).
 
+## KIT-V21-001…006, KIT-EXPORT-002 — Kit v2.1 (designer, 2026-12-09) — APPROVED, BUILT
+
+**Designer, 2026-12-09:** "all of your proposed changes are approved for kit v2.1" (KIT-V2-REVIEW-001 §3.7).
+
+Where a proposal offered options, the recommended or first-listed one was built (*interpretations to confirm*): KIT-V21-001 HEAT from a fight's 4th response; KIT-V21-002 FOOTNOTE +1, TRACE intent 4, PAPER TRAIL +2; KIT-V21-003 PAYWALL 5 / 5 (POP-UP's cap unchanged, "one, not both"); KIT-V21-004 boss held; KIT-V21-005 SNIP "If there is nothing it can CUT, CRACK 2 instead" (SNIP only; it now counts as a CRACK card for PUZZLE); KIT-V21-006 the Uplink scrub, 5 TRACE for 6 CRED, once; KIT-EXPORT-002 seeded generator, seed, actions, offers and per-stop VITAE / TRACE in every export.
+
+**Built:** `docs/playtests/kit-v2.1/` (source and README with the checks), published to the designer's kit artifact as version `1796782980-088d`. **Freeze gate:** KIT-V21-001 is a rule change, so the count restarts; kit v2.1 is the freeze candidate (bot pass and about eight designer runs, FREEZE-001).
+
+## ART-ASSET-001a — The image asset bible brought up to date (designer, 2026-12-09)
+
+**Designer, 2026-12-09,** asked who updates ART-ASSET-001: "you will bring it up to date."
+
+**Done:** `docs/art-production/PANOPTICON_IMAGE_ASSET_BIBLE.md` now follows VISUAL-TARGET-001 / -001a, ART-DECISIONS-001, ASSET-RESET-001a and kit v2.1: old-core items removed, layers and shaders for animation, one tintable frame, landscape card art, the Rustler from behind and Ghostware slots, no corporate art for now, kit counts, three waves (waves 1 and 2 can start now). It is the one production list for images; MOCKUP-ASSETS-001 keeps the analysis, the corrected-mockup brief and the decision record, and no longer repeats the list. Retired IDs are kept in the bible's §19. Map art waits for the ported map and takes its Node types from Core Rules §8.3. The bible's ownership rule (§18) is unchanged for every other file.
+
+## FONT-RESET-001 — Saira is the new build's typeface (chosen at the designer's direction, 2026-12-09)
+
+**Designer, 2026-12-09:** "choose a font which looks good in this setting and also legible at small font sizes."
+
+**Chosen: Saira** (variable, SIL OFL 1.1; `assets/fonts/Saira-Variable.ttf`, manifest `FONT-001`), one font for labels (semi-condensed, 600, capitals), rules text and the log (normal width, 400, 13–15 px) and numbers (600, tabular figures); usage in `assets/fonts/README.md`. It replaces the three-role proposal recorded under ASSET-RESET-001a: the PANOPTICON wordmark is art, so no separate title face is needed. Evidence: eight open-licence candidates rendered at game sizes on the mockup's panels (`docs/art-production/typeface/`); Saira keeps I / l / 1 and O / 0 apart at 12 px, has tabular figures and a width axis, and covers the characters the game prints. Applied when the UI gets its look after the rules freeze (CORE-RESET-002); the greybox uses Godot's default until then.
+

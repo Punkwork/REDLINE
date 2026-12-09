@@ -452,3 +452,23 @@ Designer approved the clarification: penetration is independent of meter capacit
 ## 2026-12-02 — TRACE-002a: TRACER draw-pile shuffle (ChatGPT)
 
 Designer approved shuffling the threshold-generated TRACER into the existing draw pile rather than guaranteed top placement. Recorded in Core Rules §7, Master Design and HANDOFF. Documentation only; no engine/card changes or runtime tests.
+
+## 2026-12-02 — TRACE-003: persistent exposure and corporate TRACER pools (ChatGPT)
+
+Designer approved no automatic reset at 40, random corporate TRACERs on threshold and further penetrating attempts at maximum, corporation-long persistence and corporate identities. Updated Core Rules §7, Master Design (18 experimental concepts) and HANDOFF. Card data and runtime unchanged; implementation, dependency reconciliation and tests pending.
+
+## 2026-12-02 — DESIGN-PHILOSOPHY-001: deep game, simple foundations (ChatGPT)
+
+Designer approved the permanent guiding principle and supporting mechanical design guidelines. Recorded in Master Design §1 and linked from HANDOFF. Documentation only; no gameplay or card changes.
+
+## 2026-12-02 — TRIGGER-AUTHORITY-001 / UPGRADE-AUTHORITY-001 (ChatGPT)
+
+Designer requested distinct canonical master specifications. Created both, migrated PATCHWORK §1, summarized existing trigger foundations, linked owners and recorded experimental design frameworks. Full dependency reconciliation and runtime validation pending; no gameplay/card changes.
+
+## 2026-12-02 — TRACE-003: 18 corporate TRACER card records (Claude Code)
+
+Designer assignment (TRACE-003, database only). The 18 corporation-specific TRACERs are records in `godot/data/cards.json`, six per corporation, with the assigned IDs, names and experimental effects. They are design `experimental`, implementation `pending`, so `CardDB` keeps them out of `DEFS` and nothing deals, plays, rewards or sells them. Schema mapping: tag `TRACER`, a new `corp` field, `unplayable` and `persistent` with the keywords at the start of the text, BLOATWARE of rarity BLOAT, numbers in `params`, and open points in `unresolved` (`timing` on all 18, so no timing is assumed). The legacy `TRACER` record is unchanged; the build still runs TRACE-002 (TRACE 40 adds the legacy TRACER and sets TRACE to 20), and PANIC BUTTON still inserts it. Validator changes: experimental designs may be `pending`; TRACER family rules; a record with unresolved points can't be `implemented`. Generator: `tracers corp=…` blocks build each pool from the records, shown in Card Pools §7A. Core Rules §7 now points to the records and the view. Master Design (implementation record under TRACE-003) and HANDOFF hold the open decisions, the migration order and the interpretations to confirm.
+
+Audit: the legacy TRACER is read by `game.gd` (overload, end of turn, BURN guards, NEW IDENTITY, SYSTEM RESTORE, Node-end clear), `ice.gd` (PANIC BUTTON), the Friendly Lie and V2 encounter screens and `main.gd`'s response preview, plus the tests and fixtures listed in HANDOFF. No run saves exist. Name collisions besides HOUSE CALL: MEMORY LEAK (a SUSPEND card; the read-only `scan_card_drift.py` keys by name and now counts 159 names for 160 records), SLEEP PARALYSIS (LUCIDA ICE) and INTRUSIVE THOUGHT (LUCIDA Bloatware). TRACE-002 and TRACE-003 each name two decisions in Master Design.
+
+Checks: `validate_cards.py` VALID (160 cards); `gen_card_docs.py --check` in step; `export_maps.py --check` in step; Python unittests 106 OK (88 before); Godot import exit 0; all 40 CI rules suites pass with the same results as the base commit `d0ec2f2`, except `test_csa_cards` 806 → 951 (new TRACER checks); `test_spec_suspend`'s pinned total moved from 142 to 160. The 13 CI screenshot fixtures pass under Xvfb with CI's expected counts. A mutation (one TRACER marked implemented) fails both the validator and the Godot test. Comparing against `d0ec2f2`, `cards.json` gained only the 18 records; no other record or section changed. Commit `07b52f1`.
