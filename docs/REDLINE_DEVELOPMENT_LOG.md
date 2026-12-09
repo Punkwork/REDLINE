@@ -253,9 +253,7 @@ LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-03 — PL
 
 LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-03 — PLAYTEST-ICE-001: designer decisions recorded (Claude Code).
 
-## 2026-12-03 — PLAYTEST-ICE-001a: ACTIVITY REPORT earns no TRACER; TASER left as is (Claude Code)
-
-Designer: "leave taser as is" (TASER unchanged) and, for the ACTIVITY REPORT loop, "go with option 2": its TRACE still counts and can reach 40 but never adds a TRACER. Built: `Game.add_trace(n, during_response, earns_tracer = true)`; ACTIVITY REPORT passes false. Card text and decision in `cards.json`, generated Card Pools §7A block, Python TRACE-003 expectation, Core Rules §7 TRACER line, Master Design PLAYTEST-ICE-001a, HANDOFF. Checks: `validate_cards.py` VALID, `gen_card_docs.py --check` and `export_maps.py --check` in step, `validate_ice.py` valid, Python unittest OK; Godot import 0; all 42 CI suites pass with 0 failed (`test_spec_playtest_rules` 1620 → 1622: no TRACER from ACTIVITY REPORT at 38 or at 40, other TRACE at 40 still adds one). Sim RIOT 30 runs: old roster 164 → 43.7 TRACERs a run, playtest roster 2.2.
+LOG-001 moved the oldest dated entry to the archive unchanged: 2026-12-03 — PLAYTEST-ICE-001a: ACTIVITY REPORT earns no TRACER; TASER left as is (Claude Code).
 
 ## 2026-12-03 — RELEASE-002: prepare HALCYON PLAYTEST 24 (Claude Code)
 
@@ -469,3 +467,7 @@ Designer: "I approve the chatgpt mockup." The image is byte-identical to the Cha
 ## 2026-12-09 — MOCKUP-002d: a corrected redo of the approved mockup (Claude Code)
 
 The designer confirmed that the MOCKUP-002c corrections apply to the approved mockup, and will request a redo from ChatGPT with them. The interpretation recorded under MOCKUP-002 is confirmed. Track scale was the one correction missing from the fix-up prompt in `p-o-image`, so it was added as a fifth point. HANDOFF: MOCKUP-002 is APPROVED subject to the corrections; MOCKUP-002d (the redo) is TO DO. The reference README marks the current file to be replaced by the redo.
+
+## 2026-12-09 — MOCKUP-002d: the first redo reviewed (Claude Code)
+
+The designer's first redo got three fixes right. The foreground Rustler's hood is up, with the same coat and red lining as the portrait. The card frames are grouped by kit family: PROBE and GHOST steel, the GEN cards copper-rose. POP-UP's first pip is lit. The LOCK bars are close to scale; the TRACE meter still is not. One fix went wrong: the new discard icon replaced the PATIENCE Protocol chip, and the trash can stayed on the discard pile. Every label and number is unchanged, and the backdrop has no readable text. A second, two-point fix-up was given to the designer. `p-o-image`'s fix-up point 3 now names the piles panel and keeps the PATIENCE chip, and its tips warn of this slip. Not saved yet: MOCKUP-002d stays TO DO until the designer accepts a redo.

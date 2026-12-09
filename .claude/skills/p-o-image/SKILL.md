@@ -65,14 +65,14 @@ EXCLUDE
 
 - **Text:** image models often misspell small text. If the labels come out wrong, ask for the same image "with every UI panel left empty" and lay the text over it, or fix one panel at a time.
 - **References:** attach the character sheet (`docs/art-production/reference/`) so the look carries over. If the old gameplay mockup is attached too, add "use only its look; ignore all of its text", or the old terms creep back in.
-- **Checking the result:** compare it against the EXCLUDE list and the corrected-mockup brief in `docs/art-production/MOCKUP-ASSETS-001_IMAGE_ASSET_LIST.md` §2a. The first ChatGPT result went wrong in five places; look at these first: the foreground figure's hood, the card frame colours, the discard icon, POP-UP's pips, the tracks' scale.
+- **Checking the result:** compare it against the EXCLUDE list and the corrected-mockup brief in `docs/art-production/MOCKUP-ASSETS-001_IMAGE_ASSET_LIST.md` §2a. The first ChatGPT result went wrong in five places; look at these first: the foreground figure's hood, the card frame colours, the discard icon, POP-UP's pips, the tracks' scale. On the first redo (MOCKUP-002d), ChatGPT put the new discard icon over the PATIENCE chip and kept the trash can, so check that the PATIENCE chip is still there.
 - **Fix-up prompt:** if a result is right except for those five, send this in the same conversation rather than starting again:
 
 ```text
 Keep the image exactly as it is, including every word and number. Change only these:
 1. The woman in the bottom-left foreground wears her hood UP, the same black hood, coat and red lining as the portrait, so she is clearly the same person seen from behind. No loose hair showing.
 2. Card frames: PROBE and GHOST share one frame colour; SNIP, DEEP PROBE and QUICK FINGERS share a second, different one. Neither frame colour is red, magenta, cyan or gold, because those colours belong to the numbers.
-3. The discard pile icon is a small fanned stack of face-down cards with a curved arrow, not a trash can.
+3. In the piles panel, the discard pile icon above the "3" is a small fanned stack of face-down cards with a curved arrow, not a trash can. Keep the draw pile icon above the "7" and the "PATIENCE" Protocol chip exactly as they are.
 4. On POP-UP's panel, the first of the three small pips next to "2 PULP" is lit.
 5. Draw every track to scale: PAYWALL's LOCK bar filled 14/20 of the way with the MEANER notch at its halfway point; POP-UP's LOCK bar filled 9/13 of the way with the MEANER notch at 6/13 of its length; the TRACE meter filled 14/30 of the way, with the 10 and 20 ticks at one third and two thirds of its length.
 ```
