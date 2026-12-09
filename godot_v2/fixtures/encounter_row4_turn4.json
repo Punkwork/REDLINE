@@ -1,0 +1,33 @@
+{
+  "_note": "PRESENTATION FIXTURE, NOT CANONICAL DATA. Mirrors the approved screen reference (MOCKUP-002d, docs/art-production/reference/2026-12-09_encounter_mockup_redo_fixed.webp): Row 4, turn 4, kit v2.1's words and numbers. It exists so the look can be built and judged before the rules freeze. The canonical registries are data/v2/*.json (empty until CANONICAL-DATA-001) and the rules module (RULES-MODULE-001). Nothing here is read by rules code, and nothing here is approved as a value.",
+  "run": { "stops": 8, "current": 6 },
+  "resources": { "vitae": 27, "vitae_max": 40, "trace": 14, "trace_max": 30, "trace_marks": [10, 20], "cred": 9, "bw": 3, "bw_max": 3 },
+  "rustler": { "name": "RUSTLER", "ghostware": [ { "id": "GHOSTWARE-SLOT-1" }, null, null ] },
+  "ice": [
+    {
+      "name": "PAYWALL", "class": "FORTRESS", "x": 528, "y": 66, "w": 272,
+      "lock": 14, "lock_max": 20, "meaner_at": 10,
+      "intent": { "pulp": 5, "trace": 0 }, "steps": { "count": 3, "lit": 1 },
+      "subs": [ { "name": "SUBSCRIPTION", "hard": 2, "state": "live", "text": "Every card you play costs 1 more BW." } ],
+      "targeted": true
+    },
+    {
+      "name": "POP-UP", "class": "TUMBLER", "x": 1190, "y": 102, "w": 275,
+      "lock": 9, "lock_max": 13, "meaner_at": 6,
+      "intent": { "pulp": 2, "trace": 0 }, "steps": { "count": 3, "lit": 1 },
+      "subs": [ { "name": "CLOSE BUTTON", "hard": 1, "state": "cut", "text": "" } ]
+    }
+  ],
+  "cover": 0,
+  "forecast": { "pulp": 7, "trace": 0, "heat": 1, "drip": 3, "cover_first": "PULP" },
+  "protocols": [ { "name": "PATIENCE" } ],
+  "piles": { "draw": 7, "discard": 3 },
+  "log": [ "Turn 4: 3 BW, 5 cards in hand", "PATIENCE: CRACK 1 on PAYWALL, LOCK 14" ],
+  "hand": [
+    { "id": "probe", "name": "PROBE", "type": "SCRIPT", "family": "CORE", "cost": 1, "cost_mod": 1, "text": "CRACK 3." },
+    { "id": "ghost", "name": "GHOST", "type": "SCRIPT", "family": "CORE", "cost": 1, "cost_mod": 1, "text": "COVER 4." },
+    { "id": "snip", "name": "SNIP", "type": "SCRIPT", "family": "GEN", "cost": 1, "cost_mod": 1, "text": "CUT 2. If there is nothing it can CUT, CRACK 2 instead." },
+    { "id": "deep", "name": "DEEP PROBE", "type": "SCRIPT", "family": "GEN", "cost": 2, "cost_mod": 1, "text": "CRACK 7." },
+    { "id": "quick", "name": "QUICK FINGERS", "type": "SCRIPT", "family": "GEN", "cost": 0, "cost_mod": 1, "text": "Draw 2 cards." }
+  ]
+}

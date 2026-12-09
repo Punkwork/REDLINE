@@ -482,3 +482,9 @@ Designer: "approved". `2026-12-09_encounter_mockup_redo_fixed.webp` is now the s
 ## 2026-12-09 — DIFFICULTY-001: kit v2.1 is too easy (Claude Code)
 
 The designer confirmed the mockup's frame colours are placeholders until the colour palette is made; the MOCKUP-002d interpretation is closed. The designer also finds kit v2.1 "a little too easy" against kit v2's "difficult but not impossible", and will play at least 15 runs to show it. This is recorded as DIFFICULTY-001 in Master Design and HANDOFF, with the levers to measure and the freeze consequence of each kind of fix. KIT-V21-PT is IN PROGRESS with the designer. Nothing in the kit was changed.
+
+## 2026-12-09 — GODOT-LOOK-001: encounter screen in the new look (Claude Code)
+
+Designer asked to continue the V2 kit in Godot in the new look and found the mock-ups on `core-v2` (pushed 05:14). Built `godot_v2/` look layer: Saira via FontVariation, code-drawn chamfered panels, LOCK track with MEANER notch, SUB chips (live/CUT/CONCEALED/choosable), forecast with PULP/TRACE toggle, tinted cards, placeholder stage and figures labelled by asset ID. It reads a presentation fixture, not canonical data (registries still empty). `test_look.gd`: 76 passed, 0 failed (fonts, 4.5:1 contrast, old-core vocabulary scan, screen builds).
+
+*Interpretations to confirm:* (a) built before FREEZE-001 on the designer's direction, presentation only; (b) card glyphs follow the Bible (type top-left, family bottom-left), not the mockup's single icon; (c) card art window ~2:1 as in the mockup, not 7:5; (d) family tints are provisional; (e) fixture shows run stop 6 as in the mockup though the brief says Row 4.

@@ -23,7 +23,7 @@
    "status": "chosen",
    "decision": "FONT-RESET-001 (chosen by Claude Code at the designer's direction, 2026-12-09)",
    "consumers": [
-    "godot_v2 (not yet created)"
+    "godot_v2 (look layer, GODOT-LOOK-001)"
    ],
    "notes": "The default instance is Thin (wght 100): set weight and width through a Godot FontVariation (variation_opentype wght/wdth) and turn on tnum for numbers. Usage: assets/fonts/README.md."
   }
