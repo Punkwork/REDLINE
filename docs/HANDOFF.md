@@ -1,6 +1,4 @@
 # PANOPTICON — HANDOFF (`core-v2`)
-
-**STRANDED (BRANCH-CHECK-001):** KIT-V2-REVIEW-001, KIT-SOURCE-001, ASSET-RESET-001, VISUAL-TARGET-001 and MOCKUP-ASSETS-001 are on `claude/confident-hawking-t5jo7c` (`d9e04ef` to this commit), a fast-forward of `core-v2` waiting for the designer's go-ahead. Remove this line when `core-v2` has them.
 **Branch started:** 2026-12-05 · **Owner of decisions:** the designer (John Stevers) · **Record:** CORE-RESET-002
 
 The live to-do list for the new core. One list, thin on purpose while the rules are still moving (`AGENTS.md` §1a).
