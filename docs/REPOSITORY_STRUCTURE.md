@@ -39,7 +39,7 @@ Only individually approved legacy graphics/illustrations, UI artwork and visual 
 7. Do not populate mechanics or content from memory or legacy documents. Review the exact KIT-V2-001 source and run exports first.
 
 ## Current source-review blocker
-The V2 handoff reports KIT-V2-001 as built, but the tracked core-v2 tree currently contains no browser-kit source or per-run JSON exports. The source artifact must be committed or supplied before the kit can be reviewed and the executable rules module extracted.
+Resolved 2026-12-09 (KIT-SOURCE-001): the exact kit v2 source and 33 run exports are in `docs/playtests/kit-v2/`, reviewed in KIT-V2-REVIEW-001. The text below is kept as the 2026-12-07 record. Before that, the V2 handoff reported KIT-V2-001 as built, but the tracked core-v2 tree contained no browser-kit source or per-run JSON exports. The source artifact must be committed or supplied before the kit can be reviewed and the executable rules module extracted.
 
 ## Legacy directories
 The existing godot/, docs/REDLINE_CORE_RULES.md, old card/ICE documents, old test suites and docs/architecture-v2/ materials remain preserved history/reference. They are not current V2 rules or implementation sources. Do not delete them as part of this scaffolding change.

@@ -49,4 +49,4 @@ The browser kit is the evidence source for extraction, not a second long-term au
 7. Only the designer approves design/rule changes and the rules freeze.
 
 ## Initial state
-All data/v2/*.json registries and the asset manifest are intentionally empty scaffolds. The browser kit source and run exports are not present in the tracked core-v2 tree as of 2026-12-07. No legacy game data or mechanics have been copied into the new registries.
+All data/v2/*.json registries and the asset manifest are intentionally empty scaffolds. The browser kit source and run exports were not present in the tracked core-v2 tree as of 2026-12-07; since 2026-12-09 they are in `docs/playtests/kit-v2/` (KIT-SOURCE-001), as review evidence, not as a second rules authority. No legacy game data or mechanics have been copied into the new registries.

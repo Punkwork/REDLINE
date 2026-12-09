@@ -4858,3 +4858,22 @@ Single-source-of-truth infrastructure:
 
 This direction does not approve or invent any particular gameplay rule, card value, ICE value, attribute, balance value or unresolved playtest ruling. The V2 browser kit and its run exports must be reviewed before canonical registries or the executable rules module are populated. The current legacy godot/ tree is not the new implementation.
 
+
+## ASSET-RESET-001 — No previous assets or builds for this iteration (designer, 2026-12-09)
+
+**Designer, 2026-12-09:** "i have decided not to use previous assets or builds for this iteration." Said when handing over the kit v2 runs, ahead of sending new mockup play screens "to determine what image assets [are] needed for development".
+
+**Effect.** For the `core-v2` rebuild, the asset-only carryover in CORE-RESET-003 (and CORE-RESET-002's "all art and assets carry over") no longer applies: no legacy art is imported into `godot_v2/`, and ASSET-INV-001 (the inventory of legacy assets to carry over) is superseded. The image-asset list for the new build comes from the designer's new mockups (MOCKUP-ASSETS-001), the kit v2 content list (KIT-V2-REVIEW-001 §5) and ART-ASSET-001. No legacy builds or code are used either, as CORE-RESET-003 already said. Nothing is deleted: the legacy files stay in history and on `architecture-v2`.
+
+**Interpretation to confirm:** whether "previous assets" also covers the audio loops and the font slot already on `core-v2` (`assets/audio/`, `assets/fonts/`), or images only (HANDOFF open question 7).
+
+
+## KIT-V2-REVIEW-001 — Kit v2: 33 designer runs reviewed (2026-12-09; proposals PROPOSED)
+
+**Status.** The review is evidence, not a decision. Every change it proposes is **PROPOSED**; only the designer approves. Full text: `docs/playtests/kit-v2/KIT-V2-REVIEW-001.md`. Inputs: the exact kit source (`docs/playtests/kit-v2/kit-v2-source.html`, KIT-SOURCE-001) and the designer's 33-run export (`runs-33.json`), all on unedited kit v2 numbers. Tool: `tools/v2/kit_runs_report.py`.
+
+**Results.** 3 wins in 33. 18 runs caught at TRACE 30, 12 out of VITAE; none died in Rows 1–2. The verbs work: the ICE's intent climbs through a fight (first third 5.7, last third 8.3) and the last response is the biggest in 69% of single-ICE fights, against 11–26% in the old core (TENSION-001). What kills runs is numbers and content: HEAT is 59% of all TRACE and a winning run takes 37–43 turns against a cap of 30, so LAUNDER is mandatory (16 runs with it won 3, 17 without won 0) and TRACE-adding cards go untaken; THE AUDITOR won 0 of 14 runs that fought it; PAYWALL + POP-UP killed 6 of 13; the boss killed 10 of 13; 118 CUT plays found nothing to cut.
+
+**Proposals (PROPOSED).** KIT-V21-001 HEAT counts only from a fight's 4th response (the one rule change; it restarts the freeze count); KIT-V21-002 THE AUDITOR's TRACE down to about HOUSE CALL's level; KIT-V21-003 PAYWALL or POP-UP eased, one of them; KIT-V21-004 boss held until KIT-V21-001 is measured; KIT-V21-005 a fallback for a CUT with nothing to cut; KIT-V21-006 a second way to shed TRACE; KIT-EXPORT-002 seeded, replayable run exports with every offer logged. Open questions 3 and 4 in HANDOFF now carry the designer-run answers.
+
+**Development order proposed.** Rules side: designer picks v2.1 → RULES-MODULE-001 (module with seeded RNG and choice callbacks; the kit's `DEF` becomes `data/v2`) → BOT-001 calibrated to these runs → v2.1 designer runs → FREEZE-001. Godot side, in parallel and without rules in GDScript: GODOT-D1-001 clean project and CI, data loader and validation, shared seeded PRNG, parity-harness scaffold, greybox app flow with placeholder art keyed by asset ID, asset pipeline. Content expansion waits for the v2.1 bot pass.

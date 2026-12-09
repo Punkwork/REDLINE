@@ -410,3 +410,25 @@ The designer sent 12 OGG loops and their cue sheet for Tier 2 and THE HEARTH, wa
 Tests: `test_audio_node_music` 175/0, with new pool checks (stable within a Node, no back-to-back repeats over 40 Nodes, all five used, failed loops skipped, through `follow`) and the cue-sheet length check. A mutation that allows repeats fails it. No build cut.
 
 AUDIO-PLAYTEST-002 continued: the designer's Natty Adams pack (12 OGG loops, cue sheet in the zip) for Tier 1 and the SENTRY. All 12 have sample-exact counts against the cue sheet and clean seams, with loudness from −20.1 to −16.2 LUFS. The Tier 1 pool is 03, 04, 06, 07, 09; the SENTRY gets 11. `test_audio_node_music` 206/0: both cue sheets are checked, and the loop-length floor is now 10 s (the 8-bar Natty loops are 14.8 s; exact lengths are checked against the cue sheets).
+
+## 2026-12-02 — UI-TYPO-003 app check; RELEASE-002: HALCYON PLAYTEST 23 prepared (Claude Code)
+
+Designer: build Playtest 23 with the new music, but first "ensure that the str changes, pulp, etc. have visual notifiers". The new `test_effect_pops_app.gd` (10/0, added to CI) runs the real app. All actions go through the screen's controller, as clicks do, and the Corporation Response is stepped key by key.
+
+The pops seen: ICE STR −2, SHIELD +3, TRACE +2, ICEPICK STR +1 and +3 CRED as the Rustler's; SHIELD −3, PULP −2, PULP −3, PULP −4 and TRACE +2 as the Corporation's. A first draft called the game directly and so showed STIM PATCH's TRACE as the Corporation's. That was the test's fault, not the game's: the screen credits the Rustler from the controller's last action.
+
+Prep: version 0.23.0-playtest.23, label, guide (New in 23: the music pools; the pop check), checklist Playtest 23 section. All 39 CI rules suites, 12 screenshot fixtures, and the data, map and python checks pass.
+
+Cut: `release` fast-forwarded `4df35c4` → `f9701d8`; release CI passed with the Windows export ([run 46816667929](https://github.com/Punkwork/REDLINE/actions/runs/46816667929)); artifact `PANOPTICON-HALCYON-PLAYTEST-23-0.23.0-playtest.23-Windows-x86_64`, 98,364,348 bytes (+5.4 MB of loops), 6 files per the job log. The designer tags `playtest-23`.
+
+## 2026-12-02 — HALCYON-AVATAR-001: Rustler start avatars (Claude Code)
+
+The designer added WELCOME MAT, PORCH LIGHT and GARDEN GATE (three moods each) to the connected `Halcyon Ice` folder. I staged them through the desktop app and resized them from 1254 to 576 px with Lanczos; the cut-outs are clean and there was no haze. They are imported lossy. A contact sheet confirmed the moods, and an app capture shows PORCH LIGHT on ECHO's start. `test_art_compress.gd` now requires all 27 HALCYON ICE, starts included (64/0). Not in a build yet (Playtest 23 shows the drawn fallback for the starts).
+
+## 2026-12-02 — PT23-FB-001..003: Playtest 23 feedback (Claude)
+
+Designer, playing Playtest 23: no card reward after PANIC ROOM or the next encounter; the card panel turning up where it shouldn't (Tumbler in the SAFEHOUSE, VOID ICEPICK over SLICE COMPLETE); asked for right-click instead of hover, and a CORTEX subroutine on MOTION SENSOR.
+
+Rewards: every reward pool has cards in the core-loop build (SHARED 16/15/3), so `_roll_rewards` can't come back empty; the only empty path is ONE-TRICK's approved drawback, and the designer confirmed having ONE-TRICK (deck 19, HALCYON cap 18). The screen now explains it. Panel: `CardView` and `Explained` sources keep the inspector open while focused, and a left-click focuses an installed program, so leaving it never closed the panel and the encounter screen stayed visible under the next overlay (HOVER-STUCK-001 only catches a hidden or freed source). The inspector now opens on a right-click, and a pointer-opened panel closes once the pointer is off the source and panel by Godot's hovered control. MOTION SENSOR has S2 CORTEX 1.
+
+Tests: all 40 `test_*.gd` suites match the pre-change run (the only non-zero exit, `test_core_loop.gd`, is a module run by `test_game.gd`, not a script); new `test_pt23_feedback.gd` 15/0 with real pointer events, in CI. Data checks: cards valid, card blocks and maps in step, python unittests OK. Master Design PT23-FB-001..003.

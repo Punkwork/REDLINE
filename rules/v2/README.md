@@ -2,4 +2,4 @@
 
 This directory will contain the single executable specification extracted from the reviewed KIT-V2-001 browser kit. The browser kit and bot must call the same module; Godot will be validated against it through deterministic parity tests.
 
-The source kit is not currently present in the tracked core-v2 tree. Do not create a substitute rules implementation or infer mechanics from old documents. Populate this directory only after the exact kit source and run exports are reviewed.
+The exact kit v2 source and 33 designer run exports are in the repository as of 2026-12-09 (KIT-SOURCE-001): `docs/playtests/kit-v2/kit-v2-source.html` and `docs/playtests/kit-v2/runs-33.json`, reviewed in `docs/playtests/kit-v2/KIT-V2-REVIEW-001.md`. Do not create a substitute rules implementation or infer mechanics from old documents. Populate this directory only after the exact kit source and run exports are reviewed.

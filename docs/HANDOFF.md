@@ -14,13 +14,17 @@ The live to-do list for the new core. One list, thin on purpose while the rules 
 | ID | What | Owner | Status |
 |---|---|---|---|
 | CORE-RESET-002 | Cut `core-v2`; amend `AGENTS.md` = `CLAUDE.md`; retarget the branch audit; this HANDOFF | Claude | **DONE** (this commit; signpost on `architecture-v2` is `ec4bc43`) |
-| KIT-V2-001 | Browser kit v2: 6 new ICE, 16 new cards incl. the RECKLESS family, 7 Ghostware rewards, CONCEALED subroutines, playtest-2 rulings, PRY BAR, effect logging and per-run JSON export | Claude | REPORTED BUILT; machine-test results recorded. Exact kit source is not present in the tracked core-v2 tree as of 2026-12-07; review awaits HTML/JS source and run exports |
-| KIT-V2-002 | Playtest kit v2, 6–8 runs, download the runs | Designer | **IN PROGRESS**, to 2026-12-08 evening |
-| RULES-MODULE-001 | After kit review, extract its rules into one executable module used by the kit and bot; Godot later proves parity against it | Claude | TO DO; blocked on KIT-SOURCE-001 review |
-| BOT-001 | Bot over ~10k runs on the rules module: win rates, must-pick cards (BRIBE is the suspect), never-played cards, encounter length, the HEAT curve | Claude | TO DO, after KIT-V2-002 |
+| KIT-V2-001 | Browser kit v2: 6 new ICE, 16 new cards incl. the RECKLESS family, 7 Ghostware rewards, CONCEALED subroutines, playtest-2 rulings, PRY BAR, effect logging and per-run JSON export | Claude | **BUILT**; the exact source the designer played is `docs/playtests/kit-v2/kit-v2-source.html` (artifact version `1796529846-9ca8`, KIT-SOURCE-001) |
+| KIT-V2-002 | Playtest kit v2, 6–8 runs, download the runs | Designer | **DONE**: 33 runs, 3 won, no numbers edited (`docs/playtests/kit-v2/runs-33.json`) |
+| KIT-V2-REVIEW-001 | Review of the 33 runs: what works, what kills runs, kit v2.1 proposals, development next steps, the content list for the art plan | Claude Code | **DONE** (this commit): `docs/playtests/kit-v2/KIT-V2-REVIEW-001.md` |
+| KIT-V21-001…006 | Kit v2.1 proposals: HEAT from a fight's 4th response (the one rule change), THE AUDITOR's TRACE, PAYWALL + POP-UP, boss (hold), a CUT fallback, a second way to shed TRACE. Review §3.7 | Claude (kit), designer | **WAITING** on the designer: PROPOSED |
+| KIT-EXPORT-002 | The kit exports seed, every player action, every offer, and VITAE/TRACE per stop, with a seeded PRNG, so each designer run can be replayed (bot calibration, Godot parity). Review §3.7 | Claude (kit) | PROPOSED; no rule change |
+| RULES-MODULE-001 | After kit review, extract its rules into one executable module used by the kit and bot; Godot later proves parity against it | Claude | TO DO; source in the repo, extraction plan in the review §4 step 2 |
+| BOT-001 | Bot over ~10k runs on the rules module: win rates, must-pick cards (BRIBE is the suspect), never-played cards, encounter length, the HEAT curve | Claude | TO DO; calibrate against the 33 runs first, then test the KIT-V21 proposals (review §4 step 3) |
 | RUSTLER-002 | A second Rustler, to test the shared-6 + identity-6 starter split. **WAITING:** which one returns first — ECHO, RIOT or VECTOR? | Claude | WAITING on the designer |
-| ASSET-INV-001 | Inventory only individually approved legacy graphics/illustrations, UI artwork/reference assets, audio, sound effects, music and redistributable fonts. Record source/canonical path, stable ID, provenance/licence, hash and status. No code, scenes, mechanics, maps, dialogue or game data carry over | Claude Code | TO DO; no rules dependency |
-| GODOT-D1-001 | Create a clean Godot project under godot_v2/; import only assets explicitly approved in ASSET-INV-001; establish CI. No legacy scripts, scenes or gameplay data | Claude Code | TO DO |
+| ASSET-INV-001 | Inventory only individually approved legacy graphics/illustrations, UI artwork/reference assets, audio, sound effects, music and redistributable fonts. Record source/canonical path, stable ID, provenance/licence, hash and status. No code, scenes, mechanics, maps, dialogue or game data carry over | Claude Code | **SUPERSEDED** by ASSET-RESET-001 (designer 2026-12-09: no previous assets this iteration) |
+| GODOT-D1-001 | Create a clean Godot project under godot_v2/; establish CI. No legacy scripts, scenes, gameplay data or assets (ASSET-RESET-001). Proposed scope, none of it needing the freeze: data loader and validation, shared seeded PRNG, parity-harness scaffold, greybox app flow with placeholder art keyed by asset ID, asset pipeline (review §4 steps 5–10) | Claude Code | TO DO; scope PROPOSED |
+| MOCKUP-ASSETS-001 | Analyse the designer's new mockup play screens and derive the image-asset list for the new build (ASSET-RESET-001), against the kit v2 content list (review §5) and ART-ASSET-001 | Claude Code | TO DO; designer is sending the mockups |
 | FREEZE-001 | Freeze gate: one kit version survives ~8 designer runs and a bot pass with no rule change. Deliverable: a short core rules doc replacing the patched one | Designer approves | WAITING |
 | GODOT-D2-001 | The encounter core in Godot, built to the frozen rules doc, with a parity test against the rules module | Claude Code | BLOCKED by FREEZE-001 |
 | GODOT-D3-001 | Port the map (MAP-003f V5 generator and its 20 maps), the Uplink room, the three Node rooms and the reward screen | Claude Code | TO DO, after GODOT-D2-001 |
@@ -30,12 +34,14 @@ The live to-do list for the new core. One list, thin on purpose while the rules 
 
 The old architecture is a source of approved binary/visual/audio assets only. All game systems, mechanics, data, attributes, world/lore, map logic, tests and Godot implementation are new. See docs/rules/SOURCE_OF_TRUTH.md. The existing godot/ project is legacy reference, not the new V2 implementation.
 
+**ASSET-RESET-001 (designer, 2026-12-09):** "i have decided not to use previous assets or builds for this iteration." The asset carryover above no longer applies to this iteration; new art comes from the designer's new mockups (MOCKUP-ASSETS-001) and ART-ASSET-001. Scope for audio and fonts is open question 7.
+
 | ID | What | Owner | Status |
 |---|---|---|---|
 | CORE-RESET-003 | Establish asset-only legacy carryover and clean V2 rebuild boundary; create canonical rule/data/asset authority structure | ChatGPT (structure), designer (decisions) | RECORDED |
-| KIT-SOURCE-001 | Locate and place the exact Claude V2 browser-kit source (HTML/JS/module) and representative run JSON exports in the repository or provide them for review | Claude / designer | BLOCKED — source not present in tracked core-v2 tree |
-| RULEBOOK-001 | Review KIT-V2-001 and playtest-2 rulings; populate the new rulebook from verified kit behaviour, marking unresolved rulings | Claude + designer | WAITING on KIT-SOURCE-001 |
-| CANONICAL-DATA-001 | Finalize schemas and populate stable-ID registries from reviewed kit source; no speculative values | Claude (rules/content), Claude Code (validation) | WAITING on KIT-SOURCE-001 |
+| KIT-SOURCE-001 | Locate and place the exact Claude V2 browser-kit source (HTML/JS/module) and representative run JSON exports in the repository or provide them for review | Claude Code | **DONE** (this commit): `docs/playtests/kit-v2/` holds the source (sha256 matches the artifact) and the 33 runs |
+| RULEBOOK-001 | Review KIT-V2-001 and playtest-2 rulings; populate the new rulebook from verified kit behaviour, marking unresolved rulings | Claude + designer | TO DO; after FREEZE-001 for the rules text |
+| CANONICAL-DATA-001 | Finalize schemas and populate stable-ID registries from reviewed kit source; no speculative values | Claude (rules/content), Claude Code (validation) | TO DO with RULES-MODULE-001 (the kit's `DEF` object is the source) |
 | GODOT-REBUILD-001 | Build new Godot implementation against canonical registries and executable rules module | Claude Code | WAITING on rules freeze and GODOT-D1-001 |
 
 ## Open questions for the designer
@@ -44,9 +50,11 @@ The old architecture is a source of approved binary/visual/audio assets only. Al
 |---|---|---|
 | 1 | Which Rustler returns first: ECHO, RIOT or VECTOR? (RUSTLER-002) | 2026-12-05 |
 | 2 | Go ahead with OLD-CORE-DELETE-001, and should the file list come for review first? | 2026-12-05 |
-| 3 | Row 4 in kit v2 is where runs die (211 of 300 bot deaths). PAYWALL + POP-UP is ~11% harsher than FREE TRIAL + CAPTCHA. Good puzzle or wall? | 2026-12-05 |
-| 4 | Is the Ghostware prize enough to pull you past the SAFEHOUSE at the fork? If not, HOUSE CALL's difficulty gets revisited (the designer held it at kit v1 numbers: "it's worth the reward") | 2026-12-05 |
+| 3 | Row 4 in kit v2 is where runs die (211 of 300 bot deaths). PAYWALL + POP-UP is ~11% harsher than FREE TRIAL + CAPTCHA. Good puzzle or wall? **Designer runs (KIT-V2-REVIEW-001 §3.3): a wall — it killed 6 of 13 runs that drew it, FREE TRIAL + CAPTCHA 2 of 8.** Proposal KIT-V21-003 | 2026-12-05 |
+| 4 | Is the Ghostware prize enough to pull you past the SAFEHOUSE at the fork? If not, HOUSE CALL's difficulty gets revisited (the designer held it at kit v1 numbers: "it's worth the reward") **Designer runs (§3.2): yes, 29 of 33 took the elite; HOUSE CALL is fair (3 wins in 15), THE AUDITOR is not (0 in 14).** Proposal KIT-V21-002 | 2026-12-05 |
 | 5 | Should `architecture-v2` stop being the repository default branch, and `core-v2` take its place? Left alone for now | 2026-12-05 |
+| 6 | Which kit v2.1 changes (KIT-V21-001…006, KIT-EXPORT-002) go in? KIT-V21-001 is a rule change and restarts the freeze count | 2026-12-09 |
+| 7 | ASSET-RESET-001: does "no previous assets" cover the audio loops and fonts already on `core-v2` (`assets/audio/`), or images only? | 2026-12-09 |
 
 ## Paused with the old core
 

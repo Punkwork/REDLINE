@@ -6,7 +6,7 @@ This document is the readable presentation of the V2 rules. The executable rules
 
 ## Source and status
 - Intended source: Claude's KIT-V2-001 browser test kit, including its exact rules module and per-run JSON exports.
-- Review status: BLOCKED — the kit source is not currently present in the tracked core-v2 repository tree.
+- Review status: source available since 2026-12-09 (`docs/playtests/kit-v2/kit-v2-source.html`, KIT-SOURCE-001); 33 runs reviewed in `docs/playtests/kit-v2/KIT-V2-REVIEW-001.md`. The rulebook is not populated yet (RULEBOOK-001).
 - Rules freeze: NOT MET.
 - No mechanics, card values, ICE values, resource values or unresolved playtest rulings are approved by this scaffold.
 
