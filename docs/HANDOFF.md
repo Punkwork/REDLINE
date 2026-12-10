@@ -13,7 +13,7 @@ The live to-do list for the new core. One list, thin on purpose while the rules 
 
 | ID | What | Owner | Status |
 |---|---|---|---|
-| AGENT-OWN-001 | Write boundaries: ChatGPT adds new files only (reports, art reference); Claude Code/Claude own the rest. Agent files §2a. **Open:** the same limit in ChatGPT's own project instructions | Designer (ChatGPT side), Claude Code | DONE in repo; ChatGPT-side instructions TO DO |
+| AGENT-OWN-001 | Write boundaries: ChatGPT adds new files only (reports, art reference) and, with Claude, edits the CORE-RESET-003 structure files; Claude Code/Claude own the rest. Agent files §2a. **Open:** the same limit in ChatGPT's own project instructions | Designer (ChatGPT side), Claude Code | DONE in repo; ChatGPT-side instructions TO DO |
 | CORE-RESET-002 | Cut `core-v2`; amend `AGENTS.md` = `CLAUDE.md`; retarget the branch audit; this HANDOFF | Claude | **DONE** (this commit; signpost on `architecture-v2` is `ec4bc43`) |
 | KIT-V2-001 | Browser kit v2: 6 new ICE, 16 new cards incl. the RECKLESS family, 7 Ghostware rewards, CONCEALED subroutines, playtest-2 rulings, PRY BAR, effect logging and per-run JSON export | Claude | **BUILT**; the exact source the designer played is `docs/playtests/kit-v2/kit-v2-source.html` (artifact version `1796529846-9ca8`, KIT-SOURCE-001) |
 | KIT-V2-002 | Playtest kit v2, 6–8 runs, download the runs | Designer | **DONE**: 33 runs, 3 won, no numbers edited (`docs/playtests/kit-v2/runs-33.json`) |

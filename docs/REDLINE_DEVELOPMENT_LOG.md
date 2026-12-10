@@ -499,4 +499,6 @@ Designer: image assets must be as close to the mockups as possible, made with Na
 
 Designer chose ownership by folder. Added §2a to `AGENTS.md` and `CLAUDE.md` (identical): ChatGPT may add new files only under `docs/operations/reports/` and `docs/art-production/reference/` and never edits existing files; Claude Code and Claude own the rest; Codex unchanged. Recorded in Master Design. Checked `cmp AGENTS.md CLAUDE.md`.
 
-*Interpretations to confirm:* CORE-RESET-003 lists ChatGPT as owner of the structure; I read §2a as moving further edits to Claude Code. The ChatGPT project's own instructions are outside the repo and still need the same limit. The daily review's tie to `architecture-v2` paths in `docs/operations/README.md` is untouched.
+*Amended the same day (designer):* the CORE-RESET-003 structure files (`rules/v2/`, `data/v2/`, `assets/asset_manifest.json`, `docs/rules/`) stay editable by ChatGPT and Claude.
+
+*Interpretations to confirm:* I took "the structure files" to mean those four paths and not `godot_v2/`. The ChatGPT project's own instructions are outside the repo and still need the same limit. The daily review's tie to `architecture-v2` paths in `docs/operations/README.md` is untouched.

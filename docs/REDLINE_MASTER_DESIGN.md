@@ -4983,4 +4983,6 @@ Where a proposal offered options, the recommended or first-listed one was built 
 
 **Decision (wording drafted by Claude Code, option chosen by the designer):** `AGENTS.md` and `CLAUDE.md` §2a. ChatGPT adds new files only, in `docs/operations/reports/` and `docs/art-production/reference/`, and requests everything else through GitHub issues. Claude Code and Claude own the rest of the repository. Codex keeps its DEV-001 limit.
 
+**Amended (designer, 2026-12-10): "keep ChatGPT and CLAUDE editing the structure files."** The CORE-RESET-003 structure files (`rules/v2/`, `data/v2/`, `assets/asset_manifest.json`, `docs/rules/`) are shared: ChatGPT, Claude Code and Claude may all edit them. `godot_v2/` is not one of them.
+
 **Not changed:** no GitHub setting, no branch protection and no rules. The instructions inside ChatGPT's own project are outside this repository and must carry the same limit.
