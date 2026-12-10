@@ -1,5 +1,7 @@
 # Working agreement for AI agents (Claude Code, Claude, Codex)
 
+> **MOVED (REPO-NEW-001, designer 2026-12-10): all new work now lives in `Punkwork/PANOPTICON` (branch `main`).** This repository is archived history and reference only. Do not start or push new work here; read `AGENTS.md` in PANOPTICON instead. The rules below describe this repository as it stood when it was split, at `b64f0c8`.
+
 This repository, Punkwork/REDLINE, is the shared source of truth for every agent working on PANOPTICON (a Godot 4.3 deck-building roguelike; the repo and file prefix are REDLINE, the game is PANOPTICON).
 
 **Branches (CORE-RESET-002, designer 2026-12-05):** **this branch, `core-v2`, is canonical for all new work.** `architecture-v2` is the preserved pre-reset trunk: the old encounter rules (STR, DEADLOCK, Icepick type-matching, BOOST, PARTING SHOT) and every build up to Playtest 25. It is not merged into this branch or the other way round, and it stays the repository default branch until the designer changes it. `main` is the preserved legacy prototype (tag `prototype-baseline` = `21922ad`). `release` holds designer-authorized builds only.

@@ -1,4 +1,6 @@
 # PANOPTICON — HANDOFF (`core-v2`)
+
+> **Moved (REPO-NEW-001):** active work is now in `Punkwork/PANOPTICON`. This list is frozen here.
 **Branch started:** 2026-12-05 · **Owner of decisions:** the designer (John Stevers) · **Record:** CORE-RESET-002
 
 The live to-do list for the new core. One list, thin on purpose while the rules are still moving (`AGENTS.md` §1a).
