@@ -494,3 +494,9 @@ Designer asked to continue the V2 kit in Godot in the new look and found the moc
 Designer: image assets must be as close to the mockups as possible, made with Nano Banana or ChatGPT; Ludo is not suited. Wrote `docs/art-production/WAVE1_PROMPT_PACK.md`: style sheets first, then Rustler, ICE class masters with emissive and parts sheets, ENV-001, family fallback art, 23 icons and 9 effect textures, with an acceptance list. No code changed.
 
 *Interpretations to confirm:* layered assets need hand cutting from flat generations; interface frames are recommended to stay drawn in code, which departs from ART-ASSET-001 §8 and §11.
+
+## 2026-12-10 — AGENT-OWN-001: write boundaries between agents (Claude Code)
+
+Designer chose ownership by folder. Added §2a to `AGENTS.md` and `CLAUDE.md` (identical): ChatGPT may add new files only under `docs/operations/reports/` and `docs/art-production/reference/` and never edits existing files; Claude Code and Claude own the rest; Codex unchanged. Recorded in Master Design. Checked `cmp AGENTS.md CLAUDE.md`.
+
+*Interpretations to confirm:* CORE-RESET-003 lists ChatGPT as owner of the structure; I read §2a as moving further edits to Claude Code. The ChatGPT project's own instructions are outside the repo and still need the same limit. The daily review's tie to `architecture-v2` paths in `docs/operations/README.md` is untouched.

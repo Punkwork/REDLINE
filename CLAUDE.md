@@ -49,6 +49,17 @@ The new core is being designed in a browser kit and playtested nightly; it is **
 - **Codex** takes small, isolated tasks only when the designer asks for one (e.g. a shader tweak or a self-contained helper). It follows this same file.
 - **Either** may make small doc fixes that follow a decision already recorded.
 
+## 2a. Who may write what (AGENT-OWN-001, designer 2026-12-10)
+
+ChatGPT's earlier edits to Claude-made files caused breakage, so write access is split by owner. The rule is about **editing existing files**; reading is open to everyone.
+
+- **Claude Code and Claude** own everything not listed below as ChatGPT's or the designer's: `godot/`, `godot_v2/`, `tools/`, `tests/`, `.github/`, `docs/` (including `docs/HANDOFF.md`, `docs/REDLINE_MASTER_DESIGN.md`, `docs/REDLINE_DEVELOPMENT_LOG.md`, `AGENTS.md`, `CLAUDE.md`) and the browser kit.
+- **ChatGPT** does **not edit, rename, move or delete any existing file**, and does not touch code, tests, data, CI or the agent files. It may **add new files only** in two places: `docs/operations/reports/` (its daily review, named `YYYY-MM-DD-ChatGPT.md`) and `docs/art-production/reference/` (images it generated, placed there by the designer or by ChatGPT). Anything else it wants changed goes in a GitHub issue (UI-WORKFLOW-001), and Claude Code or Claude applies it. Existing ChatGPT work, including CORE-RESET-003 and its structure files, is not an exception: Claude Code makes further edits to it.
+- **Codex** keeps its DEV-001 limit (small, isolated tasks, only when the designer asks) and never edits a file another agent owns without the designer's say-so.
+- **The designer** may direct any agent to break these limits for one task; the instruction is recorded in the log entry for that task.
+
+Enforcement: the instructions given to ChatGPT in its own project must say the same (this file cannot reach it), and the list is reviewed in the daily operations review.
+
 ## 3. Session routine
 
 - **Start:** pull `core-v2`; run `python3 tools/ops/branch_audit.py` (after `git fetch --unshallow origin` on a shallow clone) and report any UNSETTLED branch to the designer (BRANCH-CHECK-001); read `docs/HANDOFF.md`, then the latest entries of `docs/REDLINE_DEVELOPMENT_LOG.md`, then `docs/ARCHITECTURE.md` before touching code.

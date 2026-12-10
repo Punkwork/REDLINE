@@ -4975,3 +4975,12 @@ Where a proposal offered options, the recommended or first-listed one was built 
 **Target:** kit v2's difficulty. The 33 designer runs of v2 won 3. Kit v2.1 (KIT-V21-001…006) is a little too easy; its ease may suit the first 8 stops, but the game should be harder. A bot pass in the same direction: TRACE deaths fell from 277 to 155 of 300 runs between v2 and v2.1.
 
 **Next:** the designer plays at least 15 v2.1 runs at the kit's own numbers (KIT-V21-PT). Claude Code compares them with the v2 runs and proposes a fix for the designer to choose. The v2.1 changes are the first levers, and most can be tried from the kit's numbers panel without a new build: HEAT from response 4 (`heatFrom`), the Uplink scrub (`scrubPrice`, `scrubAmount`), PAYWALL's and THE AUDITOR's intents, the SNIP fallback (`n`). A fix that changes numbers only keeps the freeze count (CORE-RESET-002 §1a); a rule change, such as HEAT that ramps by stop, restarts it.
+
+
+## AGENT-OWN-001 — Write boundaries between agents (designer, 2026-12-10)
+
+**Designer, 2026-12-10:** asked that ChatGPT not touch anything Claude created, because it kept breaking things. Of the two options offered (ownership by folder written into the agent files, or separate GitHub write access) the designer chose the first: "i thought i had #1 set up. make it so."
+
+**Decision (wording drafted by Claude Code, option chosen by the designer):** `AGENTS.md` and `CLAUDE.md` §2a. ChatGPT adds new files only, in `docs/operations/reports/` and `docs/art-production/reference/`, and requests everything else through GitHub issues. Claude Code and Claude own the rest of the repository. Codex keeps its DEV-001 limit.
+
+**Not changed:** no GitHub setting, no branch protection and no rules. The instructions inside ChatGPT's own project are outside this repository and must carry the same limit.
